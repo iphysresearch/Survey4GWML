@@ -100,7 +100,7 @@
         .badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
         .badge--relevant { background: #d4edda; color: #155724; }
         .badge--year { background: var(--site-tint); color: var(--site-muted); }
-        
+
         .paper__meta {
             font-size: 0.88rem;
             color: var(--site-muted);
@@ -337,7 +337,7 @@
         <div class="wrap">
             <h2>Browse Papers</h2>
             <p class="section__intro">Search and filter through <span data-paper-count>913</span> papers covering GW signal detection, parameter estimation, data quality, and more. Use our 5-dimensional classification system including detector types and signal types.</p>
-            
+
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="Search by title, author, keywords...">
                 <select id="yearFilter">
@@ -417,7 +417,7 @@
         <div class="wrap">
             <h2>Statistics & Trends</h2>
             <p class="section__intro">Visualize the distribution and evolution of GW+ML research over time and across different categories.</p>
-            
+
             <div class="chart-grid">
                 <div class="chart-box">
                     <h3>Publication Year Distribution</h3>
@@ -813,12 +813,12 @@
         function setupEventListeners() {
             document.getElementById('searchInput').addEventListener('input', filterPapers);
             document.getElementById('yearFilter').addEventListener('change', filterPapers);
-            
+
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const filter = btn.dataset.filter;
                     const value = btn.dataset.value;
-                    
+
                     if (filter === 'relevance') {
                         document.querySelectorAll(`[data-filter="relevance"]`).forEach(b => b.classList.remove('active'));
                         btn.classList.add('active');
