@@ -1,6 +1,12 @@
-# Gravitational Waves | Machine Learning
+# Survey4GWML
 
-><h2>Gravitational Wave Data Analysis with Machine Learning</h2>
+[![Concept illustration of a gravitational-wave chirp flowing into learning geometry and posterior contours](docs/assets/banners/survey4gwml-banner-v1.webp)](https://iphysresearch.github.io/Survey4GWML/)
 
->This page will give an overview of some problems in gravitational wave data analysis and how researchers are trying to solve them with machine learning. It will include improving data quality, searches for binary black holes and unmodelled gravitational wave bursts, and the astrophysics of gravitational wave sources. I do not include every study in these areas but will do my best.
+**Survey4GWML** is a curated literature database and survey of machine-learning methods for gravitational-wave astronomy. It brings together preprints and published research with structured method labels, concise summaries, publication metadata, and links to source evidence where available.
+
+The collection covers signal detection and classification, parameter estimation, waveform modelling, detector characterisation, and astrophysical inference. The website provides filters for research objects, tasks, models, inference methods, detectors, and signal types, alongside interactive statistics, BibTeX export, and shareable paper links.
+
+**Explore:** [Browse papers](https://iphysresearch.github.io/Survey4GWML/#papers) · [Statistics and trends](https://iphysresearch.github.io/Survey4GWML/#statistics) · [About the project](https://iphysresearch.github.io/Survey4GWML/#about)
+
+New arXiv submissions are monitored regularly, and publication metadata is checked as the collection evolves. The earlier static survey was archived on 1 December 2026 and remains available as a [historical reading guide](https://iphysresearch.github.io/Survey4GWML/archive/2026-12-01/).
 
