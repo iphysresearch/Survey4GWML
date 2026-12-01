@@ -64,7 +64,8 @@
         .site-nav a:hover { color: var(--site-menu-active); text-decoration: none; }
 
         /* Hero */
-        .site-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--site-line); }
+        .site-hero { padding: 24px 0 40px; border-bottom: 1px solid var(--site-line); }
+        .hero-banner { display: block; width: 100%; height: clamp(100px, 15vw, 168px); object-fit: cover; object-position: 50% 50%; margin: 0 0 28px; background: #14283f; }
         .site-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.22; margin: 0 0 14px; letter-spacing: -0.025em; max-width: 36ch; }
         .lede { font-size: 1.1rem; color: var(--site-muted); max-width: 68ch; margin: 0; }
 
@@ -304,6 +305,8 @@
         .site-footer__inner { max-width: var(--site-width); margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
         @media (max-width: 768px) {
+            .site-hero { padding-top: 20px; }
+            .hero-banner { margin-bottom: 24px; }
             .site-header__inner { height: auto; min-height: 58px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px 20px; }
             .site-nav { flex-wrap: wrap; gap: 8px 18px; }
             .search-box { grid-template-columns: 1fr; }
@@ -332,6 +335,7 @@
     <!-- Hero -->
     <section class="site-hero">
         <div class="wrap">
+            <img class="hero-banner" src="assets/banners/survey4gwml-banner-v1.webp" width="2172" height="724" fetchpriority="high" decoding="async" alt="Concept illustration of a gravitational-wave chirp flowing into learning geometry and posterior contours.">
             <h1>Gravitational Wave Machine Learning Literature Database</h1>
             <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>893</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
         </div>
@@ -477,7 +481,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '34c42d00dfcc838a';
+        const DATA_VERSION = '0600ed9887169db3';
 
         async function loadData() {
             console.log("=== Loading data ===");
