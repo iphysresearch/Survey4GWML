@@ -72,13 +72,13 @@
         .stat__label { font-size: 0.8rem; color: var(--site-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
 
         /* Section */
-        .section { padding: 44px 0; border-bottom: 1px solid var(--site-line); }
+        .section { padding: 44px 0; border-bottom: 1px solid var(--site-line); scroll-margin-top: 100px; }
         .section:last-of-type { border-bottom: 0; }
         .section h2 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.015em; }
         .section__intro { color: var(--site-muted); font-size: 0.93rem; max-width: 68ch; margin: 0 0 26px; }
 
         /* Search & Filter */
-        .search-box { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .search-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 200px) auto; gap: 16px; margin-bottom: 20px; }
         .search-box input, .search-box select { padding: 10px 14px; border: 1px solid var(--site-line); font-size: 0.95rem; font-family: var(--site-font); background: var(--site-surface); color: var(--site-ink); }
         .search-box input:focus, .search-box select:focus { outline: none; border-color: var(--site-accent); }
 
@@ -234,8 +234,7 @@
             background: var(--site-surface);
             border: 1px solid var(--site-line);
             padding: 28px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border-radius: 0;
         }
         .chart-box h3 {
             font-size: 1.1rem;
@@ -245,6 +244,24 @@
             font-weight: 650;
         }
         .chart-canvas { max-height: 320px; max-width: 100%; }
+
+        .chart-box--wide { grid-column: 1 / -1; }
+        .chart-note, .filter-note { color: var(--site-muted); font-size: 0.86rem; line-height: 1.6; margin: 12px 0; }
+        .filter-more { flex-basis: 100%; margin-left: 0; }
+        .filter-more summary { cursor: pointer; font-size: 0.85rem; color: var(--site-accent); }
+        .filter-more__options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .results-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 26px 0 10px; font-size: 0.9rem; color: var(--site-muted); }
+        .paper__date { font-size: 0.84rem; color: var(--site-muted); margin: 6px 0; }
+        .load-more { margin: 24px 0; }
+        [hidden] { display: none !important; }
+        .statistics-tables { margin-top: 24px; border-top: 1px solid var(--site-line); padding-top: 16px; }
+        .statistics-tables summary { cursor: pointer; color: var(--site-accent); }
+        .statistics-tables p { margin-top: 12px; font-size: 0.9rem; }
+        .statistics-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; table-layout: fixed; font-size: 0.9rem; }
+        .statistics-table caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+        .statistics-table th, .statistics-table td { padding: 7px 10px; border-bottom: 1px solid var(--site-line); text-align: left; overflow-wrap: anywhere; }
+        .statistics-table th:first-child { width: 60%; }
+        .statistics-table th:nth-child(n+2), .statistics-table td:nth-child(n+2) { text-align: right; }
 
         /* Detail Modal */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; overflow-y: auto; }
@@ -298,8 +315,8 @@
         <div class="site-header__inner">
             <a href="#" class="site-brand">Survey4GWML</a>
             <nav class="site-nav">
-                <a href="#papers">Papers</a>
                 <a href="#statistics">Statistics</a>
+                <a href="#papers">Papers</a>
                 <a href="#about">About</a>
                 <a href="https://iphysresearch.github.io/Survey4GWML/">Reading guide</a>
             </nav>
@@ -310,105 +327,13 @@
     <section class="site-hero">
         <div class="wrap">
             <h1>Gravitational Wave Machine Learning Literature Database</h1>
-            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>913</span> indexed papers, with filters for research objects, tasks, models, detectors and signal types.</p>
+            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>893</span> indexed papers, with filters for research objects, tasks, models, detectors and signal types.</p>
             <div class="hero-stats">
                 <div class="stat">
                     <div class="stat__value" id="stat-total">—</div>
                     <div class="stat__label">Total Papers</div>
                 </div>
-                <div class="stat">
-                    <div class="stat__value" id="stat-relevant">—</div>
-                    <div class="stat__label">Relevant</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__value" id="stat-rate">—</div>
-                    <div class="stat__label">Relevance Rate</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__value" id="stat-years">—</div>
-                    <div class="stat__label">Year Range</div>
-                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Papers Section -->
-    <section id="papers" class="section">
-        <div class="wrap">
-            <h2>Browse Papers</h2>
-            <p class="section__intro">Search and filter through <span data-paper-count>913</span> papers covering GW signal detection, parameter estimation, data quality, and more. Use our 5-dimensional classification system including detector types and signal types.</p>
-
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Search by title, author, keywords...">
-                <select id="yearFilter">
-                    <option value="">All years</option>
-                </select>
-            </div>
-
-            <div class="filter-row">
-                <span class="filter-label">Relevance:</span>
-                <button class="filter-btn active" data-filter="relevance" data-value="all">All (<span id="count-all">0</span>)</button>
-                <button class="filter-btn" data-filter="relevance" data-value="relevant">Relevant (<span id="count-relevant">0</span>)</button>
-                <button class="filter-btn" data-filter="relevance" data-value="not-relevant">Not Relevant (<span id="count-not-relevant">0</span>)</button>
-            </div>
-
-            <div class="filter-row">
-                <span class="filter-label">Research Object:</span>
-                <button class="filter-btn" data-filter="object" data-value="gw_signals">GW Signals</button>
-                <button class="filter-btn" data-filter="object" data-value="detector_data">Detector Data</button>
-                <button class="filter-btn" data-filter="object" data-value="astrophysical_sources">Astrophysical Sources</button>
-                <button class="filter-btn" data-filter="object" data-value="detector_characterization">Detector Char.</button>
-                <button class="filter-btn" data-filter="object" data-value="cosmology">Cosmology</button>
-            </div>
-
-            <div class="filter-row">
-                <span class="filter-label">Task Type:</span>
-                <button class="filter-btn" data-filter="task" data-value="detection">Detection</button>
-                <button class="filter-btn" data-filter="task" data-value="parameter_estimation">Parameter Est.</button>
-                <button class="filter-btn" data-filter="task" data-value="classification">Classification</button>
-                <button class="filter-btn" data-filter="task" data-value="data_quality">Data Quality</button>
-                <button class="filter-btn" data-filter="task" data-value="denoising">Denoising</button>
-            </div>
-
-            <div class="filter-row">
-                <span class="filter-label">Model Type:</span>
-                <button class="filter-btn" data-filter="model" data-value="cnn">CNN</button>
-                <button class="filter-btn" data-filter="model" data-value="classical_ml">Classical ML</button>
-                <button class="filter-btn" data-filter="model" data-value="bayesian">Bayesian</button>
-                <button class="filter-btn" data-filter="model" data-value="transformer">Transformer</button>
-                <button class="filter-btn" data-filter="model" data-value="gan">GAN</button>
-                <button class="filter-btn" data-filter="model" data-value="vae">VAE</button>
-            </div>
-
-            <div class="filter-row">
-                <span class="filter-label">Detector:</span>
-                <button class="filter-btn" data-filter="detector" data-value="ligo">LIGO</button>
-                <button class="filter-btn" data-filter="detector" data-value="virgo">Virgo</button>
-                <button class="filter-btn" data-filter="detector" data-value="kagra">KAGRA</button>
-                <button class="filter-btn" data-filter="detector" data-value="lisa">LISA</button>
-                <button class="filter-btn" data-filter="detector" data-value="et">ET</button>
-                <button class="filter-btn" data-filter="detector" data-value="ce">CE</button>
-                <button class="filter-btn" data-filter="detector" data-value="generic">Generic</button>
-            </div>
-
-            <div class="filter-row">
-                <span class="filter-label">Signal Type:</span>
-                <button class="filter-btn" data-filter="signal" data-value="cbc">CBC</button>
-                <button class="filter-btn" data-filter="signal" data-value="cw">CW</button>
-                <button class="filter-btn" data-filter="signal" data-value="burst">Burst</button>
-                <button class="filter-btn" data-filter="signal" data-value="stochastic">Stochastic</button>
-                <button class="filter-btn" data-filter="signal" data-value="mixed">Mixed</button>
-            </div>
-
-            <div style="margin: 20px 0; font-size: 0.9rem; color: var(--site-muted);">
-                Showing <strong id="result-count">0</strong> papers
-            </div>
-
-            <ul class="paper-list" id="paperList">
-                <!-- Papers inserted by JS -->
-            </ul>
-
-            <div class="loading" id="loading">Loading papers...</div>
         </div>
     </section>
 
@@ -416,34 +341,84 @@
     <section id="statistics" class="section">
         <div class="wrap">
             <h2>Statistics & Trends</h2>
-            <p class="section__intro">Visualize the distribution and evolution of GW+ML research over time and across different categories.</p>
+            <p class="section__intro">Counts cover all <span data-paper-count>893</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
 
             <div class="chart-grid">
                 <div class="chart-box">
-                    <h3>Publication Year Distribution</h3>
+                    <h3>First-publication year</h3>
                     <canvas id="yearChart" class="chart-canvas"></canvas>
                 </div>
                 <div class="chart-box">
-                    <h3>Task Type Distribution</h3>
+                    <h3>Task labels</h3>
                     <canvas id="taskChart" class="chart-canvas"></canvas>
                 </div>
                 <div class="chart-box">
-                    <h3>Research Object Distribution</h3>
+                    <h3>Research object labels</h3>
                     <canvas id="objectChart" class="chart-canvas"></canvas>
                 </div>
                 <div class="chart-box">
-                    <h3>Model Type Distribution</h3>
+                    <h3>Model labels · 12 most frequent</h3>
                     <canvas id="modelChart" class="chart-canvas"></canvas>
                 </div>
                 <div class="chart-box">
-                    <h3>Detector Distribution</h3>
+                    <h3>Detector labels</h3>
                     <canvas id="detectorChart" class="chart-canvas"></canvas>
                 </div>
                 <div class="chart-box">
-                    <h3>Signal Type Distribution</h3>
+                    <h3>Signal type labels</h3>
                     <canvas id="signalChart" class="chart-canvas"></canvas>
                 </div>
+                <div class="chart-box chart-box--wide">
+                    <h3>Model labels over time</h3>
+                    <p class="chart-note">Five most frequent model labels, counted by first-publication year.</p>
+                    <canvas id="modelTrendChart" class="chart-canvas"></canvas>
+                </div>
             </div>
+            <p class="chart-note">Model labels include broad and specific methods. Detector labels describe scope, including simulations. CBC may overlap with BBH, BNS and NSBH.</p>
+            <p class="chart-note" id="statisticsProvenance"></p>
+            <p class="chart-note" id="chartStatus" hidden>Charts are unavailable. The complete counts remain available in the tables below.</p>
+            <details class="statistics-tables" id="statisticsTables">
+                <summary>Complete counts and counting rules</summary>
+                <p>Percentages use the full index as the denominator. Missing labels are reported separately. The tables include every label, including those outside the model chart’s top 12.</p>
+                <div id="statisticsTableBody"></div>
+            </details>
+        </div>
+    </section>
+
+    <!-- Papers Section -->
+    <section id="papers" class="section">
+        <div class="wrap">
+            <h2>Browse Papers</h2>
+            <p class="section__intro">Search and filter through <span data-paper-count>893</span> papers covering GW signal detection, parameter estimation, data quality, and more. Use our 5-dimensional classification system including detector types and signal types.</p>
+
+            <div class="search-box">
+                <input type="search" id="searchInput" aria-label="Search papers" placeholder="Search by title, author or topic...">
+                <select id="yearFilter" aria-label="First-publication year">
+                    <option value="">All years</option>
+                </select>
+                <button type="button" class="btn" id="resetFilters">Reset filters</button>
+            </div>
+
+            <div class="filter-row" id="objectFilters" role="group" aria-label="Research object filters"></div>
+            <div class="filter-row" id="taskFilters" role="group" aria-label="Task filters"></div>
+            <div class="filter-row" id="modelFilters" role="group" aria-label="Model filters"></div>
+            <div class="filter-row" id="detectorFilters" role="group" aria-label="Detector filters"></div>
+            <div class="filter-row" id="signalFilters" role="group" aria-label="Signal type filters"></div>
+            <p class="filter-note">Selections within a row are combined with OR; different rows use AND. Detection / Classification combines signal-presence and event/glitch categorization tasks.</p>
+
+            <div class="results-bar" aria-live="polite">
+                <span>Showing <strong id="visible-count">0</strong> of <strong id="result-count">0</strong> papers</span>
+                <span>Newest first · first public date</span>
+            </div>
+            <p class="filter-note">Dates use the earliest recorded publication date or arXiv deposit month; missing days are not inferred. Equal known dates are ordered by title.</p>
+            <p id="emptyResults" hidden>No papers match these filters. Reset filters to return to the full index.</p>
+
+            <ul class="paper-list" id="paperList">
+                <!-- Papers inserted by JS -->
+            </ul>
+
+            <button type="button" class="btn load-more" id="loadMore" hidden>Load 100 more papers</button>
+            <div class="loading" id="loading">Loading papers...</div>
         </div>
     </section>
 
@@ -453,7 +428,7 @@
             <h2>About This Database</h2>
             <p class="section__intro">Survey4GWML is a systematically curated literature database for gravitational-wave machine learning research.</p>
             <div style="max-width: var(--site-reading); color: var(--site-muted); font-size: 0.95rem;">
-                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>913</span> relevant papers from <span data-year-range>2000–2026</span>, with structured research objectives, task types and machine learning methods.</p>
+                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>893</span> unique papers from <span data-year-range>2000–2026</span>, with structured research objectives, task types and machine learning methods.</p>
                 <p style="margin-bottom: 12px;">The P3 source review covers 100 papers. This index includes 88 of them, with 252 evidence references to registered PDF versions and pages.</p>
                 <p style="margin-bottom: 12px;">The database is maintained by He Wang's research group at ICTP-AP, UCAS. For questions or contributions, contact <a href="mailto:hewang@ucas.ac.cn">hewang@ucas.ac.cn</a>.</p>
                 <p>Source code and data: <a href="https://github.com/iphysresearch/Survey4GWML" target="_blank">github.com/iphysresearch/Survey4GWML</a></p>
@@ -465,7 +440,7 @@
     <footer class="site-footer">
         <div class="site-footer__inner">
             <span>© 2026 Survey4GWML · He Wang's Group, ICTP-AP, UCAS</span>
-            <span>Last updated: 2026-11-25</span>
+            <span id="lastUpdated"></span>
         </div>
     </footer>
 
@@ -483,16 +458,22 @@
     <script>
         let allPapers = [];
         let statistics = {};
-        let activeFilters = { relevance: 'all', object: [], task: [], model: [], detector: [], signal: [] };
+        let activeFilters = { object: [], task: [], model: [], detector: [], signal: [] };
+        let currentPapers = [];
+        let displayLimit = 100;
+        const chartInstances = {};
+        const DATA_VERSION = '2026-12-01-p4';
 
         async function loadData() {
             console.log("=== Loading data ===");
             try {
                 const [papersRes, statsRes] = await Promise.all([
-                    fetch('data/papers.json'),
-                    fetch('data/statistics.json')
+                    fetch(`data/papers.json?v=${DATA_VERSION}`),
+                    fetch(`data/statistics.json?v=${DATA_VERSION}`)
                 ]);
+                if (!papersRes.ok || !statsRes.ok) throw new Error('Data request failed');
                 allPapers = await papersRes.json();
+                allPapers.sort((a, b) => (b.first_publication?.sort_key || '').localeCompare(a.first_publication?.sort_key || ''));
                 console.log("Papers loaded:", allPapers.length);
                 statistics = await statsRes.json();
                 initialize();
@@ -506,10 +487,11 @@
             try {
             renderHeroStats();
             populateYearFilter();
+            renderFilters();
             renderPapers(allPapers);
             renderCharts();
             setupEventListeners();
-            updateCounts();
+            renderStatisticsTables();
             document.getElementById('loading').style.display = 'none';
                 console.log('=== Initialize complete ===');
             } catch(e) { console.error('Initialize error:', e); throw e; }
@@ -523,9 +505,7 @@
                 element.textContent = statistics.year_range.join('–');
             });
             document.getElementById('stat-total').textContent = statistics.total_papers;
-            document.getElementById('stat-relevant').textContent = statistics.relevant_papers;
-            document.getElementById('stat-rate').textContent = `${(statistics.relevance_rate * 100).toFixed(1)}%`;
-            document.getElementById('stat-years').textContent = `${statistics.year_range[0]}–${statistics.year_range[1]}`;
+
         }
 
         function populateYearFilter() {
@@ -539,19 +519,23 @@
             });
         }
 
-        function renderPapers(papers) {
-            const html = papers.slice(0, 100).map(p => `
+        function renderPapers(papers, reset = true) {
+            currentPapers = papers;
+            if (reset) displayLimit = 100;
+            const visible = papers.slice(0, displayLimit);
+            const html = visible.map(p => `
                 <li class="paper">
                     <div class="paper__head">
                         <h3 class="paper__title">
                             <a href="#" onclick="showDetail('${p.entry_id.replace(/'/g, "\\'")}'); return false;">${p.title}</a>
                         </h3>
                         <div class="paper__badges">
-                            ${p.publication_status === 'published' ? '<span class="badge badge--published">Published</span>' : '<span class="badge badge--preprint">Preprint</span>'}
+                            ${p.publication_status === 'published' ? '<span class="badge badge--published">Published</span>' : p.publication_status === 'preprint' ? '<span class="badge badge--preprint">Preprint</span>' : ''}
                             ${p.year ? `<span class="badge badge--year">${p.year}</span>` : ''}
                         </div>
                     </div>
                     <div class="paper__meta" onclick="this.classList.toggle('expanded')">${p.authors || 'Unknown authors'}</div>
+                    <div class="paper__date">First public date: ${p.first_publication?.date || 'Unrecorded'}${p.first_publication?.precision === 'month' ? ' (month known)' : p.first_publication?.precision === 'year' ? ' (year known)' : ''}</div>
                     ${p.publication_venue ? `<div class="paper__venue"><strong>${p.publication_venue}</strong></div>` : ''}
                     ${p.summary ? `<div class="paper__summary" onclick="this.classList.toggle('expanded')">${p.summary}</div>` : ''}
                     ${renderTags(p)}
@@ -564,6 +548,9 @@
             `).join('');
             document.getElementById('paperList').innerHTML = html;
             document.getElementById('result-count').textContent = papers.length;
+            document.getElementById('visible-count').textContent = visible.length;
+            document.getElementById('loadMore').hidden = visible.length >= papers.length;
+            document.getElementById('emptyResults').hidden = papers.length > 0;
 
             // Trigger MathJax rendering
             if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
@@ -580,13 +567,17 @@
             'cw': 'CW', 'burst': 'Burst', 'stochastic': 'Stochastic', 'mixed': 'Multi',
             'gw_signals': 'GW Signals', 'detector_data': 'Detector Data',
             'astrophysical_sources': 'Astro Sources', 'detector_characterization': 'Detector Char',
-            'cosmology': 'Cosmology', 'detection': 'Detection',
+            'cosmology': 'Cosmology', 'detection': 'Detection / Classification',
             'parameter_estimation': 'Param Est', 'classification': 'Classification',
             'data_quality': 'Data Quality', 'denoising': 'Denoising',
             'anomaly_detection': 'Anomaly', 'generation': 'Generation',
             'cnn': 'CNN', 'rnn_lstm': 'RNN/LSTM', 'transformer': 'Transformer',
             'gan': 'GAN', 'vae': 'VAE', 'bayesian': 'Bayesian',
-            'classical_ml': 'Classical ML', 'ensemble': 'Ensemble'
+            'classical_ml': 'Classical ML', 'ensemble': 'Ensemble',
+            'gaussian_process': 'Gaussian Process', 'normalizing_flow': 'Normalizing Flow',
+            'neural_network': 'Neural Network', 'physics_informed_neural_network': 'PINN',
+            'autoencoder': 'Autoencoder', 'svd': 'SVD', 'ica': 'ICA', 'mlp': 'MLP',
+            'svm': 'SVM', 'xgboost': 'XGBoost', 'llm': 'LLM', 'kan': 'KAN', 'vit': 'ViT'
         };
 
         function beautifyTag(tag) {
@@ -626,210 +617,145 @@
             return `<div class="paper__tags">${tagsHTML}</div>`;
         }
 
-        function renderCharts() {
-            const chartOptions = {
-                responsive: true,
-                maintainAspectRatio: true,
-                plugins: {
-                    legend: {
-                        display: false,
-                        labels: {
-                            font: { size: 11, family: 'system-ui' },
-                            padding: 10
-                        }
-                    },
-                    tooltip: {
-                        enabled: true
-                    }
-                },
-                onClick: null  // Disable click events
+        function renderFilters() {
+            const groups = {
+                object: ['Research object', statistics.research_objects],
+                task: ['Task', statistics.task_types], model: ['Model', statistics.model_types],
+                detector: ['Detector', statistics.detectors], signal: ['Signal type', statistics.signal_types]
             };
-
-            // Year chart - enhanced
-            const years = Object.keys(statistics.years).sort();
-            new Chart(document.getElementById('yearChart'), {
-                type: 'bar',
-                data: {
-                    labels: years,
-                    datasets: [{
-                        data: years.map(y => statistics.years[y]),
-                        backgroundColor: 'rgba(0, 112, 192, 0.8)',
-                        borderColor: 'rgba(0, 112, 192, 1)',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    ...chartOptions,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: 'rgba(0,0,0,0.05)' }
-                        },
-                        x: {
-                            grid: { display: false }
+            for (const [group, [label, counts]] of Object.entries(groups)) {
+                const row = document.getElementById(group + 'Filters');
+                const heading = document.createElement('span');
+                heading.className = 'filter-label'; heading.textContent = label + ':';
+                row.append(heading);
+                const entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                const visibleLimit = group === 'model' ? 12 : 8;
+                let extra;
+                entries.forEach(([value, count], index) => {
+                    const button = document.createElement('button');
+                    button.type = 'button'; button.className = 'filter-btn';
+                    button.dataset.filter = group; button.dataset.value = value;
+                    button.setAttribute('aria-pressed', 'false');
+                    button.textContent = `${beautifyTag(value)} (${count})`;
+                    if (group === 'task' && value === 'detection') button.title = statistics.facet_notes.task_types;
+                    if (index < visibleLimit) row.append(button);
+                    else {
+                        if (!extra) {
+                            const details = document.createElement('details'); details.className = 'filter-more';
+                            const summary = document.createElement('summary');
+                            summary.textContent = `More ${label.toLowerCase()} labels (${entries.length - visibleLimit})`;
+                            extra = document.createElement('div'); extra.className = 'filter-more__options';
+                            details.append(summary, extra); row.append(details);
                         }
-                    }
-                }
-            });
-
-            // Task chart - beautified labels
-            const tasks = Object.entries(statistics.task_types).sort((a,b) => b[1] - a[1]).slice(0,7);
-            new Chart(document.getElementById('taskChart'), {
-                type: 'doughnut',
-                data: {
-                    labels: tasks.map(t => beautifyTag(t[0])),
-                    datasets: [{
-                        data: tasks.map(t => t[1]),
-                        backgroundColor: ['#8b5cf6', '#ec4899', '#0070c0', '#22c55e', '#fb923c', '#ef4444', '#9ca3af'],
-                        borderWidth: 2,
-                        borderColor: '#fff'
-                    }]
-                },
-                options: {
-                    ...chartOptions,
-                    plugins: {
-                        legend: {
-                            display: true,
-                            position: 'bottom',
-                            labels: { font: { size: 11 }, padding: 8 }
-                        }
-                    }
-                }
-            });
-
-            // Object chart - beautified
-            const objects = Object.entries(statistics.research_objects).sort((a,b) => b[1] - a[1]).slice(0,5);
-            new Chart(document.getElementById('objectChart'), {
-                type: 'bar',
-                data: {
-                    labels: objects.map(o => beautifyTag(o[0])),
-                    datasets: [{
-                        data: objects.map(o => o[1]),
-                        backgroundColor: 'rgba(251, 146, 60, 0.8)',
-                        borderColor: 'rgba(251, 146, 60, 1)',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    ...chartOptions,
-                    indexAxis: 'y',
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            grid: { color: 'rgba(0,0,0,0.05)' }
-                        },
-                        y: {
-                            grid: { display: false }
-                        }
-                    }
-                }
-            });
-
-            // Model chart - beautified
-            const models = Object.entries(statistics.model_types).sort((a,b) => b[1] - a[1]).slice(0,8);
-            new Chart(document.getElementById('modelChart'), {
-                type: 'bar',
-                data: {
-                    labels: models.map(m => beautifyTag(m[0])),
-                    datasets: [{
-                        data: models.map(m => m[1]),
-                        backgroundColor: 'rgba(158, 158, 158, 0.8)',
-                        borderColor: 'rgba(158, 158, 158, 1)',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    ...chartOptions,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: 'rgba(0,0,0,0.05)' }
-                        },
-                        x: {
-                            grid: { display: false }
-                        }
-                    }
-                }
-            });
-
-            // Detector chart - beautified
-            if (statistics.detectors) {
-                const detectors = Object.entries(statistics.detectors).sort((a,b) => b[1] - a[1]);
-                new Chart(document.getElementById('detectorChart'), {
-                    type: 'doughnut',
-                    data: {
-                        labels: detectors.map(d => beautifyTag(d[0])),
-                        datasets: [{
-                            data: detectors.map(d => d[1]),
-                            backgroundColor: ['#0070c0', '#1e88e5', '#42a5f5', '#64b5f6', '#90caf9', '#bbdefb', '#e3f2fd', '#9e9e9e'],
-                            borderWidth: 2,
-                            borderColor: '#fff'
-                        }]
-                    },
-                    options: {
-                        ...chartOptions,
-                        plugins: {
-                            legend: {
-                                display: true,
-                                position: 'bottom',
-                                labels: { font: { size: 10 }, padding: 6 }
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Signal Type chart - beautified
-            if (statistics.signal_types) {
-                const signals = Object.entries(statistics.signal_types).sort((a,b) => b[1] - a[1]);
-                new Chart(document.getElementById('signalChart'), {
-                    type: 'bar',
-                    data: {
-                        labels: signals.map(s => beautifyTag(s[0])),
-                        datasets: [{
-                            data: signals.map(s => s[1]),
-                            backgroundColor: 'rgba(34, 197, 94, 0.8)',
-                            borderColor: 'rgba(34, 197, 94, 1)',
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        ...chartOptions,
-                        indexAxis: 'y',
-                        scales: {
-                            x: {
-                                beginAtZero: true,
-                                grid: { color: 'rgba(0,0,0,0.05)' }
-                            },
-                            y: {
-                                grid: { display: false }
-                            }
-                        }
+                        extra.append(button);
                     }
                 });
             }
         }
 
+        function renderStatisticsTables() {
+            const body = document.getElementById('statisticsTableBody');
+            const groups = [
+                ['First-publication year', statistics.years, statistics.unknown_year, true],
+                ['Task labels', statistics.task_types, statistics.label_coverage.task_types.unlabeled],
+                ['Research object labels', statistics.research_objects, statistics.label_coverage.research_objects.unlabeled],
+                ['Model labels', statistics.model_types, statistics.label_coverage.model_types.unlabeled],
+                ['Detector labels', statistics.detectors, statistics.label_coverage.detector.unlabeled],
+                ['Signal type labels', statistics.signal_types, statistics.label_coverage.signal_type.unlabeled]
+            ];
+            for (const [name, counts, missing, isYear] of groups) {
+                const table = document.createElement('table'); table.className = 'statistics-table';
+                const caption = document.createElement('caption'); caption.textContent = name;
+                table.append(caption);
+                const header = table.createTHead().insertRow();
+                for (const title of ['Label', 'Papers', '% of index']) {
+                    const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; header.append(cell);
+                }
+                const tbody = table.createTBody();
+                const entries = Object.entries(counts).sort(isYear ? (a,b) => Number(b[0]) - Number(a[0]) : (a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                for (const [key, count] of [...entries, ['Unrecorded', missing]]) {
+                    const row = tbody.insertRow();
+                    for (const text of [isYear || key === 'Unrecorded' ? key : beautifyTag(key), count, (100 * count / statistics.total_papers).toFixed(1)]) {
+                        row.insertCell().textContent = text;
+                    }
+                }
+                body.append(table);
+            }
+            const generated = statistics.generated_at.slice(0, 10);
+            document.getElementById('statisticsProvenance').textContent = `${statistics.source_records} indexed source records consolidated to ${statistics.total_papers} papers (${statistics.duplicate_records_merged} duplicate records merged). Updated ${generated}.`;
+            document.getElementById('lastUpdated').textContent = `Data updated ${generated}`;
+        }
+
+        function renderCharts() {
+            if (typeof Chart === 'undefined') {
+                document.getElementById('chartStatus').hidden = false;
+                document.getElementById('statisticsTables').open = true;
+                return;
+            }
+            const colors = ['#0070c0', '#795a38', '#43785d', '#775f9b', '#a34d51'];
+            const options = {
+                responsive: true, maintainAspectRatio: true, animation: false,
+                plugins: {
+                    legend: {display: false},
+                    tooltip: {callbacks: {label: context => `${context.raw} papers (${(100 * context.raw / statistics.total_papers).toFixed(1)}% of index)`}}
+                },
+                scales: {
+                    x: {beginAtZero: true, ticks: {precision: 0}, grid: {display: false}},
+                    y: {beginAtZero: true, ticks: {precision: 0}, grid: {color: '#eeeeee'}}
+                }
+            };
+            function bar(id, counts, horizontal = false, limit = null) {
+                let entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                if (id === 'yearChart') entries.sort((a, b) => Number(a[0]) - Number(b[0]));
+                if (limit) entries = entries.slice(0, limit);
+                chartInstances[id] = new Chart(document.getElementById(id), {
+                    type: 'bar',
+                    data: {labels: entries.map(([label]) => id === 'yearChart' ? label : beautifyTag(label)), datasets: [{label: 'Papers', data: entries.map(([, count]) => count), backgroundColor: '#0070c0'}]},
+                    options: {...options, indexAxis: horizontal ? 'y' : 'x'}
+                });
+            }
+            bar('yearChart', statistics.years);
+            bar('taskChart', statistics.task_types, true);
+            bar('objectChart', statistics.research_objects, true);
+            bar('modelChart', statistics.model_types, true, 12);
+            bar('detectorChart', statistics.detectors, true);
+            bar('signalChart', statistics.signal_types, true);
+            const years = Object.keys(statistics.years).sort((a, b) => Number(a) - Number(b));
+            const models = Object.entries(statistics.model_types).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+            chartInstances.modelTrendChart = new Chart(document.getElementById('modelTrendChart'), {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: models.map(([model], index) => ({
+                        label: beautifyTag(model),
+                        data: years.map(year => statistics.model_types_by_year[year]?.[model] || 0),
+                        borderColor: colors[index], backgroundColor: colors[index], borderWidth: 2, pointRadius: 2, tension: 0
+                    }))
+                },
+                options: {...options, plugins: {...options.plugins, legend: {display: true, position: 'bottom'}}}
+            });
+        }
+
         function setupEventListeners() {
             document.getElementById('searchInput').addEventListener('input', filterPapers);
             document.getElementById('yearFilter').addEventListener('change', filterPapers);
+            document.getElementById('resetFilters').addEventListener('click', resetFilters);
+            document.getElementById('loadMore').addEventListener('click', () => {
+                displayLimit += 100;
+                renderPapers(currentPapers, false);
+            });
 
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const filter = btn.dataset.filter;
                     const value = btn.dataset.value;
 
-                    if (filter === 'relevance') {
-                        document.querySelectorAll(`[data-filter="relevance"]`).forEach(b => b.classList.remove('active'));
-                        btn.classList.add('active');
-                        activeFilters.relevance = value;
-                    } else {
-                        btn.classList.toggle('active');
-                        const arr = activeFilters[filter];
-                        const idx = arr.indexOf(value);
-                        if (idx > -1) arr.splice(idx, 1);
-                        else arr.push(value);
-                    }
+                    btn.classList.toggle('active');
+                    btn.setAttribute('aria-pressed', btn.classList.contains('active'));
+                    const values = activeFilters[filter];
+                    const index = values.indexOf(value);
+                    if (index > -1) values.splice(index, 1);
+                    else values.push(value);
                     filterPapers();
                 });
             });
@@ -837,13 +763,6 @@
 
         function filterPapers() {
             let filtered = allPapers;
-
-            // Relevance
-            if (activeFilters.relevance === 'relevant') {
-                filtered = filtered.filter(p => p.is_relevant);
-            } else if (activeFilters.relevance === 'not-relevant') {
-                filtered = filtered.filter(p => !p.is_relevant);
-            }
 
             // Object
             if (activeFilters.object.length > 0) {
@@ -904,11 +823,16 @@
             renderPapers(filtered);
         }
 
-        function updateCounts() {
-            const relevant = allPapers.filter(p => p.is_relevant).length;
-            document.getElementById('count-all').textContent = allPapers.length;
-            document.getElementById('count-relevant').textContent = relevant;
-            document.getElementById('count-not-relevant').textContent = allPapers.length - relevant;
+        function resetFilters() {
+            activeFilters = { object: [], task: [], model: [], detector: [], signal: [] };
+            document.getElementById('searchInput').value = '';
+            document.getElementById('yearFilter').value = '';
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.classList.remove('active');
+                button.setAttribute('aria-pressed', 'false');
+            });
+            document.querySelectorAll('.filter-more').forEach(details => { details.open = false; });
+            filterPapers();
         }
 
         function renderP3Evidence(paper) {
@@ -1010,7 +934,7 @@
         }
 
         function showDetail(entryId) {
-            const paper = allPapers.find(p => p.entry_id === entryId);
+            const paper = allPapers.find(p => p.entry_id === entryId || p.aliases?.includes(entryId));
             if (!paper) return;
 
             const cls = paper.classification || {};
@@ -1098,7 +1022,7 @@
             const entryId = paper.entry_id.replace(/[^a-zA-Z0-9]/g, '_');
             const title = paper.title.replace(/[{}]/g, '');
             const authors = paper.authors || 'Unknown';
-            const year = paper.year || 'N/A';
+            const year = paper.bibliographic_year || paper.year || 'N/A';
 
             let bibtex = `@article{${entryId},\n`;
             bibtex += `  title = {${title}},\n`;
@@ -1146,7 +1070,7 @@
         }
 
         function downloadBibtex(entryId) {
-            const paper = allPapers.find(p => p.entry_id === entryId);
+            const paper = allPapers.find(p => p.entry_id === entryId || p.aliases?.includes(entryId));
             if (!paper) return;
 
             const bibtex = generateBibtex(paper);
