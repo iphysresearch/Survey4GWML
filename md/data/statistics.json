@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T03:47:49.937401+00:00",
+  "generated_at": "2026-12-01T04:09:49.835957+00:00",
   "scope": "all_unique_indexed_papers",
   "source_records": 916,
   "duplicate_records_merged": 30,
@@ -57,8 +57,8 @@
   "task_types": {
     "detection": 459,
     "parameter_estimation": 337,
-    "anomaly_detection": 117,
     "data_quality": 135,
+    "anomaly_detection": 117,
     "generation": 69,
     "waveform_modeling": 50,
     "population_inference": 22,
@@ -68,10 +68,10 @@
     "noise_mitigation": 1
   },
   "model_types": {
-    "cnn": 323,
     "transformer": 40,
-    "normalizing_flow": 83,
+    "cnn": 323,
     "autoencoder": 12,
+    "normalizing_flow": 83,
     "likelihood_interpolation": 1,
     "diffusion": 2,
     "ensemble": 70,
@@ -83,8 +83,8 @@
     "surrogate_model": 6,
     "quantum_neural_network": 1,
     "calibrated_classifier": 1,
-    "gaussian_process": 45,
     "random_forest": 9,
+    "gaussian_process": 45,
     "rnn_lstm": 38,
     "gradient_boosting": 1,
     "regression": 2,
@@ -178,11 +178,11 @@
     "adaptive_statistical_detector": 1
   },
   "inference_methods": {
-    "sbi": 30,
     "importance_sampling": 6,
+    "sbi": 30,
     "mcmc": 13,
-    "flow_matching": 3,
     "neural_posterior_estimation": 20,
+    "flow_matching": 3,
     "bayesian_inference": 143,
     "neural_ratio_estimation": 6,
     "nested_sampling": 9,
@@ -211,11 +211,11 @@
     "burst": 45,
     "stochastic_background": 1,
     "cw": 17,
-    "compact_binary": 1,
     "galactic_binary": 1,
-    "bbh": 229,
-    "stochastic": 38,
+    "compact_binary": 1,
     "cbc": 284,
+    "stochastic": 38,
+    "bbh": 229,
     "mixed": 327,
     "bns": 65,
     "nsbh": 5
@@ -898,12 +898,12 @@
   },
   "updates": {
     "arxiv_coverage_through": "2026-12-01",
-    "arxiv_checked_at": "2026-12-01T03:47:49+00:00",
-    "source_latest_submission": "2026-11-29T02:14:25Z",
+    "arxiv_checked_at": "2026-12-01T04:08:32+00:00",
+    "source_latest_submission": "2026-11-29T16:33:40Z",
     "feed_from": "2026-11-24",
-    "feed_records": 536,
+    "feed_records": 569,
     "decisions": {
-      "excluded": 531,
+      "excluded": 564,
       "duplicate": 3,
       "included": 2
     },
