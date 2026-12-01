@@ -1,5 +1,5 @@
 {
-  "released_at": "2026-12-01T09:39:10.277586+08:00",
+  "released_at": "2026-12-01T10:02:53.499916+08:00",
   "source_dataset": "survey4gwml-db",
   "indexed_papers": 893,
   "p3": {
@@ -14,9 +14,9 @@
     "registered_page_source_links": 22
   },
   "files_sha256": {
-    "index.html": "bd53287a211a3281829a8ee33125754b6c503026946249c39836fe446f72f234",
+    "index.html": "f8fd2b15620fb4bde15e44baf652ecc92460927ac156de44a82c1a3f7a1546b6",
     "data/papers.json": "ff841e104e08fb5006c37f5e430adaffd2a75b8c39c311f1a61a82187d4af981",
-    "data/statistics.json": "57df684b5ae859dadcc28d819c6ffaadc9131db704934e88ba4fa390a269a6f8"
+    "data/statistics.json": "4968f85f3d032a835dfe03d5252ae7777106cc2c57905e8db991221ecc969640"
   },
   "source_snapshot_sha256": {
     "data/evidence/p3-verified-evidence.jsonl": "eeca3275f18f3dba142517cb97066da7e753909bd93dbde694ee37b411855702",
@@ -24,13 +24,25 @@
     "data/evidence/p3-publication-link-audit.jsonl": "5639ae515c61762f38ce9d8ad22b00e9c92f67fb16bece2ce337c020d05f1829",
     "config/website_facets.json": "5c9c6fef56f9579f30354683471b275f86191c0401b2a89013b674d0e1db1af7",
     "scripts/lib/website_catalogue.py": "6d5fa83b9358c04935deba6faed4736fb7cf3bc5654ca0e6b9d61d182e5e67da",
-    "scripts/prepare_website_data.py": "e9261a01c0ea5414e9658e34bef1956e61b1e48c70a77d5eb8c7eb4de62f5c7e",
-    "data/evidence/p4-website-data-audit.json": "5f404e21dd3e2d6a665b7876227ef2fe3581ceb445a64311a9c7d2ac29b4f649"
+    "scripts/prepare_website_data.py": "79c1fc41a64c3669cae7e3ab0bda4fdd0ba74366d24f41fea468e0762b664183",
+    "data/evidence/p4-website-data-audit.json": "5f404e21dd3e2d6a665b7876227ef2fe3581ceb445a64311a9c7d2ac29b4f649",
+    "tests/test_website_catalogue.py": "a1896765263306f7fe905b67e698c0e024def6fa8829d284b1ca2af8e74d9e84"
   },
   "data_preparation": {
     "source_records": 913,
     "duplicate_records_merged": 20,
     "facet_version": "2026-12-01",
     "year_basis": "Earliest recorded publication date/year or arXiv identifier month. Unknown days are not inferred; bibliographic year is retained for citations."
+  },
+  "statistics_view": {
+    "trend_order": [
+      "task_types",
+      "research_objects",
+      "model_types"
+    ],
+    "task_and_object_trends": "all labels",
+    "model_trend": "five most frequent labels",
+    "charts": 9,
+    "total_papers_module": false
   }
 }

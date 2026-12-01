@@ -66,10 +66,6 @@
         .site-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--site-line); }
         .site-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.22; margin: 0 0 14px; letter-spacing: -0.025em; max-width: 36ch; }
         .lede { font-size: 1.1rem; color: var(--site-muted); max-width: 68ch; margin: 0; }
-        .hero-stats { display: flex; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
-        .stat { display: flex; flex-direction: column; }
-        .stat__value { font-size: 2.2rem; font-weight: 650; letter-spacing: -0.02em; color: var(--site-ink); }
-        .stat__label { font-size: 0.8rem; color: var(--site-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
 
         /* Section */
         .section { padding: 44px 0; border-bottom: 1px solid var(--site-line); scroll-margin-top: 100px; }
@@ -246,6 +242,8 @@
         .chart-canvas { max-height: 320px; max-width: 100%; }
 
         .chart-box--wide { grid-column: 1 / -1; }
+        .trend-plot { position: relative; height: 340px; }
+        .trend-plot .chart-canvas { max-height: none; }
         .chart-note, .filter-note { color: var(--site-muted); font-size: 0.86rem; line-height: 1.6; margin: 12px 0; }
         .filter-more { flex-basis: 100%; margin-left: 0; }
         .filter-more summary { cursor: pointer; font-size: 0.85rem; color: var(--site-accent); }
@@ -302,7 +300,7 @@
             .search-box { grid-template-columns: 1fr; }
             .chart-grid { grid-template-columns: minmax(0, 1fr); }
             .chart-box { min-width: 0; }
-            .hero-stats { gap: 20px; }
+            .trend-plot { height: 440px; }
             .paper__head { flex-direction: column; }
             .modal__content { min-width: 0; padding: 28px 20px; overflow-wrap: anywhere; }
             .bibtex-header, .modal__actions { flex-wrap: wrap; gap: 12px; }
@@ -328,12 +326,6 @@
         <div class="wrap">
             <h1>Gravitational Wave Machine Learning Literature Database</h1>
             <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>893</span> indexed papers, with filters for research objects, tasks, models, detectors and signal types.</p>
-            <div class="hero-stats">
-                <div class="stat">
-                    <div class="stat__value" id="stat-total">—</div>
-                    <div class="stat__label">Total Papers</div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -344,6 +336,21 @@
             <p class="section__intro">Counts cover all <span data-paper-count>893</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
 
             <div class="chart-grid">
+                <div class="chart-box chart-box--wide">
+                    <h3>Task labels over time</h3>
+                    <p class="chart-note">All task labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <div class="trend-plot"><canvas id="taskTrendChart" class="chart-canvas" role="img" aria-label="Task labels over time"></canvas></div>
+                </div>
+                <div class="chart-box chart-box--wide">
+                    <h3>Research object labels over time</h3>
+                    <p class="chart-note">All research object labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <div class="trend-plot"><canvas id="objectTrendChart" class="chart-canvas" role="img" aria-label="Research object labels over time"></canvas></div>
+                </div>
+                <div class="chart-box chart-box--wide">
+                    <h3>Model labels over time</h3>
+                    <p class="chart-note">Five most frequent model labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <div class="trend-plot"><canvas id="modelTrendChart" class="chart-canvas" role="img" aria-label="Model labels over time"></canvas></div>
+                </div>
                 <div class="chart-box">
                     <h3>First-publication year</h3>
                     <canvas id="yearChart" class="chart-canvas"></canvas>
@@ -367,11 +374,6 @@
                 <div class="chart-box">
                     <h3>Signal type labels</h3>
                     <canvas id="signalChart" class="chart-canvas"></canvas>
-                </div>
-                <div class="chart-box chart-box--wide">
-                    <h3>Model labels over time</h3>
-                    <p class="chart-note">Five most frequent model labels, counted by first-publication year.</p>
-                    <canvas id="modelTrendChart" class="chart-canvas"></canvas>
                 </div>
             </div>
             <p class="chart-note">Model labels include broad and specific methods. Detector labels describe scope, including simulations. CBC may overlap with BBH, BNS and NSBH.</p>
@@ -462,7 +464,7 @@
         let currentPapers = [];
         let displayLimit = 100;
         const chartInstances = {};
-        const DATA_VERSION = '2026-12-01-p4';
+        const DATA_VERSION = '2026-12-01-p4-trends';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -485,7 +487,7 @@
         function initialize() {
             console.log("=== Initialize start ===");
             try {
-            renderHeroStats();
+            renderIndexMetadata();
             populateYearFilter();
             renderFilters();
             renderPapers(allPapers);
@@ -497,14 +499,13 @@
             } catch(e) { console.error('Initialize error:', e); throw e; }
         }
 
-        function renderHeroStats() {
+        function renderIndexMetadata() {
             document.querySelectorAll('[data-paper-count]').forEach(element => {
                 element.textContent = statistics.total_papers;
             });
             document.querySelectorAll('[data-year-range]').forEach(element => {
                 element.textContent = statistics.year_range.join('–');
             });
-            document.getElementById('stat-total').textContent = statistics.total_papers;
 
         }
 
@@ -692,7 +693,7 @@
                 document.getElementById('statisticsTables').open = true;
                 return;
             }
-            const colors = ['#0070c0', '#795a38', '#43785d', '#775f9b', '#a34d51'];
+            const colors = ['#0070c0', '#795a38', '#43785d', '#775f9b', '#a34d51', '#b07b23', '#387f8a', '#6b7280', '#9971a1', '#708238', '#a65e40'];
             const options = {
                 responsive: true, maintainAspectRatio: true, animation: false,
                 plugins: {
@@ -721,19 +722,25 @@
             bar('detectorChart', statistics.detectors, true);
             bar('signalChart', statistics.signal_types, true);
             const years = Object.keys(statistics.years).sort((a, b) => Number(a) - Number(b));
-            const models = Object.entries(statistics.model_types).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
-            chartInstances.modelTrendChart = new Chart(document.getElementById('modelTrendChart'), {
-                type: 'line',
-                data: {
-                    labels: years,
-                    datasets: models.map(([model], index) => ({
-                        label: beautifyTag(model),
-                        data: years.map(year => statistics.model_types_by_year[year]?.[model] || 0),
-                        borderColor: colors[index], backgroundColor: colors[index], borderWidth: 2, pointRadius: 2, tension: 0
-                    }))
-                },
-                options: {...options, plugins: {...options.plugins, legend: {display: true, position: 'bottom'}}}
-            });
+            function trend(id, field, limit = null) {
+                let labels = Object.entries(statistics[field]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                if (limit) labels = labels.slice(0, limit);
+                chartInstances[id] = new Chart(document.getElementById(id), {
+                    type: 'line',
+                    data: {
+                        labels: years,
+                        datasets: labels.map(([label], index) => ({
+                            label: beautifyTag(label),
+                            data: years.map(year => statistics[field + '_by_year'][year]?.[label] || 0),
+                            borderColor: colors[index % colors.length], backgroundColor: colors[index % colors.length], borderWidth: 2, pointRadius: 2, tension: 0
+                        }))
+                    },
+                    options: {...options, maintainAspectRatio: false, plugins: {...options.plugins, legend: {display: true, position: 'bottom'}}}
+                });
+            }
+            trend('taskTrendChart', 'task_types');
+            trend('objectTrendChart', 'research_objects');
+            trend('modelTrendChart', 'model_types', 5);
         }
 
         function setupEventListeners() {

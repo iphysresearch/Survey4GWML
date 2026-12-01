@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T09:39:10.277586+08:00",
+  "generated_at": "2026-12-01T10:02:53.499916+08:00",
   "scope": "all_unique_indexed_papers",
   "source_records": 913,
   "duplicate_records_merged": 20,
@@ -48,8 +48,8 @@
     "cosmology": 39,
     "astrophysical_sources": 394,
     "gw_signals": 690,
-    "detector_characterization": 201,
     "detector_data": 422,
+    "detector_characterization": 201,
     "binary_black_holes": 21,
     "detector_noise": 35,
     "kilonovae": 1
@@ -57,8 +57,8 @@
   "task_types": {
     "parameter_estimation": 337,
     "detection": 465,
-    "anomaly_detection": 120,
     "data_quality": 138,
+    "anomaly_detection": 120,
     "generation": 69,
     "waveform_modeling": 50,
     "denoising": 83,
@@ -181,15 +181,15 @@
     "generic": 272,
     "lisa": 53,
     "kagra": 79,
-    "ligo": 353,
     "virgo": 176,
+    "ligo": 353,
     "pulsar_timing": 25
   },
   "signal_types": {
-    "cbc": 288,
-    "stochastic": 38,
-    "burst": 45,
     "bbh": 231,
+    "burst": 45,
+    "stochastic": 38,
+    "cbc": 288,
     "cw": 17,
     "mixed": 332,
     "bns": 65,
@@ -220,6 +220,329 @@
     "signal_type": {
       "labeled": 731,
       "unlabeled": 162
+    }
+  },
+  "task_types_by_year": {
+    "2000": {
+      "detection": 1
+    },
+    "2001": {
+      "data_quality": 1,
+      "denoising": 1
+    },
+    "2002": {},
+    "2003": {},
+    "2004": {
+      "detection": 1
+    },
+    "2005": {
+      "detection": 1
+    },
+    "2006": {
+      "detection": 1
+    },
+    "2007": {},
+    "2008": {},
+    "2009": {
+      "detection": 2,
+      "parameter_estimation": 2
+    },
+    "2010": {
+      "detection": 1,
+      "parameter_estimation": 1
+    },
+    "2011": {
+      "anomaly_detection": 1,
+      "data_quality": 1,
+      "detection": 1
+    },
+    "2012": {
+      "anomaly_detection": 1,
+      "data_quality": 1,
+      "detection": 1,
+      "parameter_estimation": 1
+    },
+    "2013": {
+      "anomaly_detection": 3,
+      "data_quality": 3,
+      "detection": 3
+    },
+    "2014": {
+      "anomaly_detection": 1,
+      "data_quality": 2,
+      "detection": 3,
+      "parameter_estimation": 2
+    },
+    "2015": {
+      "anomaly_detection": 2,
+      "data_quality": 1,
+      "detection": 3,
+      "noise_characterization": 1
+    },
+    "2016": {
+      "anomaly_detection": 2,
+      "data_quality": 3,
+      "denoising": 1,
+      "detection": 5,
+      "noise_characterization": 1,
+      "parameter_estimation": 3
+    },
+    "2017": {
+      "anomaly_detection": 2,
+      "data_quality": 2,
+      "denoising": 1,
+      "detection": 14,
+      "generation": 3,
+      "noise_characterization": 1,
+      "parameter_estimation": 7,
+      "waveform_modeling": 1
+    },
+    "2018": {
+      "anomaly_detection": 6,
+      "data_quality": 7,
+      "denoising": 4,
+      "detection": 14,
+      "generation": 1,
+      "noise_characterization": 2,
+      "parameter_estimation": 7,
+      "waveform_modeling": 3
+    },
+    "2019": {
+      "anomaly_detection": 7,
+      "data_quality": 6,
+      "denoising": 3,
+      "detection": 31,
+      "generation": 5,
+      "noise_characterization": 2,
+      "parameter_estimation": 16,
+      "waveform_modeling": 3
+    },
+    "2020": {
+      "anomaly_detection": 10,
+      "data_quality": 11,
+      "denoising": 6,
+      "detection": 55,
+      "generation": 5,
+      "parameter_estimation": 34,
+      "waveform_modeling": 3
+    },
+    "2021": {
+      "anomaly_detection": 11,
+      "data_quality": 10,
+      "denoising": 7,
+      "detection": 37,
+      "generation": 9,
+      "noise_characterization": 3,
+      "parameter_estimation": 28,
+      "population_inference": 2,
+      "waveform_modeling": 2
+    },
+    "2022": {
+      "anomaly_detection": 12,
+      "data_quality": 24,
+      "denoising": 8,
+      "detection": 59,
+      "generation": 14,
+      "parameter_estimation": 36,
+      "waveform_modeling": 2
+    },
+    "2023": {
+      "anomaly_detection": 20,
+      "data_quality": 20,
+      "denoising": 14,
+      "detection": 62,
+      "generation": 6,
+      "noise_characterization": 7,
+      "noise_mitigation": 1,
+      "parameter_estimation": 53,
+      "population_inference": 1,
+      "waveform_modeling": 2
+    },
+    "2024": {
+      "anomaly_detection": 21,
+      "data_quality": 22,
+      "denoising": 23,
+      "detection": 77,
+      "generation": 10,
+      "lightcurve_modeling": 1,
+      "noise_characterization": 5,
+      "parameter_estimation": 63,
+      "population_inference": 6,
+      "waveform_modeling": 8
+    },
+    "2025": {
+      "anomaly_detection": 14,
+      "data_quality": 16,
+      "denoising": 11,
+      "detection": 52,
+      "generation": 5,
+      "noise_characterization": 7,
+      "parameter_estimation": 42,
+      "population_inference": 6,
+      "waveform_modeling": 12
+    },
+    "2026": {
+      "anomaly_detection": 7,
+      "data_quality": 8,
+      "denoising": 4,
+      "detection": 41,
+      "generation": 11,
+      "noise_characterization": 4,
+      "parameter_estimation": 42,
+      "population_inference": 7,
+      "waveform_modeling": 14
+    }
+  },
+  "research_objects_by_year": {
+    "2000": {
+      "astrophysical_sources": 1,
+      "detector_data": 1,
+      "gw_signals": 1
+    },
+    "2001": {
+      "detector_characterization": 1,
+      "detector_data": 1
+    },
+    "2002": {},
+    "2003": {},
+    "2004": {
+      "gw_signals": 1
+    },
+    "2005": {
+      "astrophysical_sources": 1,
+      "detector_data": 1,
+      "gw_signals": 1
+    },
+    "2006": {
+      "detector_data": 1,
+      "gw_signals": 1
+    },
+    "2007": {},
+    "2008": {},
+    "2009": {
+      "astrophysical_sources": 2,
+      "detector_data": 1,
+      "gw_signals": 2
+    },
+    "2010": {
+      "astrophysical_sources": 1,
+      "detector_data": 1,
+      "gw_signals": 1
+    },
+    "2011": {
+      "detector_characterization": 1,
+      "detector_data": 1
+    },
+    "2012": {
+      "detector_characterization": 1,
+      "detector_data": 1,
+      "gw_signals": 1
+    },
+    "2013": {
+      "detector_characterization": 3,
+      "detector_data": 3
+    },
+    "2014": {
+      "astrophysical_sources": 4,
+      "detector_characterization": 2,
+      "detector_data": 3,
+      "gw_signals": 5
+    },
+    "2015": {
+      "astrophysical_sources": 2,
+      "detector_characterization": 1,
+      "detector_data": 2,
+      "detector_noise": 1,
+      "gw_signals": 2
+    },
+    "2016": {
+      "astrophysical_sources": 3,
+      "detector_characterization": 3,
+      "detector_data": 5,
+      "detector_noise": 1,
+      "gw_signals": 3
+    },
+    "2017": {
+      "astrophysical_sources": 10,
+      "detector_characterization": 6,
+      "detector_data": 13,
+      "detector_noise": 1,
+      "gw_signals": 16
+    },
+    "2018": {
+      "astrophysical_sources": 10,
+      "detector_characterization": 7,
+      "detector_data": 13,
+      "detector_noise": 2,
+      "gw_signals": 15
+    },
+    "2019": {
+      "astrophysical_sources": 28,
+      "cosmology": 2,
+      "detector_characterization": 9,
+      "detector_data": 23,
+      "detector_noise": 2,
+      "gw_signals": 41
+    },
+    "2020": {
+      "astrophysical_sources": 52,
+      "cosmology": 3,
+      "detector_characterization": 16,
+      "detector_data": 49,
+      "gw_signals": 73
+    },
+    "2021": {
+      "astrophysical_sources": 43,
+      "binary_black_holes": 2,
+      "cosmology": 3,
+      "detector_characterization": 16,
+      "detector_data": 38,
+      "detector_noise": 3,
+      "gw_signals": 57
+    },
+    "2022": {
+      "astrophysical_sources": 48,
+      "cosmology": 3,
+      "detector_characterization": 32,
+      "detector_data": 66,
+      "gw_signals": 80
+    },
+    "2023": {
+      "astrophysical_sources": 65,
+      "binary_black_holes": 1,
+      "cosmology": 11,
+      "detector_characterization": 35,
+      "detector_data": 67,
+      "detector_noise": 8,
+      "gw_signals": 90
+    },
+    "2024": {
+      "astrophysical_sources": 69,
+      "binary_black_holes": 6,
+      "cosmology": 6,
+      "detector_characterization": 31,
+      "detector_data": 71,
+      "detector_noise": 5,
+      "gw_signals": 117,
+      "kilonovae": 1
+    },
+    "2025": {
+      "astrophysical_sources": 31,
+      "binary_black_holes": 6,
+      "cosmology": 6,
+      "detector_characterization": 24,
+      "detector_data": 38,
+      "detector_noise": 8,
+      "gw_signals": 95
+    },
+    "2026": {
+      "astrophysical_sources": 24,
+      "binary_black_holes": 6,
+      "cosmology": 5,
+      "detector_characterization": 13,
+      "detector_data": 23,
+      "detector_noise": 4,
+      "gw_signals": 88
     }
   },
   "model_types_by_year": {
