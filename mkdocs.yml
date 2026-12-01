@@ -7,21 +7,10 @@ docs_dir: md
 site_dir: docs
 edit_uri: edit/master/md/
 google_analytics: ['UA-134245065-2', 'iphysresearch.github.io']
+# The homepage is the static application in md/index.html.
 nav:
-    - 首页: index.md
-    - Literature database: https://iphysresearch.github.io/Survey4GWML/database/
-    # - 正文:
-    #     - 摘要:  Abstract.md
-    #     - 第一章 绪论:  C1.md
-    #     - 第二章 引力波探测和数据分析理论:  C2.md
-    #     - 第三章 深度学习的理论基础: C3.md
-    #     - 第四章 引力波探测中关于神经网络的可解释性研究: C4.md
-    #     - 第五章 卷积神经网络结构对引力波信号识别的性能研究: C5.md
-    #     - 第六章 匹配滤波-卷积神经网络(MF-CNN)模型的应用研究: C6.md
-    #     - 第七章 总结与展望: C7.md
-    #     - 附录: Appendix.md
-    # - 致谢: Acknowledgement.md
-    # - 关于: about.md
+    - Literature database: https://iphysresearch.github.io/Survey4GWML/
+    - Archived survey (2026-12-01): archive/2026-12-01/source.md
 theme:  # pip install mkdocs-bootswatch
     name: sandstone #litera # material # mkdocs # readthedocs
     #nav_style: dark

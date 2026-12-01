@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <link rel="canonical" href="https://iphysresearch.github.io/Survey4GWML/">
+    <title>Survey4GWML — Gravitational Wave Machine Learning Literature Database</title>
+    <meta name="description" content="A curated database of research on gravitational-wave detection and analysis using machine learning, with methods, validation evidence and registered PDF sources.">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --site-bg: #fff;
+            --site-surface: #fff;
+            --site-ink: #333;
+            --site-muted: #666;
+            --site-line: #ddd;
+            --site-accent: #0070c0;
+            --site-accent-hover: #005a9c;
+            --site-tint: #f4f4f4;
+            --site-menu-bg: #191111;
+            --site-menu-ink: #fff;
+            --site-menu-active: #3fa9f5;
+            --site-menu-line: #3b3030;
+            --site-width: 1120px;
+            --site-reading: 780px;
+            --site-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--site-bg);
+            color: var(--site-ink);
+            font-family: var(--site-font);
+            font-size: 17px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--site-accent); text-decoration: none; }
+        a:hover { color: var(--site-accent-hover); text-decoration: underline; }
+
+        .wrap { max-width: var(--site-width); margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        .site-header { background: var(--site-menu-bg); border-bottom: 1px solid var(--site-menu-line); position: sticky; top: 0; z-index: 100; }
+        .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 24px; height: 58px; max-width: var(--site-width); margin: 0 auto; }
+        .site-brand { font-size: 1rem; font-weight: 650; letter-spacing: -0.03em; color: var(--site-menu-ink); }
+        .site-brand:hover { color: var(--site-menu-active); text-decoration: none; }
+        .site-nav { display: flex; align-items: center; gap: 24px; font-size: 0.84rem; }
+        .site-nav a { color: var(--site-menu-ink); }
+        .site-nav a:hover { color: var(--site-menu-active); text-decoration: none; }
+
+        /* Hero */
+        .site-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--site-line); }
+        .site-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.22; margin: 0 0 14px; letter-spacing: -0.025em; max-width: 36ch; }
+        .lede { font-size: 1.1rem; color: var(--site-muted); max-width: 68ch; margin: 0; }
+
+        /* Section */
+        .section { padding: 44px 0; border-bottom: 1px solid var(--site-line); scroll-margin-top: 100px; }
+        .section:last-of-type { border-bottom: 0; }
+        .section h2 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.015em; }
+        .section__intro { color: var(--site-muted); font-size: 0.93rem; max-width: 68ch; margin: 0 0 26px; }
+
+        /* Search & Filter */
+        .search-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 200px) auto; gap: 16px; margin-bottom: 20px; }
+        .search-box input, .search-box select { padding: 10px 14px; border: 1px solid var(--site-line); font-size: 0.95rem; font-family: var(--site-font); background: var(--site-surface); color: var(--site-ink); }
+        .search-box input:focus, .search-box select:focus { outline: none; border-color: var(--site-accent); }
+
+        .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        .filter-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--site-muted); font-weight: 650; margin-right: 8px; align-self: center; }
+        .filter-btn { padding: 6px 12px; font-size: 0.85rem; border: 1px solid var(--site-line); background: var(--site-surface); color: var(--site-ink); cursor: pointer; transition: all 0.2s; }
+        .filter-btn:hover { border-color: var(--site-accent); color: var(--site-accent); }
+        .filter-btn.active { background: var(--site-accent); color: #fff; border-color: var(--site-accent); }
+
+        /* Papers */
+        .paper-list { list-style: none; }
+        .paper { padding: 20px 0; border-top: 1px solid var(--site-line); }
+        .paper:first-child { border-top: 0; }
+        .paper__head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 6px; }
+        .paper__title { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; flex: 1; }
+        .paper__title a { color: var(--site-ink); }
+        .paper__title a:hover { color: var(--site-accent); }
+        .paper__badges { display: flex; gap: 6px; flex-shrink: 0; }
+        .badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+        .badge--relevant { background: #d4edda; color: #155724; }
+        .badge--year { background: var(--site-tint); color: var(--site-muted); }
+
+        .paper__meta {
+            font-size: 0.88rem;
+            color: var(--site-muted);
+            margin-bottom: 8px;
+            overflow: hidden;
+            position: relative;
+            max-height: 2.6em;
+            line-height: 1.3em;
+            cursor: pointer;
+            transition: max-height 0.3s ease;
+        }
+
+        .paper__meta.expanded {
+            max-height: none;
+        }
+
+        .paper__meta:not(.expanded)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 1.3em;
+            background: linear-gradient(to right, transparent 0%, var(--site-bg) 50%);
+            pointer-events: none;
+        }
+
+        .paper__summary {
+            font-size: 0.92rem;
+            color: var(--site-ink);
+            margin-bottom: 10px;
+            line-height: 1.55;
+            overflow: hidden;
+            position: relative;
+            max-height: 4.65em;
+            cursor: pointer;
+            transition: max-height 0.3s ease;
+        }
+
+        .paper__summary.expanded {
+            max-height: none;
+        }
+
+        .paper__summary:not(.expanded)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 1.55em;
+            background: linear-gradient(to right, transparent 0%, var(--site-bg) 50%);
+            pointer-events: none;
+        }
+        .paper__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+
+        /* Detector tags - Blue theme */
+        .tag--detector {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-color: #90caf9;
+        }
+
+        /* Signal type tags - Green theme */
+        .tag--signal {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-color: #81c784;
+        }
+
+        /* Research object tags - Orange theme */
+        .tag--object {
+            background: #fff3e0;
+            color: #e65100;
+            border-color: #ffb74d;
+        }
+
+        /* Task tags - Purple theme */
+        .tag--task {
+            background: #f3e5f5;
+            color: #6a1b9a;
+            border-color: #ba68c8;
+        }
+
+        /* Model tags - Gray theme */
+        .tag--model {
+            background: #f5f5f5;
+            color: #424242;
+            border-color: #bdbdbd;
+        }
+
+        /* Publication status badge */
+        .badge--published {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .badge--preprint {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .paper__venue {
+            font-size: 0.82rem;
+            color: var(--site-muted);
+            font-style: italic;
+            margin-bottom: 6px;
+        }
+
+        .paper__venue strong {
+            color: var(--site-ink);
+            font-weight: 600;
+        }
+        .paper__links { font-size: 0.85rem; color: var(--site-muted); }
+        .paper__links a { margin-right: 14px; }
+
+        /* Charts */
+        .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 32px; }
+        .chart-box {
+            background: var(--site-surface);
+            border: 1px solid var(--site-line);
+            padding: 28px;
+            border-radius: 0;
+        }
+        .chart-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            color: var(--site-ink);
+            font-weight: 650;
+        }
+        .chart-canvas { max-height: 320px; max-width: 100%; }
+        .chart-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .chart-heading h3 { margin-bottom: 0; }
+        .chart-export-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .chart-export-button { padding: 5px 10px; border: 1px solid var(--site-line); background: #fff; color: var(--site-accent); font: inherit; font-size: 0.84rem; cursor: pointer; }
+        .chart-export-button:hover { border-color: var(--site-accent); }
+        .chart-export-button:disabled { opacity: 0.6; cursor: wait; }
+        .chart-export-status { font-size: 0.78rem; color: var(--site-muted); }
+        .chart-export-status:empty { display: none; }
+
+        .chart-box--wide { grid-column: 1 / -1; }
+        .trend-plot { position: relative; height: 340px; }
+        .trend-plot .chart-canvas { max-height: none; }
+        .chart-note, .filter-note { color: var(--site-muted); font-size: 0.86rem; line-height: 1.6; margin: 12px 0; }
+        .filter-more { flex-basis: 100%; margin-left: 0; }
+        .filter-more summary { cursor: pointer; font-size: 0.85rem; color: var(--site-accent); }
+        .filter-more__options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .results-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 26px 0 10px; font-size: 0.9rem; color: var(--site-muted); }
+        .paper__date { font-size: 0.84rem; color: var(--site-muted); margin: 6px 0; }
+        .load-more { margin: 24px 0; }
+        [hidden] { display: none !important; }
+        .statistics-tables { margin-top: 24px; border-top: 1px solid var(--site-line); padding-top: 16px; }
+        .statistics-tables summary { cursor: pointer; color: var(--site-accent); }
+        .statistics-tables p { margin-top: 12px; font-size: 0.9rem; }
+        .statistics-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; table-layout: fixed; font-size: 0.9rem; }
+        .statistics-table caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+        .statistics-table th, .statistics-table td { padding: 7px 10px; border-bottom: 1px solid var(--site-line); text-align: left; overflow-wrap: anywhere; }
+        .statistics-table th:first-child { width: 60%; }
+        .statistics-table th:nth-child(n+2), .statistics-table td:nth-child(n+2) { text-align: right; }
+
+        /* Detail Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; overflow-y: auto; }
+        .modal.active { display: flex; align-items: start; justify-content: center; padding: 60px 20px; }
+        .modal__content { background: var(--site-bg); max-width: 900px; width: 100%; border: 1px solid var(--site-line); padding: 40px; position: relative; }
+        .modal__close { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; color: var(--site-muted); cursor: pointer; border: none; background: none; }
+        .modal__close:hover { color: var(--site-ink); }
+        .modal h2 { font-size: 1.5rem; margin-bottom: 12px; letter-spacing: -0.02em; }
+        .modal__section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--site-line); }
+        .modal__section h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--site-muted); margin-bottom: 8px; font-weight: 650; }
+        .modal__section p { font-size: 0.95rem; line-height: 1.6; }
+        .modal__actions { display: flex; gap: 12px; margin-top: 20px; }
+        .btn { padding: 10px 20px; font-size: 0.9rem; border: 1px solid var(--site-line); background: var(--site-surface); color: var(--site-ink); cursor: pointer; font-weight: 600; transition: all 0.2s; }
+        .btn:hover { background: var(--site-accent); color: #fff; border-color: var(--site-accent); }
+
+        /* BibTeX Section */
+        .bibtex-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--site-line); }
+        .bibtex-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .bibtex-header h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--site-muted); margin: 0; font-weight: 650; }
+        .copy-bibtex-btn { padding: 6px 14px; font-size: 0.85rem; border: 1px solid var(--site-line); background: var(--site-surface); color: var(--site-ink); cursor: pointer; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+        .copy-bibtex-btn:hover { background: var(--site-accent); color: #fff; border-color: var(--site-accent); }
+        .copy-bibtex-btn.copied { background: #28a745; color: #fff; border-color: #28a745; }
+        .bibtex-content { background: var(--site-tint); padding: 16px; font-family: 'Monaco', 'Menlo', 'Courier New', monospace; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; border: 1px solid var(--site-line); margin: 0; }
+        .bibtex-actions { display: flex; gap: 10px; margin-top: 10px; }
+        .bibtex-actions .btn-sm { padding: 6px 12px; font-size: 0.8rem; border: 1px solid var(--site-line); background: var(--site-surface); color: var(--site-muted); cursor: pointer; transition: all 0.2s; }
+        .bibtex-actions .btn-sm:hover { border-color: var(--site-accent); color: var(--site-accent); }
+
+        /* Loading */
+        .loading { text-align: center; padding: 60px 0; color: var(--site-muted); font-size: 0.95rem; }
+
+        /* Footer */
+        .site-footer { border-top: 1px solid var(--site-line); padding: 22px 0 34px; color: var(--site-muted); font-size: 0.84rem; }
+        .site-footer__inner { max-width: var(--site-width); margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+        @media (max-width: 768px) {
+            .site-header__inner { height: auto; min-height: 58px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px 20px; }
+            .site-nav { flex-wrap: wrap; gap: 8px 18px; }
+            .search-box { grid-template-columns: 1fr; }
+            .chart-grid { grid-template-columns: minmax(0, 1fr); }
+            .chart-box { min-width: 0; }
+            .trend-plot { height: 440px; }
+            .paper__head { flex-direction: column; }
+            .modal__content { min-width: 0; padding: 28px 20px; overflow-wrap: anywhere; }
+            .bibtex-header, .modal__actions { flex-wrap: wrap; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="#" class="site-brand">Survey4GWML</a>
+            <nav class="site-nav">
+                <a href="#statistics">Statistics</a>
+                <a href="#papers">Papers</a>
+                <a href="#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="site-hero">
+        <div class="wrap">
+            <h1>Gravitational Wave Machine Learning Literature Database</h1>
+            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>893</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="section">
+        <div class="wrap">
+            <h2>Statistics & Trends</h2>
+            <p class="section__intro">Counts cover all <span data-paper-count>893</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
+
+            <div class="chart-grid">
+                <div class="chart-box chart-box--wide">
+                    <h3>Task labels over time</h3>
+                    <p class="chart-note">All task labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <div class="trend-plot"><canvas id="taskTrendChart" class="chart-canvas" role="img" aria-label="Task labels over time"></canvas></div>
+                </div>
+                <div class="chart-box chart-box--wide">
+                    <h3>Research object labels over time</h3>
+                    <p class="chart-note">All research object labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <div class="trend-plot"><canvas id="objectTrendChart" class="chart-canvas" role="img" aria-label="Research object labels over time"></canvas></div>
+                </div>
+                <div class="chart-box chart-box--wide">
+                    <h3>Model labels over time</h3>
+                    <p class="chart-note">Five most frequent model labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <div class="trend-plot"><canvas id="modelTrendChart" class="chart-canvas" role="img" aria-label="Model labels over time"></canvas></div>
+                </div>
+                <div class="chart-box">
+                    <h3>First-publication year</h3>
+                    <canvas id="yearChart" class="chart-canvas"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Task labels</h3>
+                    <canvas id="taskChart" class="chart-canvas"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Research object labels</h3>
+                    <canvas id="objectChart" class="chart-canvas"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Model labels · 12 most frequent</h3>
+                    <canvas id="modelChart" class="chart-canvas"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Detector labels</h3>
+                    <canvas id="detectorChart" class="chart-canvas"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Signal type labels</h3>
+                    <canvas id="signalChart" class="chart-canvas"></canvas>
+                </div>
+            </div>
+            <p class="chart-note">Model labels use catalogue registrations and targeted method-text reviews. Bayesian/SBI inference frameworks are listed separately from architectures. Detector labels describe scope, including simulations. CBC may overlap with BBH, BNS and NSBH.</p>
+            <p class="chart-note" id="statisticsProvenance"></p>
+            <p class="chart-note" id="chartStatus" hidden>Charts are unavailable. The complete counts remain available in the tables below.</p>
+            <details class="statistics-tables" id="statisticsTables">
+                <summary>Complete counts and counting rules</summary>
+                <p>Percentages use the full index as the denominator. Missing labels are reported separately. The tables include every label, including those outside the model chart’s top 12.</p>
+                <div id="statisticsTableBody"></div>
+            </details>
+        </div>
+    </section>
+
+    <!-- Papers Section -->
+    <section id="papers" class="section">
+        <div class="wrap">
+            <h2>Browse Papers</h2>
+            <p class="section__intro">Search and filter through <span data-paper-count>893</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
+
+            <div class="search-box">
+                <input type="search" id="searchInput" aria-label="Search papers" placeholder="Search by title, author or topic...">
+                <select id="yearFilter" aria-label="First-publication year">
+                    <option value="">All years</option>
+                </select>
+                <button type="button" class="btn" id="resetFilters">Reset filters</button>
+            </div>
+
+            <div class="filter-row" id="objectFilters" role="group" aria-label="Research object filters"></div>
+            <div class="filter-row" id="taskFilters" role="group" aria-label="Task filters"></div>
+            <div class="filter-row" id="modelFilters" role="group" aria-label="Model filters"></div>
+            <div class="filter-row" id="inferenceFilters" role="group" aria-label="Inference method filters"></div>
+            <div class="filter-row" id="detectorFilters" role="group" aria-label="Detector filters"></div>
+            <div class="filter-row" id="signalFilters" role="group" aria-label="Signal type filters"></div>
+            <p class="filter-note">Selections within a row are combined with OR; different rows use AND. Detection / Classification combines signal-presence and event/glitch categorization tasks.</p>
+
+            <div class="results-bar" aria-live="polite">
+                <span>Showing <strong id="visible-count">0</strong> of <strong id="result-count">0</strong> papers</span>
+                <span>Newest first · first public date</span>
+            </div>
+            <p class="filter-note">Dates use the earliest recorded publication date or arXiv deposit month; missing days are not inferred. Equal known dates are ordered by title.</p>
+            <p id="emptyResults" hidden>No papers match these filters. Reset filters to return to the full index.</p>
+
+            <ul class="paper-list" id="paperList">
+                <!-- Papers inserted by JS -->
+            </ul>
+
+            <button type="button" class="btn load-more" id="loadMore" hidden>Load 100 more papers</button>
+            <div class="loading" id="loading">Loading papers...</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="wrap">
+            <h2>About This Database</h2>
+            <p class="section__intro">Survey4GWML is a systematically curated literature database for gravitational-wave machine learning research.</p>
+            <div style="max-width: var(--site-reading); color: var(--site-muted); font-size: 0.95rem;">
+                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>893</span> unique papers from <span data-year-range>2000–2026</span>, with structured research objectives, task types and machine learning methods.</p>
+                <p style="margin-bottom: 12px;">The P3 source review covers 100 papers. This index includes 88 of them, with 252 evidence references to registered PDF versions and pages.</p>
+                <p style="margin-bottom: 12px;">The database is maintained by He Wang's research group at ICTP-AP, UCAS. For questions or contributions, contact <a href="mailto:hewang@ucas.ac.cn">hewang@ucas.ac.cn</a>.</p>
+                <p style="margin-bottom: 12px;">The earlier static survey and reading guide was archived on <time datetime="2026-12-01">1 December 2026</time>. It is preserved as a historical snapshot: <a href="https://iphysresearch.github.io/Survey4GWML/archive/2026-12-01/">open the archived survey</a>.</p>
+                <p>Source code and data: <a href="https://github.com/iphysresearch/Survey4GWML" target="_blank">github.com/iphysresearch/Survey4GWML</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <span>© 2026 Survey4GWML · He Wang's Group, ICTP-AP, UCAS</span>
+            <span id="lastUpdated"></span>
+        </div>
+    </footer>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal__content">
+            <button class="modal__close" onclick="closeModal()">×</button>
+            <div id="modalBody">
+                <!-- Content inserted by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="assets/chart-export.js?v=2026-12-01"></script>
+    <script>
+        let allPapers = [];
+        let statistics = {};
+        let activeFilters = { object: [], task: [], model: [], inference: [], detector: [], signal: [] };
+        let currentPapers = [];
+        let displayLimit = 100;
+        const chartInstances = {};
+        const DATA_VERSION = '2026-12-01-home-models';
+
+        async function loadData() {
+            console.log("=== Loading data ===");
+            try {
+                const [papersRes, statsRes] = await Promise.all([
+                    fetch(`data/papers.json?v=${DATA_VERSION}`),
+                    fetch(`data/statistics.json?v=${DATA_VERSION}`)
+                ]);
+                if (!papersRes.ok || !statsRes.ok) throw new Error('Data request failed');
+                allPapers = await papersRes.json();
+                allPapers.sort((a, b) => (b.first_publication?.sort_key || '').localeCompare(a.first_publication?.sort_key || ''));
+                console.log("Papers loaded:", allPapers.length);
+                statistics = await statsRes.json();
+                initialize();
+            } catch (error) {
+                document.getElementById('loading').textContent = 'Failed to load data. Please refresh.';
+            }
+        }
+
+        function initialize() {
+            console.log("=== Initialize start ===");
+            try {
+            renderIndexMetadata();
+            populateYearFilter();
+            renderFilters();
+            renderPapers(allPapers);
+            renderCharts();
+            setupEventListeners();
+            renderStatisticsTables();
+            window.SurveyChartExport?.attach({charts: chartInstances, statistics});
+            document.getElementById('loading').style.display = 'none';
+                console.log('=== Initialize complete ===');
+            } catch(e) { console.error('Initialize error:', e); throw e; }
+        }
+
+        function renderIndexMetadata() {
+            document.querySelectorAll('[data-paper-count]').forEach(element => {
+                element.textContent = statistics.total_papers;
+            });
+            document.querySelectorAll('[data-year-range]').forEach(element => {
+                element.textContent = statistics.year_range.join('–');
+            });
+
+        }
+
+        function populateYearFilter() {
+            const years = Object.keys(statistics.years).sort().reverse();
+            const select = document.getElementById('yearFilter');
+            years.forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                select.appendChild(option);
+            });
+        }
+
+        function renderPapers(papers, reset = true) {
+            currentPapers = papers;
+            if (reset) displayLimit = 100;
+            const visible = papers.slice(0, displayLimit);
+            const html = visible.map(p => `
+                <li class="paper">
+                    <div class="paper__head">
+                        <h3 class="paper__title">
+                            <a href="#" onclick="showDetail('${p.entry_id.replace(/'/g, "\\'")}'); return false;">${p.title}</a>
+                        </h3>
+                        <div class="paper__badges">
+                            ${p.publication_status === 'published' ? '<span class="badge badge--published">Published</span>' : p.publication_status === 'preprint' ? '<span class="badge badge--preprint">Preprint</span>' : ''}
+                            ${p.year ? `<span class="badge badge--year">${p.year}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="paper__meta" onclick="this.classList.toggle('expanded')">${p.authors || 'Unknown authors'}</div>
+                    <div class="paper__date">First public date: ${p.first_publication?.date || 'Unrecorded'}${p.first_publication?.precision === 'month' ? ' (month known)' : p.first_publication?.precision === 'year' ? ' (year known)' : ''}</div>
+                    ${p.publication_venue ? `<div class="paper__venue"><strong>${p.publication_venue}</strong></div>` : ''}
+                    ${p.summary ? `<div class="paper__summary" onclick="this.classList.toggle('expanded')">${p.summary}</div>` : ''}
+                    ${renderTags(p)}
+                    <div class="paper__links">
+                        ${p.arxiv_id ? `<a href="https://arxiv.org/abs/${p.arxiv_id}" target="_blank">arXiv:${p.arxiv_id}</a>` : ''}
+                        ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank">DOI</a>` : ''}
+                        <a href="#" onclick="shareLink('${p.entry_id.replace(/'/g, "\\'")}'); return false;">Share</a>
+                    </div>
+                </li>
+            `).join('');
+            document.getElementById('paperList').innerHTML = html;
+            document.getElementById('result-count').textContent = papers.length;
+            document.getElementById('visible-count').textContent = visible.length;
+            document.getElementById('loadMore').hidden = visible.length >= papers.length;
+            document.getElementById('emptyResults').hidden = papers.length > 0;
+
+            // Trigger MathJax rendering
+            if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch((err) => console.log('MathJax error:', err));
+            }
+        }
+
+        // Tag beautification map
+        const TAG_LABELS = {
+            'ligo': 'LIGO', 'virgo': 'Virgo', 'kagra': 'KAGRA', 'lisa': 'LISA',
+            'einstein_telescope': 'Einstein Telescope', 'cosmic_explorer': 'Cosmic Explorer',
+            'pulsar_timing': 'PTA', 'generic': 'Generic',
+            'cbc': 'CBC', 'bbh': 'BBH', 'bns': 'BNS', 'nsbh': 'NSBH',
+            'cw': 'CW', 'burst': 'Burst', 'stochastic': 'Stochastic', 'mixed': 'Multi',
+            'gw_signals': 'GW Signals', 'detector_data': 'Detector Data',
+            'astrophysical_sources': 'Astro Sources', 'detector_characterization': 'Detector Char',
+            'cosmology': 'Cosmology', 'detection': 'Detection / Classification',
+            'parameter_estimation': 'Param Est', 'classification': 'Classification',
+            'data_quality': 'Data Quality', 'denoising': 'Denoising',
+            'anomaly_detection': 'Anomaly', 'generation': 'Generation',
+            'cnn': 'CNN', 'rnn_lstm': 'RNN/LSTM', 'transformer': 'Transformer',
+            'gan': 'GAN', 'vae': 'VAE', 'bayesian': 'Bayesian',
+            'classical_ml': 'Classical ML (unspecified)', 'ensemble': 'Ensemble',
+            'gaussian_process': 'Gaussian Process', 'normalizing_flow': 'Normalizing Flow',
+            'neural_network': 'Neural Network (unspecified)', 'physics_informed_neural_network': 'PINN',
+            'autoencoder': 'Autoencoder', 'svd': 'SVD', 'ica': 'ICA', 'mlp': 'MLP',
+            'svm': 'SVM', 'xgboost': 'XGBoost', 'llm': 'LLM', 'kan': 'KAN', 'vit': 'ViT',
+            'bayesian_inference': 'Bayesian Inference', 'sbi': 'Simulation-Based Inference',
+            'neural_posterior_estimation': 'Neural Posterior Estimation',
+            'neural_likelihood_estimation': 'Neural Likelihood Estimation',
+            'neural_ratio_estimation': 'Neural Ratio Estimation', 'mcmc': 'MCMC',
+            'hidden_markov_model': 'Hidden Markov Model', 'random_forest': 'Random Forest',
+            'hierarchical_inference': 'Hierarchical Inference', 'flow_matching': 'Flow Matching'
+        };
+
+        function beautifyTag(tag) {
+            return TAG_LABELS[tag] || tag.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function renderTags(paper) {
+            const cls = paper.classification || {};
+            let tagsHTML = '';
+
+            // Detector tags
+            if (paper.detector && paper.detector.length > 0) {
+                tagsHTML += paper.detector.map(d => `<span class="tag tag--detector">${beautifyTag(d)}</span>`).join('');
+            }
+
+            // Signal type tags
+            if (paper.signal_type && paper.signal_type.length > 0) {
+                tagsHTML += paper.signal_type.slice(0, 3).map(s => `<span class="tag tag--signal">${beautifyTag(s)}</span>`).join('');
+            }
+
+            // Research object tags
+            if (cls.research_objects && cls.research_objects.length > 0) {
+                tagsHTML += cls.research_objects.slice(0, 2).map(o => `<span class="tag tag--object">${beautifyTag(o)}</span>`).join('');
+            }
+
+            // Task tags
+            if (cls.task_types && cls.task_types.length > 0) {
+                tagsHTML += cls.task_types.slice(0, 2).map(t => `<span class="tag tag--task">${beautifyTag(t)}</span>`).join('');
+            }
+
+            // Model tags
+            if (cls.model_types && cls.model_types.length > 0) {
+                tagsHTML += cls.model_types.slice(0, 2).map(m => `<span class="tag tag--model">${beautifyTag(m)}</span>`).join('');
+            }
+
+            if (tagsHTML === '') return '';
+            return `<div class="paper__tags">${tagsHTML}</div>`;
+        }
+
+        function renderFilters() {
+            const groups = {
+                object: ['Research object', statistics.research_objects],
+                task: ['Task', statistics.task_types], model: ['Model', statistics.model_types],
+                inference: ['Inference method', statistics.inference_methods], detector: ['Detector', statistics.detectors], signal: ['Signal type', statistics.signal_types]
+            };
+            for (const [group, [label, counts]] of Object.entries(groups)) {
+                const row = document.getElementById(group + 'Filters');
+                const heading = document.createElement('span');
+                heading.className = 'filter-label'; heading.textContent = label + ':';
+                row.append(heading);
+                const entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                const visibleLimit = group === 'model' ? 12 : 8;
+                let extra;
+                entries.forEach(([value, count], index) => {
+                    const button = document.createElement('button');
+                    button.type = 'button'; button.className = 'filter-btn';
+                    button.dataset.filter = group; button.dataset.value = value;
+                    button.setAttribute('aria-pressed', 'false');
+                    button.textContent = `${beautifyTag(value)} (${count})`;
+                    if (group === 'task' && value === 'detection') button.title = statistics.facet_notes.task_types;
+                    if (index < visibleLimit) row.append(button);
+                    else {
+                        if (!extra) {
+                            const details = document.createElement('details'); details.className = 'filter-more';
+                            const summary = document.createElement('summary');
+                            summary.textContent = `More ${label.toLowerCase()} labels (${entries.length - visibleLimit})`;
+                            extra = document.createElement('div'); extra.className = 'filter-more__options';
+                            details.append(summary, extra); row.append(details);
+                        }
+                        extra.append(button);
+                    }
+                });
+            }
+        }
+
+        function renderStatisticsTables() {
+            const body = document.getElementById('statisticsTableBody');
+            const groups = [
+                ['First-publication year', statistics.years, statistics.unknown_year, true],
+                ['Task labels', statistics.task_types, statistics.label_coverage.task_types.unlabeled],
+                ['Research object labels', statistics.research_objects, statistics.label_coverage.research_objects.unlabeled],
+                ['Model labels', statistics.model_types, statistics.label_coverage.model_types.unlabeled],
+                ['Detector labels', statistics.detectors, statistics.label_coverage.detector.unlabeled],
+                ['Signal type labels', statistics.signal_types, statistics.label_coverage.signal_type.unlabeled]
+            ];
+            for (const [name, counts, missing, isYear] of groups) {
+                const table = document.createElement('table'); table.className = 'statistics-table';
+                const caption = document.createElement('caption'); caption.textContent = name;
+                table.append(caption);
+                const header = table.createTHead().insertRow();
+                for (const title of ['Label', 'Papers', '% of index']) {
+                    const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; header.append(cell);
+                }
+                const tbody = table.createTBody();
+                const entries = Object.entries(counts).sort(isYear ? (a,b) => Number(b[0]) - Number(a[0]) : (a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                for (const [key, count] of [...entries, ['Unrecorded', missing]]) {
+                    const row = tbody.insertRow();
+                    for (const text of [isYear || key === 'Unrecorded' ? key : beautifyTag(key), count, (100 * count / statistics.total_papers).toFixed(1)]) {
+                        row.insertCell().textContent = text;
+                    }
+                }
+                body.append(table);
+            }
+            const generated = statistics.generated_at.slice(0, 10);
+            document.getElementById('statisticsProvenance').textContent = `${statistics.source_records} indexed source records consolidated to ${statistics.total_papers} papers (${statistics.duplicate_records_merged} duplicate records merged). Updated ${generated}.`;
+            document.getElementById('lastUpdated').textContent = `Data updated ${generated}`;
+        }
+
+        function renderCharts() {
+            if (typeof Chart === 'undefined') {
+                document.getElementById('chartStatus').hidden = false;
+                document.getElementById('statisticsTables').open = true;
+                return;
+            }
+            const colors = ['#0070c0', '#795a38', '#43785d', '#775f9b', '#a34d51', '#b07b23', '#387f8a', '#6b7280', '#9971a1', '#708238', '#a65e40'];
+            const options = {
+                responsive: true, maintainAspectRatio: true, animation: false,
+                plugins: {
+                    legend: {display: false},
+                    tooltip: {callbacks: {label: context => `${context.raw} papers (${(100 * context.raw / statistics.total_papers).toFixed(1)}% of index)`}}
+                },
+                scales: {
+                    x: {beginAtZero: true, ticks: {precision: 0}, grid: {display: false}},
+                    y: {beginAtZero: true, ticks: {precision: 0}, grid: {color: '#eeeeee'}}
+                }
+            };
+            function bar(id, counts, horizontal = false, limit = null) {
+                let entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                if (id === 'yearChart') entries.sort((a, b) => Number(a[0]) - Number(b[0]));
+                if (limit) entries = entries.slice(0, limit);
+                chartInstances[id] = new Chart(document.getElementById(id), {
+                    type: 'bar',
+                    data: {labels: entries.map(([label]) => id === 'yearChart' ? label : beautifyTag(label)), datasets: [{label: 'Papers', data: entries.map(([, count]) => count), backgroundColor: '#0070c0'}]},
+                    options: {...options, indexAxis: horizontal ? 'y' : 'x'}
+                });
+            }
+            bar('yearChart', statistics.years);
+            bar('taskChart', statistics.task_types, true);
+            bar('objectChart', statistics.research_objects, true);
+            bar('modelChart', statistics.model_types, true, 12);
+            bar('detectorChart', statistics.detectors, true);
+            bar('signalChart', statistics.signal_types, true);
+            const years = Object.keys(statistics.years).sort((a, b) => Number(a) - Number(b));
+            function trend(id, field, limit = null) {
+                let labels = Object.entries(statistics[field]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                if (limit) labels = labels.slice(0, limit);
+                chartInstances[id] = new Chart(document.getElementById(id), {
+                    type: 'line',
+                    data: {
+                        labels: years,
+                        datasets: labels.map(([label], index) => ({
+                            label: beautifyTag(label),
+                            data: years.map(year => statistics[field + '_by_year'][year]?.[label] || 0),
+                            borderColor: colors[index % colors.length], backgroundColor: colors[index % colors.length], borderWidth: 2, pointRadius: 2, tension: 0
+                        }))
+                    },
+                    options: {...options, maintainAspectRatio: false, plugins: {...options.plugins, legend: {display: true, position: 'bottom'}}}
+                });
+            }
+            trend('taskTrendChart', 'task_types');
+            trend('objectTrendChart', 'research_objects');
+            trend('modelTrendChart', 'model_types', 5);
+        }
+
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', filterPapers);
+            document.getElementById('yearFilter').addEventListener('change', filterPapers);
+            document.getElementById('resetFilters').addEventListener('click', resetFilters);
+            document.getElementById('loadMore').addEventListener('click', () => {
+                displayLimit += 100;
+                renderPapers(currentPapers, false);
+            });
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    const value = btn.dataset.value;
+
+                    btn.classList.toggle('active');
+                    btn.setAttribute('aria-pressed', btn.classList.contains('active'));
+                    const values = activeFilters[filter];
+                    const index = values.indexOf(value);
+                    if (index > -1) values.splice(index, 1);
+                    else values.push(value);
+                    filterPapers();
+                });
+            });
+        }
+
+        function filterPapers() {
+            let filtered = allPapers;
+
+            // Object
+            if (activeFilters.object.length > 0) {
+                filtered = filtered.filter(p => {
+                    const objs = p.classification?.research_objects || [];
+                    return activeFilters.object.some(o => objs.includes(o));
+                });
+            }
+
+            // Task
+            if (activeFilters.task.length > 0) {
+                filtered = filtered.filter(p => {
+                    const tasks = p.classification?.task_types || [];
+                    return activeFilters.task.some(t => tasks.includes(t));
+                });
+            }
+
+            // Model
+            if (activeFilters.model.length > 0) {
+                filtered = filtered.filter(p => {
+                    const models = p.classification?.model_types || [];
+                    return activeFilters.model.some(m => models.includes(m));
+                });
+            }
+
+            if (activeFilters.inference.length > 0) {
+                filtered = filtered.filter(p => activeFilters.inference.some(method => (p.inference_methods || []).includes(method)));
+            }
+
+            // Detector (NEW)
+            if (activeFilters.detector.length > 0) {
+                filtered = filtered.filter(p => {
+                    const detectors = p.detector || [];
+                    return activeFilters.detector.some(d => detectors.includes(d));
+                });
+            }
+
+            // Signal Type (NEW)
+            if (activeFilters.signal.length > 0) {
+                filtered = filtered.filter(p => {
+                    const signals = p.signal_type || [];
+                    return activeFilters.signal.some(s => signals.includes(s));
+                });
+            }
+
+            // Search
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            if (search) {
+                filtered = filtered.filter(p =>
+                    p.title.toLowerCase().includes(search) ||
+                    String(p.authors || '').toLowerCase().includes(search) ||
+                    (p.summary && p.summary.toLowerCase().includes(search))
+                );
+            }
+
+            // Year
+            const year = document.getElementById('yearFilter').value;
+            if (year) {
+                filtered = filtered.filter(p => p.year == year);
+            }
+
+            renderPapers(filtered);
+        }
+
+        function resetFilters() {
+            activeFilters = { object: [], task: [], model: [], inference: [], detector: [], signal: [] };
+            document.getElementById('searchInput').value = '';
+            document.getElementById('yearFilter').value = '';
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.classList.remove('active');
+                button.setAttribute('aria-pressed', 'false');
+            });
+            document.querySelectorAll('.filter-more').forEach(details => { details.open = false; });
+            filterPapers();
+        }
+
+        function renderModelSources(paper) {
+            if (!paper.model_provenance?.length) return '';
+            const details = document.createElement('details'); details.className = 'modal__section';
+            const summary = document.createElement('summary'); summary.textContent = 'Model label sources'; details.append(summary);
+            const basis = {catalogue_primary: 'Registered primary model', catalogue_secondary: 'Registered component', method_text_review: 'Method-text review', legacy_ai_label: 'Legacy AI label; not individually reverified', model_family: 'Model-family relation'};
+            const list = document.createElement('ul');
+            for (const source of paper.model_provenance) {
+                const item = document.createElement('li'); item.textContent = beautifyTag(source.model_type) + ' - ' + (basis[source.basis] || source.basis);
+                if (source.quote) { const quote = document.createElement('p'); quote.textContent = source.quote; item.append(quote); }
+                if (source.source_url) { const link = document.createElement('a'); link.href = source.source_url; link.textContent = 'PDF p. ' + source.pdf_page; link.target = '_blank'; link.rel = 'noopener'; item.append(link); }
+                list.append(item);
+            }
+            details.append(list); return details.outerHTML;
+        }
+
+        function renderP3Evidence(paper) {
+            if (!paper.p3_evidence?.length) return '';
+
+            const section = document.createElement('section');
+            section.className = 'modal__section';
+            const heading = document.createElement('h3');
+            heading.textContent = 'P3 source evidence';
+            section.append(heading);
+            if (paper.p3_source_access) {
+                const version = document.createElement('p');
+                version.textContent = 'Registered edition — ' + paper.p3_source_access.registered_version_label;
+                const access = document.createElement('p');
+                access.textContent = paper.p3_source_access.notice;
+                section.append(version, access);
+            }
+            const list = document.createElement('ul');
+            for (const evidence of paper.p3_evidence) {
+                const item = document.createElement('li');
+                item.textContent = evidence.note + ' ';
+                const link = document.createElement('a');
+                link.href = evidence.source_url;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                const isPageLink = paper.p3_source_access?.link_type !== 'source_page'
+                    && evidence.source_url.includes(`#page=${evidence.page}`);
+                link.textContent = isPageLink ? `PDF p. ${evidence.page}` : 'Source page';
+                if (!isPageLink) {
+                    const page = document.createElement('span');
+                    page.textContent = `Registered PDF p. ${evidence.page} · `;
+                    item.append(page);
+                }
+                item.append(link);
+                list.append(item);
+            }
+            section.append(list);
+            const source = paper.p3_evidence[0];
+            const provenance = document.createElement('details');
+            const label = document.createElement('summary');
+            label.textContent = 'Registered PDF source';
+            const identity = document.createElement('p');
+            identity.style.overflowWrap = 'anywhere';
+            identity.textContent = source.source_version_id + ' · ' + source.asset_id;
+            provenance.append(label, identity);
+            if (paper.p3_source_notice) {
+                const notice = document.createElement('p');
+                notice.textContent = paper.p3_source_notice;
+                provenance.append(notice);
+            }
+            section.append(provenance);
+            return section.outerHTML;
+        }
+
+        function renderValidationEvidence(paper) {
+            if (!paper.validation_experiments?.length) return '';
+
+            const escape = value => String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[character]);
+            const labels = {
+                event: 'Event', noise_period: 'Noise period',
+                waveform_family: 'Waveform family', tuning_data: 'Tuning data'
+            };
+            const statuses = {
+                verified: 'Verified', unverified: 'Unverified', shared: 'Shared',
+                partial: 'Partially verified', not_applicable: 'Not applicable'
+            };
+            const source = paper.validation_source;
+            const sourceUrl = source.url;
+            const isArxiv = sourceUrl.startsWith('https://arxiv.org/pdf/');
+            const isDoi = sourceUrl.startsWith('https://doi.org/');
+            return `
+                <div class="modal__section">
+                    <h3>Validation evidence</h3>
+                    <p>Source version ${escape(source.version)}</p>
+                    ${paper.validation_experiments.map(experiment => {
+                        const pages = experiment.pdf_pages.map(page =>
+                            isArxiv ? `<a href="${escape(sourceUrl)}#page=${page}" target="_blank" rel="noopener">${page}</a>` : page
+                        ).join(', ');
+                        const independence = Object.entries(experiment.independence).map(([axis, status]) =>
+                            `${labels[axis]} · ${statuses[status]}`
+                        ).join(' / ');
+                        return `
+                            <details>
+                                <summary>${escape(experiment.name)}</summary>
+                                <p><strong>Evaluation data</strong> ${escape(experiment.evaluation_data)}</p>
+                                <p><strong>Metrics</strong> ${escape(experiment.metrics)}</p>
+                                <p><strong>Denominator</strong> ${escape(experiment.denominator)}</p>
+                                <p><strong>Independence</strong> ${escape(independence)}</p>
+                                <p><strong>PDF pages</strong> ${pages}
+                                    ${isDoi ? ` · <a href="${escape(sourceUrl)}" target="_blank" rel="noopener">Publisher</a>` : ''}
+                                </p>
+                            </details>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function showDetail(entryId) {
+            const paper = allPapers.find(p => p.entry_id === entryId || p.aliases?.includes(entryId));
+            if (!paper) return;
+
+            const cls = paper.classification || {};
+            const html = `
+                <h2>${paper.title}</h2>
+                <div style="color: var(--site-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                    ${paper.authors || 'Unknown'} · ${paper.year || 'N/A'}
+                    ${paper.publication_status === 'published' ? '<span class="badge badge--published" style="margin-left: 10px;">Published</span>' : paper.publication_status === 'preprint' ? '<span class="badge badge--preprint" style="margin-left: 10px;">Preprint</span>' : ''}
+                </div>
+
+                ${paper.publication_venue ? `<div style="margin-bottom: 16px; font-style: italic; color: var(--site-muted);"><strong style="color: var(--site-ink);">${paper.publication_venue}</strong></div>` : ''}
+
+                ${paper.abstract ? `
+                    <div class="modal__section">
+                        <h3>${paper.translations?.abstract ? 'Abstract (English translation)' : 'Abstract'}</h3>
+                        <p>${paper.abstract}</p>
+                    </div>
+                ` : ''}
+
+                ${paper.summary ? `
+                    <div class="modal__section">
+                        <h3>AI-Generated Summary</h3>
+                        <p>${paper.summary}</p>
+                    </div>
+                ` : ''}
+
+                ${renderValidationEvidence(paper)}
+                ${renderP3Evidence(paper)}
+                ${renderModelSources(paper)}
+
+                ${paper.inference_methods?.length ? `<div class="modal__section"><h3>Inference methods</h3><p>${paper.inference_methods.map(beautifyTag).join(', ')}</p></div>` : ''}
+
+                <!-- Tags with colors -->
+                ${(paper.detector?.length > 0 || paper.signal_type?.length > 0 || cls.research_objects?.length > 0 || cls.task_types?.length > 0 || cls.model_types?.length > 0) ? `
+                    <div class="modal__section">
+                        <h3>Classification</h3>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            ${paper.detector?.map(d => `<span class="tag tag--detector">${beautifyTag(d)}</span>`).join('') || ''}
+                            ${paper.signal_type?.map(s => `<span class="tag tag--signal">${beautifyTag(s)}</span>`).join('') || ''}
+                            ${cls.research_objects?.map(o => `<span class="tag tag--object">${beautifyTag(o)}</span>`).join('') || ''}
+                            ${cls.task_types?.map(t => `<span class="tag tag--task">${beautifyTag(t)}</span>`).join('') || ''}
+                            ${cls.model_types?.map(m => `<span class="tag tag--model">${beautifyTag(m)}</span>`).join('') || ''}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- BibTeX Section -->
+                <div class="bibtex-section">
+                    <div class="bibtex-header">
+                        <h3>📚 BibTeX Citation</h3>
+                        <button class="copy-bibtex-btn" id="copy-btn-${entryId}" onclick="copyBibtexToClipboard('${entryId}'); return false;">
+                            <span>📋</span> Copy to Clipboard
+                        </button>
+                    </div>
+                    <pre class="bibtex-content" id="bibtex-${entryId}">${generateBibtex(paper)}</pre>
+                    <div class="bibtex-actions">
+                        <button class="btn-sm" onclick="downloadBibtex('${entryId}')">💾 Download .bib file</button>
+                    </div>
+                </div>
+
+                <div class="modal__section">
+                    <h3>Links</h3>
+                    <div style="display: flex; gap: 12px;">
+                        ${paper.arxiv_id ? `<a href="https://arxiv.org/abs/${paper.arxiv_id}" target="_blank">arXiv:${paper.arxiv_id}</a>` : ''}
+                        ${paper.doi ? `<a href="https://doi.org/${paper.doi}" target="_blank">DOI: ${paper.doi}</a>` : ''}
+                    </div>
+                </div>
+
+                <div class="modal__actions">
+                    <button class="btn" onclick="shareLink('${entryId}')">Share Link</button>
+                </div>
+            `;
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('detailModal').classList.add('active');
+
+            // Trigger MathJax rendering for modal
+            if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+                MathJax.typesetPromise([document.getElementById('modalBody')]).catch((err) => console.log('MathJax error:', err));
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        function generateBibtex(paper) {
+            const entryId = paper.entry_id.replace(/[^a-zA-Z0-9]/g, '_');
+            const title = paper.title.replace(/[{}]/g, '');
+            const authors = paper.authors || 'Unknown';
+            const year = paper.bibliographic_year || paper.year || 'N/A';
+
+            let bibtex = `@article{${entryId},\n`;
+            bibtex += `  title = {${title}},\n`;
+            bibtex += `  author = {${authors}},\n`;
+            bibtex += `  year = {${year}}`;
+
+            if (paper.arxiv_id) {
+                bibtex += `,\n  eprint = {${paper.arxiv_id}},\n  archivePrefix = {arXiv}`;
+            }
+
+            if (paper.doi) {
+                bibtex += `,\n  doi = {${paper.doi}}`;
+            }
+
+            if (paper.journal) {
+                bibtex += `,\n  journal = {${paper.journal}}`;
+            }
+
+            bibtex += `\n}`;
+            return bibtex;
+        }
+
+        function copyBibtexToClipboard(entryId) {
+            const bibtexElement = document.getElementById(`bibtex-${entryId}`);
+            const copyBtn = document.getElementById(`copy-btn-${entryId}`);
+
+            if (!bibtexElement) return;
+
+            const bibtex = bibtexElement.textContent;
+
+            navigator.clipboard.writeText(bibtex).then(() => {
+                // Visual feedback
+                const originalHTML = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<span>✓</span> Copied!';
+                copyBtn.classList.add('copied');
+
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalHTML;
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy to clipboard. Please select and copy manually.');
+                console.error('Copy failed:', err);
+            });
+        }
+
+        function downloadBibtex(entryId) {
+            const paper = allPapers.find(p => p.entry_id === entryId || p.aliases?.includes(entryId));
+            if (!paper) return;
+
+            const bibtex = generateBibtex(paper);
+            const blob = new Blob([bibtex], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${entryId.replace(/[^a-zA-Z0-9]/g, '_')}.bib`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportBibtex(entryId) {
+            // Legacy function - redirect to download
+            downloadBibtex(entryId);
+        }
+
+        function shareLink(entryId) {
+            const url = `${window.location.origin}${window.location.pathname}?paper=${encodeURIComponent(entryId)}`;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+
+        // Handle shared links
+        const urlParams = new URLSearchParams(window.location.search);
+        const sharedPaper = urlParams.get('paper');
+
+        loadData().then(() => {
+            if (sharedPaper) {
+                setTimeout(() => showDetail(sharedPaper), 500);
+            }
+        });
+
+        // Close modal on outside click
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') closeModal();
+        });
+    </script>
+</body>
+</html>

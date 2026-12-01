@@ -1,0 +1,81 @@
+{
+  "released_at": "2026-12-01T10:35:25.694304+08:00",
+  "source_dataset": "survey4gwml-db",
+  "indexed_papers": 893,
+  "p3": {
+    "reviewed_papers": 100,
+    "pending_evidence": 0,
+    "verified_evidence": 284,
+    "retired_placeholders": 77,
+    "withdrawn_claims": 1,
+    "indexed_reviewed_papers": 88,
+    "published_evidence_references": 252,
+    "pdf_page_links": 230,
+    "registered_page_source_links": 22
+  },
+  "files_sha256": {
+    "index.html": "521e7ffb897a2946bd46678bbc4ccaa6118bc5ad9f44730dce1524e7e1bdc45c",
+    "data/papers.json": "431f84fe8ddc481f1a8c7344b002e7288bcbe16a528f2cfdb858e65ecbbe191f",
+    "data/statistics.json": "f692743a76301d8e63fe57080b94ced438ceacc0625eb1faf218ce2898778b12",
+    "assets/chart-export.js": "fe9144aabc3c4083967eb3375594bfeaf2619fa3879f7d00349b579fad338692",
+    "assets/vendor/jspdf-4.2.1.umd.min.js": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54",
+    "assets/vendor/jspdf-LICENSE.txt": "dc388ec35ff463288cdde3588a36fd4ed12a45deff053243b37309acc9ef583b",
+    "assets/vendor/jspdf-source.json": "6ac66f3188b00196b69ba690abf530a94a7eb2351eba4d436fcba8d3cc6925cc"
+  },
+  "source_snapshot_sha256": {
+    "data/evidence/p3-verified-evidence.jsonl": "eeca3275f18f3dba142517cb97066da7e753909bd93dbde694ee37b411855702",
+    "data/evidence/p3-paper-status.jsonl": "0fcd40a183ed5a4600614c454848460b4b94ebf27ce9e65c1af0930811d44d1d",
+    "data/evidence/p3-publication-link-audit.jsonl": "5639ae515c61762f38ce9d8ad22b00e9c92f67fb16bece2ce337c020d05f1829",
+    "config/website_facets.json": "5edfba77c93ba858e6e447a1767c77265fe95811187d59b93af32d81bebd6e1c",
+    "scripts/lib/website_catalogue.py": "6d5fa83b9358c04935deba6faed4736fb7cf3bc5654ca0e6b9d61d182e5e67da",
+    "scripts/prepare_website_data.py": "b5a6e3d2efc7b677f4c71e73f65f7e6be3ab897d8892ade3a90763c44cfb275b",
+    "data/evidence/p4-website-data-audit.json": "5f404e21dd3e2d6a665b7876227ef2fe3581ceb445a64311a9c7d2ac29b4f649",
+    "tests/test_website_catalogue.py": "73fa7db88e0426c0570f474aebc483e3a9cde5d4532a65941f1722173d364161",
+    "scripts/lib/website_models.py": "4261bca7417b1b1f599852224da3cdbea454563260b121dd7c7d2ffac8312756",
+    "prompts/extended_classification.txt": "d4812c9b69728fab8f9512a8ff378d2ed83508781f8ada5c2ee422ec0f8c883b",
+    "data/website/english-overrides.jsonl": "9206e8a14083e43c5bf9930775d5e5b449d6e4e696b4160803631e741f30620b",
+    "data/website/model-review.jsonl": "bfe88829c8758c83176aa7baf4ac526e6f7c510b85ebb9c7745d3c2193d96507",
+    "data/website/model-review-manual.jsonl": "27cc84ba6f97eb6315b6e1f75b448cceb6024375a8879722cf72f86aa0ac20c3",
+    "data/evidence/p4-model-label-audit.json": "622bd0c3ea510dbc7a0e52dde714f48c2293c1d81d56dcddfcf221a23f7589c8"
+  },
+  "data_preparation": {
+    "source_records": 913,
+    "duplicate_records_merged": 20,
+    "facet_version": "2026-12-01",
+    "year_basis": "Earliest recorded publication date/year or arXiv identifier month. Unknown days are not inferred; bibliographic year is retained for citations."
+  },
+  "statistics_view": {
+    "trend_order": [
+      "task_types",
+      "research_objects",
+      "model_types"
+    ],
+    "task_and_object_trends": "all labels",
+    "model_trend": "five most frequent labels",
+    "charts": 9,
+    "total_papers_module": false
+  },
+  "figure_export": {
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "all_charts": 9,
+    "png_dpi": 300,
+    "pdf_library": "jsPDF 4.2.1",
+    "source_citation_included": true
+  },
+  "canonical_url": "https://iphysresearch.github.io/Survey4GWML/",
+  "archive": {
+    "date": "2026-12-01",
+    "path": "archive/2026-12-01/",
+    "source_commit": "95e3343",
+    "legacy_database_path": "redirect_preserving_query_and_fragment"
+  },
+  "model_repair": {
+    "reviewed_flow_candidates": 83,
+    "normalizing_flow_papers": 81,
+    "english_translated_fields": 202,
+    "inference_methods_separate": true
+  }
+}
