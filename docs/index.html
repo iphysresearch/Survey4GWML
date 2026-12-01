@@ -475,7 +475,7 @@
         let currentPapers = [];
         let displayLimit = 100;
         const chartInstances = {};
-        const DATA_VERSION = '2026-12-01-home-models';
+        const DATA_VERSION = '2026-12-01-home-models-v2';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -865,12 +865,13 @@
         }
 
         function renderModelSources(paper) {
-            if (!paper.model_provenance?.length) return '';
+            if (!paper.model_provenance?.length && !paper.model_review) return '';
             const details = document.createElement('details'); details.className = 'modal__section';
             const summary = document.createElement('summary'); summary.textContent = 'Model label sources'; details.append(summary);
+            if (paper.model_review) { const explanation = document.createElement('p'); explanation.textContent = paper.model_review.reason; details.append(explanation); }
             const basis = {catalogue_primary: 'Registered primary model', catalogue_secondary: 'Registered component', method_text_review: 'Method-text review', legacy_ai_label: 'Legacy AI label; not individually reverified', model_family: 'Model-family relation'};
             const list = document.createElement('ul');
-            for (const source of paper.model_provenance) {
+            for (const source of paper.model_provenance || []) {
                 const item = document.createElement('li'); item.textContent = beautifyTag(source.model_type) + ' - ' + (basis[source.basis] || source.basis);
                 if (source.quote) { const quote = document.createElement('p'); quote.textContent = source.quote; item.append(quote); }
                 if (source.source_url) { const link = document.createElement('a'); link.href = source.source_url; link.textContent = 'PDF p. ' + source.pdf_page; link.target = '_blank'; link.rel = 'noopener'; item.append(link); }

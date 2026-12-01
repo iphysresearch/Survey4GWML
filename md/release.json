@@ -1,5 +1,5 @@
 {
-  "released_at": "2026-12-01T10:35:25.694304+08:00",
+  "released_at": "2026-12-01T10:43:42.955391+08:00",
   "source_dataset": "survey4gwml-db",
   "indexed_papers": 893,
   "p3": {
@@ -14,9 +14,9 @@
     "registered_page_source_links": 22
   },
   "files_sha256": {
-    "index.html": "521e7ffb897a2946bd46678bbc4ccaa6118bc5ad9f44730dce1524e7e1bdc45c",
-    "data/papers.json": "431f84fe8ddc481f1a8c7344b002e7288bcbe16a528f2cfdb858e65ecbbe191f",
-    "data/statistics.json": "f692743a76301d8e63fe57080b94ced438ceacc0625eb1faf218ce2898778b12",
+    "index.html": "95d7ed9da6c1b93c7627d7b59a6e0617ddf5c342e69000685fe649513291a2cc",
+    "data/papers.json": "86825770ce7720b4ecb82872775e366c6d9362aa93bb79e8532bdc65f0463271",
+    "data/statistics.json": "1906c6fd5c02e48c5d94a3b075d697f9bb53bdd59630a3cc84a39be5f3abc838",
     "assets/chart-export.js": "fe9144aabc3c4083967eb3375594bfeaf2619fa3879f7d00349b579fad338692",
     "assets/vendor/jspdf-4.2.1.umd.min.js": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54",
     "assets/vendor/jspdf-LICENSE.txt": "dc388ec35ff463288cdde3588a36fd4ed12a45deff053243b37309acc9ef583b",
@@ -29,14 +29,15 @@
     "config/website_facets.json": "5edfba77c93ba858e6e447a1767c77265fe95811187d59b93af32d81bebd6e1c",
     "scripts/lib/website_catalogue.py": "6d5fa83b9358c04935deba6faed4736fb7cf3bc5654ca0e6b9d61d182e5e67da",
     "scripts/prepare_website_data.py": "b5a6e3d2efc7b677f4c71e73f65f7e6be3ab897d8892ade3a90763c44cfb275b",
-    "data/evidence/p4-website-data-audit.json": "5f404e21dd3e2d6a665b7876227ef2fe3581ceb445a64311a9c7d2ac29b4f649",
+    "data/evidence/p4-website-data-audit.json": "0ff8e984c143f845a3862c5dfed864364688fe59ab4b3cb86da2e2666c37b725",
     "tests/test_website_catalogue.py": "73fa7db88e0426c0570f474aebc483e3a9cde5d4532a65941f1722173d364161",
-    "scripts/lib/website_models.py": "4261bca7417b1b1f599852224da3cdbea454563260b121dd7c7d2ffac8312756",
+    "scripts/lib/website_models.py": "d1e34cdc339454c090dc875916395c48426db2cd59611e9ee1a70946d11ae8d4",
     "prompts/extended_classification.txt": "d4812c9b69728fab8f9512a8ff378d2ed83508781f8ada5c2ee422ec0f8c883b",
     "data/website/english-overrides.jsonl": "9206e8a14083e43c5bf9930775d5e5b449d6e4e696b4160803631e741f30620b",
     "data/website/model-review.jsonl": "bfe88829c8758c83176aa7baf4ac526e6f7c510b85ebb9c7745d3c2193d96507",
     "data/website/model-review-manual.jsonl": "27cc84ba6f97eb6315b6e1f75b448cceb6024375a8879722cf72f86aa0ac20c3",
-    "data/evidence/p4-model-label-audit.json": "622bd0c3ea510dbc7a0e52dde714f48c2293c1d81d56dcddfcf221a23f7589c8"
+    "data/evidence/p4-model-label-audit.json": "4b4416f069b892223d923cd97e9f5f2830384ecca30253da87a147b5391165ac",
+    "data/papers.jsonl": "93b0918419eb990006086c4bcba8b9645467ce31bea35eb3da4061b310d558ab"
   },
   "data_preparation": {
     "source_records": 913,
@@ -76,6 +77,7 @@
     "reviewed_flow_candidates": 83,
     "normalizing_flow_papers": 81,
     "english_translated_fields": 202,
-    "inference_methods_separate": true
+    "inference_methods_separate": true,
+    "registered_model_corrections": 1
   }
 }

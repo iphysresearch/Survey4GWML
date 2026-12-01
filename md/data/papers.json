@@ -728,6 +728,12 @@
       "source": "arxiv_identifier_month",
       "sort_key": "2026-11-00"
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The abstract explicitly states that the method uses a transformer to condition a normalizing flow for parameter inference. This is simulation-based inference (SBI) using neural networks trained on simulations.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "sbi"
     ],
@@ -1529,6 +1535,12 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Title and abstract explicitly mention Normalizing Flows as the core method. The methodology describes training a normalizing flow to learn p(θ|D).",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
@@ -1854,12 +1866,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -1933,12 +1945,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -2392,6 +2404,12 @@
       "source": "arxiv_identifier_month",
       "sort_key": "2026-09-00"
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The abstract mentions normalizing flows only as excluded intermediate data products ('without recourse to intermediate pretrained data products like reduced-order approximations or normalizing flows'), not as a method used. Summary describes GP and random forest as actual components used for likelihood interpolation.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
@@ -2793,6 +2811,12 @@
       "precision": "month",
       "source": "arxiv_identifier_month",
       "sort_key": "2026-08-00"
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The abstract explicitly describes using an adaptive normalizing flow as a learned proposal within reversible-jump MCMC for trans-dimensional inference. Summary confirms this ('学习流提议').",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "mcmc"
@@ -3576,12 +3600,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -3771,6 +3795,12 @@
       "precision": "day",
       "source": "cached_arxiv_original_submission",
       "sort_key": "2026-06-12"
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Title and abstract explicitly propose using normalizing flows to represent event posteriors for population inference. The abstract compares this to nested sampling methods.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "nested_sampling"
@@ -4351,6 +4381,12 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses normalizing flows as the primary method to replace histogram-based density estimators in the PyCBC gravitational-wave search pipeline. This is stated in the title, abstract, methodology, and contributions. The normalizing flows are used for density estimation of signal probability distributions across multiple detectors.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "density_estimation"
     ],
@@ -4448,22 +4484,22 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "classical_ml",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "transformer",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -5162,6 +5198,12 @@
         "kagra"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly states using 'normalizing flows to generate optimal prior samples' and 'random forest regressor to reduce redundancy'. Both are component methods in the detection pipeline. The marginalization mentioned is an inference method, not an architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "marginalization"
@@ -5313,6 +5355,12 @@
       "precision": "month",
       "source": "arxiv_identifier_month",
       "sort_key": "2026-03-00"
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses neural spline flows (神经样条流) as the core architecture for amortized neural posterior estimation in gravitational wave ringdown analysis. The summary directly states that neural spline flows are trained as the amortized posterior estimator. While the abstract mentions 'neural density estimator', the Chinese summary provides the specific architectural detail that it is a normalizing flow (spline flow variant). This is a primary method component, not just a baseline or incidental mention.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "neural_posterior_estimation",
@@ -5625,6 +5673,12 @@
         "bayesian",
         "ensemble"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly constructs independent normalizing flow models for each ppE parameter as the core inference mechanism for neural posterior estimation. The CNN and ResNet are used as feature extractors in a hybrid architecture. MCMC is mentioned as a baseline comparison method, not as a component of the proposed approach. The 'ensemble' label in current_models has no supporting evidence.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -5947,6 +6001,12 @@
       "model_types": [
         "normalizing_flow"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly states 'amortized variational inference with Normalizing Flows' as the method for training the density network to approximate posterior distributions. The primary architecture is a Correlated Compound-Mixture Density Network (a neural network), and normalizing flows are used as a component for the variational inference procedure.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "variational_inference"
@@ -7313,6 +7373,12 @@
         "vae"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "This is a review paper that explicitly discusses normalizing flows as a primary ML technique for simulation-based inference in GW astronomy. Flow matching and consistency models are also mentioned as theoretical foundations reviewed. Neural networks are the underlying architecture for neural posterior/ratio/likelihood estimation methods.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "mcmc",
@@ -7668,12 +7734,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -7814,6 +7880,12 @@
       "model_types": [
         "transformer"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The transformer is the primary architecture innovation (Dingo-T1). The methodology explicitly states it integrates with Dingo's normalizing flow component for posterior estimation, making the flow a documented component of the method.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -8632,6 +8704,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The methodology explicitly states normalizing flows are used for inference combined with importance sampling. DINGO is described as a neural network trained on simulated signals, with normalizing flows as the inference component.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "nested_sampling",
@@ -8717,6 +8795,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The methodology explicitly describes the architecture as 'embedding network + normalizing flows'. This is DINGO-lensing, an extension of the DINGO neural posterior estimation framework where normalizing flows are a documented component.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "neural_posterior_estimation"
@@ -8776,6 +8860,12 @@
       "precision": "month",
       "source": "arxiv_identifier_month",
       "sort_key": "2025-11-00"
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The abstract explicitly states ASPIRE combines normalizing flows with SMC. The summary (in Chinese) also confirms the use of reusable normalizing flows. This is a primary method component for transforming posterior samples.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -8906,6 +8996,12 @@
       "source": "arxiv_identifier_month",
       "sort_key": "2025-11-00"
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses Normalizing Flows (NFs) for reparameterization in hierarchical Bayesian modeling and employs a flow-guided nested sampler (i-nessai) for inference.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "nested_sampling"
@@ -8978,6 +9074,12 @@
       "precision": "month",
       "source": "arxiv_identifier_month",
       "sort_key": "2025-11-00"
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly implements transformations using Normalizing Flows (NFs) and uses a flow-guided nested sampler for parameter inference in PTA analysis.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -9155,6 +9257,12 @@
       "model_types": [
         "normalizing_flows"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Full text explicitly integrates a normalizing-flow nested sampler into Enterprise.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -9985,6 +10093,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The methodology explicitly states that conditional normalizing flows are trained and used to approximate posterior distributions for gravitational-wave parameter estimation in the AMPLFI system.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -11095,6 +11209,12 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly introduces and uses continuous normalizing flows (CNFs) as a core component of the FM-MCMC framework to generate samples from high-likelihood regions before MCMC refinement.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "mcmc"
@@ -11623,22 +11743,22 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "classical_ml",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -12073,6 +12193,12 @@
         "pulsar_timing"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are explicitly stated as a core component of the architecture in both abstract and methodology. Transformers process aggregated features, and MLPs compress event-level posteriors. The normalizing flow outputs the joint posterior over population hyperparameters. Hierarchical Bayesian analysis is mentioned as the traditional method being replaced, not as the architecture used.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "hierarchical_inference"
@@ -12284,6 +12410,12 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly develops and uses normalizing flows as the primary method for parameter estimation. The title, abstract, methodology, and contributions all clearly state that normalizing flows are merged with residual networks to estimate posterior distributions. ResNet processes the spectrogram images as a feature extractor component, while the normalizing flow performs the actual parameter estimation.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "posterior_estimation"
     ],
@@ -12376,6 +12508,12 @@
       "precision": "month",
       "source": "arxiv_identifier_month",
       "sort_key": "2025-05-00"
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The proposed parameter-estimation architecture combines a Transformer encoder and a normalizing flow.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "neural_posterior_estimation",
@@ -12600,6 +12738,12 @@
       "source": "arxiv_identifier_month",
       "sort_key": "2025-05-00"
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly trains a normalizing flow as the core method for building a parameterized glitch model. This is a primary architecture component, not a baseline or incidental mention. Bayesian inference is the inference framework (using Bilby), not an architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -12692,12 +12836,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -12932,6 +13076,12 @@
       "source": "arxiv_identifier_month",
       "sort_key": "2025-04-00"
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly states that neural posterior estimation (NPE) leverages normalizing flows to approximate posterior distributions. This is the core method used (Dingo-IS implements NPE with normalizing flows). Neural networks are the underlying component of NPE architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "importance_sampling",
@@ -13140,6 +13290,12 @@
         "bayesian",
         "ensemble"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly states use of conditional normalizing flows as the core method for neural posterior estimation to infer PBH population hyperparameters.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -13458,6 +13614,12 @@
       "precision": "month",
       "source": "arxiv_identifier_month",
       "sort_key": "2025-03-00"
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses normalizing flows as the primary method to emulate binary population synthesis and perform inference on formation channel parameters.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -14777,6 +14939,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The method explicitly fits and uses a normalizing flow within pocoMC; the metadata-only exclusion was incorrect.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -16496,11 +16664,6 @@
     ],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -16522,6 +16685,11 @@
       },
       {
         "model_type": "gan",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -16670,6 +16838,12 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly employs neural networks for data compression and normalizing flows for posterior inference on BNS parameters and equations of state.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -16768,6 +16942,12 @@
       "model_types": [
         "vae"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses continuous normalizing flows trained via flow matching as the primary method, with LSTM embedding networks as components for processing pulsar timing array data.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -17968,12 +18148,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -18097,6 +18277,12 @@
         "bayesian",
         "gan"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "β-flows are explicitly described as a novel type of conditional normalizing flow. The paper compares them to standard normalizing flows throughout, confirming they are a normalizing flow architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -18448,12 +18634,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -18917,6 +19103,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Explicitly uses normalizing flows (specifically rational-quadratic spline flows) as the core technique, integrated with MCMC for gravitational wave inference.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -19889,12 +20081,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -19979,6 +20171,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Explicitly identifies Continuous Normalizing Flows (CNFs) as the primary method used. Flow matching with ODE neural networks is a normalizing flow technique.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -20759,6 +20957,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are explicitly stated as the core method for likelihood-free inference in this parameter estimation algorithm.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "sbi"
@@ -21013,6 +21217,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are explicitly used for posterior estimation. ResNet (a CNN architecture) provides embeddings that feed into the normalizing flows, making it a component of the architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -21555,6 +21765,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses normalizing flows as the primary architecture for neural posterior estimation of gravitational wave parameters. ResNet serves as feature extractor, MLP as detector classifier.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "neural_posterior_estimation"
@@ -21662,6 +21878,12 @@
       "model_types": [
         "gan"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly develops and uses continuous normalizing flows (CNFs) with flow matching as the primary method for gravitational wave parameter estimation.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "flow_matching"
@@ -21971,6 +22193,12 @@
         "bayesian",
         "ensemble"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses Masked Autoregressive Flows (a type of normalizing flow) to construct likelihood surrogates. PCA and autoencoders used for data compression preprocessing.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -22345,6 +22573,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses Flow-Matching Posterior Estimation with continuous normalizing flows as the primary inference method for gravitational wave parameter estimation.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "flow_matching",
@@ -22716,12 +22950,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -22850,6 +23084,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses normalizing flows combined with variational inference as the primary method. Neural networks parameterize the normalizing flow transformations.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "variational_inference"
@@ -22956,6 +23196,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are explicitly mentioned in the title and repeatedly throughout the abstract as the primary method for parameter inference on gravitational wave data.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -23158,6 +23404,12 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The DINGO method section explicitly identifies its normalizing-flow component.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "importance_sampling"
@@ -23217,6 +23469,12 @@
       "precision": "month",
       "source": "arxiv_identifier_month",
       "sort_key": "2024-04-00"
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are explicitly stated as the basis for the floZ method in both title and abstract, used to estimate Bayesian evidence from posterior samples.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -23475,6 +23733,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Conditional Normalizing Flows are explicitly identified as the core method used for parameter estimation of gravitational wave signals from binary close encounters.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -23749,6 +24013,12 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are explicitly mentioned as a component that enhances MCMC sampling within the Jim framework, trained during the inference process to improve posterior exploration.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "mcmc"
@@ -23899,6 +24169,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses neural spline flows (a type of normalizing flow) as density estimators for posterior approximation in their simulation-based inference approach. Neural spline flows are a specific architecture within the normalizing flow family. The methodology clearly states this is the core technique used for likelihood-free parameter estimation.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -24572,6 +24848,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The methodology explicitly states 'normalizing flow-based neural posterior estimation', providing direct evidence of normalizing flow usage as the primary architecture for parameterizing the posterior distribution. The abstract confirms neural networks are used for NPE. The registered 'vae' label appears incorrect - no variational autoencoder is mentioned in the supplied texts. Inference methods include NPE (a form of SBI), importance sampling for refinement, and the combined amortized-sequential approach.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "importance_sampling",
@@ -25109,6 +25391,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses normalizing flows as the primary method for neural density estimation. Multiple sections confirm normalizing flows are applied to build MCMC proposals and physics-informed priors for LISA gravitational wave analysis. Bayesian and MCMC are inference methods, not architecture labels.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "mcmc"
@@ -25389,12 +25677,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -25480,12 +25768,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -25657,12 +25945,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -26870,12 +27158,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -27127,6 +27415,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly focuses on normalizing flows as the primary inference method (title, abstract, methodology, contributions all directly mention 'normalizing flows'/'flujos de normalización'). CNNs are used as a feature extraction component. The approach is neural posterior estimation (NPE), a simulation-based inference method, not traditional Bayesian MCMC.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "neural_posterior_estimation",
@@ -27239,12 +27533,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -27805,12 +28099,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -28089,12 +28383,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -28199,6 +28493,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly develops and applies a 'temporal and time-spectral fusion normalizing flow' (TTSF-NF) as the primary method for gravitational wave parameter inference. Multiple sections confirm this is a normalizing flow architecture used for likelihood-free inference, not just a mention of flow in another context.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -28656,22 +28956,17 @@
     ],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -28687,6 +28982,11 @@
       },
       {
         "model_type": "gan",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -28878,12 +29178,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -28981,6 +29281,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses normalizing flows as the primary architecture for neural posterior estimation, learning population hyperparameters directly from gravitational wave catalogs.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -29470,12 +29776,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -29615,6 +29921,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are the core machine learning method used to model conditional distributions for cosmological inference from gravitational wave data.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -29811,6 +30123,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Conditional normalizing flows are explicitly used as the primary method for learning posterior distributions from simulated pulsar timing array data.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -30604,12 +30922,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "vae",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "rnn_lstm",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -31037,6 +31355,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are the primary architecture used for rapid parameter estimation of gravitational waves from space-based detectors, explicitly stated in title and methodology.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -31342,12 +31666,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -31579,7 +31903,7 @@
     },
     "registered_models": {
       "baselines": [],
-      "primary": "generative_model.nflow",
+      "primary": "inference_method.sbi",
       "secondary": []
     },
     "summary": "This paper introduces a simulation-based inference method (TMNRE) that can efficiently analyze overlapping gravitational wave signals from multiple compact binary coalescences, achieving full parameter recovery with only ~15% of the computational cost of traditional methods.",
@@ -31610,6 +31934,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The implemented method is TMNRE. The normalizing-flow paragraph describes prior work rather than the algorithm used here; the old nflow registration is withdrawn for this browsing facet.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -32258,6 +32588,12 @@
         "cnn"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Explicit mention of 'conditional normalizing flow model' as the primary architecture used for posterior inference.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -32498,27 +32834,7 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "transformer",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -32528,7 +32844,27 @@
         "review_status": "not_individually_reverified"
       },
       {
+        "model_type": "transformer",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "vae",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "gan",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -32925,12 +33261,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -33015,17 +33351,17 @@
     "inference_methods": [],
     "model_provenance": [
       {
+        "model_type": "gan",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "vae",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -33290,6 +33626,12 @@
       "source": "arxiv_identifier_month",
       "sort_key": "2023-05-00"
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Explicitly introduces flow matching for continuous normalizing flows as the primary method, contrasts with discrete normalizing flows as prior art.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "sbi"
@@ -33475,6 +33817,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Masked autoregressive flows (MAF) are an explicit type of normalizing flow architecture used for neural posterior estimation.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -33874,12 +34222,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -34749,6 +35097,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are used as a component to enhance MCMC sampling, not as a baseline or incidental mention.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "mcmc"
@@ -34845,6 +35199,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are explicitly integrated as the proposal mechanism within the nested sampling algorithm, not merely a comparison baseline.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -35573,6 +35933,12 @@
         "cnn"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "GW-SkyLocator is explicitly described as a normalizing flow-based model for inferring posterior distributions. The registered primary model 'cnn' appears incorrect based on the supplied text evidence.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -35801,12 +36167,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -35960,16 +36326,6 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -35980,7 +36336,17 @@
         "review_status": "not_individually_reverified"
       },
       {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "gan",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -37080,6 +37446,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses normalizing flows as the primary architecture for Bayesian parameter estimation. Title and methodology sections confirm invertible flow transforms.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -38268,6 +38640,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "DINGO is explicitly described as using a normalizing flow to represent Bayesian posteriors. The paper focuses on adapting this flow-based inference to new noise distributions.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -38566,6 +38944,12 @@
         "vae"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses continuous conditional normalizing flows with neural ODEs as the transformation mechanism for parameter inference. The registered 'vae' model appears incorrect.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -38662,6 +39046,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly proposes and uses normalizing flows to parameterize population distributions in hierarchical Bayesian analysis of gravitational wave populations.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -38767,12 +39157,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -39489,6 +39879,12 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper uses neural networks (specifically the Dingo framework) for amortized neural posterior estimation. While the registered model indicates 'generative_model.nflow' and Dingo is known to use normalizing flows, the supplied texts do not explicitly mention normalizing flows, spline flows, autoregressive flows, or any specific flow architecture. The methodology describes neural networks for SBI but doesn't specify the architecture type. Given the registered model and domain knowledge context, this is likely a normalizing flow, but the evidence in the supplied text is implicit rather than explicit.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "importance_sampling",
@@ -39791,12 +40187,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -40147,12 +40543,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -40464,6 +40860,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses Normalizing Flows as a preconditioning component within the PMC framework. The flow transforms the parameter space geometry before Sequential Monte Carlo sampling.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -40829,12 +41231,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -41023,12 +41425,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -41112,6 +41514,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly trains and uses a normalizing flow model as the primary method for rapid sky localization, generating posterior distributions of sky coordinates.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -41596,12 +42004,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -42197,12 +42605,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -42491,6 +42899,12 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses normalizing flows as the core architecture for constructing conditional density estimators that emulate astrophysical simulations within a hierarchical Bayesian framework.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "hierarchical_inference"
@@ -42590,12 +43004,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -45676,6 +46090,12 @@
         "vae"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses inverse autoregressive spline flows (a specific type of normalizing flow with neural spline transformations) as the primary method for gravitational wave parameter inference. Multiple mentions confirm this is the core architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -45843,6 +46263,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly uses normalizing flows as the primary architecture for gravitational wave parameter estimation. Multiple text sources confirm normalizing flows are adapted and applied as the core method with specific architectural properties (invertible, differentiable transformations). Bayesian inference is the inference method, not an architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -46284,6 +46710,12 @@
       "source": "arxiv_identifier_month",
       "sort_key": "2021-12-00"
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper directly benchmarks both the Gaussian-process and normalizing-flow emulators as its study objects.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "hierarchical_inference"
@@ -46615,6 +47047,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly mentions normalizing flows as an example of expressive inference networks used in the context. The title and abstract clearly indicate neural posterior estimation as the primary approach. The methodology describes Bayesian inference with Gibbs sampling, and comparisons are made to MCMC methods. Normalizing flows are presented as a component architecture that the GNPE framework can work with.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -48399,12 +48837,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "vae",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "rnn_lstm",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -48775,6 +49213,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The paper explicitly states in multiple locations that DINGO uses normalizing flow neural networks as the core architecture for neural posterior estimation. The methodology describes training normalizing flows to approximate Bayesian posteriors, and the summary directly confirms 'conditional normalizing flows' are used. This is a clear primary use case, not baseline or incidental. Neural networks are listed as a component since the flows are neural-network-based. The inference method is neural posterior estimation/SBI with Bayesian framework, but Bayesian itself is not an architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -50386,12 +50830,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -50717,6 +51161,12 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Normalizing flows are the core machine learning component used to sample iso-likelihood contours within the nested sampling framework. The paper explicitly develops and validates this approach as its primary methodological contribution. Nested sampling and Bayesian inference are listed as inference methods, not model architectures.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -53920,6 +54370,12 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The method uses a masked autoregressive flow network, a normalizing-flow architecture.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "hierarchical_inference"
@@ -54272,6 +54728,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The population likelihood is evaluated with a normalizing-flow emulator.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "hierarchical_inference"
@@ -54486,6 +54948,12 @@
         "bayesian",
         "ensemble"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Explicit mention of 'Masked Autoregressive Flows' (MAF), which is a specific type of normalizing flow architecture. The methodology clearly states marginal flows use MAF for density estimation. Moment Networks are described as neural regression models for computing posterior moments, constituting a separate component architecture.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference"
@@ -54827,12 +55295,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -55289,12 +55757,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -56183,6 +56651,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Explicit and repeated mention of 'normalizing flows' and specifically 'neural spline flow' as the core architecture. The method directly uses normalizing flows for conditional density estimation to model Bayesian posteriors.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -56657,6 +57131,12 @@
         "vae",
         "bayesian"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Explicit mention of 'Flow-based networks' and 'conditional normalizing flows' as the primary method. VAEs appear as a theoretical unification topic in the title and abstract, discussed in the context of connecting different learning paradigms under variational inference, qualifying as a review topic.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -57835,11 +58315,6 @@
     ],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -57856,6 +58331,11 @@
       },
       {
         "model_type": "gan",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -58888,6 +59368,12 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly introduces masked autoregressive flows (MAF) as the primary method and combines them with VAEs in a hybrid architecture (CVAE+MAF). Both normalizing flows and VAEs are concrete model architectures used in the method.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "sbi"
@@ -58990,6 +59476,12 @@
         "bayesian",
         "gan"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly uses normalizing flows as the primary architecture to learn likelihood functions for hierarchical Bayesian inference. The registered_models incorrectly labeled this as 'gan' - no GAN is mentioned in the supplied texts.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
     },
     "inference_methods": [
       "bayesian_inference",
@@ -59404,12 +59896,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -59700,22 +60192,22 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "classical_ml",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -60299,12 +60791,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -64266,6 +64758,12 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "Paper explicitly combines WaveNet (a CNN architecture) with normalizing flows for posterior estimation. Both are concrete architectural components of the method. WaveNet is a convolutional architecture for sequential data processing.",
+      "basis": "available_method_text",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
@@ -66991,12 +67489,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
