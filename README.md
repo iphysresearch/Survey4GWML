@@ -1,6 +1,6 @@
 # Survey4GWML
 
-[![Concept illustration of a gravitational-wave chirp flowing into learning geometry and posterior contours](docs/assets/banners/survey4gwml-banner-v1.webp)](https://iphysresearch.github.io/Survey4GWML/)
+[![Concept illustration of a gravitational-wave chirp passing through a sparse layered neural network](docs/assets/banners/survey4gwml-banner-v2.webp)](https://iphysresearch.github.io/Survey4GWML/)
 
 **Survey4GWML** is a curated literature database and survey of machine-learning methods for gravitational-wave astronomy. It brings together preprints and published research with structured method labels, concise summaries, publication metadata, and links to source evidence where available.
 
