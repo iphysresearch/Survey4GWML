@@ -1,7 +1,7 @@
 {
   "state": {
     "arxiv_coverage_through": "2026-12-02",
-    "arxiv_checked_at": "2026-12-02T16:16:02+00:00",
+    "arxiv_checked_at": "2026-12-02T17:09:20+00:00",
     "source_latest_submission": "2026-12-01T18:59:57Z",
     "feed_from": "2026-11-30",
     "feed_records": 1168,
@@ -11,26 +11,26 @@
       "duplicate": 1
     },
     "model": "claude-opus-5-5",
-    "publication_checked_at": "2026-12-02T14:52:45+00:00",
+    "publication_checked_at": "2026-12-02T17:09:58+00:00",
     "publication_as_of": "2026-12-02",
-    "publication_checked": 1034,
-    "publication_unresolved": 332,
+    "publication_checked": 1044,
+    "publication_unresolved": 333,
     "publication_request_errors": 0,
-    "oai_response_date": "2026-12-02T16:02:05Z",
+    "oai_response_date": "2026-12-02T17:08:35Z",
     "arxiv_primary_source": "oai_pmh",
     "arxiv_overlap_days": 2
   },
   "publication_audit": {
-    "checked_at": "2026-12-02T14:52:45+00:00",
+    "checked_at": "2026-12-02T17:09:58+00:00",
     "as_of": "2026-12-02",
-    "total_checked": 1034,
-    "verified_publications": 714,
-    "metadata_updated": 2,
-    "unresolved": 332,
+    "total_checked": 1044,
+    "verified_publications": 723,
+    "metadata_updated": 0,
+    "unresolved": 333,
     "requests": {
-      "matched": 708,
+      "matched": 717,
       "no_exact_match": 268,
-      "not_found": 8,
+      "not_found": 9,
       "identity_unverified": 50
     },
     "duplicate_identity_groups": 42,
@@ -97,6 +97,16 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-11-24"
+      }
+    },
+    {
+      "entry_id": "arxiv:2611.30414v1",
+      "title": "Extreme Mass Ratio Inspirals: accessing generic orbits",
+      "first_publication": {
+        "date": "2026-11-23",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-11-23"
       }
     },
     {
@@ -227,16 +237,6 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-11-11"
-      }
-    },
-    {
-      "entry_id": "arxiv:2611.11922",
-      "title": "Deep-Learning-Assisted Bayesian Inference for Extreme-Mass-Ratio Inspirals",
-      "first_publication": {
-        "date": "2026-11-09",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-11-09"
       }
     }
   ]

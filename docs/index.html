@@ -490,7 +490,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = 'e1cae90f6234828b';
+        const DATA_VERSION = '229d55ed3407b6b7';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -553,6 +553,11 @@
             })[character]);
         }
 
+        function formatAuthors(value) {
+            const names = Array.isArray(value) ? value.filter(Boolean).join(', ') : String(value || '');
+            return names.replace(/,\s*/g, ', ').replace(/\s+/g, ' ').trim() || 'Unknown authors';
+        }
+
         function renderPapers(papers, reset = true) {
             currentPapers = papers;
             if (reset) displayLimit = PAPERS_PER_PAGE;
@@ -568,7 +573,7 @@
                             ${p.year ? `<span class="badge badge--year">${p.year}</span>` : ''}
                         </div>
                     </div>
-                    <div class="paper__meta" onclick="this.classList.toggle('expanded')">${escapeHTML(p.authors || 'Unknown authors')}</div>
+                    <div class="paper__meta" onclick="this.classList.toggle('expanded')">${escapeHTML(formatAuthors(p.authors))}</div>
                     <div class="paper__date">First public date: ${p.first_publication?.date || 'Unrecorded'}${p.first_publication?.precision === 'month' ? ' (month known)' : p.first_publication?.precision === 'year' ? ' (year known)' : ''}</div>
                     ${p.publication_venue ? `<div class="paper__venue"><strong>${escapeHTML(p.publication_venue)}</strong></div>` : ''}
                     ${p.summary ? `<div class="paper__summary" onclick="this.classList.toggle('expanded')">${escapeHTML(p.summary)}</div>` : ''}
@@ -822,7 +827,7 @@
         function paperMatchesSearch(paper, query) {
             const search = String(query || '').trim().toLowerCase();
             if (!search) return true;
-            const fields = [paper.title, JSON.stringify(paper.authors || ''), paper.summary,
+            const fields = [paper.title, JSON.stringify(paper.authors || ''), paper.summary, JSON.stringify(paper.bibliographic_aliases || []),
                 paper.arxiv_id, paper.doi, paper.entry_id, ...(paper.aliases || [])];
             if (fields.some(value => String(value || '').toLowerCase().includes(search))) return true;
             const arxiv = value => {
@@ -832,9 +837,9 @@
                 return /^(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[a-z-]+)?\/\d{7})$/.test(key) ? key : null;
             };
             const key = arxiv(search);
-            if (key && [paper.arxiv_id, paper.entry_id, ...(paper.aliases || [])].some(value => arxiv(value) === key)) return true;
+            if (key && [paper.arxiv_id, paper.entry_id, ...(paper.aliases || []), ...(paper.bibliographic_aliases || []).map(item => item.arxiv_id)].some(value => arxiv(value) === key)) return true;
             const doi = search.replace(/^https?:\/\/(?:dx\.)?doi\.org\//, '').replace(/^doi:\s*/, '');
-            return String(paper.doi || '').toLowerCase() === doi;
+            return [paper.doi, ...(paper.bibliographic_aliases || []).map(item => item.doi)].some(value => String(value || '').toLowerCase() === doi);
         }
 
         function filterPapers() {
@@ -1035,7 +1040,7 @@
             const html = `
                 <h2>${escapeHTML(paper.title)}</h2>
                 <div style="color: var(--site-muted); font-size: 0.9rem; margin-bottom: 20px;">
-                    ${escapeHTML(paper.authors || 'Unknown')} · ${paper.year || 'N/A'}
+                    ${escapeHTML(formatAuthors(paper.authors))} · ${paper.year || 'N/A'}
                     ${paper.publication_status === 'published' ? '<span class="badge badge--published" style="margin-left: 10px;">Published</span>' : paper.publication_status === 'preprint' ? '<span class="badge badge--preprint" style="margin-left: 10px;">Preprint</span>' : ''}
                 </div>
 
@@ -1125,10 +1130,14 @@
             const authors = Array.isArray(paper.authors) ? paper.authors.join(' and ') : paper.authors || 'Unknown';
             const year = paper.bibliographic_year || paper.year || 'N/A';
 
-            let bibtex = `@${paper.publication?.status === 'proceedings' ? 'inproceedings' : 'article'}{${entryId},\n`;
+            const entryType = paper.entry_type === 'phdthesis' ? 'phdthesis' : paper.publication?.status === 'proceedings' ? 'inproceedings' : 'article';
+            let bibtex = `@${entryType}{${entryId},\n`;
             bibtex += `  title = {${title}},\n`;
             bibtex += `  author = {${authors}},\n`;
             bibtex += `  year = {${year}}`;
+            if (entryType === 'phdthesis' && paper.institution) {
+                bibtex += `,\n  school = {${paper.institution}}`;
+            }
 
             if (paper.arxiv_id) {
                 bibtex += `,\n  eprint = {${paper.arxiv_id}},\n  archivePrefix = {arXiv}`;
