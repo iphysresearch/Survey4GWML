@@ -201,12 +201,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "dilated_cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "dilated_cnn",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -370,12 +370,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -577,12 +577,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "autoencoder",
+        "model_type": "normalizing_flow",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "normalizing_flow",
+        "model_type": "autoencoder",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -1063,17 +1063,17 @@
     ],
     "model_provenance": [
       {
-        "model_type": "transformer",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "diffusion",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "normalizing_flow",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -1291,17 +1291,17 @@
     ],
     "model_provenance": [
       {
-        "model_type": "transformer",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "diffusion",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "normalizing_flow",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -3088,12 +3088,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "normalizing_flow",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "normalizing_flow",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -3542,12 +3542,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -5541,12 +5541,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -5626,12 +5626,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "transformer",
+        "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "classical_ml",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -5892,12 +5892,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -6070,12 +6070,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "resnet",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "resnet",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -6515,12 +6515,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "gaussian_process",
+        "model_type": "normalizing_flow",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "normalizing_flow",
+        "model_type": "gaussian_process",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -7457,12 +7457,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "normalizing_flow",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "normalizing_flow",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -7628,12 +7628,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "cnn",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -11321,12 +11321,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -12737,12 +12737,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -15025,12 +15025,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -17295,11 +17295,6 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -17311,6 +17306,11 @@
       },
       {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -17484,12 +17484,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -24788,6 +24788,16 @@
     ],
     "model_provenance": [
       {
+        "model_type": "vae",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "classical_ml",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -24798,22 +24808,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "vae",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -26618,12 +26618,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -27652,12 +27652,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -27969,17 +27969,17 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -32518,17 +32518,17 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "transformer",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -35607,12 +35607,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -36226,12 +36226,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -37554,12 +37554,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "cnn",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -38585,12 +38585,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -39618,6 +39618,16 @@
     ],
     "model_provenance": [
       {
+        "model_type": "vae",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "classical_ml",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -39628,27 +39638,17 @@
         "review_status": "not_individually_reverified"
       },
       {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "vae",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -41493,12 +41493,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -41682,12 +41682,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -45036,7 +45036,7 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -45046,7 +45046,7 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -45301,6 +45301,16 @@
     "inference_methods": [],
     "model_provenance": [
       {
+        "model_type": "vae",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "classical_ml",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -45311,27 +45321,17 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "transformer",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -49043,6 +49043,11 @@
     "inference_methods": [],
     "model_provenance": [
       {
+        "model_type": "classical_ml",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -49053,17 +49058,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "classical_ml",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -53471,12 +53471,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "sparse_coding",
+        "model_type": "dictionary_learning",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "dictionary_learning",
+        "model_type": "sparse_coding",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -55968,12 +55968,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -56094,12 +56094,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -56938,12 +56938,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -60705,12 +60705,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -60975,12 +60975,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -65474,12 +65474,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -68269,12 +68269,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -68573,12 +68573,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -75048,12 +75048,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "cnn",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -78106,6 +78106,11 @@
     ],
     "model_provenance": [
       {
+        "model_type": "classical_ml",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -78116,17 +78121,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "classical_ml",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -80120,7 +80120,7 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -80130,7 +80130,7 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "gan",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -80484,11 +80484,6 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
@@ -80500,6 +80495,11 @@
       },
       {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
