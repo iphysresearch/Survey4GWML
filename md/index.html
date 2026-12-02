@@ -406,7 +406,7 @@
             <p class="section__intro">Search and filter through <span data-paper-count>893</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
 
             <div class="search-box">
-                <input type="search" id="searchInput" aria-label="Search papers" placeholder="Search by title, author or topic...">
+                <input type="search" id="searchInput" aria-label="Search papers" placeholder="Search by title, author, arXiv ID or DOI...">
                 <select id="yearFilter" aria-label="First-publication year">
                     <option value="">All years</option>
                 </select>
@@ -481,7 +481,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '5132173c46490d59';
+        const DATA_VERSION = '43b848d1cc8378f1';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -718,6 +718,15 @@
             const update = statistics.updates || {};
             document.getElementById('updateCoverage').textContent = update.arxiv_coverage_through ?
                 `arXiv screening checked through ${update.arxiv_coverage_through} (UTC date); latest returned submission: ${update.source_latest_submission || 'unrecorded'}. Publication check: ${update.publication_as_of || 'pending'}, ${update.publication_checked || 0} records checked; ${update.publication_unresolved || 0} unresolved. Unresolved does not mean unpublished.` : 'Source coverage is being reconciled.';
+            const processing = statistics.processing_coverage;
+            if (processing) {
+                const note = document.getElementById('updateCoverage');
+                note.append(document.createTextNode(` ${processing.counts.pending_analysis || 0} library records awaiting analysis. `));
+                const link = document.createElement('a');
+                link.href = `data/processing-coverage.json?v=${DATA_VERSION}`;
+                link.textContent = 'Processing status';
+                note.append(link);
+            }
         }
 
         function renderCharts() {
@@ -801,6 +810,24 @@
             });
         }
 
+        function paperMatchesSearch(paper, query) {
+            const search = String(query || '').trim().toLowerCase();
+            if (!search) return true;
+            const fields = [paper.title, JSON.stringify(paper.authors || ''), paper.summary,
+                paper.arxiv_id, paper.doi, paper.entry_id, ...(paper.aliases || [])];
+            if (fields.some(value => String(value || '').toLowerCase().includes(search))) return true;
+            const arxiv = value => {
+                const key = String(value || '').trim().toLowerCase()
+                    .replace(/^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\//, '')
+                    .replace(/^arxiv:\s*/, '').replace(/\.pdf$/, '').replace(/v\d+$/, '');
+                return /^(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[a-z-]+)?\/\d{7})$/.test(key) ? key : null;
+            };
+            const key = arxiv(search);
+            if (key && [paper.arxiv_id, paper.entry_id, ...(paper.aliases || [])].some(value => arxiv(value) === key)) return true;
+            const doi = search.replace(/^https?:\/\/(?:dx\.)?doi\.org\//, '').replace(/^doi:\s*/, '');
+            return String(paper.doi || '').toLowerCase() === doi;
+        }
+
         function filterPapers() {
             let filtered = allPapers;
 
@@ -852,9 +879,7 @@
             const search = document.getElementById('searchInput').value.toLowerCase();
             if (search) {
                 filtered = filtered.filter(p =>
-                    p.title.toLowerCase().includes(search) ||
-                    String(p.authors || '').toLowerCase().includes(search) ||
-                    (p.summary && p.summary.toLowerCase().includes(search))
+                    paperMatchesSearch(p, search)
                 );
             }
 

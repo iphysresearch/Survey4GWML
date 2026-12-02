@@ -921,17 +921,17 @@
     ],
     "model_provenance": [
       {
-        "model_type": "normalizing_flow",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
         "model_type": "diffusion",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "normalizing_flow",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -993,6 +993,167 @@
     },
     "inference_methods": [],
     "model_provenance": []
+  },
+  {
+    "entry_id": "arxiv:2611.27848v2",
+    "title": "Diffusing the assumptions: towards realistic LISA stochastic component separation with physics-aware simulation-based inference",
+    "authors": "Iuliu Cuceu, Nelson Christensen, Astrid Lamberts, Quentin Baghi, Coen Rondeel, Natalia Korsakova",
+    "year": 2026,
+    "date": "2026-11-20",
+    "abstract": "Simultaneous global-fit inference of the numerous sources observed by the Laser Interferometer Space Antenna (LISA) depends on accurate modeling of its stochastic components: instrumental noise, the Galactic foreground, and astrophysical or stochastic gravitational wave backgrounds (SGWB). Realistic features such as non-Gaussian transients and data gaps challenge traditional likelihood-based pipelines, creating an opportunity for simulation-based inference (SBI) to augment traditional analyses. ",
+    "arxiv_id": "2611.27848v2",
+    "doi": null,
+    "url": null,
+    "journal": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "classification": {
+      "research_objects": [
+        "astrophysical_sources",
+        "compact_binary_coalescence",
+        "gw_signals",
+        "instrumental_noise"
+      ],
+      "task_types": [
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "diffusion",
+        "normalizing_flow",
+        "transformer"
+      ],
+      "inference_methods": [
+        "simulation_based_inference",
+        "flow_matching",
+        "denoising_score_matching",
+        "importance_sampling"
+      ]
+    },
+    "registered_models": {},
+    "summary": "A physics-aware Simformer-based framework separates LISA stochastic components in simulated data. Diffusion and flow-matching training are evaluated against reference likelihoods where available and with population and localized calibration tests, including time-varying noise, transients, and data gaps.",
+    "detector": [
+      "lisa"
+    ],
+    "signal_type": [
+      "bbh",
+      "cbc",
+      "stochastic"
+    ],
+    "arxiv_first_published": "2026-11-20",
+    "arxiv_date_source": "https://arxiv.org/abs/2611.27848",
+    "publication_status": "unverified",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2611.27848v2",
+      "url": "https://arxiv.org/pdf/2611.27848v2"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Stationary Gaussian data with per-link noise model",
+        "evaluation_data": "11.6 days simulated LISA TDI data with Galactic foreground (SNR ~250), SGWB (SNR ~5), per-link OMS and TM noise, unequal arms; trained on hundreds of millions of simulations; tested on 16384 population draws and 1024 localized draws around one observation",
+        "metrics": "Posterior comparison with the tractable central-Wishart reference, importance-weight diagnostics, and population/localized calibration for stationary simulations.",
+        "denominator": "Simulator-generated parameter/data ensembles; sample counts vary by diagnostic and are specified in the cited figures. No observing-time false-alarm rate is claimed.",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          8,
+          10,
+          11,
+          13
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Spline noise model with glitch marginalization",
+        "evaluation_data": "11.6 days LISA data with Galactic foreground, SGWB, 6-parameter spline per noise component, per-link offsets, one glitch (SNR 100 or 1000) or one MBHB (SNR 200) added with 50% or 100% probability during training; 16384 test simulations",
+        "metrics": "Posterior and calibration diagnostics across transient-amplitude settings, using non-central or marginalized reference likelihoods where available.",
+        "denominator": "Simulator-generated parameter/data ensembles; sample counts vary by diagnostic and are specified in the cited figures. No observing-time false-alarm rate is claimed.",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          15,
+          16
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Non-stationary noise with realistic glitch rate and gaps",
+        "evaluation_data": "11.6 days LISA data segmented into 35 chunks of 8 hours each, 5 blocks of 2.33 days with independent noise level per block (20% PSD scatter); Poisson-distributed glitches at mean 0.8 per chunk (~2.4/day); 30% of records lose 1-3 consecutive chunks (8-24 hour gaps); trained on 310 million simulations; 8192 test simulations without gaps, 1024 with gaps",
+        "metrics": "Population/localized calibration, posterior widths and noise-block contrasts for simulated nonstationary data with glitches and gaps. The Figure 11 reference uses the corresponding glitch-free data, rather than the full realistic observation.",
+        "denominator": "Simulator-generated parameter/data ensembles; sample counts vary by diagnostic and are specified in the cited figures. No observing-time false-alarm rate is claimed.",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          20
+        ]
+      }
+    ],
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-11-20",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-11-20"
+    },
+    "original_labels": {
+      "research_objects": [
+        "stochastic_gravitational_wave_background",
+        "galactic_foreground",
+        "instrumental_noise",
+        "compact_binary_coalescence"
+      ],
+      "model_types": [
+        "transformer",
+        "diffusion_model",
+        "normalizing_flow"
+      ]
+    },
+    "inference_methods": [
+      "denoising_score_matching",
+      "flow_matching",
+      "importance_sampling",
+      "sbi"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "transformer",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "diffusion",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "normalizing_flow",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ]
   },
   {
     "entry_id": "arxiv:2611.25876v1",
@@ -1977,6 +2138,251 @@
         "source_sha256": "4afb95f936b908cf3a272a34730c1aca17138aef56bf04a4c5b518d3139d4e23"
       }
     }
+  },
+  {
+    "entry_id": "arxiv:2611.02307",
+    "title": "Pilot search for continuous gravitational waves from Hercules X-1 in O3 LIGO data: enhancements to a hidden Markov model",
+    "authors": [
+      "Nicholas Kah Yean Low",
+      "Andrew Melatos"
+    ],
+    "year": 2026,
+    "date": "2026-11-01",
+    "abstract": "A semi-coherent search is conducted for continuous gravitational waves from stellar oscillations in Hercules X-1 with data from Observing Run 3 of the Laser Interferometer Gravitational-wave Observatory, using an established hidden Markov model algorithm to track stochastic wandering of the signal frequency. The primary goal is to implement and test several algorithmic enhancements relevant to future searches, including a second-order projected semi-major axis correction, an orbital eccentricity",
+    "arxiv_id": "2611.02307",
+    "doi": "10.1103/zwzh-p14f",
+    "url": "https://arxiv.org/abs/2611.02307",
+    "journal": "Physical Review D",
+    "publication": {
+      "article_number": "102006",
+      "checked_at": "2026-12-02T14:52:42+00:00",
+      "date": "2026-11-30",
+      "dates": {
+        "published": "2026-11-30",
+        "published-online": "2026-11-30"
+      },
+      "doi": "10.1103/zwzh-p14f",
+      "identity_basis": "arxiv_doi_exact_title",
+      "issue": "10",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/zwzh-p14f",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "114",
+      "year": 2026
+    },
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "classification": {
+      "research_objects": [
+        "accreting_binary",
+        "continuous_gravitational_waves",
+        "neutron_star"
+      ],
+      "task_types": [
+        "detection"
+      ],
+      "model_types": [
+        "hidden_markov_model"
+      ],
+      "inference_methods": [
+        "matched_filtering",
+        "viterbi_algorithm"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Full-text evidence supports an algorithmic contribution to gravitational-wave research. A concise display summary is awaiting editorial review.",
+    "detector": [
+      "ligo_hanford",
+      "ligo_livingston"
+    ],
+    "signal_type": [
+      "continuous_wave"
+    ],
+    "arxiv_first_published": "2026-11-01",
+    "arxiv_date_source": "https://arxiv.org/abs/2611.02307",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 114, 10, 102006",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "end_to_end_search",
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2611.02307v2",
+      "url": "https://arxiv.org/pdf/2611.02307v2"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Second-order phase correction validation",
+        "evaluation_data": "Ten days of synthetic Gaussian noise with independently generated noise realizations; signal parameters: gravitational wave strain amplitude 10^-24, one-sided noise amplitude spectral density 4×10^-24 Hz^-1/2, frequency 100 Hz, eccentricity zero, all other parameters at Hercules X-1 central values",
+        "metrics": "Log likelihood of most likely path; maximum log likelihood position relative to injected frequency; log likelihood ratio with and without second-order correction",
+        "denominator": "Single injected signal with and without algorithmic correction applied",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified",
+          "independence_evidence": {
+            "noise_period": {
+              "anchor_id": "p4c7",
+              "explanation": "Injections performed into synthetic Gaussian noise generated independently for each test; noise realizations are distinct from detector data and from each other",
+              "pdf_page": 4,
+              "anchor": "(dashed orange curve). L has The HMM algorithm, described in Section II, is exe- been rescaled to give max L = 1 for the solid blue curve. cuted with Tdrift = 10 days. Fig. 2 displays the results of The injection parameters are h0 = 10−24, the test. It plots L against search frequency for Eq. (3) √Sn = 4 × 10−24 Hz−1/2, fGW ="
+            }
+          }
+        },
+        "pdf_pages": [
+          4
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Eccentricity correction validation",
+        "evaluation_data": "Ten days of synthetic Gaussian noise; signal parameters: gravitational wave strain amplitude 10^-24, one-sided noise amplitude spectral density 4×10^-24 Hz^-1/2, frequency 100 Hz, eccentricity 4.2×10^-4, all other parameters at Hercules X-1 central values",
+        "metrics": "Log likelihood of most likely path; maximum log likelihood position relative to injected frequency; log likelihood ratio with and without eccentricity correction",
+        "denominator": "Single injected signal with and without algorithmic correction applied",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified",
+          "independence_evidence": {
+            "noise_period": {
+              "anchor_id": "p5c8",
+              "explanation": "Injections performed into synthetic Gaussian noise independently generated for each test, distinct from other injection studies and detector data",
+              "pdf_page": 5,
+              "anchor": "frequency bin. Moreover, max L is ≈2.4 times g-modes. higher, when the a0e correction is included. In other Previous HMM searches partition the search band into words, the a0e correction improves the accuracy and sen- subbands that are Nf = 220 frequency bins or ∆fsub =sitivity appreciably for Her X-1. Nf∆f ≈0.6 Hz wide [29, 38, 39]. The number of fre- quency bins is chosen"
+            }
+          }
+        },
+        "pdf_pages": [
+          5
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Subband width and mismatch validation",
+        "evaluation_data": "Three hundred sixty days of synthetic Gaussian noise with coherence time ten days; signals injected at multiple frequency offsets from subband center spanning -2×10^4 to +2×10^4 frequency bins in steps of approximately 6×10^-4 Hz; signal parameters: gravitational wave strain amplitude 10^-24, one-sided noise amplitude spectral density 4×10^-24 Hz^-1/2, all other parameters at Hercules X-1 central values; tested at three representative central frequencies: 60 Hz, 200 Hz, 500 Hz",
+        "metrics": "Log likelihood mismatch defined as 1 minus log likelihood ratio relative to zero offset",
+        "denominator": "Multiple injected signals at varying frequency offsets from subband center",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified",
+          "independence_evidence": {
+            "noise_period": {
+              "anchor_id": "p5c11",
+              "explanation": "Signals injected into Gaussian noise for each frequency offset step; noise is synthetic and independently generated for the test",
+              "pdf_page": 5,
+              "anchor": "the true gravitational wave frequency is displaced from ¯f by δf, then Eq. (3) implies that the phase er- 0.0 ror accumulated during an interval of one cycle equals ∼a0δf/c cycles. To investigate the effect of δf on 6 4 2 0 2 4 6 Offset from injected frequency (Hz) 1e 5 the detection statistic L, we inject signals into Gaus- sian noise with h0"
+            }
+          }
+        },
+        "pdf_pages": [
+          5,
+          6
+        ]
+      },
+      {
+        "experiment_type": "end_to_end_search",
+        "name": "Pilot search for continuous gravitational waves from Hercules X-1 in LIGO O3",
+        "evaluation_data": "LIGO Hanford and Livingston Observing Run 3 data spanning April 1 2019 to March 27 2020 with one month commissioning break; short Fourier transforms of duration 1800 seconds from calibrated self-gated 60 Hz subtracted dataset; search band 60 to 200 Hz divided into 14766 subbands",
+        "metrics": "Number of candidates above threshold before and after vetoes; log likelihood excess above threshold; frequentist upper limit on detectable wave strain at ninety-five percent confidence",
+        "denominator": "Full search band and observing run duration; threshold set for false alarm probability 5×10^-4 per subband yielding approximately seven expected false alarms after known lines veto",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified",
+          "independence_evidence": {
+            "noise_period": {
+              "anchor_id": "p8c3",
+              "explanation": "Search conducted on disjoint real LIGO noise epochs from Observing Run 3 spanning distinct calendar dates from April 2019 to March 2020 with commissioning break; thresholds set using off-target noise realizations from non-contaminated subbands distinct from on-target search",
+              "pdf_page": 8,
+              "anchor": "in that [62]. There is a month-long commissioning break from 1 detector. Let La, Lb < La and L∪denote the maximum October 2019 to 1 November 2019, during which no data log likelihood obtained from detector a only, detector b were collected. The data ingested by the HMM algo- only and both detectors respectively, with associated op- rithm described in Section II are short Fourier"
+            },
+            "tuning_data": {
+              "anchor_id": "p7c10",
+              "explanation": "Detection thresholds set at 29 subbands not contaminated by known lines using off-target noise realizations via percentile method; thresholds interpolated to remaining subbands; none of the subbands used to set thresholds contain any of the final candidates surviving vetoes",
+              "pdf_page": 7,
+              "anchor": "ceil [(200 −60) Hz/∆fsub] = 14766 subbands. Pre- is the midpoint of the coherent timestep [44]. Hence, vious HMM searches typically take 0.01 ≤αNtot ≤0.3 to we opt to propagate Tasc and P to the middle of O3, produce 7 ≤NsubαNtot ≤18 [29, 38, 39, 60, 61]. We ar- so that we average out the shear across the NT coher- bitrarily choose αNtot = 5"
+            }
+          }
+        },
+        "pdf_pages": [
+          1,
+          8,
+          9
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Sensitivity depth improvement measurement",
+        "evaluation_data": "One hundred sets of random injection parameters drawn uniformly from three-sigma ranges of binary parameters with cosine inclination angle and polarization angle drawn uniformly; signals injected at representative subband central frequency 174.2281481 Hz not containing above-threshold candidates; injected strain amplitude varied to determine ninety-five percent detection efficiency",
+        "metrics": "Dimensionless sensitivity depth defined as square root of one-sided power spectral density divided by ninety-five percent upper limit strain; percentage of injections yielding maximum log likelihood above threshold as function of injected strain amplitude",
+        "denominator": "One hundred injection parameter sets per strain amplitude level; sensitivity depth computed with and without second-order and eccentricity corrections",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified",
+          "independence_evidence": {
+            "noise_period": {
+              "anchor_id": "p10c7",
+              "explanation": "Sensitivity depth computed at subband without above-threshold candidates; injection tests performed independently from search",
+              "pdf_page": 10,
+              "anchor": "± 3σX], where σX is the 1-σ uncertainty of that fail the known lines veto because they rise well X as measured electromagnetically. We ensure that Tasc above the top of the vertical scale. and P fall within the two-dimensional prior in Fig. 1. The cosine of the inclination angle cos ι and polarization angle ψ are drawn uniformly from the ranges [−1, 1] and"
+            },
+            "waveform_family": {
+              "anchor_id": "p10c7",
+              "explanation": "Injection parameters drawn randomly from uniform distribution over binary parameter ranges; cosine inclination angle and polarization angle drawn uniformly; each of one hundred sets represents distinct waveform parameters",
+              "pdf_page": 10,
+              "anchor": "± 3σX], where σX is the 1-σ uncertainty of that fail the known lines veto because they rise well X as measured electromagnetically. We ensure that Tasc above the top of the vertical scale. and P fall within the two-dimensional prior in Fig. 1. The cosine of the inclination angle cos ι and polarization angle ψ are drawn uniformly from the ranges [−1, 1] and"
+            }
+          }
+        },
+        "pdf_pages": [
+          10,
+          11
+        ]
+      }
+    ],
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-11-01",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-11-01"
+    },
+    "original_labels": {
+      "research_objects": [
+        "continuous_gravitational_waves",
+        "neutron_star",
+        "accreting_binary"
+      ]
+    },
+    "inference_methods": [
+      "matched_filtering",
+      "viterbi_algorithm"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ]
   },
   {
     "entry_id": "arxiv:2610.39980",
@@ -4929,6 +5335,184 @@
     ]
   },
   {
+    "entry_id": "arxiv:2606.11595",
+    "title": "Wavelet-Based Extraction of Transient Noise in Gravitational-Wave Interferometers using a Saliency-Guided Learning Architecture",
+    "authors": [
+      "Christopher Allene",
+      "Dhruv Kumar",
+      "Yusuke Sakai",
+      "Marco Meyer-Conde",
+      "Hirotaka Takahashi"
+    ],
+    "year": 2026,
+    "date": "2026-06-10",
+    "abstract": "Gravitational-wave interferometers exhibit a wide variety of short-duration non-Gaussian transients, commonly referred to as glitches, that complicate the detection of astrophysical signals, bias parameter estimation, and detector characterisation. Existing machine-learning approaches classify glitch morphologies but do not provide a complete mechanism to segment and extract these disturbances from the strain data. We introduce a wavelet-based, saliency-guided framework for the supervised extrac",
+    "arxiv_id": "2606.11595",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2606.11595",
+    "journal": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 0.92,
+    "classification": {
+      "research_objects": [
+        "glitches",
+        "strain_data",
+        "transient_noise"
+      ],
+      "task_types": [
+        "anomaly_detection",
+        "denoising",
+        "detection"
+      ],
+      "model_types": [
+        "cnn",
+        "resnet"
+      ],
+      "inference_methods": [
+        "supervised_learning",
+        "saliency_mapping"
+      ]
+    },
+    "registered_models": {},
+    "summary": "The authors present a machine learning pipeline for detecting and extracting transient noise artifacts in gravitational-wave detector strain data. A ResNet-based classifier trained on CWT spectrograms uses GradCAM++ saliency maps to localize glitch features, which are then mapped to discrete wavelet coefficients for selective masking and invertible reconstruction. The framework is validated on glitch families from LIGO observing runs, demonstrating successful extraction of Whistle, Blip, and Scattered Light transients while preserving surrounding signal content.",
+    "detector": [
+      "ligo_hanford",
+      "ligo_livingston"
+    ],
+    "signal_type": [
+      "glitches",
+      "transient_noise"
+    ],
+    "arxiv_first_published": "2026-06-10",
+    "arxiv_date_source": "https://arxiv.org/abs/2606.11595",
+    "publication_status": "unverified",
+    "validation_type": "spectrogram_classification",
+    "experiment_type": [
+      "known_event_demo",
+      "spectrogram_classification"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2606.11595v2",
+      "url": "https://arxiv.org/pdf/2606.11595v2"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "spectrogram_classification",
+        "name": "Three-class glitch classification",
+        "evaluation_data": "4500 glitches from LIGO O1/O2/O3 runs (Whistle, Blip, Scattered Light), 70/20/10 train/val/test split with GravitySpy confidence >95%, excluding multi-glitch events within 4s windows",
+        "metrics": "Classification accuracy at 190th epoch on validation set and on independent test set following full two-stage inference procedure",
+        "denominator": "450 glitch test samples (150 per class) from O1/O2/O3 runs",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          9,
+          10
+        ]
+      },
+      {
+        "experiment_type": "known_event_demo",
+        "name": "Whistle glitch extraction demonstration",
+        "evaluation_data": "Individual Whistle glitch from LIGO at GPS time 1260183780.035, applying full pipeline from CWT to DWT masking to reconstructed time series",
+        "metrics": "Visual assessment of extracted glitch morphology preservation in CWT spectrogram and time-domain reconstruction quality",
+        "denominator": "Single representative event demonstrating complete extraction workflow",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "not_applicable"
+        },
+        "pdf_pages": [
+          11
+        ]
+      },
+      {
+        "experiment_type": "known_event_demo",
+        "name": "UMAP embedding comparison of original and denoised spectrograms",
+        "evaluation_data": "500 glitches per class (Whistle, Blip, Scattered Light) from O1/O2/O3 runs, comparing UMAP projections of CWT spectrograms before and after glitch extraction",
+        "metrics": "Visual cluster separation and coefficient of determination between classes and observing runs in 2D UMAP space",
+        "denominator": "1500 glitch samples (500 per class) spanning O1/O2/O3",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          12
+        ]
+      },
+      {
+        "experiment_type": "known_event_demo",
+        "name": "Low-SNR and overlapping glitch extraction",
+        "evaluation_data": "LIGO glitch LeoGt1PRzA (low-SNR Whistle) with neighboring sibling glitches DFA1Lgmi5z, 6GooD7MdgA, jTITTOjjn4 in close temporal proximity, demonstrating iterative subtraction",
+        "metrics": "Visual assessment of selective extraction preserving low-amplitude features and separating overlapping transients",
+        "denominator": "Challenging case with multiple nearby glitches demonstrating robustness of method",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "not_applicable"
+        },
+        "pdf_pages": [
+          13
+        ]
+      }
+    ],
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-06-10",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-06-10"
+    },
+    "original_labels": {
+      "research_objects": [
+        "transient_noise",
+        "glitches",
+        "strain_data"
+      ],
+      "task_types": [
+        "detection",
+        "denoising",
+        "anomaly_detection"
+      ]
+    },
+    "training_methods": [
+      "supervised_learning"
+    ],
+    "inference_methods": [
+      "saliency_mapping"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "resnet",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
+      }
+    ]
+  },
+  {
     "entry_id": "arxiv:2605.29510v1",
     "title": "Time-Domain Deep Learning for Pairwise Identification of Strongly Lensed Gravitational-Wave Candidates",
     "authors": "Fan Zhang, Qikai Zhang, Qiyuan Yang, Jiaqing Huang, Yong Yuan, Xilong Fan",
@@ -5142,6 +5726,211 @@
         "source_sha256": "0f39180e7605d39f0fc639b8824d50a605c14c80ea6fdd1ef893f140935c1814"
       }
     }
+  },
+  {
+    "entry_id": "arxiv:2605.10333",
+    "title": "B-B plot: A Tool for Accurate Model Selection Using Bayes factors",
+    "authors": [
+      "Ankur Barsode"
+    ],
+    "year": 2026,
+    "date": "2026-05-11",
+    "abstract": "A common task in physics and astronomy is studying which of the competing hypotheses the data prefer. This is usually done by computing the Bayes factor between the two hypotheses, and either interpreting it in terms of the posterior odds or as a ranking statistic for a frequentist p-value test. Here we describe a relationship between the Bayes factor and its distributions under the two competing hypotheses, called the Bayes factor-Bayes factor (B-B) relationship, expressed as a diagnostic plot.",
+    "arxiv_id": "2605.10333",
+    "doi": "10.1103/wv11-h53b",
+    "url": "https://arxiv.org/abs/2605.10333",
+    "journal": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 0.92,
+    "classification": {
+      "research_objects": [
+        "binary_black_holes",
+        "gravitational_lensing",
+        "gw_signals"
+      ],
+      "task_types": [
+        "detection",
+        "model_selection",
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "gaussian_process",
+        "normalizing_flow"
+      ],
+      "inference_methods": [
+        "nested_sampling",
+        "bayesian_inference",
+        "simulation_based_inference"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Normalizing flows replace Gaussian kernel density estimation in strong lensing pipeline for gravitational-wave posterior reconstruction, enabling Bayes factor computation. Method validated on simulated binary black hole signals in colored Gaussian noise matching advanced detector sensitivity, and applied to detector data from observing run catalog events.",
+    "detector": [
+      "kagra",
+      "ligo",
+      "virgo"
+    ],
+    "signal_type": [
+      "compact_binary_coalescence",
+      "lensed_gravitational_waves"
+    ],
+    "arxiv_first_published": "2026-05-11",
+    "arxiv_date_source": "https://arxiv.org/abs/2605.10333",
+    "publication_status": "unverified",
+    "reported_journal_reference": "Phys. Rev. D 114, 064045 - Published 9 September, 2026",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "known_event_demo",
+      "other",
+      "reference_waveform_comparison",
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2605.10333v2",
+      "url": "https://arxiv.org/pdf/2605.10333v2"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "PO2.0 strong lensing validation with simulated BBH signals",
+        "evaluation_data": "1500 unlensed and 5000 lensed BBH signal pairs injected in colored Gaussian noise matching O4 LIGO-Virgo-KAGRA sensitivity; BBH population from end of O4a with merger rates following star formation; lenses from SDSS catalog with SIE profile; detectability threshold at optimal SNR=8; uses IMRPhenomXPHM waveforms; includes Morse phase shift for saddle point images; parameter estimation with cogwheel",
+        "metrics": "B-B plot badness metric (Gaussian significance); Bayes factor accuracy comparison between gaussian_kde and denmarf implementations; posterior density reconstruction bias and variance",
+        "denominator": "3000 simulated signal pairs per hypothesis for B-B plot construction; comparison against nested sampling ground truth",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          7,
+          8,
+          13
+        ]
+      },
+      {
+        "experiment_type": "known_event_demo",
+        "name": "GW231123 lensing significance bound using semi-empirical background extrapolation",
+        "evaluation_data": "LVK O4a catalog of 84 events including GW231123; background simulations from GWTC4 (254 astrophysical background realizations provided by LVK); uses NRSur7dq4 waveform model; assumes stationary Gaussian noise",
+        "metrics": "Statistical significance bound in Gaussian sigma; false positive probability; eventwise survival function",
+        "denominator": "Background distribution extrapolated from 254 LVK simulations; trials factor of 84 events included",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          1,
+          10,
+          11
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Waveform distortion search validation using toy GR vs alternative-to-GR model",
+        "evaluation_data": "3000 simulated signal realizations per hypothesis; toy waveforms (Gaussian-modulated sine with/without exponential decay) in standard normal white noise; optimal SNR threshold ≥8; parameter estimation via scipy optimize and Fisher matrix",
+        "metrics": "B-B plot badness metric; comparison of approximate Bayes factors (likelihood ratio, posterior ratio, Gaussian approximation, Gaussian with edge corrections) against nested sampling ground truth",
+        "denominator": "3000 samples per hypothesis; nested sampling with Nautilus (1024 live points) as ground truth",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "experiment_type": "reference_waveform_comparison",
+        "name": "Density estimation comparison for GW posterior reconstruction",
+        "evaluation_data": "Random realization of mixture of 20 multivariate Gaussians simulating GW posterior features (8 dimensions, non-linear correlations, multimodality, prior boundary effects); analytically tractable for ground truth comparison",
+        "metrics": "Bias and variance of density estimation residuals; comparison of gaussian_kde vs denmarf with various flow configurations (hidden units and blocks)",
+        "denominator": "Analytical ground truth density available for direct comparison",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          6,
+          7
+        ]
+      },
+      {
+        "experiment_type": "reference_waveform_comparison",
+        "name": "dingo-lensing validation via B-B plot",
+        "evaluation_data": "Background and foreground Bayes factors for GW231123-like signals using NRSur7dq4 waveform model from Chan et al. dingo-lensing neural posterior estimation framework; 254 background samples used for semi-empirical fit validation",
+        "metrics": "B-B plot systematic deviation factor; badness metric; comparison of semi-empirical extrapolation against full background distribution",
+        "denominator": "Full dingo-lensing background of approximately 75000 samples; fit performed on subsample of 254",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          13,
+          14
+        ]
+      }
+    ],
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-05-11",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-05-11"
+    },
+    "original_labels": {
+      "research_objects": [
+        "binary_black_holes",
+        "gravitational_waves",
+        "gravitational_lensing"
+      ],
+      "task_types": [
+        "detection",
+        "parameter_estimation",
+        "model_selection"
+      ],
+      "model_types": [
+        "normalizing_flow",
+        "gaussian_process"
+      ],
+      "detector": [
+        "ligo",
+        "virgo",
+        "kagra"
+      ]
+    },
+    "inference_methods": [
+      "bayesian_inference",
+      "nested_sampling",
+      "sbi"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "normalizing_flow",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "gaussian_process",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ]
   },
   {
     "entry_id": "arxiv:2605.11280v2",
@@ -6037,12 +6826,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "transformer",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -7003,6 +7792,187 @@
     "model_provenance": [
       {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ]
+  },
+  {
+    "entry_id": "arxiv:2602.20277",
+    "title": "Neural Bayesian updates to populations with growing gravitational-wave catalogs",
+    "authors": [
+      "Noah E. Wolfe",
+      "Matthew Mould",
+      "John Veitch",
+      "Salvatore Vitale"
+    ],
+    "year": 2026,
+    "date": "2026-02-23",
+    "abstract": "As gravitational-wave catalogs grow, they will become increasingly computationally expensive to analyze in their entirety, especially when inferring astrophysical source populations with high-dimensional, flexible models. Bayesian statistics offers a natural remedy, letting us update our knowledge of physical models as new data arrive, without re-analyzing existing data. However, doing so requires the posterior probability density of model parameters for previous observations, which is typically",
+    "arxiv_id": "2602.20277",
+    "doi": "10.1103/jzm3-yg88",
+    "url": "https://arxiv.org/abs/2602.20277",
+    "journal": "Physical Review D",
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-02T14:52:42+00:00",
+      "date": "2026-09-30",
+      "dates": {
+        "published": "2026-09-30",
+        "published-online": "2026-09-30"
+      },
+      "doi": "10.1103/jzm3-yg88",
+      "identity_basis": "arxiv_doi_exact_title",
+      "issue": null,
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/jzm3-yg88",
+      "stage": "online_first",
+      "status": "published",
+      "volume": null,
+      "year": 2026
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.92,
+    "classification": {
+      "research_objects": [
+        "binary_black_hole_mergers",
+        "compact_binary_populations",
+        "gravitational_wave_catalogs"
+      ],
+      "task_types": [
+        "parameter_estimation",
+        "population_inference"
+      ],
+      "model_types": [
+        "neural_network",
+        "normalizing_flow"
+      ],
+      "inference_methods": [
+        "variational_inference",
+        "sequential_bayesian_updating",
+        "importance_sampling"
+      ]
+    },
+    "registered_models": {},
+    "summary": "The authors present a method using variational neural posterior estimation with normalizing flows to perform sequential Bayesian updates of gravitational-wave population models as new binary black hole detections arrive. They apply this to real catalogs from LIGO/Virgo/KAGRA observing runs O3 and O4a, testing three update cadences: batch updates with entire catalogs, monthly updates, and single-event updates. The approach is validated against nested sampling on both low-dimensional phenomenological and high-dimensional weakly-modeled population distributions, examining convergence criteria and accuracy of marginal posterior distributions over source parameters. The method enables identification of individually informative events and provides efficient representations for joint analyses.",
+    "detector": [
+      "kagra",
+      "ligo",
+      "virgo"
+    ],
+    "signal_type": [
+      "binary_black_hole"
+    ],
+    "arxiv_first_published": "2026-02-23",
+    "arxiv_date_source": "https://arxiv.org/abs/2602.20277",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D",
+    "validation_type": "population_inference",
+    "experiment_type": [
+      "population_inference"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2602.20277v1",
+      "url": "https://arxiv.org/pdf/2602.20277v1"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "population_inference",
+        "name": "Sequential updating with GWTC-3 and O4a BBH",
+        "evaluation_data": "69 binary black holes from GWTC-3 analyzed with nested sampling as baseline; 84 binary black holes from O4a added sequentially in three cadences (all at once, monthly batches of varying size, and 84 single-event updates); selection uses SNR > 10 for O1/O2 and FAR < 1/yr thereafter; synthetic signals from public LIGO injections used for selection function estimation",
+        "metrics": "Pareto shape parameter k-hat for importance sampling convergence, effective sampling efficiency epsilon, comparison of marginal posterior distributions in mass, mass ratio, spin magnitude, spin tilt, and redshift against nested sampling credible intervals",
+        "denominator": "153 binary black holes in complete GWTC-4 catalog analyzed with nested sampling; convergence thresholds k-hat below 0.7 and epsilon above 1 percent",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "not_applicable"
+        },
+        "pdf_pages": [
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "experiment_type": "population_inference",
+        "name": "Sequential updating with mock high-SNR catalog under strong population model",
+        "evaluation_data": "54 simulated binary black hole sources with SNR > 30 drawn from phenomenological population model; divided into subcatalogs of 1, 3, 9, or 27 events for 54, 18, 6, or 2 sequential updates; baseline established with Hamiltonian Monte Carlo on full catalog; 1600 mock sources total in catalog spanning 10 years",
+        "metrics": "Pareto shape parameter k-hat relative to training density and cumulative posterior, effective sampling efficiency, marginal posterior distributions in spin tilt compared to nested sampling and true astrophysical distribution",
+        "denominator": "Full 54-event mock catalog analyzed with nested sampling; convergence criteria k-hat below 0.7 and epsilon above 1 percent",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          9,
+          10
+        ]
+      },
+      {
+        "experiment_type": "population_inference",
+        "name": "Sequential updating with mock catalog under weakly-modeled high-dimensional population",
+        "evaluation_data": "Same 54 high-SNR mock sources divided into subcatalogs for 2, 6, 18, or 54 sequential updates; population parameterized with PixelPop using 10x10 bins in log-primary-mass and redshift for 107-dimensional parameter space; baseline from Hamiltonian Monte Carlo with 1010 posterior samples; constant detector sensitivity assumed over 10 year observation period",
+        "metrics": "Pareto shape parameter k-hat, effective sampling efficiency, posterior rate distributions in mass and redshift compared to HMC and true distribution, Spearman rank correlation coefficient for mass-redshift correlations",
+        "denominator": "Full 54-event catalog analyzed with Hamiltonian Monte Carlo; convergence threshold k-hat below 0.7",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          11,
+          12
+        ]
+      }
+    ],
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-02-23",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-02-23"
+    },
+    "original_labels": {
+      "task_types": [
+        "population_inference",
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "normalizing_flow",
+        "neural_network"
+      ],
+      "detector": [
+        "ligo",
+        "virgo",
+        "kagra"
+      ]
+    },
+    "inference_methods": [
+      "importance_sampling",
+      "sequential_bayesian_updating",
+      "variational_inference"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "neural_network",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "normalizing_flow",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -12828,12 +13798,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -14579,12 +15549,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "cnn",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "rnn_lstm",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -21154,22 +22124,7 @@
     ],
     "model_provenance": [
       {
-        "model_type": "vae",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -21179,7 +22134,22 @@
         "review_status": "not_individually_reverified"
       },
       {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "vae",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -22884,12 +23854,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "cnn",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "rnn_lstm",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -24134,12 +25104,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "cnn",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "rnn_lstm",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -31804,12 +32774,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "cnn",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "rnn_lstm",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -33062,12 +34032,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "transformer",
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -35011,27 +35981,12 @@
     ],
     "model_provenance": [
       {
-        "model_type": "transformer",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "vae",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -35041,7 +35996,22 @@
         "review_status": "not_individually_reverified"
       },
       {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "vae",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -36801,12 +37771,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -40127,12 +41097,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "gan",
+        "model_type": "vae",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "vae",
+        "model_type": "gan",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -40382,27 +41352,12 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "transformer",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "vae",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "classical_ml",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "ensemble",
+        "model_type": "transformer",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -40412,7 +41367,22 @@
         "review_status": "not_individually_reverified"
       },
       {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "vae",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -43949,17 +44919,7 @@
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -43969,7 +44929,17 @@
         "review_status": "not_individually_reverified"
       },
       {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -44542,6 +45512,317 @@
         "model_type": "neural_network",
         "basis": "catalogue_primary",
         "registered_id": "deep_learning.ann",
+        "review_status": "registered"
+      }
+    ]
+  },
+  {
+    "entry_id": "Dominguez:2023W/",
+    "title": "Convolutional Neural Network for Continuous Gravitational Waves Detection",
+    "authors": [
+      "Dominguez, Diego Sebastian",
+      "Sasaoka, Seiya",
+      "Garg, Suyog",
+      "Hou, Yilun",
+      "Koyama, Naoki",
+      "Somiya, Kentaro",
+      "Takahashi, Hirotaka"
+    ],
+    "year": 2023,
+    "date": "",
+    "abstract": "",
+    "arxiv_id": null,
+    "doi": "10.22323/1.444.1519",
+    "url": "https://doi.org/10.22323/1.444.1519",
+    "journal": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)",
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-02T13:07:06+00:00",
+      "date": "2023-08-09",
+      "dates": {
+        "published": "2023-08-09",
+        "published-print": "2023-08-09"
+      },
+      "doi": "10.22323/1.444.1519",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)",
+      "pages": "1519",
+      "publisher": "Sissa Medialab",
+      "source_url": "https://api.crossref.org/works/10.22323/1.444.1519",
+      "stage": "online_first",
+      "status": "proceedings",
+      "volume": null,
+      "year": 2023
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.95,
+    "classification": {
+      "research_objects": [
+        "detector_characterization",
+        "detector_data",
+        "gw_signals"
+      ],
+      "task_types": [
+        "detection"
+      ],
+      "model_types": [
+        "cnn"
+      ],
+      "confidence": 0.95
+    },
+    "registered_models": {
+      "baselines": [],
+      "primary": "deep_learning.cnn",
+      "secondary": []
+    },
+    "summary": "A transferred ResNet classifier is trained on simulated continuous-wave spectrograms with Gaussian noise and gaps, then evaluated on injections into LIGO observing-run noise. The study examines how performance transfers between synthetic and detector-noise settings.",
+    "detector": [
+      "ligo"
+    ],
+    "signal_type": [
+      "mixed"
+    ],
+    "publication_status": "proceedings",
+    "publication_venue": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023), 1519",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "doi:10.22323/1.444.1519:publisher_pdf",
+      "url": "https://pos.sissa.it/444/1519/pdf"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Synthetic continuous-wave classification",
+        "evaluation_data": "Synthetic CW spectrograms in Gaussian noise with gaps",
+        "metrics": "Sample-level ROC comparisons for trained models",
+        "denominator": "Simulated labeled spectrograms; no observing-time FAR claimed",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Transfer to detector noise",
+        "evaluation_data": "CW injections into H1 and L1 O3 detector noise",
+        "metrics": "ROC comparison; the paper reports degraded classification on real detector noise relative to synthetic data",
+        "denominator": "Labeled injected/noise samples, rather than observing-time false-alarm counts",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          3,
+          5
+        ]
+      }
+    ],
+    "bibliographic_year": 2023,
+    "first_publication": {
+      "date": "2023",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2023-00-00"
+    },
+    "original_labels": {
+      "research_objects": [
+        "gw_signals",
+        "detector_data",
+        "detector_characterization"
+      ]
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "catalogue_primary",
+        "registered_id": "deep_learning.cnn",
+        "review_status": "registered"
+      }
+    ]
+  },
+  {
+    "entry_id": "Sasaoka:20232F",
+    "title": "Deep Learning for Detecting Gravitational Waves from Compact Binary Coalescences and Its Visualization by Grad-CAM",
+    "authors": [
+      "Sasaoka, Seiya",
+      "Hou, Yilun",
+      "Dominguez, Diego Sebastian",
+      "Garg, Suyog",
+      "Koyama, Naoki",
+      "Sakai, Yusuke",
+      "Omae, Yuto",
+      "Somiya, Kentaro",
+      "Takahashi, Hirotaka"
+    ],
+    "year": 2023,
+    "date": "",
+    "abstract": "The field of gravitational wave astronomy has made remarkable progress in recent years, with 90 successful detections by Advanced LIGO and Advanced Virgo in three observing runs. The use of deep learning to analyze gravitational wave data is an active area of research with the potential to improve our ability to detect and study these signals. However, the inherent black-box nature of deep learning models poses challenges in interpreting their predictions. To address this, we applied gradient-we",
+    "arxiv_id": null,
+    "doi": "10.22323/1.444.1498",
+    "url": "https://doi.org/10.22323/1.444.1498.",
+    "journal": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)",
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-02T13:07:21+00:00",
+      "date": "2023-08-09",
+      "dates": {
+        "published": "2023-08-09",
+        "published-print": "2023-08-09"
+      },
+      "doi": "10.22323/1.444.1498",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)",
+      "pages": "1498",
+      "publisher": "Sissa Medialab",
+      "source_url": "https://api.crossref.org/works/10.22323/1.444.1498",
+      "stage": "online_first",
+      "status": "proceedings",
+      "volume": null,
+      "year": 2023
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.95,
+    "classification": {
+      "research_objects": [
+        "astrophysical_sources",
+        "detector_data",
+        "gw_signals"
+      ],
+      "task_types": [
+        "detection"
+      ],
+      "model_types": [
+        "cnn"
+      ],
+      "confidence": 0.95
+    },
+    "registered_models": {
+      "baselines": [],
+      "primary": "deep_learning.cnn",
+      "secondary": []
+    },
+    "summary": "A residual convolutional classifier distinguishes simulated compact-binary source classes and noise using injections into LIGO and Virgo data. Grad-CAM maps are used to inspect which portions of the input the trained classifier emphasizes.",
+    "detector": [
+      "ligo",
+      "virgo"
+    ],
+    "signal_type": [
+      "bbh",
+      "bns",
+      "cbc"
+    ],
+    "publication_status": "proceedings",
+    "publication_venue": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023), 1498",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "posthoc_interpretability",
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "doi:10.22323/1.444.1498:publisher_pdf",
+      "url": "https://pos.sissa.it/444/1498/pdf"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Compact-binary and noise classification",
+        "evaluation_data": "Simulated BBH, NSBH and BNS waveforms injected into H1, L1 and Virgo O3 data",
+        "metrics": "Sample classification and ROC diagnostics by signal amplitude",
+        "denominator": "Labeled waveform/noise samples; event, waveform-family and noise-period isolation are not independently established",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          3
+        ]
+      },
+      {
+        "experiment_type": "posthoc_interpretability",
+        "name": "Grad-CAM interpretation",
+        "evaluation_data": "Trained-model inputs selected across simulated source classes",
+        "metrics": "Visualization of input regions associated with classifier outputs",
+        "denominator": "Selected class examples; explanatory maps are not an independent search-sensitivity measurement",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          3,
+          4
+        ]
+      }
+    ],
+    "bibliographic_year": 2023,
+    "first_publication": {
+      "date": "2023",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2023-00-00"
+    },
+    "original_labels": {
+      "research_objects": [
+        "gw_signals",
+        "detector_data",
+        "astrophysical_sources"
+      ],
+      "task_types": [
+        "detection",
+        "classification"
+      ],
+      "signal_type": [
+        "bbh",
+        "cbc",
+        "bns",
+        "cbc"
+      ]
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "catalogue_primary",
+        "registered_id": "deep_learning.cnn",
         "review_status": "registered"
       }
     ]
@@ -47547,6 +48828,164 @@
         "model_type": "cnn",
         "basis": "model_family",
         "child": "unet"
+      }
+    ]
+  },
+  {
+    "entry_id": "2022BadgerDictionarylearningnovel",
+    "title": "Dictionary Learning: A Novel Approach to Detecting Binary Black Holes in the Presence of Galactic Noise with LISA",
+    "authors": [
+      "Badger, Charles",
+      "Martinovic, Katarina",
+      "Torres-Forn\\'e, Alejandro",
+      "Sakellariadou, Mairi",
+      "Font, Jos\\'e A."
+    ],
+    "year": 2022,
+    "date": "",
+    "abstract": "The noise produced by the inspiral of millions of white dwarf binaries in the Milky Way may pose a threat to one of the main goals of the space-based LISA mission: the detection of massive black hole binary mergers. We present a novel study for reconstruction of merger waveforms in the presence of Galactic confusion noise using dictionary learning. We discuss the limitations of untangling signals from binaries with total mass from $102 M_odot$ to $104 M_odot$. Our method proves extremely success",
+    "arxiv_id": "2210.06194",
+    "doi": "10.1103/physrevlett.130.091401",
+    "url": "https://doi.org/10.1103/PhysRevLett.130.091401",
+    "journal": "Physical Review Letters",
+    "publication": {
+      "article_number": "091401",
+      "checked_at": "2026-12-02T13:05:19+00:00",
+      "date": "2023-02-27",
+      "dates": {
+        "published": "2023-02-27",
+        "published-online": "2023-02-27"
+      },
+      "doi": "10.1103/physrevlett.130.091401",
+      "identity_basis": "arxiv_doi_exact_title",
+      "issue": "9",
+      "journal": "Physical Review Letters",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevlett.130.091401",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "130",
+      "year": 2023
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.92,
+    "classification": {
+      "research_objects": [
+        "compact_binary_coalescence",
+        "gw_signals",
+        "massive_black_hole_binaries"
+      ],
+      "task_types": [
+        "detection",
+        "signal_separation",
+        "waveform_reconstruction"
+      ],
+      "model_types": [
+        "dictionary_learning",
+        "sparse_coding"
+      ],
+      "inference_methods": [
+        "lasso",
+        "basis_pursuit"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Dictionary learning with sparse reconstruction is adapted to recover binary-black-hole merger signals in simulated LISA Galactic confusion noise. Experiments compare reconstructed waveforms with injected signals and foreground noise across source and noise settings.",
+    "detector": [
+      "lisa"
+    ],
+    "signal_type": [
+      "bbh",
+      "cbc"
+    ],
+    "arxiv_first_published": "2022-10-12",
+    "arxiv_date_source": "https://arxiv.org/abs/2210.06194v2",
+    "publication_status": "published",
+    "publication_venue": "Physical Review Letters, 130, 9, 091401",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2210.06194v2",
+      "url": "https://arxiv.org/pdf/2210.06194v2"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Hyperparameter optimization and reconstruction quality vs SNR",
+        "evaluation_data": "50 CBC signals at redshift z=1 and 50 at z=10, with masses 10²–10⁴ M☉, mass ratios 1–10, spins -1 to 1, injected into simulated LISA Galactic foreground from 5 million white dwarf binaries; independent noise realizations for each test signal",
+        "metrics": "Overlap of reconstruction with injected CBC signal and Galactic foreground, and the difference of those overlaps, evaluated across the stated simulated parameter settings.",
+        "denominator": "Simulated waveform/foreground configurations; the parameter survey and hyperparameter optimization have distinct purposes, with no observing-time FAR claimed.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Parameter space survey of reconstruction vs mass and redshift",
+        "evaluation_data": "400 CBC events with uniform spacing 1 ≤ z ≤ 20 and log-uniform spacing 10² M☉ ≤ Mtot ≤ 10⁴ M☉, mass ratio fixed to 1, both spins fixed to 1, each overlaid with Galactic foreground at yearly modulation maximum and minimum",
+        "metrics": "Overlap of reconstruction with injected CBC signal and Galactic foreground, and the difference of those overlaps, evaluated across the stated simulated parameter settings.",
+        "denominator": "Simulated waveform/foreground configurations; the parameter survey and hyperparameter optimization have distinct purposes, with no observing-time FAR claimed.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          3,
+          4
+        ]
+      }
+    ],
+    "bibliographic_year": 2023,
+    "first_publication": {
+      "date": "2022-10-12",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2022-10-12"
+    },
+    "original_labels": {
+      "research_objects": [
+        "gravitational_waves",
+        "compact_binary_coalescence",
+        "massive_black_hole_binaries"
+      ],
+      "task_types": [
+        "detection",
+        "waveform_reconstruction",
+        "signal_separation"
+      ]
+    },
+    "inference_methods": [
+      "basis_pursuit",
+      "lasso"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "dictionary_learning",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "sparse_coding",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
       }
     ]
   },
@@ -58146,6 +59585,115 @@
         "basis": "catalogue_primary",
         "registered_id": "deep_learning.cnn",
         "review_status": "registered"
+      }
+    ]
+  },
+  {
+    "entry_id": "2021RozetArbitraryMarginalNeural",
+    "title": "Arbitrary Marginal Neural Ratio Estimation for Simulation-Based Inference",
+    "authors": [
+      "Rozet, Francois",
+      "Louppe, Gilles"
+    ],
+    "year": 2021,
+    "date": "",
+    "abstract": "In many areas of science, complex phenomena are modeled by stochastic parametric simulators, often featuring high-dimensional parameter spaces and intractable likelihoods. In this context, performing Bayesian inference can be challenging. In this work, we present a novel method that enables amortized inference over arbitrary subsets of the parameters, without resorting to numerical integration, which makes interpretation of the posterior more convenient. Our method is efficient and can be implem",
+    "arxiv_id": "2110.00449",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2110.00449",
+    "journal": "arXiv preprint arXiv:2110.00449",
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 0.92,
+    "classification": {
+      "research_objects": [
+        "compact_binary_coalescence"
+      ],
+      "task_types": [
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "mlp",
+        "residual_network"
+      ],
+      "inference_methods": [
+        "neural_ratio_estimation",
+        "simulation_based_inference"
+      ]
+    },
+    "registered_models": {},
+    "summary": "AMNRE conditions neural ratio estimation on binary parameter masks to estimate arbitrary marginal posteriors without integration. It is trained on simulated binary-black-hole signals and demonstrated on GW150914 data against Bilby reference posteriors, with discrepancies for some parameter subsets.",
+    "detector": [
+      "generic"
+    ],
+    "signal_type": [
+      "bbh",
+      "cbc",
+      "stochastic"
+    ],
+    "arxiv_first_published": "2021-10-01",
+    "arxiv_date_source": "https://arxiv.org/abs/2110.00449v3",
+    "publication_status": "unverified",
+    "validation_type": "known_event_inference",
+    "experiment_type": [
+      "known_event_inference"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2110.00449v3",
+      "url": "https://arxiv.org/pdf/2110.00449v3"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "known_event_inference",
+        "name": "Known-event GW150914 marginal posterior demonstration",
+        "evaluation_data": "GW150914 observation from LIGO H1 and L1 detectors, 8 second duration waveforms, 20-1024 Hz frequency range, whitened with PSD estimated from 1024s prior data, compressed to 128 SVD components per detector",
+        "metrics": "Comparison with Bilby/dynesty marginal posteriors; the paper reports inaccuracies for some parameter subsets. The separate toy-simulator calibration is not a GW calibration experiment.",
+        "denominator": "One known event; averages over three training instances in Figure 3. No population of independent GW events is established.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          4,
+          7
+        ]
+      }
+    ],
+    "bibliographic_year": 2021,
+    "first_publication": {
+      "date": "2021-10-01",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2021-10-01"
+    },
+    "original_labels": {
+      "model_types": [
+        "residual_network",
+        "mlp"
+      ]
+    },
+    "inference_methods": [
+      "neural_ratio_estimation",
+      "sbi"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "mlp",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "residual_network",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
       }
     ]
   },
@@ -70906,17 +72454,7 @@
     ],
     "model_provenance": [
       {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
         "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
@@ -70926,7 +72464,17 @@
         "review_status": "not_individually_reverified"
       },
       {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
         "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "ensemble",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -73179,12 +74727,12 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "cnn",
+        "model_type": "rnn_lstm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "rnn_lstm",
+        "model_type": "cnn",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }

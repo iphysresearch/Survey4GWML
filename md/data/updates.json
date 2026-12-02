@@ -1,33 +1,37 @@
 {
   "state": {
     "arxiv_coverage_through": "2026-12-02",
-    "arxiv_checked_at": "2026-12-02T13:28:21+00:00",
+    "arxiv_checked_at": "2026-12-02T14:45:49+00:00",
     "source_latest_submission": "2026-12-01T18:59:57Z",
-    "feed_from": "2026-11-25",
-    "feed_records": 793,
+    "feed_from": "2026-11-30",
+    "feed_records": 1168,
     "decisions": {
-      "excluded": 790,
-      "included": 3
+      "excluded": 1160,
+      "included": 7,
+      "duplicate": 1
     },
     "model": "claude-opus-5-5",
-    "publication_checked_at": "2026-12-02T13:29:06+00:00",
+    "publication_checked_at": "2026-12-02T14:52:45+00:00",
     "publication_as_of": "2026-12-02",
-    "publication_checked": 1030,
-    "publication_unresolved": 330,
-    "publication_request_errors": 0
+    "publication_checked": 1034,
+    "publication_unresolved": 332,
+    "publication_request_errors": 0,
+    "oai_response_date": "2026-12-02T14:45:49Z",
+    "arxiv_primary_source": "oai_pmh",
+    "arxiv_overlap_days": 2
   },
   "publication_audit": {
-    "checked_at": "2026-12-02T13:29:06+00:00",
+    "checked_at": "2026-12-02T14:52:45+00:00",
     "as_of": "2026-12-02",
-    "total_checked": 1030,
-    "verified_publications": 712,
-    "metadata_updated": 1,
-    "unresolved": 330,
+    "total_checked": 1034,
+    "verified_publications": 714,
+    "metadata_updated": 2,
+    "unresolved": 332,
     "requests": {
-      "matched": 706,
-      "no_exact_match": 267,
+      "matched": 708,
+      "no_exact_match": 268,
       "not_found": 8,
-      "identity_unverified": 49
+      "identity_unverified": 50
     },
     "duplicate_identity_groups": 42,
     "existing_identifiers_preserved": true,
@@ -113,6 +117,16 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-11-23"
+      }
+    },
+    {
+      "entry_id": "arxiv:2611.27848v2",
+      "title": "Diffusing the assumptions: towards realistic LISA stochastic component separation with physics-aware simulation-based inference",
+      "first_publication": {
+        "date": "2026-11-20",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-11-20"
       }
     },
     {
@@ -218,16 +232,6 @@
     {
       "entry_id": "arxiv:2611.11922",
       "title": "Deep-Learning-Assisted Bayesian Inference for Extreme-Mass-Ratio Inspirals",
-      "first_publication": {
-        "date": "2026-11-09",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-11-09"
-      }
-    },
-    {
-      "entry_id": "arxiv:2611.12857",
-      "title": "Mapping of Spacetimes with Neural Networks",
       "first_publication": {
         "date": "2026-11-09",
         "precision": "day",
