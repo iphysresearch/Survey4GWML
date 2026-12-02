@@ -302,7 +302,6 @@
 
         /* Footer */
         .site-footer { border-top: 1px solid var(--site-line); padding: 22px 0 34px; color: var(--site-muted); font-size: 0.84rem; }
-        .site-footer__visitors { width: 300px; max-width: calc(100% - 48px); margin: 0 auto 24px; background: var(--site-bg); }
         .site-footer__inner { max-width: var(--site-width); margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
         @media (max-width: 768px) {
@@ -456,8 +455,6 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div id="site-visitor-map" class="site-footer__visitors" aria-label="Visitor map"></div>
-        <script src="assets/visitor-map.js" defer></script>
         <div class="site-footer__inner">
             <span>© 2026 Survey4GWML · He Wang's Group, ICTP-AP, UCAS</span>
             <span id="lastUpdated"></span>
@@ -484,7 +481,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '9c238a950c95defc';
+        const DATA_VERSION = '5132173c46490d59';
 
         async function loadData() {
             console.log("=== Loading data ===");

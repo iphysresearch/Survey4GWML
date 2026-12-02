@@ -1,30 +1,48 @@
 {
-  "data_version": "9c238a950c95defc",
+  "data_version": "5132173c46490d59",
   "validation": {
-    "checked_at": "2026-12-01T07:41:08+00:00",
-    "library_records": 1029,
-    "indexed_unique_papers": 886,
-    "daily_admissions_verified": 3,
+    "checked_at": "2026-12-02T13:29:07+00:00",
+    "library_records": 1030,
+    "indexed_unique_papers": 887,
+    "daily_admissions_verified": 4,
     "p3_frozen_evidence_preserved": true,
     "historical_pdf_reopened_in_ci": false,
     "passed": true
   },
   "updates": {
-    "arxiv_coverage_through": "2026-12-01",
-    "arxiv_checked_at": "2026-12-01T07:41:07+00:00",
-    "source_latest_submission": "2026-11-30T17:37:05Z",
-    "feed_from": "2026-11-24",
-    "feed_records": 710,
+    "arxiv_coverage_through": "2026-12-02",
+    "arxiv_checked_at": "2026-12-02T13:28:21+00:00",
+    "source_latest_submission": "2026-12-01T18:59:57Z",
+    "feed_from": "2026-11-25",
+    "feed_records": 793,
     "decisions": {
-      "excluded": 705,
-      "duplicate": 3,
-      "included": 2
+      "excluded": 790,
+      "included": 3
     },
     "model": "claude-opus-5-5",
-    "publication_checked_at": "2026-12-01T03:32:32+00:00",
-    "publication_as_of": "2026-12-01",
-    "publication_checked": 1029,
-    "publication_unresolved": 321,
+    "publication_checked_at": "2026-12-02T13:29:06+00:00",
+    "publication_as_of": "2026-12-02",
+    "publication_checked": 1030,
+    "publication_unresolved": 330,
     "publication_request_errors": 0
+  },
+  "provenance": {
+    "source_repository": "iphysresearch/survey4gwml-db",
+    "source_commit": "412fc693d093a9ac23edb6607d1287b71eefc907",
+    "workflow_run_id": "46891616074",
+    "workflow_run_url": "https://github.com/iphysresearch/survey4gwml-db/actions/runs/46891616074",
+    "source_tree_dirty": false
+  },
+  "files_sha256": {
+    "index.html": "44be65c95cdb788b4faed8da51c94282863de53179120d731614496df9ddf1ec",
+    "data/papers.json": "94efaaeacb86e2e844e8e99153878c16b6c3a96ae08a48a93d7a69ddf22bfe4c",
+    "data/statistics.json": "aa0eaf87d43cd04aa2bd6b06094e21cafdfae399ecde6b7518cd5557f1512546",
+    "data/updates.json": "9c906e756fcacb1320fbd75854c69208d0b507ee89bc770df91a58f83e548f7e",
+    "assets/chart-export.js": "fe9144aabc3c4083967eb3375594bfeaf2619fa3879f7d00349b579fad338692",
+    "assets/vendor/jspdf-4.2.1.umd.min.js": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54",
+    "assets/vendor/jspdf-source.json": "6ac66f3188b00196b69ba690abf530a94a7eb2351eba4d436fcba8d3cc6925cc",
+    "assets/vendor/jspdf-LICENSE.txt": "dc388ec35ff463288cdde3588a36fd4ed12a45deff053243b37309acc9ef583b",
+    "assets/banners/survey4gwml-banner-v1.webp": "c7af414c363af254ae337046e81ed1b7e7f1ec5646d6519dd8484324a5c2d345",
+    "assets/banners/survey4gwml-banner-v2.webp": "41f14c070656bbbfd5508690e9d0bb49688e57fe2f2770f248f4ab98321a92a5"
   }
 }

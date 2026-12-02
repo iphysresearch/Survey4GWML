@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01T07:41:08.056937+00:00",
+  "generated_at": "2026-12-02T13:29:06.564361+00:00",
   "scope": "all_unique_indexed_papers",
-  "source_records": 916,
+  "source_records": 917,
   "duplicate_records_merged": 30,
   "counting_method": "One paper per normalized label; labels are non-exclusive. Charts cover the complete index, independent of browsing filters.",
   "year_basis": "Earliest recorded publication date/year or arXiv identifier month. Unknown days are not inferred; bibliographic year is retained for citations.",
@@ -12,8 +12,8 @@
     "detector": "ET and Einstein Telescope are one label; CE and Cosmic Explorer are one label. Detector labels describe scope and may include simulations.",
     "signal_type": "CBC can coexist with BBH, BNS or NSBH. Parent and subtype labels are not added together as distinct papers."
   },
-  "total_papers": 886,
-  "relevant_papers": 886,
+  "total_papers": 887,
+  "relevant_papers": 887,
   "relevance_rate": 1.0,
   "years": {
     "2000": 1,
@@ -42,20 +42,21 @@
     "2023": 113,
     "2024": 144,
     "2025": 128,
-    "2026": 114
+    "2026": 115
   },
   "research_objects": {
-    "gw_signals": 684,
-    "astrophysical_sources": 390,
+    "detector_noise": 36,
+    "gw_signals": 685,
+    "astrophysical_sources": 391,
+    "glitch_transients": 1,
     "cosmology": 40,
     "detector_characterization": 197,
     "detector_data": 414,
     "binary_black_holes": 21,
-    "detector_noise": 35,
     "kilonovae": 1
   },
   "task_types": {
-    "detection": 459,
+    "detection": 460,
     "parameter_estimation": 337,
     "anomaly_detection": 117,
     "data_quality": 135,
@@ -68,8 +69,9 @@
     "noise_mitigation": 1
   },
   "model_types": {
+    "dilated_cnn": 1,
+    "cnn": 324,
     "transformer": 40,
-    "cnn": 323,
     "normalizing_flow": 83,
     "autoencoder": 12,
     "likelihood_interpolation": 1,
@@ -178,11 +180,12 @@
     "adaptive_statistical_detector": 1
   },
   "inference_methods": {
+    "binary_classification": 1,
     "mcmc": 13,
     "sbi": 30,
     "importance_sampling": 6,
-    "flow_matching": 3,
     "neural_posterior_estimation": 20,
+    "flow_matching": 3,
     "bayesian_inference": 143,
     "neural_ratio_estimation": 6,
     "nested_sampling": 9,
@@ -197,25 +200,28 @@
     "gibbs_sampling": 1
   },
   "detectors": {
+    "ligo_hanford": 1,
+    "ligo_livingston": 1,
     "einstein_telescope": 28,
     "lisa": 54,
     "cosmic_explorer": 9,
     "generic": 270,
-    "virgo": 170,
     "ligo": 346,
+    "virgo": 170,
     "kagra": 76,
     "pulsar_timing": 25
   },
   "signal_types": {
-    "burst": 45,
+    "ccsn_gravitational_waves": 1,
+    "burst": 46,
     "core_collapse_supernova": 1,
     "stochastic_background": 1,
     "cw": 17,
     "galactic_binary": 1,
     "compact_binary": 1,
     "cbc": 284,
-    "stochastic": 38,
     "bbh": 229,
+    "stochastic": 38,
     "mixed": 327,
     "bns": 65,
     "nsbh": 5
@@ -227,23 +233,23 @@
   "unknown_year": 0,
   "label_coverage": {
     "research_objects": {
-      "labeled": 872,
+      "labeled": 873,
       "unlabeled": 14
     },
     "task_types": {
-      "labeled": 870,
+      "labeled": 871,
       "unlabeled": 16
     },
     "model_types": {
-      "labeled": 826,
+      "labeled": 827,
       "unlabeled": 60
     },
     "detector": {
-      "labeled": 694,
+      "labeled": 695,
       "unlabeled": 192
     },
     "signal_type": {
-      "labeled": 724,
+      "labeled": 725,
       "unlabeled": 162
     }
   },
@@ -410,7 +416,7 @@
       "anomaly_detection": 7,
       "data_quality": 8,
       "denoising": 4,
-      "detection": 44,
+      "detection": 45,
       "generation": 11,
       "noise_characterization": 4,
       "parameter_estimation": 44,
@@ -561,13 +567,14 @@
       "gw_signals": 95
     },
     "2026": {
-      "astrophysical_sources": 27,
+      "astrophysical_sources": 28,
       "binary_black_holes": 6,
       "cosmology": 6,
       "detector_characterization": 13,
       "detector_data": 23,
-      "detector_noise": 4,
-      "gw_signals": 91
+      "detector_noise": 5,
+      "glitch_transients": 1,
+      "gw_signals": 92
     }
   },
   "model_types_by_year": {
@@ -854,11 +861,12 @@
       "autoencoder": 2,
       "calibrated_classifier": 1,
       "classical_ml": 11,
-      "cnn": 23,
+      "cnn": 24,
       "cnn_transformer": 1,
       "complex_valued_cnn": 1,
       "dendritic_neural_network": 1,
       "diffusion": 1,
+      "dilated_cnn": 1,
       "ensemble": 7,
       "gan": 3,
       "gaussian_mixture": 1,
@@ -893,25 +901,24 @@
     }
   },
   "date_precision": {
-    "day": 746,
+    "day": 747,
     "year": 140
   },
   "updates": {
-    "arxiv_coverage_through": "2026-12-01",
-    "arxiv_checked_at": "2026-12-01T07:41:07+00:00",
-    "source_latest_submission": "2026-11-30T17:37:05Z",
-    "feed_from": "2026-11-24",
-    "feed_records": 710,
+    "arxiv_coverage_through": "2026-12-02",
+    "arxiv_checked_at": "2026-12-02T13:28:21+00:00",
+    "source_latest_submission": "2026-12-01T18:59:57Z",
+    "feed_from": "2026-11-25",
+    "feed_records": 793,
     "decisions": {
-      "excluded": 705,
-      "duplicate": 3,
-      "included": 2
+      "excluded": 790,
+      "included": 3
     },
     "model": "claude-opus-5-5",
-    "publication_checked_at": "2026-12-01T03:32:32+00:00",
-    "publication_as_of": "2026-12-01",
-    "publication_checked": 1029,
-    "publication_unresolved": 321,
+    "publication_checked_at": "2026-12-02T13:29:06+00:00",
+    "publication_as_of": "2026-12-02",
+    "publication_checked": 1030,
+    "publication_unresolved": 330,
     "publication_request_errors": 0
   }
 }
