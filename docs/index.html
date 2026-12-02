@@ -302,6 +302,8 @@
 
         /* Footer */
         .site-footer { border-top: 1px solid var(--site-line); padding: 22px 0 34px; color: var(--site-muted); font-size: 0.84rem; }
+        .site-footer__visitors { width: 300px; max-width: calc(100% - 48px); margin: 0 auto 24px; text-align: center; background: var(--site-bg); }
+        .site-footer__visitors p { margin: 8px 0; font-size: 0.78rem; }
         .site-footer__inner { max-width: var(--site-width); margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
         @media (max-width: 768px) {
@@ -455,6 +457,13 @@
 
     <!-- Footer -->
     <footer class="site-footer">
+        <div id="site-visitor-map" class="site-footer__visitors" aria-label="Visitor map">
+            <div id="site-visitor-map-canvas"></div>
+            <p id="site-visitor-map-status" role="status">Loading visitor map…</p>
+            <p><a href="https://mapmyvisitors.com/" target="_blank" rel="noopener noreferrer">Visitor map · MapMyVisitors</a></p>
+            <noscript><p>JavaScript is required for the interactive visitor map.</p></noscript>
+        </div>
+        <script src="assets/visitor-map.js?v=eaa7f6813f98fdb9" defer></script>
         <div class="site-footer__inner">
             <span>© 2026 Survey4GWML · He Wang's Group, ICTP-AP, UCAS</span>
             <span id="lastUpdated"></span>
@@ -481,7 +490,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '43b848d1cc8378f1';
+        const DATA_VERSION = 'e1cae90f6234828b';
 
         async function loadData() {
             console.log("=== Loading data ===");
