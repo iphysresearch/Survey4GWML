@@ -370,7 +370,7 @@
         <div class="wrap">
             <img class="hero-banner" src="assets/banners/survey4gwml-banner-v2.webp" width="2172" height="724" fetchpriority="high" decoding="async" alt="Concept illustration of a gravitational-wave chirp passing through a sparse layered neural network into learned features.">
             <h1>Gravitational Wave Machine Learning Literature Database</h1>
-            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>917</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
+            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>940</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
         </div>
     </section>
 
@@ -378,7 +378,7 @@
     <section id="statistics" class="section">
         <div class="wrap">
             <h2>Statistics & Trends</h2>
-            <p class="section__intro">Counts cover all <span data-paper-count>917</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
+            <p class="section__intro">Counts cover all <span data-paper-count>940</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
 
             <div class="chart-grid">
                 <div class="chart-box chart-box--wide">
@@ -455,7 +455,7 @@
     <section id="papers" class="section">
         <div class="wrap">
             <h2>Browse Papers</h2>
-            <p class="section__intro">Search and filter through <span data-paper-count>917</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
+            <p class="section__intro">Search and filter through <span data-paper-count>940</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
             <p class="section__intro">Download the complete index: <a href="data/papers.json">JSON</a> · <a href="data/papers.bib" download>BibTeX</a> · <a href="data/papers.csv" download>CSV</a>.</p>
 
             <div class="search-box">
@@ -496,7 +496,7 @@
             <h2>About This Database</h2>
             <p class="section__intro">Survey4GWML is a systematically curated literature database for gravitational-wave machine learning research.</p>
             <div style="max-width: var(--site-reading); color: var(--site-muted); font-size: 0.95rem;">
-                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>917</span> unique papers from <span data-year-range>2000–2026</span>, with structured research objectives, task types and machine learning methods.</p>
+                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>940</span> unique papers from <span data-year-range>2000–2026</span>, with structured research objectives, task types and machine learning methods.</p>
                 <p id="updateCoverage" style="margin-bottom: 12px;"></p>
                 <p style="margin-bottom: 12px;">Daily monitoring covers gr-qc and all astro-ph categories. The collection includes original methods, applications of established AI/ML models, and documents discussing AI/ML in gravitational-wave science. Source versions and page references support curation; publication metadata is checked against arXiv and Crossref.</p>
                 <details id="collectionPolicy" class="collection-policy" data-policy-version="2026-12-03-inclusive-gw-ml"><summary>Collection scope and inclusion criteria</summary><div class="collection-policy__body"><p>Survey4GWML includes research that uses, develops, reviews or discusses AI/ML in gravitational-wave science. Algorithmic novelty and new experimental results are not universal requirements for inclusion.</p><ul><li><strong>Research and applications.</strong> Include both new methods and applications of established AI/ML models to gravitational-wave problems. Direct use of a mature model is eligible; a new architecture or substantial algorithmic modification is not required.</li><li><strong>Reviews and forward-looking documents.</strong> Reviews, white papers, roadmaps and proposals are eligible when they discuss AI/ML in a gravitational-wave context, even without a new algorithm or experiment. A reference-list mention alone does not establish such discussion.</li><li><strong>Scientific and methodological scope.</strong> Coverage includes detection, inference, waveform modeling, detector characterization, populations, multimessenger studies and related GW physics. Methods include neural networks, Gaussian processes, hidden Markov models, symbolic regression, learned surrogates and other AI/ML approaches. Real data, simulations, reference waveforms and relevant physical observables are all valid settings.</li><li><strong>Traceable evidence.</strong> Normal automatic admission requires an identifiable full text, its registered PDF version and source passages with page numbers. Research records document the method used and the corresponding GW analysis. Discussion documents cite the relevant GW and AI/ML discussion; they are not required to supply experimental evidence.</li><li><strong>Validation and limitations.</strong> Inclusion does not endorse every claim. Classification, simulated injections, actual searches and known-event fits are described separately. Missing information about data splits, tuning or independent evaluation is marked unverified. Plans and reviews are labeled as discussion, not as completed validation.</li><li><strong>Publication status and deduplication.</strong> Preprints, journal and conference papers, theses and relevant reports are eligible without a citation-count, venue or year threshold. Preprint and published versions are linked and deduplicated. A DOI alone does not establish journal publication.</li><li><strong>Exclusions, pending cases and editorial decisions.</strong> Exclude work without a GW–AI/ML connection, including ordinary physical modeling or standard numerical inference with no AI/ML use or discussion. Missing full text or unresolved scope is tracked for review. Explicit editorial inclusion decisions are retained, with any missing full-text evidence clearly identified.</li></ul><p class="collection-policy__date">Policy updated <time datetime="2026-12-03">2026-12-03</time>.</p></div></details>
@@ -542,7 +542,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '7db2090b059851e8';
+        const DATA_VERSION = '13a48f8dda9c356d';
 
         async function loadData() {
             console.log("=== Loading data ===");
