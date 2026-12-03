@@ -262,9 +262,21 @@
         .ranking-grid th:last-child, .ranking-grid td:last-child { text-align: right; white-space: nowrap; }
         .ranking-grid th:first-child, .ranking-grid td:first-child { width: 3em; white-space: nowrap; overflow-wrap: normal; }
         .ranking-grid caption { text-align: left; color: var(--site-muted); margin-bottom: 10px; }
-        .ranking-grid details { margin-top: 16px; }
-        .ranking-grid summary { cursor: pointer; color: var(--site-accent); }
         .ranking-grid table button { font: inherit; text-align: left; border: 0; padding: 0; background: transparent; color: var(--site-accent); cursor: pointer; }
+        .ranking-grid .citation-table { table-layout: fixed; font-size: 0.8rem; line-height: 1.4; }
+        .ranking-grid .citation-table th, .ranking-grid .citation-table td { padding: 7px 5px; }
+        .ranking-grid .citation-table th:first-child, .ranking-grid .citation-table td:first-child { width: 3.4em; }
+        .ranking-grid .citation-table th:last-child, .ranking-grid .citation-table td:last-child { width: 4.8em; }
+        .ranking-grid .citation-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.4; }
+        .ranking-grid .citation-title { max-height: 2.8em; }
+        .ranking-grid .citation-link { display: block; width: 100%; }
+        .ranking-grid .chart-note { font-size: 0.8rem; line-height: 1.45; margin: 8px 0 12px; }
+        .ranking-panel { border: 1px solid var(--site-line); background: var(--site-surface); min-width: 0; }
+        .ranking-panel > summary { padding: 18px 20px; cursor: pointer; font-size: 1.05rem; font-weight: 650; color: var(--site-ink); }
+        .ranking-panel[open] > summary { border-bottom: 1px solid var(--site-line); }
+        .ranking-panel > .chart-box { border: 0; padding: 18px 20px; }
+        .ranking-panel .ranking-detail-title { display: none; }
+        .ranking-panel .chart-heading { justify-content: flex-end; margin-bottom: 8px; }
         @media (max-width: 900px) { .ranking-grid { grid-template-columns: minmax(0, 1fr); } }
         .chart-note, .filter-note { color: var(--site-muted); font-size: 0.86rem; line-height: 1.6; margin: 12px 0; }
         .filter-more { flex-basis: 100%; margin-left: 0; }
@@ -378,7 +390,7 @@
                     <div class="trend-plot"><canvas id="modelTrendChart" class="chart-canvas" role="img" aria-label="Model labels over time"></canvas></div>
                 </div>
                 <div class="chart-box">
-                    <h3>First-publication year</h3>
+                    <h3>First-publication year · latest 10 years</h3>
                     <canvas id="yearChart" class="chart-canvas"></canvas>
                 </div>
                 <div class="chart-box">
@@ -390,7 +402,7 @@
                     <canvas id="objectChart" class="chart-canvas"></canvas>
                 </div>
                 <div class="chart-box">
-                    <h3>Model labels · 12 most frequent</h3>
+                    <h3>Model labels · 10 most frequent</h3>
                     <canvas id="modelChart" class="chart-canvas"></canvas>
                 </div>
                 <div class="chart-box">
@@ -402,27 +414,32 @@
                     <canvas id="signalChart" class="chart-canvas"></canvas>
                 </div>
             </div>
-            <p class="chart-note">Model labels use catalogue registrations and targeted method-text reviews. Bayesian/SBI inference frameworks are listed separately from architectures. Detector labels describe scope, including simulations. CBC may overlap with BBH, BNS and NSBH.</p>
+            <p class="chart-note">Category bars show up to 10 most frequent labels; the year bars show the latest 10 years. Trend charts and complete counts retain the full time range. Model labels use catalogue registrations and targeted method-text reviews. Detector labels include simulations; CBC may overlap with BBH, BNS and NSBH.</p>
             <p class="chart-note" id="statisticsProvenance"></p>
             <p class="chart-note" id="chartStatus" hidden>Charts are unavailable. The complete counts remain available in the tables below.</p>
             <details class="statistics-tables" id="statisticsTables">
                 <summary>Complete counts and counting rules</summary>
-                <p>Percentages use the full index as the denominator. Missing labels are reported separately. The tables include every label, including those outside the model chart’s top 12.</p>
+                <p>Percentages use the full index as the denominator. Missing labels are reported separately. The tables include every label, including those outside each chart’s top 10.</p>
                 <div id="statisticsTableBody"></div>
             </details>
             <div class="ranking-grid">
-                <div class="chart-box">
-                    <h3>Authors by indexed papers</h3>
-                    <p class="chart-note">Top 15 credited names in this database. Each unique paper counts once for each listed author; this is not a ranking of total career publications.</p>
+                <details class="ranking-panel" id="authorRankingPanel">
+                  <summary>Authors by indexed papers</summary>
+                  <div class="chart-box">
+                    <h3 class="ranking-detail-title">Authors by indexed papers</h3>
+                    <p class="chart-note">Top 10 by unique indexed papers, rather than total career publications. Names with ambiguous initials remain separate.</p>
                     <canvas id="authorChart" class="chart-canvas" role="img" aria-label="Authors by indexed papers"></canvas>
-                    <details><summary>Complete author counts and counting rules</summary><p class="chart-note" id="authorCountingRule"></p><div id="authorRankingTable"></div></details>
-                </div>
-                <div class="chart-box">
-                    <h3>Most-cited indexed papers</h3>
+                  </div>
+                </details>
+                <details class="ranking-panel">
+                  <summary>Most-cited indexed papers · top 10</summary>
+                  <div class="chart-box">
+                    <h3 class="ranking-detail-title">Most-cited indexed papers · top 10</h3>
                     <p class="chart-note" id="citationCoverage"></p>
                     <div id="citationRankingTable"></div>
-                    <p class="chart-note">Citations are counted across OpenAlex, not only within this database. Linked versions use the maximum matched count rather than a sum. Unmatched records have unknown counts.</p>
-                </div>
+                    <p class="chart-note">Counts cover all OpenAlex citations; linked versions use the maximum. Select a title for full details.</p>
+                  </div>
+                </details>
             </div>
         </div>
     </section>
@@ -516,7 +533,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '0b93ef0a8f23f640';
+        const DATA_VERSION = '20d6e039c277dfe1';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -547,6 +564,9 @@
             setupEventListeners();
             renderStatisticsTables();
             renderRankings();
+            document.getElementById('authorRankingPanel').addEventListener('toggle', event => {
+                if (event.currentTarget.open) chartInstances.authorChart?.resize();
+            });
             window.SurveyChartExport?.attach({charts: chartInstances, statistics});
             document.getElementById('loading').style.display = 'none';
                 console.log('=== Initialize complete ===');
@@ -772,30 +792,24 @@
         }
 
         function renderRankings() {
-            const authors = statistics.author_rankings || [];
-            document.getElementById('authorCountingRule').textContent = statistics.author_counting_rule || '';
             function table(target, headers) {
                 const element = document.createElement('table');
+                element.className = 'citation-table';
                 const row = element.createTHead().insertRow();
                 headers.forEach(text => { const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = text; row.append(cell); });
                 document.getElementById(target).replaceChildren(element); return element.createTBody();
             }
-            const authorBody = table('authorRankingTable', ['Rank', 'Author', 'Papers']);
-            authors.forEach((author, index) => {
-                const row = authorBody.insertRow(); row.insertCell().textContent = index + 1;
-                const button = document.createElement('button'); button.textContent = author.author;
-                button.onclick = () => { resetFilters(); document.getElementById('searchInput').value = author.author; filterPapers(); document.getElementById('papers').scrollIntoView(); };
-                row.insertCell().append(button); row.insertCell().textContent = author.paper_count;
-            });
             const coverage = statistics.citation_coverage || {};
             const first = coverage.oldest_checked_at?.slice(0,10), last = coverage.latest_checked_at?.slice(0,10);
-            document.getElementById('citationCoverage').textContent = `${coverage.matched_papers || 0} of ${statistics.total_papers} indexed papers matched to OpenAlex; ${coverage.unknown_papers ?? statistics.total_papers} unknown. Snapshot: ${first || 'not available'}${last && last !== first ? ' to ' + last : ''}. Top 10 among matched papers.`;
+            document.getElementById('citationCoverage').textContent = `OpenAlex: ${coverage.matched_papers || 0}/${statistics.total_papers} matched, ${coverage.unknown_papers ?? statistics.total_papers} unknown. Snapshot ${first || 'unavailable'}${last && last !== first ? ' to ' + last : ''}.`;
             const citationBody = table('citationRankingTable', ['Rank', 'Paper', 'Citations']);
             (statistics.citation_rankings || []).slice(0,10).forEach((paper, index) => {
                 const row = citationBody.insertRow(); row.insertCell().textContent = index + 1;
-                const button = document.createElement('button'); button.textContent = paper.title; button.onclick = () => showDetail(paper.entry_id);
+                const button = document.createElement('button'); button.className = 'citation-link';
+                const title = document.createElement('span'); title.className = 'citation-title'; title.textContent = paper.title; button.append(title);
+                button.title = `${paper.title}${paper.year ? ' (' + paper.year + ')' : ''}`;
+                button.onclick = () => showDetail(paper.entry_id);
                 const cell = row.insertCell(); cell.append(button);
-                const note = document.createElement('div'); note.className = 'chart-note'; note.textContent = `${paper.year || 'Year unrecorded'} · queried ${paper.checked_at.slice(0,10)}`; cell.append(note);
                 const link = document.createElement('a'); link.href = paper.source_url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = paper.citation_count.toLocaleString(); link.title = 'View this work and citation count on OpenAlex'; row.insertCell().append(link);
             });
         }
@@ -818,10 +832,10 @@
                     y: {beginAtZero: true, ticks: {precision: 0}, grid: {color: '#eeeeee'}}
                 }
             };
-            function bar(id, counts, horizontal = false, limit = null) {
+            function bar(id, counts, horizontal = false, limit = 10) {
                 let entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
                 if (id === 'yearChart') entries.sort((a, b) => Number(a[0]) - Number(b[0]));
-                if (limit) entries = entries.slice(0, limit);
+                if (limit) entries = id === 'yearChart' ? entries.slice(-limit) : entries.slice(0, limit);
                 const canvas = document.getElementById(id);
                 const labels = entries.map(([label]) => id === 'yearChart' || id === 'authorChart' ? label : beautifyTag(label));
                 const wrapLabel = label => {
@@ -849,10 +863,10 @@
             bar('yearChart', statistics.years);
             bar('taskChart', statistics.task_types, true);
             bar('objectChart', statistics.research_objects, true);
-            bar('modelChart', statistics.model_types, true, 12);
+            bar('modelChart', statistics.model_types, true);
             bar('detectorChart', statistics.detectors, true);
             bar('signalChart', statistics.signal_types, true);
-            bar('authorChart', Object.fromEntries((statistics.author_rankings || []).slice(0,15).map(row => [row.author, row.paper_count])), true);
+            bar('authorChart', Object.fromEntries((statistics.author_rankings || []).slice(0,10).map(row => [row.author, row.paper_count])), true);
             const years = Object.keys(statistics.years).sort((a, b) => Number(a) - Number(b));
             function trend(id, field, limit = null) {
                 let labels = Object.entries(statistics[field]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
