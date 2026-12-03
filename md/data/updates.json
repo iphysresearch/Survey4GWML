@@ -1,37 +1,37 @@
 {
   "state": {
-    "arxiv_coverage_through": "2026-12-02",
-    "arxiv_checked_at": "2026-12-02T18:21:11+00:00",
-    "source_latest_submission": "2026-12-01T18:59:57Z",
+    "arxiv_coverage_through": "2026-12-03",
+    "arxiv_checked_at": "2026-12-03T06:09:48+00:00",
+    "source_latest_submission": "2026-12-02T18:59:18Z",
     "feed_from": "2026-11-30",
-    "feed_records": 1168,
+    "feed_records": 1438,
     "decisions": {
-      "excluded": 1160,
-      "included": 7,
-      "duplicate": 1
+      "excluded": 1425,
+      "included": 11,
+      "duplicate": 2
     },
     "model": "claude-opus-5-5",
-    "publication_checked_at": "2026-12-03T03:07:08+00:00",
-    "publication_as_of": "2026-12-02",
-    "publication_checked": 1048,
-    "publication_unresolved": 336,
+    "publication_checked_at": "2026-12-03T06:52:10+00:00",
+    "publication_as_of": "2026-12-03",
+    "publication_checked": 1053,
+    "publication_unresolved": 335,
     "publication_request_errors": 0,
-    "oai_response_date": "2026-12-02T18:21:10Z",
+    "oai_response_date": "2026-12-03T06:09:48Z",
     "arxiv_primary_source": "oai_pmh",
     "arxiv_overlap_days": 2
   },
   "publication_audit": {
-    "checked_at": "2026-12-03T03:07:08+00:00",
-    "as_of": "2026-12-02",
-    "total_checked": 1048,
+    "checked_at": "2026-12-03T06:52:10+00:00",
+    "as_of": "2026-12-03",
+    "total_checked": 1053,
     "verified_publications": 724,
     "metadata_updated": 0,
-    "unresolved": 336,
+    "unresolved": 335,
     "requests": {
-      "matched": 719,
-      "no_exact_match": 270,
+      "matched": 725,
+      "no_exact_match": 275,
       "not_found": 9,
-      "identity_unverified": 50
+      "identity_unverified": 44
     },
     "duplicate_identity_groups": 42,
     "existing_identifiers_preserved": true,
@@ -39,6 +39,46 @@
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.04193",
+      "title": "Gravitational-wave reconstruction of quark-matter equation of state",
+      "first_publication": {
+        "date": "2026-12-02",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-02"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.03439",
+      "title": "Joint Bayesian inference of massive black-hole binaries and instrumental noise with learned Galactic foreground subtraction",
+      "first_publication": {
+        "date": "2026-12-02",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-02"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.04153",
+      "title": "State-space modeling and Bayesian inference for pulsar timing data with CARMA processes",
+      "first_publication": {
+        "date": "2026-12-02",
+        "precision": "day",
+        "source": "recorded_publication_date",
+        "sort_key": "2026-12-02"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.03520",
+      "title": "Train Once, Refit Many: Free-Spectrum Normalizing Flows for Rapid Multi-Model Inference of Stochastic Gravitational-Wave Backgrounds with Pulsar Timing Arrays",
+      "first_publication": {
+        "date": "2026-12-02",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-02"
+      }
+    },
     {
       "entry_id": "arxiv:2611.41895",
       "title": "A Machine Learning Assist for Core-Collapse Supernovae Gravitational Wave Detection",
@@ -197,46 +237,6 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-11-18"
-      }
-    },
-    {
-      "entry_id": "arxiv:2611.24727v1",
-      "title": "Surrogate Modeling and Reduced-Order Methods in Gravitational-Wave Physics and Numerical Relativity: From Spectral Representations to Adaptive Compression",
-      "first_publication": {
-        "date": "2026-11-18",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-11-18"
-      }
-    },
-    {
-      "entry_id": "arxiv:2611.22719v1",
-      "title": "Effects of QCD Equation of State on Cosmological Parameters and Stochastic Gravitational-Waves Spectrum",
-      "first_publication": {
-        "date": "2026-11-17",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-11-17"
-      }
-    },
-    {
-      "entry_id": "arxiv:2611.17038",
-      "title": "Rapid Multiparameter Gravitational-Wave Tests of General Relativity with Neural Posterior Estimation",
-      "first_publication": {
-        "date": "2026-11-12",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-11-12"
-      }
-    },
-    {
-      "entry_id": "arxiv:2611.16106",
-      "title": "Machine learning and high accuracy: Neural preconditioners for computational gravity",
-      "first_publication": {
-        "date": "2026-11-11",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-11-11"
       }
     }
   ]
