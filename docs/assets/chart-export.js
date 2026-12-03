@@ -47,13 +47,15 @@
     }
 
     function renderChart(meta) {
+        const horizontal = meta.chart.options.indexAxis === 'y';
+        const chartHeight = horizontal ? Math.max(CHART_HEIGHT,
+            meta.chart.data.labels.reduce((sum, label) => sum + Math.max(34, (Array.isArray(label) ? label.length : 1) * 22 + 12), 72)) : CHART_HEIGHT;
         const host = document.createElement('div');
-        host.style.cssText = `position:fixed;left:-100000px;top:0;width:${CHART_WIDTH}px;height:${CHART_HEIGHT}px;visibility:hidden;pointer-events:none`;
-        const canvas = document.createElement('canvas'); canvas.width = CHART_WIDTH; canvas.height = CHART_HEIGHT;
+        host.style.cssText = `position:fixed;left:-100000px;top:0;width:${CHART_WIDTH}px;height:${chartHeight}px;visibility:hidden;pointer-events:none`;
+        const canvas = document.createElement('canvas'); canvas.width = CHART_WIDTH; canvas.height = chartHeight;
         host.append(canvas); document.body.append(host);
         let copy;
         try {
-            const horizontal = meta.chart.options.indexAxis === 'y';
             const annual = meta.chart.config.type === 'line' || meta.chart.canvas.id === 'yearChart';
             copy = new Chart(canvas, {
                 type: meta.chart.config.type,
@@ -73,7 +75,7 @@
                     },
                     scales: {
                         x: {beginAtZero: true, grid: {display: false}, ticks: {font: {size: 18}, precision: 0, maxRotation: 45}, title: {display: annual || horizontal, text: annual ? 'First-publication year' : 'Papers', font: {size: 18}}},
-                        y: {beginAtZero: true, grid: {color: '#eeeeee'}, ticks: {font: {size: 18}, precision: 0}, title: {display: !horizontal, text: 'Papers', font: {size: 18}}}
+                        y: {beginAtZero: true, grid: {color: '#eeeeee'}, ticks: {font: {size: 18}, precision: 0, autoSkip: !horizontal}, title: {display: !horizontal, text: 'Papers', font: {size: 18}}}
                     }
                 }
             });
@@ -122,7 +124,8 @@
         context.font = 'bold 28px Arial'; const title = textLines(context, meta.title, CHART_WIDTH);
         context.font = '17px Arial'; const note = textLines(context, meta.note, CHART_WIDTH);
         const chartTop = 78 + title.length * 36 + note.length * 24;
-        const footerTop = chartTop + CHART_HEIGHT + 24;
+        const chartHeight = image.height / SCALE;
+        const footerTop = chartTop + chartHeight + 24;
         const height = footerTop + 116;
         canvas.width = WIDTH * SCALE; canvas.height = height * SCALE;
         context.scale(SCALE, SCALE); context.fillStyle = '#ffffff'; context.fillRect(0, 0, WIDTH, height);
@@ -131,7 +134,7 @@
         title.forEach((line, i) => context.fillText(line, PADDING, 76 + i * 36));
         context.font = '17px Arial'; context.fillStyle = '#555555';
         note.forEach((line, i) => context.fillText(line, PADDING, 76 + title.length * 36 + i * 24));
-        context.drawImage(image, PADDING, chartTop, CHART_WIDTH, CHART_HEIGHT);
+        context.drawImage(image, PADDING, chartTop, CHART_WIDTH, chartHeight);
         context.font = '16px Arial';
         [meta.source, meta.counting, meta.view, SOURCE_URL].forEach((line, i) => context.fillText(line, PADDING, footerTop + i * 24));
         const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG export failed')), 'image/png'));
