@@ -288,6 +288,13 @@
         [hidden] { display: none !important; }
         .statistics-tables { margin-top: 24px; border-top: 1px solid var(--site-line); padding-top: 16px; }
         .statistics-tables summary { cursor: pointer; color: var(--site-accent); }
+        .collection-policy { margin: 18px 0; border-top: 1px solid var(--site-line); border-bottom: 1px solid var(--site-line); }
+        .collection-policy > summary { padding: 13px 0; cursor: pointer; color: var(--site-ink); font-weight: 600; }
+        .collection-policy > summary:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
+        .collection-policy__body { padding: 0 0 15px; line-height: 1.75; overflow-wrap: anywhere; }
+        .collection-policy__body ul { margin: 12px 0; padding-left: 21px; }
+        .collection-policy__body li { margin: 9px 0; }
+        .collection-policy__date { font-size: 0.84rem; }
         .statistics-tables p { margin-top: 12px; font-size: 0.9rem; }
         .statistics-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; table-layout: fixed; font-size: 0.9rem; }
         .statistics-table caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
@@ -491,7 +498,8 @@
             <div style="max-width: var(--site-reading); color: var(--site-muted); font-size: 0.95rem;">
                 <p style="margin-bottom: 12px;">This index contains <span data-paper-count>917</span> unique papers from <span data-year-range>2000–2026</span>, with structured research objectives, task types and machine learning methods.</p>
                 <p id="updateCoverage" style="margin-bottom: 12px;"></p>
-                <p style="margin-bottom: 12px;">Daily monitoring covers gr-qc and all astro-ph categories. New entries require full-text method and gravitational-wave validation evidence, with PDF version and page checks. Unresolved cases remain outside automatic admission. Publication metadata is checked against arXiv and Crossref; a DOI alone does not establish journal publication. Registered evidence versions are preserved when bibliographic metadata changes.</p>
+                <p style="margin-bottom: 12px;">Daily monitoring covers gr-qc and all astro-ph categories. The collection includes original methods, applications of established AI/ML models, and documents discussing AI/ML in gravitational-wave science. Source versions and page references support curation; publication metadata is checked against arXiv and Crossref.</p>
+                <details id="collectionPolicy" class="collection-policy" data-policy-version="2026-12-03-inclusive-gw-ml"><summary>Collection scope and inclusion criteria</summary><div class="collection-policy__body"><p>Survey4GWML includes research that uses, develops, reviews or discusses AI/ML in gravitational-wave science. Algorithmic novelty and new experimental results are not universal requirements for inclusion.</p><ul><li><strong>Research and applications.</strong> Include both new methods and applications of established AI/ML models to gravitational-wave problems. Direct use of a mature model is eligible; a new architecture or substantial algorithmic modification is not required.</li><li><strong>Reviews and forward-looking documents.</strong> Reviews, white papers, roadmaps and proposals are eligible when they discuss AI/ML in a gravitational-wave context, even without a new algorithm or experiment. A reference-list mention alone does not establish such discussion.</li><li><strong>Scientific and methodological scope.</strong> Coverage includes detection, inference, waveform modeling, detector characterization, populations, multimessenger studies and related GW physics. Methods include neural networks, Gaussian processes, hidden Markov models, symbolic regression, learned surrogates and other AI/ML approaches. Real data, simulations, reference waveforms and relevant physical observables are all valid settings.</li><li><strong>Traceable evidence.</strong> Normal automatic admission requires an identifiable full text, its registered PDF version and source passages with page numbers. Research records document the method used and the corresponding GW analysis. Discussion documents cite the relevant GW and AI/ML discussion; they are not required to supply experimental evidence.</li><li><strong>Validation and limitations.</strong> Inclusion does not endorse every claim. Classification, simulated injections, actual searches and known-event fits are described separately. Missing information about data splits, tuning or independent evaluation is marked unverified. Plans and reviews are labeled as discussion, not as completed validation.</li><li><strong>Publication status and deduplication.</strong> Preprints, journal and conference papers, theses and relevant reports are eligible without a citation-count, venue or year threshold. Preprint and published versions are linked and deduplicated. A DOI alone does not establish journal publication.</li><li><strong>Exclusions, pending cases and editorial decisions.</strong> Exclude work without a GW–AI/ML connection, including ordinary physical modeling or standard numerical inference with no AI/ML use or discussion. Missing full text or unresolved scope is tracked for review. Explicit editorial inclusion decisions are retained, with any missing full-text evidence clearly identified.</li></ul><p class="collection-policy__date">Policy updated <time datetime="2026-12-03">2026-12-03</time>.</p></div></details>
                 <p style="margin-bottom: 12px;">The database is maintained by <a href="https://iphysresearch.github.io/hewang-group/">He Wang's research group</a> at <a href="https://ictp-ap.org/" target="_blank" rel="noopener">ICTP-AP</a>, <a href="https://www.ucas.ac.cn/" target="_blank" rel="noopener">UCAS</a>. For questions or contributions, contact <a href="mailto:hewang@ucas.ac.cn">hewang@ucas.ac.cn</a>.</p>
                 <p style="margin-bottom: 12px;">The earlier static survey and reading guide was archived on <time datetime="2026-12-01">1 December 2026</time>. It is preserved as a historical snapshot: <a href="https://iphysresearch.github.io/Survey4GWML/archive/2026-12-01/">open the archived survey</a>.</p>
                 <p>Source code and data: <a href="https://github.com/iphysresearch/Survey4GWML" target="_blank">github.com/iphysresearch/Survey4GWML</a></p>
@@ -534,7 +542,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = 'ccfc18df5c823846';
+        const DATA_VERSION = '7db2090b059851e8';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -1138,6 +1146,13 @@
                     ${escapeHTML(formatAuthors(paper.authors))} · ${paper.year || 'N/A'}
                     ${paper.publication_status === 'published' ? '<span class="badge badge--published" style="margin-left: 10px;">Published</span>' : paper.publication_status === 'preprint' ? '<span class="badge badge--preprint" style="margin-left: 10px;">Preprint</span>' : ''}
                 </div>
+                ${paper.discussion_source ? `
+                    <div class="modal__section">
+                        <h3>Document scope</h3>
+                        <p>${escapeHTML(beautifyTag(paper.document_role))}. ${escapeHTML(paper.discussion_source.note)}</p>
+                        <p>Registered version ${escapeHTML(paper.discussion_source.version)} · PDF pages ${paper.discussion_source.pdf_pages.map(page => `<a href="${escapeHTML(paper.discussion_source.url)}#page=${page}" target="_blank" rel="noopener">${page}</a>`).join(', ')}</p>
+                    </div>
+                ` : ''}
 
                 ${paper.publication_venue ? `<div style="margin-bottom: 16px; font-style: italic; color: var(--site-muted);"><strong style="color: var(--site-ink);">${escapeHTML(paper.publication_venue)}</strong></div>` : ''}
 
