@@ -1467,30 +1467,45 @@
     "evidence_status": null,
     "inclusion_rationale": {
       "schema_version": 2,
-      "status": "abstract_scope_reviewed",
-      "explanation": "The registered abstract reports CCSNet learning to distinguish core-collapse-supernova signals from detector glitches. The concrete GW classification task is within scope; this explanation is based on the abstract rather than a new full-text check.",
+      "status": "scope_source_reviewed",
+      "explanation": "CCSNet trains a dilated convolutional binary classifier to distinguish core-collapse-supernova GW injections from detector noise and glitches in LIGO Hanford and Livingston observational strain. The paper describes the learned architecture, injection-generation pipeline and sensitivity tests, establishing a direct GW machine-learning application.",
       "eligibility_route": "research_application",
       "document_role": "application",
-      "ai_ml_role": "A learned binary classifier separates supernova signals from glitches.",
-      "gw_connection": "Core-collapse-supernova waveforms injected into observational gravitational-wave strain.",
+      "ai_ml_role": "Twelve dilated convolutional layers with normalization and dense output layers learn a noise-versus-CCSN classifier using binary cross-entropy and AdamW.",
+      "gw_connection": "Core-collapse-supernova waveforms from 31 numerical simulations are injected into O3b detector strain for detection and glitch-robustness tests.",
       "limitations": [
-        "This explanation uses the registered abstract only. PDF version, method/experiment pages, numerical performance and data-partition independence have not been reverified by this record. Earlier evidence profiles, if present, retain their separate provenance."
+        "The scientific target is simulated CCSN injections in observed detector noise, not a detected astrophysical CCSN.",
+        "Model FF trains on all 31 waveform templates; sub-template models use a mixed test bank. This review does not establish completely waveform-family-disjoint validation.",
+        "The operating point is 50% injection TPR at 5% FPR against a combined-glitch background; this is not a FAR per unit observing time.",
+        "Threshold-calibration and final-test separation, event isolation and all experiment-level independence claims remain outside this inclusion review."
       ],
       "authority": "source_review",
       "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T06:22:13+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "abstract",
-      "review_method": "registered_abstract_reading",
+      "reviewed_at": "2026-12-04T12:01:14+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
-        "source_url": "https://arxiv.org/abs/2611.41895",
-        "text_sha256": "d300b650c16bbb8fff0ca502033827c8085609486caa9611935e971962d5a72e"
+        "asset_id": "sha256:142749a89c5366b15cbfec026b5223b5e40e1b6672e44d42a0bdcfa959c11c30",
+        "source_version_id": "arxiv:2611.41895v1",
+        "source_url": "https://arxiv.org/pdf/2611.41895v1",
+        "pdf_pages": 18
       },
       "evidence": [
         {
-          "purpose": "Registered abstract scope",
-          "field": "abstract",
-          "quote": "Gravitational-wave astronomy has achieved remarkable success in detecting compact binary coalescences. However, detecting core-collapse supernovae (CCSNe) remains challenging because their gravitational-wave strains are expected to be weak at ground-based detectors, and the waveform information can be contaminated by transient noise artifacts (glitches) present in the detector. In this work, we present CCSNet, a machine learning-based binary classification framework designed to identify CCSN signals in observational strain data by distinguishing them from glitches. We trained ML models with different CCSN injection configurations using 31 three-dimensional self-consistent core-collapse supernova gravitational simulations. The variation in injection configurations includes the selection of "
+          "purpose": "Learned algorithm used in this paper",
+          "pdf_page": 8,
+          "quote": "Our deep learning model consists of twelve dilated\nCNN layers, followed by a CNN reshaping layer, two fully\nconnected layers, and a single-node output layer. We use\nthe ReLU activation function to facilitate efficient training between layers. To improve training stability, we incorporate group normalization [64], batch normalization\n[65], and Kaiming initialization [66]. During training, we\noptimize the NN parameters to minimize binary crossentropy loss. We select AdamW [67] as our optimizer\ninstead of the standard Adam [68] to apply effective L2\nregularization, which helps prevent overfitting."
+        },
+        {
+          "purpose": "GW injections in observed detector strain",
+          "pdf_page": 7,
+          "quote": "The CCSNet framework is designed to streamline the data preparation and model training for CCSN\nsearch. It integrates three key components: strain data\nfetching, automated Omicron scan for glitch identification, and on-the-fly data augmentation during model\ntraining. The framework automatically retrieves strain\ndata from the detector with the given time segment and\napplies the Omicron scan to identify transient noise features. During training, the framework dynamically constructs training batches that inject simulated CCSN into\nreal detector backgrounds."
+        },
+        {
+          "purpose": "Evaluation definition and waveform-family limitation",
+          "pdf_page": 9,
+          "quote": "Sensitive SNR is\nthe network SNR at which the model achieves a true\npositive rate (TPR) of 50% while maintaining a fixed\n5% false positive rate (FPR) against combined glitches."
         }
       ]
     },
@@ -10467,30 +10482,44 @@
     "evidence_status": null,
     "inclusion_rationale": {
       "schema_version": 2,
-      "status": "abstract_scope_reviewed",
-      "explanation": "The registered abstract describes saliency-guided learning for identifying and extracting detector transients through wavelet representations. This supports a provisional GW-ML application rationale, with full-text scope review still pending.",
+      "status": "scope_source_reviewed",
+      "explanation": "The paper trains a ResNet-50 classifier on detector glitch spectrograms and uses class-activation saliency to select discrete-wavelet coefficients for glitch extraction and cleaned-strain reconstruction. Its tests use GWOSC O1-O3 detector glitches, establishing a concrete learning application to GW detector characterization.",
       "eligibility_route": "research_application",
-      "document_role": "application",
-      "ai_ml_role": "Saliency-guided learning identifies time-frequency regions for wavelet-domain glitch reconstruction.",
-      "gw_connection": "Transient instrumental noise in gravitational-wave interferometer strain.",
+      "document_role": "primary_research",
+      "ai_ml_role": "An ImageNet-pretrained ResNet-50 learns glitch classification; GradCAM++ saliency, with an XGradCAM fallback, guides DWT-domain masks and inverse reconstruction.",
+      "gw_connection": "Extraction of Whistle, Blip and Scattered Light instrumental transients from observed GW interferometer strain.",
       "limitations": [
-        "This explanation uses the registered abstract only. PDF version, method/experiment pages, numerical performance and data-partition independence have not been reverified by this record. Earlier evidence profiles, if present, retain their separate provenance."
+        "Proof-of-concept tests cover selected glitch classes; classification accuracy and UMAP separation do not establish downstream astrophysical-search sensitivity or unbiased parameter recovery.",
+        "Physical page 14 explicitly excludes disentangling a glitch correlated or overlapping with an actual GW signal; GW170817-style overlap is not a demonstrated capability.",
+        "No event, noise-period, waveform-family or tuning-data independence status is upgraded by this inclusion review."
       ],
       "authority": "source_review",
       "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T06:22:13+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "abstract",
-      "review_method": "registered_abstract_reading",
+      "reviewed_at": "2026-12-04T12:02:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
-        "source_url": "https://arxiv.org/abs/2606.11595",
-        "text_sha256": "55fcba6b30768b088a0a074db3dae3d9fb2367c9888755803206dfa03a27f072"
+        "asset_id": "sha256:19f674ade4ca1d20b0c8da2c6843e5a95b09e1ef08fad6b80a8b1a8029753b8c",
+        "source_version_id": "arxiv:2606.11595v2",
+        "source_url": "https://arxiv.org/pdf/2606.11595v2",
+        "pdf_pages": 19
       },
       "evidence": [
         {
-          "purpose": "Registered abstract scope",
-          "field": "abstract",
-          "quote": "Gravitational-wave interferometers exhibit a wide variety of short-duration non-Gaussian transients, commonly referred to as glitches, that complicate the detection of astrophysical signals, bias parameter estimation, and detector characterisation. Existing machine-learning approaches classify glitch morphologies but do not provide a complete mechanism to segment and extract these disturbances from the strain data. We introduce a wavelet-based, saliency-guided framework for the supervised extraction of transient noise. Candidates are first pre-tagged using Uniform Manifold Approximation and Projection, which is also used as a diagnostic of the learned representations. A traditional learning model operating on Continuous Wavelet Transform spectrograms then identifies relevant time-frequency"
+          "purpose": "Specific GW detector task and observed data",
+          "pdf_page": 2,
+          "quote": "In this work, we introduce a wavelet-based extraction\nframework designed to isolate short-duration transient\nnoise directly from gravitational-wave strain data, using publicly available data from the GW Open Science\nCenter (GWOSC) spanning the O1, O2, and O3 observing runs [31–34]. The identification of salient timefrequency regions is performed using a supervised neural network augmented with class-activation map (CAM)\ntechniques [35, 36]."
+        },
+        {
+          "purpose": "Learned model rather than conventional wavelet thresholding",
+          "pdf_page": 4,
+          "quote": "The model used in this study is based on a ResNet-50\narchitecture[47] with ImageNet-pretrained weights[48],"
+        },
+        {
+          "purpose": "Scope of demonstrated extraction and astrophysical-signal limit",
+          "pdf_page": 14,
+          "quote": "Despite these advantages, our method has certain limitations that may naturally suggest directions for future\nwork. First, the framework is not designed to recover\nor disentangle transient noise when it is temporally or\nmorphologically correlated with an actual gravitationalwave signal. In such cases as GW170817[12], glitches\noverlapping with events, accurate separation would require a dedicated Bayesian inference framework capable\nof jointly modeling both the astrophysical waveform and\nthe noise transient."
         }
       ]
     },
@@ -53451,30 +53480,46 @@
     "evidence_status": null,
     "inclusion_rationale": {
       "schema_version": 2,
-      "status": "abstract_scope_reviewed",
-      "explanation": "The registered abstract reports a deep-learning pipeline for identifying strongly lensed gravitational-wave candidates from time-frequency representations. The application falls within scope; the full-text basis and reported performance remain to be checked.",
+      "status": "scope_source_reviewed",
+      "explanation": "SLICK trains parallel DenseNet121 and convolutional classifiers on Q-transform and sine-Gaussian maps to identify strongly lensed GW event pairs. The paper evaluates simulated BBH pairs injected in Gaussian and O3 observational noise, plus real-event pairs treated as unlensed, establishing a direct GW machine-learning method.",
       "eligibility_route": "research_application",
-      "document_role": "application",
-      "ai_ml_role": "A parallel deep network compares Q-transform and sine-Gaussian representations.",
-      "gw_connection": "Candidate identification for strongly lensed binary-black-hole gravitational-wave signals.",
+      "document_role": "primary_research",
+      "ai_ml_role": "Transfer-learned DenseNet121 on Q-transform maps and a six-block CNN on sine-Gaussian maps produce combined lensed-pair scores.",
+      "gw_connection": "Candidate screening for strongly lensed binary-black-hole gravitational-wave signals.",
       "limitations": [
-        "This explanation uses the registered abstract only. PDF version, method/experiment pages, numerical performance and data-partition independence have not been reverified by this record. Earlier evidence profiles, if present, retain their separate provenance."
+        "The real-event pairs are assumed to be unlensed; their classification is not a confirmed detection or positive validation on a known lensed GW pair.",
+        "Dataset-R samples random 16-second windows from one 60-minute parent stretch. Event-level and noise-window independence are not established here.",
+        "Simulated signal tests use IMRPhenomPv2; this inclusion record does not establish waveform-family generalization.",
+        "The paper gives differing real-event counts in prose and table (8+36 versus 46); no exact event-count performance claim is adopted here.",
+        "ROC false-positive fractions are not a FAR per unit observing time."
       ],
       "authority": "source_review",
       "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T06:22:13+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "abstract",
-      "review_method": "registered_abstract_reading",
+      "reviewed_at": "2026-12-04T12:02:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
-        "source_url": "https://arxiv.org/abs/2403.02994v1",
-        "text_sha256": "3c561d1a533da6cef19b6bf8e3f610643170dfc9c2d4eb1c196dcb828025efc9"
+        "asset_id": "sha256:000166f293de593af0c12897155d37c445fca089cccad67acb5d042534b2d548",
+        "source_version_id": "arxiv:2403.02994v1",
+        "source_url": "https://arxiv.org/pdf/2403.02994v1",
+        "pdf_pages": 10
       },
       "evidence": [
         {
-          "purpose": "Registered abstract scope",
-          "field": "abstract",
-          "quote": "By the end of the next decade, we hope to have detected strongly lensed gravitational waves by galaxies or clusters. Although there exist optimal methods for identifying lensed signal, it is shown that machine learning (ML) algorithms can give comparable performance but are orders of magnitude faster than non-ML methods. We present the SLICK pipeline which comprises a parallel network based on deep learning. We analyse the Q-transform maps (QT maps) and the Sine-Gaussian maps (SGP-maps) generated for the binary black hole signals injected in Gaussian as well as real noise. We compare our network performance with the previous work and find that the efficiency of our model is higher by a factor of 5 at a false positive rate of 0.001. Further, we show that including SGP maps with QT maps data"
+          "purpose": "Two trained learning models used for GW lensing",
+          "pdf_page": 6,
+          "quote": "We build two independent ML models- one that learns from QT\nmaps and other learns from SGP maps for binary classification of\nlensed and unlensed pairs. First network is the Densenet121 model\nthat is trained on the superposed QT maps. The Fig. 2 shows the\ninput image data given to this neural network. The second network is\na standard CNN model which consists of 6 convolution blocks and\nis trained on the SGP maps. The Fig. 3 shows the input data given\nto this network. The outputs of both these networks are combined\nto get the final probability that the given pair of events are lensed\nor unlensed."
+        },
+        {
+          "purpose": "Synthetic GW signals injected into observed noise",
+          "pdf_page": 5,
+          "quote": "To generate the Dataset-R, we\nextract a 60-min data segment from the third observing run (O3) of\nLIGO-Virgo (Abbott et al. 2021c, 2023b). This serves as our parent\nnoise data chunk from which again ≈21 000 unique noise segments\nare extracted with a random start-time. The simulated signals are\nthen injected in these 16-sec-long real noise segments."
+        },
+        {
+          "purpose": "Real-event test has assumed negative labels",
+          "pdf_page": 7,
+          "quote": "We evaluate the\nModel-Qr Sg on this dataset assuming all of the 1035 event pairs are\nunlensed."
         }
       ]
     },
@@ -55119,10 +55164,48 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as generative ML and data augmentation for GW waveform/noise analysis. cDVGAN learns class-conditioned BBH, blip and tomte time series with an auxiliary derivative discriminator; synthetic and hybrid outputs train CNN injection classifiers in LIGO noise, and BBH outputs undergo a template-bank fitting-factor study. These executed GW-related benchmarks establish the application independently of broad claims about future search deployment.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A conditional WGAN with derivative discrimination generates class-specific and hybrid signals; CNNs evaluate their downstream utility.",
+      "gw_connection": "LIGO O3 glitch modeling, simulated BBH waveform generation and injection-based classification/data-augmentation tests.",
+      "limitations": [
+        "Glitches are heavily whitened, bandpassed and smoothed; the appendix reports altered blip classification at high SNR, so original morphology preservation is not universal.",
+        "Hybrid class interpolations are synthetic transients, not established new astrophysical source waveforms.",
+        "CNN AUC in selected injections is not an end-to-end GW search sensitivity or FAR; broader noise-period/tuning independence is not certified.",
+        "BBH fitting factors use IMRPhenomD both for original signals and comparison templates on a fixed short time grid, not independent NR or waveform-family validation."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:27+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:94cc2e79a8b3b01b585281462a168219aa7602d852691a3dc45a0104fd059daa",
+        "source_version_id": "sv:arxiv-2401.16356v5",
+        "source_url": "https://arxiv.org/pdf/2401.16356v5",
+        "pdf_pages": 21
+      },
+      "evidence": [
+        {
+          "purpose": "Current-work GAN mechanism",
+          "pdf_page": 4,
+          "quote": "In cDVGAN, two discriminators are applied to two different representations of the data instead of the usual\nsingle discriminator. The first discriminator is applied\nto the original samples as in a conventional GAN, while\nthe second discriminator is applied to the corresponding\nderivative samples."
+        },
+        {
+          "purpose": "Actual downstream GW detector-noise experiment",
+          "pdf_page": 11,
+          "quote": "We use ablation studies to show the effectiveness of\nusing auxiliary discriminators to analyze sample derivatives in an experiment that uses GAN-generated data\nto train convolutional neural networks (CNNs) to detect\nreal samples in LIGO detector noise."
+        },
+        {
+          "purpose": "Explicit intended scope of the generative model",
+          "pdf_page": 9,
+          "quote": "An important caveat to highlight is that the classconditional approach featured in cDVGAN is focused towards a glitch generator application rather than a waveform generator for GW searches."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -61732,10 +61815,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as ML application to GW detector noise. ShallowWaves combines tree classifiers and DeepWaves combines CNN/LSTM branches to classify annotated O1 LIGO glitch records. The tested task is multi-class transient-noise characterization using measured trigger features, providing a direct GW–ML connection even though it is not a raw-strain astrophysical search.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "Hard-voting tree ensembles and combined CNN/LSTM ensembles perform supervised multi-class glitch classification.",
+      "gw_connection": "Gravity Spy labels and trigger features from Hanford/Livingston O1 detector transients.",
+      "limitations": [
+        "The experiment uses 6667 imbalanced annotated records with eight features, not an end-to-end strain search.",
+        "Features include GPS time, identifier and detector; stratified random folds do not establish event/noise-period independence or rule out shortcut learning.",
+        "Performance on O2/O3 and operational streaming generalization remains prospective; baseline comparisons do not certify all novelty or performance claims."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:8aed14b13cdcb09abef3cff1fda055cee094d4e7e81bc436a802016ccb820edf",
+        "source_version_id": "sv:arxiv-2311.02106v1",
+        "source_url": "https://arxiv.org/pdf/2311.02106v1",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "Actual shallow ensemble",
+          "pdf_page": 5,
+          "quote": "ShallowWaves Ensemble consists of three Machine Learning branches and a Hard Voting classifier, as depicted in\nFigure 2. The algorithms employed are RF CART, ERT CART, and XGBoost-gbtree."
+        },
+        {
+          "purpose": "Real GW detector glitch dataset",
+          "pdf_page": 6,
+          "quote": "The O1 dataset consists of 6667 entries and is annotated using 22 classes of different transient noise with non-stationary\nand non-Gaussian features. The annotation process was done by the Gravity Spy project"
+        },
+        {
+          "purpose": "Actual evaluation split",
+          "pdf_page": 10,
+          "quote": "For all our experiments, we use Stratified k-Folds to split the data into the testing\nand training sets with k = 10."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -63295,10 +63415,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as unsupervised ML for GW detector characterization. A periodic-convolution autoencoder learns fractal-dimension representations of LIGO Livingston safe auxiliary channels; its embeddings and t-SNE views are used to inspect anomalous glitches, overlaps and apparent misclassifications. These are actual detector-noise analyses relevant to GW searches, without requiring discovery of an astrophysical signal.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A convolutional autoencoder learns compressed auxiliary-channel structure, followed by t-SNE visualization and manual anomaly selection.",
+      "gw_connection": "Characterization of selected Whistle, Tomte and Scattered Light populations in LIGO Livingston data.",
+      "limitations": [
+        "All selected instances are used to study the dataset at hand; this is not a held-out anomaly-generalization benchmark.",
+        "Outlier selection and morphology assessment are manual; the reported anomaly fraction is not a calibrated automated detection efficiency or false-alarm rate.",
+        "Only selected Livingston glitch populations are examined; new physical causes and search improvements are not established."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:ff5d3f0b416ec206bba7c8c5e495a2162b6143b4be790e8fbf3fe4ab50a081f1",
+        "source_version_id": "sv:arxiv-2310.03453v1",
+        "source_url": "https://arxiv.org/pdf/2310.03453v1",
+        "pdf_pages": 14
+      },
+      "evidence": [
+        {
+          "purpose": "Actual learned representation and GW data",
+          "pdf_page": 2,
+          "quote": "We encode the information from auxiliary channels from\nLIGO Livingston in the fractal dimension, a measure of\nthe complexity of the time series. This representation of\nthe data is input to a data-driven algorithm, which consists of a convolutional autoencoder with periodic convolutions that learns the underlying representation of\nthe data"
+        },
+        {
+          "purpose": "Transductive dataset scope",
+          "pdf_page": 5,
+          "quote": "One must\nnote that while supervised approaches must use a subset of the data to assess the generalization ability of the\nmodel, in the present unsupervised approach we are interested in learning the details of the data at hand, such\nthat all data instances are employed."
+        },
+        {
+          "purpose": "Manual anomaly evaluation rather than automated detection",
+          "pdf_page": 11,
+          "quote": "The outliers found at the outskirts of their clusters\nare visually and manually selected from the t-SNE representation in Fig. 8c, with the aim of automating the\nprocedure in future works."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -64089,10 +64246,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as simulation-based neural inference for stochastic GW backgrounds. GWBackFinder trains normalizing-flow neural posterior estimators on simulated LISA signal-plus-noise spectra and reconstructs spectral shapes, including representative foreground cases and MCMC comparisons. The learned posterior has an actual GW reconstruction role rather than merely accompanying conventional sampling.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Normalizing-flow neural posterior estimation uses amortized training and, for template reconstruction, sequential multi-round refinement.",
+      "gw_connection": "Reconstruction of stochastic GW energy-density spectra in simulated LISA channels with instrumental noise and representative astrophysical foregrounds.",
+      "limitations": [
+        "The experiments simulate stationary backgrounds and noise with prescribed models and clean data chunks; they are not observed LISA measurements.",
+        "Reconstruction degrades outside the sensitive frequency region; foreground examples are proof-of-principle rather than a complete LISA global fit.",
+        "Amortized inference speed excludes prior training cost, and sequential refinement adds dataset-specific training; limited MCMC agreement does not certify every posterior or independence dimension."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:126603bd631009242b86ce4bcd619219333598147a438de846d388d01734cdbb",
+        "source_version_id": "sv:arxiv-2309.08430v3",
+        "source_url": "https://arxiv.org/pdf/2309.08430v3",
+        "pdf_pages": 48
+      },
+      "evidence": [
+        {
+          "purpose": "Actual neural posterior methodology",
+          "pdf_page": 13,
+          "quote": "We use a particular flavor of state-of-the-art simulation-based (SB) methods, belonging to the family of Neural Posterior Estimation (NPE) [170]. The idea of NPE is based\non an approximate-inference approach where the desired posterior probability distribution\nis being estimated directly, by using a neural network model."
+        },
+        {
+          "purpose": "Actual GW reconstruction test",
+          "pdf_page": 16,
+          "quote": "In this section, we test the ability of our method to do model-independent signal reconstruction in LISA. Namely, we reconstruct GWB spectra with arbitrary shapes which are a priori\nunknown to the simulator."
+        },
+        {
+          "purpose": "Foreground/global-fit scope limit",
+          "pdf_page": 31,
+          "quote": "Finally, for completeness, we also consider\nin Sect. 5 blind reconstruction of representative signals on top of astrophysical foregrounds.\nThis is a proof-of-principle towards more realistic simulations in the spirit of an ultimate\nglobal fit."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -65464,10 +65658,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as applied GW machine-learning interpretability research. The authors correct preprocessing, retrain GWSkyNet-Multi classifiers and perturb sky-localization maps and alert metadata to explain classifications of BBH, neutron-star-containing and glitch candidates, including O3 misclassifications. Actual model experiments tied to GW public alerts meet the research/application route without requiring a new classifier architecture.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "Retrained convolutional one-versus-all classifiers are probed by controlled changes to sky maps, distances, Bayes factors and detector-network inputs.",
+      "gw_connection": "Interpretation and limitations of low-latency GW candidate classification for electromagnetic follow-up.",
+      "limitations": [
+        "Training combines simulated CBC sources with observed O1/O2 glitches and has detector-network selection biases; O3 examples are known-alert evaluations.",
+        "One-input-at-a-time perturbations do not establish robustness to joint correlated changes, calibrated probabilities or physical causal mechanisms.",
+        "Reference classes depend on catalogue astrophysical-probability and mass thresholds; admission does not treat them as infallible truth or claim a new GW search."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:8d6988ce4779ac3da9f61f1faa026737bbc6b7179684c076a63aa8374ff4d4f9",
+        "source_version_id": "sv:arxiv-2308.12357v1",
+        "source_url": "https://arxiv.org/pdf/2308.12357v1",
+        "pdf_pages": 22
+      },
+      "evidence": [
+        {
+          "purpose": "Actual repeated training and perturbation experiments",
+          "pdf_page": 5,
+          "quote": "Since we are interested in\nknowing the general features that the models are learning, this is done by training 20 different iterations of\neach one-vs-all model, where each iteration represents a\ndifferent randomized splitting of the training and testing data set."
+        },
+        {
+          "purpose": "Actual use on GW candidate alerts",
+          "pdf_page": 15,
+          "quote": "For each CBC candidate event in O3 for which an OPA\nwas issued, the predicted class from GWSkyNet-Multi is\ncompared to the final LVK classification of the event\nin GWTC-3"
+        },
+        {
+          "purpose": "Explicit perturbation limit",
+          "pdf_page": 5,
+          "quote": "We then systematically modify the\ninput values in the test set one at a time and quantify\nhow much the prediction score changes. The effects of\nsimultaneously varying multiple input parameters that\nmight be correlated is left to future work."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -66696,10 +66927,48 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as neural posterior inference for space-based GW signals. A CNN conditions a neural-spline normalizing flow on simulated LISA TDI data to infer four massive-BBH parameters, with simulated calibration checks and overlapping-signal demonstrations. It directly applies AI/ML to MBHB inference rather than merely using a conventional sampler.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "CNN feature extraction conditions a neural-spline normalizing flow that generates source-parameter posterior samples.",
+      "gw_connection": "Parameter inference and proposed preprocessing for massive-BBH signals in simulated LISA A/E TDI channels.",
+      "limitations": [
+        "Training and tests use IMRPhenomD signals and Gaussian instrumental noise; Galactic foregrounds, glitches and data gaps are not included.",
+        "The model gives rougher parameter estimates than the reference approach, and parameter-volume reduction is not a measured full global-fit speedup.",
+        "The paper explicitly reports unreliable samples when multiple merger phases share an input window; broad overlapping-signal robustness is therefore limited.",
+        "Marginal simulation checks do not by themselves establish waveform-family or joint-posterior generalization."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:4b1488f9eb2210e211c9c6af81356447b7387ee684070da0a916779f33a358c5",
+        "source_version_id": "sv:arxiv-2307.14844v1",
+        "source_url": "https://arxiv.org/pdf/2307.14844v1",
+        "pdf_pages": 9
+      },
+      "evidence": [
+        {
+          "purpose": "Actual inference architecture",
+          "pdf_page": 2,
+          "quote": "Practically, we combine a convolutional neural network (CNN) [24] and an NF to construct the model.\nThe framework of our model is shown in Fig. 1, which can be divided into two parts."
+        },
+        {
+          "purpose": "GW simulation used in training and tests",
+          "pdf_page": 4,
+          "quote": "We simulate GW signals used\nin the training and test stage by the IMRPhenomD waveforms [32, 33], which models nonprecessing spinning inspiralmerger-ringdown waveforms."
+        },
+        {
+          "purpose": "Explicit multi-merger failure case",
+          "pdf_page": 6,
+          "quote": "The model cannot\nproduce reliable samples for the input data containing multiple merger phases. For the other seven MBHBs, our model\nproduces similar posteriors both in single signal and multiple signal cases."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -67004,10 +67273,48 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as reinforcement learning for GW multimessenger follow-up. Pythia learns a SARSA policy that allocates simulated photometric follow-up among kilonova and contaminant light curves after a GW trigger, with random-policy and human benchmarks. The actual application targets electromagnetic counterparts of compact-binary mergers; direct strain classification is not required for this GW-related observing task.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "SARSA with a linear state-action value function, learned visual features and GP light-curve forecasts chooses sequential follow-up actions.",
+      "gw_connection": "Simulated discovery-oriented photometry allocation for kilonova counterparts to BNS/NSBH GW events.",
+      "limitations": [
+        "This is a toy simulated follow-up environment, not an executed telescope campaign or a newly discovered GW counterpart.",
+        "The reward counts photometric allocations to the known simulated kilonova, rather than directly measuring physics-information gain.",
+        "All human benchmark agents outperform Pythia on the main score; richer state/action spaces, costs and deployment remain future work.",
+        "Some simulated kilonova parameter combinations are acknowledged to be inconsistent with NR simulations."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:26+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:98752b30f3396cae745e3a7c0bf09ba081fa72f1fae25a3c5e552702c4db20ae",
+        "source_version_id": "sv:arxiv-2307.09213v3",
+        "source_url": "https://arxiv.org/pdf/2307.09213v3",
+        "pdf_pages": 13
+      },
+      "evidence": [
+        {
+          "purpose": "Actual learning algorithm",
+          "pdf_page": 6,
+          "quote": "We learn the optimal behavior policy using SARSA.\nSARSA is a simple on-policy learning algorithm, i.e.\nsamples from the policy are used to update Q"
+        },
+        {
+          "purpose": "Actual GW counterpart task and reward",
+          "pdf_page": 5,
+          "quote": "Our agent is presented N transient light curves from\nZTF, one of which is the KN and the rest are contaminants, chosen randomly from a list of supernovae and\nunassociated GRB afterglows."
+        },
+        {
+          "purpose": "Benchmark limit on claimed performance",
+          "pdf_page": 7,
+          "quote": "All\nhuman agents surpassed Pythia. Interestingly, Pythia\nperformed well in the fraction of KNe allocated at least\none follow-up observation even though it was not the\nfollow-up objective."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -67168,10 +67475,48 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as neural GW search research using real detector data. CNN, temporal-convolutional and Inception Time classifiers are trained on noise, glitches and simulated BBH injections in a month of LIGO Livingston O1 data, then applied to the remaining O1 strain including single-detector periods. This includes an actual strain search, while the January 2016 candidate remains scientifically uncertain.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Three time-series neural classifier architectures assign noise/glitch/signal scores to strain segments for candidate selection.",
+      "gw_connection": "BBH injection discrimination and an actual LIGO Livingston O1 single-detector search.",
+      "limitations": [
+        "The selected candidate is compatible with a waveform fit, but the available background does not establish conventional detection significance or astrophysical origin.",
+        "Model-instance selection uses ROC performance on the testing dataset, so that dataset is not wholly untouched by selection.",
+        "The TCN produces excess triggers in some search periods, and bounded softmax statistics introduce precision issues.",
+        "Training covers restricted nonspinning SEOBNRv4 binaries; lower masses, precession and broad waveform-family generalization are not established."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:26+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:3c28fce4bb70ddbcb4dbd4bdff557628dd3f3fa3d93bfa333eabdab0e5b5b016",
+        "source_version_id": "sv:arxiv-2307.09268v1",
+        "source_url": "https://arxiv.org/pdf/2307.09268v1",
+        "pdf_pages": 29
+      },
+      "evidence": [
+        {
+          "purpose": "Actual neural architectures used",
+          "pdf_page": 8,
+          "quote": "three different\nnetwork architectures, namely the CNN, as well as two other architectures specialised\nfor time-series classification: Temporal Convolutional Network (TCN) [48] and Inception\nTime (IT) [49]."
+        },
+        {
+          "purpose": "Actual search on remaining observational data",
+          "pdf_page": 16,
+          "quote": "We analysed all the remaining L1 data in O1 excluding the month we used to\ntrain and test the classifiers"
+        },
+        {
+          "purpose": "Test-set model selection caveat",
+          "pdf_page": 10,
+          "quote": "The training procedure is repeated\n10 times with different (random) initializations of the model weights and dropouts, and\nthe instance exhibiting the best Receiver Operating Characteristic (ROC) curve on the\ntesting dataset (as explained in Sec. 4) is chosen."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -67568,10 +67913,48 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as neural classification and parameter regression for simulated compact-binary GWs. CNNs distinguish BBH, BNS and noise examples and estimate chirp mass and combined tidal deformability from BNS waveforms, connecting learned signal analysis to neutron-star equation-of-state constraints. These actual waveform experiments qualify without a requirement for real-event inference or algorithmic novelty.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "One-dimensional CNN classifiers and regressors learn from frequency-domain waveform amplitude/phase or real/imaginary channels.",
+      "gw_connection": "BNS chirp mass and combined tidal deformability, plus BBH/BNS/noise discrimination in simulated detector noise.",
+      "limitations": [
+        "Waveforms are nonspinning and use specified phenomenological approximants; colored simulated noise is not an observed-data GW validation.",
+        "Clean-signal masked-parameter tests differ from the random train/test split used in noisy regression; their scores do not establish the same type of generalization.",
+        "The outputs are chirp mass and combined tidal deformability, not separately inferred component masses/tides or a unique EoS.",
+        "The analyzed frequency range omits the high-frequency post-merger information and does not establish phase-transition inference."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:26+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:b94c16cc59285b5aa5eba627327d7f39ae7869a74c9dab9f0852776c9d382691",
+        "source_version_id": "sv:arxiv-2306.17488v2",
+        "source_url": "https://arxiv.org/pdf/2306.17488v2",
+        "pdf_pages": 24
+      },
+      "evidence": [
+        {
+          "purpose": "Actual regression network and simulated data",
+          "pdf_page": 10,
+          "quote": "We use BNS inspiral-merger-ringdown waveforms generated using the methods described in\nthe previous subsection for training and testing the regression network. We consider the\ncases with clean signals as well as those with noise. The regression network in each case is a\nconvolutional neural network (CNN), i.e., structured with several 1D convolutional layers."
+        },
+        {
+          "purpose": "Actual GW noise-injection context",
+          "pdf_page": 5,
+          "quote": "We generate\na colored noise background from the “Advanced LIGO Zero-Detuned High Power” powerspectral density (PSD). The simulated BBH and BNS inspiral, merger signals are injected\ninto this noise background"
+        },
+        {
+          "purpose": "Scope of noisy-regression generalization",
+          "pdf_page": 18,
+          "quote": "The regression network utilizes random values of training and testing samples in\nthis case, as opposed to specific ranges for testing samples in the previous case. This permits\nan undemanding interpolation between training samples"
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -67908,10 +68291,48 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as an application of random forests to GW candidate validation. Posterior features from Bayesian fits to simulated CBC signals and real LIGO glitches train a classifier to distinguish the populations. The ML component is the trained forest using inferred-parameter statistics, while Bilby/Dynesty supplies its features.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "Random forests classify waveform-fit posterior summaries and correlations, with class balancing and repeated train/test splits.",
+      "gw_connection": "Single-detector discrimination between compact-binary signals and five LIGO glitch classes.",
+      "limitations": [
+        "Simulated signals use synthetic O3-sensitivity noise whereas glitches use observed detector data; classification may reflect these distribution differences.",
+        "Signals and fits use IMRPhenomXPHM, so cross-waveform-family validation is not established.",
+        "Accuracy on selected posteriors is not search FAR or sensitivity; low-latency matched-filter-feature deployment remains proposed.",
+        "The scope review does not certify event/noise-period independence or oversampling isolation."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:896c1754990a7ced791aafc56b53fe79b2501a467768802b14a8f5706423fe09",
+        "source_version_id": "sv:arxiv-2306.13787v1",
+        "source_url": "https://arxiv.org/pdf/2306.13787v1",
+        "pdf_pages": 18
+      },
+      "evidence": [
+        {
+          "purpose": "Actual forest features and training",
+          "pdf_page": 7,
+          "quote": "The training samples for the random forest consists of the features extracted from\nthe posterior distributions, as described in Section 3. For each glitch in a glitch class,\nor a simulated gravitational wave, we have an n-tuple of numbers corresponding to the\nvalues of the posterior features for all parameters."
+        },
+        {
+          "purpose": "Simulation-versus-real-data distinction",
+          "pdf_page": 6,
+          "quote": "We perform parameter estimation on these injections using a similar set up as\nthe glitches, except that the latter was done using data from the detectors while here we\nuse synthetic noise."
+        },
+        {
+          "purpose": "Low-latency proposal remains unverified",
+          "pdf_page": 11,
+          "quote": "If there indeed turns out to be clusterings in the matched filter estimates\nfor different types of glitches, a similar type of random forest classifier can be created\nand used in the low-latency pipeline for quick classifications. However, only a detailed\nstudy can verify if this would be possible."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -69435,10 +69856,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as ML applied to the operating performance of a GW observatory. Neural networks with random Fourier features predict LIGO Livingston squeezing levels from real O3 auxiliary channels, with genetic feature selection and sensitivity analyses identifying dependencies. This is a demonstrated GW detector application; closed-loop learned control is a future direction rather than the admission premise.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "Nonlinear dense neural regression with random Fourier features predicts squeezing; genetic selection, clustering and sensitivity analysis interpret auxiliary-channel dependence.",
+      "gw_connection": "Quantum-noise reduction performance of the squeezed-state subsystem in the LIGO Livingston GW detector.",
+      "limitations": [
+        "The study learns historical squeezing correlations and predicts held-out intervals; it does not demonstrate closed-loop actuation or autonomous enhancement of detector sensitivity.",
+        "Channel sensitivities are predictive correlations rather than independently established causal effects; local derivatives can be complicated by interactions.",
+        "Model quality depends on operating-state drift and selected training durations; universal transfer across detectors or future observing runs is not established."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:26+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:9be338b4d7f82ab63f4677d1c848db841f8d280fc2e08f35b5f23b799986e4cd",
+        "source_version_id": "sv:arxiv-2305.13780v1",
+        "source_url": "https://arxiv.org/pdf/2305.13780v1",
+        "pdf_pages": 13
+      },
+      "evidence": [
+        {
+          "purpose": "Current-work neural application and observational data",
+          "pdf_page": 2,
+          "quote": "In the work described in this paper we trained neural network models to predict the squeezing level in\nthe interferometer using various squeezer and witness\nchannels—which monitor the physical environment of the\ninterferometer—as input. The models were trained on\nhistorical data recorded at the LIGO Livingston Observatory (LLO) during O3."
+        },
+        {
+          "purpose": "Actual feature selection rather than cited method alone",
+          "pdf_page": 5,
+          "quote": "we performed\nfeature selection to identify the most predictive channels\namong our chosen inputs, discarding the rest. This was\naccomplished with a genetic algorithm, used to select an\noptimal subset of channels as inputs for our model"
+        },
+        {
+          "purpose": "Closed-loop control explicitly future work",
+          "pdf_page": 8,
+          "quote": "The next step of this work would be to use\nthis newly acquired information to actuate on the system and maximize squeezing levels."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -71061,10 +71519,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as neural surrogate modeling for GW compact-binary population inference. A matrix of feedforward neural regressors emulates COMPAS predictions of merger detection rates across chirp mass and redshift, and is used in mock-data and actual LVK population analyses. The concrete learned component is the forward population model; conventional MCMC is the downstream inference engine.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Independent feedforward ANN regressors predict nonconstant cells of detection-rate matrices as functions of four cosmic star-formation/metallicity parameters.",
+      "gw_connection": "Compact-binary merger populations and cosmic-history inference from simulated detection distributions and selected O3 LVK events.",
+      "limitations": [
+        "Only four post-processing parameters vary; stellar/binary evolution assumptions and the approximate detectability model are fixed.",
+        "The real-data model rails against prior boundaries and fails a posterior predictive check, so inclusion does not endorse its cosmic-history estimates.",
+        "Validation data influence repeated training choices; ad-hoc spot checks do not establish comprehensive independent generalization beyond the chosen COMPAS model."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:d48138ce1e5f55a2e41d17f610589f7137ce0ccc09d8346f6904a0ce78316fc5",
+        "source_version_id": "sv:arxiv-2303.00508v2",
+        "source_url": "https://arxiv.org/pdf/2303.00508v2",
+        "pdf_pages": 19
+      },
+      "evidence": [
+        {
+          "purpose": "Actual neural forward model",
+          "pdf_page": 2,
+          "quote": "The interpolant we construct is comprised of a matrix of simple feed-forward artificial neural networks (ANNs), with\neach ANN trained to predict the detection rate for a single cell of the resultant detection rate matrix."
+        },
+        {
+          "purpose": "Observed GW analysis actually performed",
+          "pdf_page": 10,
+          "quote": "we performed an MCMC search\n(as described in Section 3.2.1) on actual LVK observations from observing runs 3a and 3b"
+        },
+        {
+          "purpose": "Explicit real-data model failure",
+          "pdf_page": 13,
+          "quote": "This provides a visual posterior predictive check. In this\ncase, our preferred MSSFR model fails this check."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -77235,10 +77730,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as a neural-network application to LISA EMRI population inference. Two multilayer perceptrons interpolate waveform signal-to-noise ratios and population selection functions, allowing selection-bias correction tested on simulated EMRI catalogues. The GW connection is the actual detectability and hierarchical inference calculation, rather than a general-purpose ML claim.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Two trained MLP regressors replace expensive EMRI SNR and Monte Carlo selection-function calculations.",
+      "gw_connection": "Selection effects and inferred mass, spin and rate distributions for simulated LISA extreme-mass-ratio inspirals.",
+      "limitations": [
+        "These are simulated LISA populations with an SNR-threshold detection model, not an operational EMRI search or observed LISA catalogue.",
+        "The study uses approximate Fisher posteriors, a specified FEW waveform and no LISA detector response; numerical forecasts depend on these choices and the assumed population.",
+        "The P-P consistency study changes the observation duration, redshift and plunge-time range relative to the four-year illustrative example; it should not be conflated with that example."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:4c3fdd4c24cb3d603413975d11beb6acbeec796400e68fa4416819add08c085c",
+        "source_version_id": "sv:arxiv-2212.06166v2",
+        "source_url": "https://arxiv.org/pdf/2212.06166v2",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "Neural method maps GW parameters to SNR",
+          "pdf_page": 5,
+          "quote": "For our purposes, we need a neural network that takes a vector as an input (the EMRI parameters) and\nproduces a scalar output (the SNR estimate). We opt for the multilayer perceptron (MLP) algorithm"
+        },
+        {
+          "purpose": "Second learned component used for selection inference",
+          "pdf_page": 5,
+          "quote": "Using this second MLP step greatly reduces the time per\nlikelihood call, achieving a further order of magnitude of speedup\nwith respect to stochastic estimation of the selection function."
+        },
+        {
+          "purpose": "Actual simulation-based consistency evaluation",
+          "pdf_page": 8,
+          "quote": "To verify the robustness of our approach against systematic\nbiases, we globally evaluate hyperposterior consistency by simulating 208 EMRI populations and checking the results of selection\nbias-corrected hyperparameter estimation with a P–P test."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -80319,10 +80851,48 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as neural detection and denoising applied to GW strain. An encoder-decoder CNN learns time-frequency signal/noise masks, with simulated BBH injections and transfer learning to real LIGO noise; known O1/O2 events are reconstructed separately. The actual learned separation of GW signals from detector noise establishes the application route.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A two-dimensional convolutional encoder-decoder predicts complementary STFT signal and noise masks, with transfer learning from simulated to real noise.",
+      "gw_connection": "Detection/denoising of compact-binary GW signals in Hanford and Livingston data and known-event reconstruction.",
+      "limitations": [
+        "Simulations assume zero spins/eccentricity and simplified orientation; wider waveform generalization is not established.",
+        "Thresholds are set relative to amplitudes in analyzed data; finite-sample FAP and zero coincident false alarms do not establish zero FAR or operational search significance.",
+        "Post-ringdown ringing may be a denoising artifact; it is not verified new astrophysical radiation.",
+        "Training, tuning and final-test independence are not certified by this scope review."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:f3f39c633922acd046b93c8870c65e4c8f0fb8de6220caf7d04655c6e4e1fa5f",
+        "source_version_id": "sv:arxiv-2210.01718v1",
+        "source_url": "https://arxiv.org/pdf/2210.01718v1",
+        "pdf_pages": 15
+      },
+      "evidence": [
+        {
+          "purpose": "Learned separation actually used",
+          "pdf_page": 2,
+          "quote": "This Neural-Net learns the sparse representation of the\ndata in the time-frequency domain, and builds a highdimensional, non-linear mapping function which maps\nthese representations into two masks, one for the GW\nsignal and another one for all the noises."
+        },
+        {
+          "purpose": "Actual detector-data training context",
+          "pdf_page": 3,
+          "quote": "We used the data from O1 to train\nthe network to detect the event GW150914 and data from\nO2 to train the network for the rest of the events."
+        },
+        {
+          "purpose": "Author's explicit uncertainty about ringing",
+          "pdf_page": 6,
+          "quote": "This trend of ‘ringing’ after\nringdown is observed for many of the recovered signals,\nalthough this requires further analysis to infer if it is\nindeed a real physical phenomena or an unavoidable feature of the denoising scheme."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -80500,10 +81070,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as GW research applying Gaussian processes to jointly infer compact-binary signals and detector glitches. The registered v2 develops a celerite likelihood and tests it with simulated BBH signals added to real scattered-light glitches; a separate GW150914 analysis illustrates time-domain consistency testing. This is a specific statistical-learning application in GW inference, without an algorithmic-novelty requirement.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Gaussian-process covariance kernels with inferred hyperparameters model detector-noise processes jointly with a waveform mean model.",
+      "gw_connection": "Glitch-contaminated BBH parameter estimation and a separate time-domain inspiral-merger-ringdown test on GW150914.",
+      "limitations": [
+        "Feasibility case studies do not establish unbiased population-wide posterior calibration; the paper explicitly calls for PP tests.",
+        "Stationary SHO kernels and their manually tuned component counts limit glitch coverage; the GW150914 case uses no SHO glitch terms.",
+        "The idealized BayesWave comparison removes a glitch before adding a signal, rather than jointly fitting an overlapping real signal."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:33059f44335fa116bfe61c779a4e425f510432e06ff79bb665ad6d13adfb2370",
+        "source_version_id": "sv:arxiv-2209.15547v2",
+        "source_url": "https://arxiv.org/pdf/2209.15547v2",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "GP method actually used for glitch-contaminated GW inference",
+          "pdf_page": 4,
+          "quote": "In this work, we will utilise the celerite software to develop a\ngravitational-wave GP likelihood capable of inferring the properties of gravitational-wave signals contaminated by glitches."
+        },
+        {
+          "purpose": "GW experiment and waveform context",
+          "pdf_page": 5,
+          "quote": "In each analysis, taking either the original or deglitched data,\nwe add a simulated equal-mass non-spinning BBH signal generated\nusing the time-domain IMRPhenomT waveform approximant"
+        },
+        {
+          "purpose": "Explicit limit on calibration evidence",
+          "pdf_page": 11,
+          "quote": "Third, we have not yet demonstrated that the GP inferences of the\nastrophysical signal parameters are unbiased, only that we can recover\nthe true value of a simulated signal."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -80678,10 +81285,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as ML-assisted GW waveform modeling and numerical-relativity design. A fully connected network trained on SXS waveform-pair mismatches predicts differences between BBH signals from their initial parameters; the learned metric is used to propose simulation locations and assess gaps and degeneracies in NR catalogues. The demonstrated GW application is computational waveform analysis, without requiring observed strain or a new detector experiment.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A supervised feedforward network regresses waveform mismatch and supplies a learned objective to simulation-placement optimization.",
+      "gw_connection": "BBH gravitational waveforms, NR catalogue coverage and waveform degeneracies relevant to detection and inference.",
+      "limitations": [
+        "Training uses the dominant mode and a flat noise curve, so detector-specific or higher-mode conclusions require further work.",
+        "The placement example proposes points and adds them to the optimization catalogue; it does not establish that twenty new NR simulations were physically run.",
+        "Prediction error varies with catalogue density; extrapolation to eccentric systems or other waveform families is not established."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:123a318ff9ae64e3b02399dd9a704bac8bd1917e5aa492b19b066d8ae738d09a",
+        "source_version_id": "sv:arxiv-2209.15144v2",
+        "source_url": "https://arxiv.org/pdf/2209.15144v2",
+        "pdf_pages": 15
+      },
+      "evidence": [
+        {
+          "purpose": "Actual neural model for waveform mismatch",
+          "pdf_page": 3,
+          "quote": "In order to predict the mismatch, we create a fully\nconnected neural network using TensorFlow [78] and\nKeras [79]. The network consists of 15 hidden layers,\neach with 56 nodes"
+        },
+        {
+          "purpose": "Actual waveform training source",
+          "pdf_page": 3,
+          "quote": "This network is trained on public NR waveforms from\nthe SXS catalog [61]."
+        },
+        {
+          "purpose": "Proposed-placement experiment distinguished from completed simulations",
+          "pdf_page": 8,
+          "quote": "In this paper, we use a greedy\napproach, proposing simulations one at a time. After a\nsimulation is suggested, we add it as an existing data\npoint and then perform another optimization to search\nfor the next best point."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -80838,10 +81482,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as an application of established ML classifiers to a GW physics question: whether bounce and early ringdown waveforms from rotating core-collapse supernovae distinguish iron-core masses. A random-forest pipeline is evaluated on numerically generated signals with added Gaussian noise, with additional classifier comparisons. Its limited or negative inference result remains a valid GW–ML application.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "Random-forest classification maps simulated supernova GW time series to progenitor/iron-core mass classes, with feature-importance analysis and classifier comparisons.",
+      "gw_connection": "Information about supernova iron-core mass in bounce and early post-bounce gravitational radiation.",
+      "limitations": [
+        "Four progenitor models, idealized rotation, axisymmetric simulations and additive white Gaussian noise restrict the experiment.",
+        "The deleptonization approximation artificially amplifies progenitor differences; results are not a real detector measurement.",
+        "Limited classifier performance under the tested configurations does not constitute a mathematical impossibility theorem for all GW mass inference or all learning methods."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:cf7fd10e39b023305a6ddb6d3d14b169820f4ad14e492178f59d2e595493c148",
+        "source_version_id": "sv:arxiv-2209.14542v2",
+        "source_url": "https://arxiv.org/pdf/2209.14542v2",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "Random forest actually optimized and evaluated",
+          "pdf_page": 4,
+          "quote": "We use the accuracy score as the performance metric for optimizing our RF classifier network and to evaluate their performance."
+        },
+        {
+          "purpose": "GW simulation and noise experiment",
+          "pdf_page": 6,
+          "quote": "We used GW data obtained from numerical simulations and injected white Gaussian noise\nto mimic the detector noise. We developed a ML classifier with the\naim to identify the target classes of these input signals."
+        },
+        {
+          "purpose": "Modeling limitation affecting interpretation",
+          "pdf_page": 6,
+          "quote": "In addition, to generate GW signals, we used numerical simulations that use a deleptonization scheme that artificially amplify\ndifferences in the collapse and post-bounce dynamics of progenitors\nwith distinct masses."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -80984,10 +81665,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as GW data-generation research using a dual-discriminator Wasserstein GAN. DVGAN generates time-domain signals and is evaluated on simulated BBH waveforms and filtered real LIGO blip glitches, alongside analytic pulse and ringdown proxies. These actual GW waveform and detector-noise applications establish the collection connection.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A convolutional WGAN receives additional adversarial feedback from a discriminator operating on signal derivatives.",
+      "gw_connection": "Synthetic BBH waveform generation and LIGO transient-noise modeling for GW data augmentation.",
+      "limitations": [
+        "Pulse and damped-ringdown datasets are analytic proxies; generation metrics do not demonstrate an improved astrophysical detection pipeline.",
+        "Blips undergo extra Savitzky-Golay smoothing, and preservation of their original characteristics after filtering is not established.",
+        "Generated BBH mass distributions differ from training distributions; high matches alone do not establish physical parameter fidelity or out-of-family generalization."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:2e1528860e8bf0b0ce15fe9fb979e05241644fd99ee4d2a64329d0309592e772",
+        "source_version_id": "sv:arxiv-2209.13592v2",
+        "source_url": "https://arxiv.org/pdf/2209.13592v2",
+        "pdf_pages": 10
+      },
+      "evidence": [
+        {
+          "purpose": "Derivative discriminator used by the model",
+          "pdf_page": 4,
+          "quote": "Motivated by the challenge of a convergent\ntraining process and noise artifacts commonly observed in 1D\nsignals generated by WGANs, a second discriminator is also\nimplemented that discriminates on the derivatives of real and\nfake signals"
+        },
+        {
+          "purpose": "Actual GW detector-noise experiment and bounded future application",
+          "pdf_page": 7,
+          "quote": "Furthermore,\nthe method has been tested on actual (filtered) blip glitch\nsignals from LIGO, presenting the method’s potential in this\nsetting. The method might prove helpful in training data\naugmentation algorithms for GW physics"
+        },
+        {
+          "purpose": "Explicit parameter-distribution limitation",
+          "pdf_page": 7,
+          "quote": "It is observed\nthat the generated waveforms from both models have mass\ndistributions that are different from that of the training data,\nand even match with waveforms outside of the mass range of\nthe training data."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -84457,10 +85175,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as GW detector-characterization research: semi-supervised neural embeddings are trained on Gravity Spy spectrograms to cluster LIGO glitches and classify same-class versus different-class pairs. Autoencoder and virtual-adversarial regularization are actual components of the tested models, connecting AI/ML directly to transient noise characterization for GW observations.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Siamese discriminative embeddings use autoencoder reconstruction or virtual adversarial training, followed by clustering and pair classification.",
+      "gw_connection": "Morphological characterization of real LIGO Hanford and Livingston noise transients in Gravity Spy v1.2.",
+      "limitations": [
+        "The benchmarks concern glitch clustering and pair classification, not an astrophysical GW search or measured search false-alarm rate.",
+        "Disjoint morphology classes do not by themselves establish event, noise-period or tuning-data independence.",
+        "The dataset description lists 22 classes while the clustering setup describes first and remaining sets of 10; the handling of the other classes is not resolved by this scope review."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:832f966190edfbce5ed82ae2e5f7a35762fa53ed7a418e89c32ca80349bfa06e",
+        "source_version_id": "sv:arxiv-2205.13672v1",
+        "source_url": "https://arxiv.org/pdf/2205.13672v1",
+        "pdf_pages": 7
+      },
+      "evidence": [
+        {
+          "purpose": "Actual semi-supervised embedding methods",
+          "pdf_page": 2,
+          "quote": "Our models have two main parts, a\nsupervised or discriminative part that needs labeled data and\nan unsupervised part which regularizes the supervised part\nand boost the overall performance of the model."
+        },
+        {
+          "purpose": "Actual GW detector dataset",
+          "pdf_page": 4,
+          "quote": "The training set now consists\nof a total of 7932 glitches from both the LIGO-Livingston and\nLIGO-Hanford detectors. These glitches are grouped into 22\nclasses"
+        },
+        {
+          "purpose": "Scope of transfer benchmark",
+          "pdf_page": 5,
+          "quote": "We use the first 10 classes for training the deep\nneural network and the remaining 10 classes for the clustering\nstep. Therefore the classes used for training the model are\ndisjoint from the classes we apply clustering on."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -84603,10 +85358,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as an applied GW noise-generation and software study. The paper describes a convolutional Wasserstein GAN trained on reconstructed, denoised LIGO blips and demonstrates gengli generation, injection, rescaling and anomaly selection. Its concrete AI/ML role is synthesizing detector transients for GW analysis; the package-oriented contribution qualifies without requiring a new detection experiment.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "A trained one-dimensional convolutional GAN generates LIGO blip time series; the package exposes sampling and selection utilities.",
+      "gw_connection": "LIGO O2 Hanford and Livingston transient-noise modeling and synthetic glitches for GW analysis workflows.",
+      "limitations": [
+        "This follow-up refers detailed generator-performance assessment to a companion paper; that assessment was not independently re-reviewed here.",
+        "Demonstrated generation concerns a selected, heavily reconstructed and denoised blip population; other classes and downstream detection improvements are prospective.",
+        "The PDF has placeholder proceedings/DOI typesetting; the source is pinned as arXiv v2, not treated as verified journal metadata."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:2bf93881667e89b3b31b32523476daadb91de38728a6f500c3e6b11a0135770d",
+        "source_version_id": "sv:arxiv-2205.09204v2",
+        "source_url": "https://arxiv.org/pdf/2205.09204v2",
+        "pdf_pages": 6
+      },
+      "evidence": [
+        {
+          "purpose": "Actual GAN architecture",
+          "pdf_page": 4,
+          "quote": "To build our model we use convolutional neural networks (CNN) in one dimension. In the\ngenerator, we make use of nearest-neighbour upsampling layers to avoid artefacts."
+        },
+        {
+          "purpose": "Actual preprocessing of detector glitches",
+          "pdf_page": 2,
+          "quote": "Therefore,\nwe need to extract glitches from the input strain. For this aim, we employ BayesWave\n(N. J. Cornish and T. B. Littenberg 2015) to fit and reconstruct the input signal with datadriven wavelet models."
+        },
+        {
+          "purpose": "Companion-paper boundary and this paper's contribution",
+          "pdf_page": 6,
+          "quote": "In this follow-up work, we introduce our open-source package gengli: it provides an\neasy-to-use interface to the trained GAN output, and has some additional features such as\nresampling and/or scaling a glitch and building a population with a given degree of “anomaly”."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -86725,10 +87517,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as direct ML use in GW detector characterization. A learned-filter convolutional classifier predicts scattered-light glitches in LIGO Livingston strain from auxiliary channels and identifies informative channels and temporal features. Its real O3b experiment connects feature learning to terrestrial artifacts that obscure or mimic GW signals.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "An elastic-net-regularized convolutional binary classifier learns channel-specific filters and sparse channel selection.",
+      "gw_connection": "Prediction and diagnosis of scattered-light glitches using real LIGO Livingston auxiliary data and strain-derived labels.",
+      "limitations": [
+        "The demonstration covers a selected single-day O3b interval and one glitch class; longer-period distribution shifts and other glitch classes remain follow-up work.",
+        "Learned channel associations suggest diagnostic leads, not established causal mechanisms or demonstrated automatic glitch elimination.",
+        "Classification accuracy does not establish an astrophysical search sensitivity or FAR."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:9ea30e2b0fc924d931c1facea04a1349710a2f433fa7eca79df960e72447b757",
+        "source_version_id": "sv:arxiv-2203.05086v2",
+        "source_url": "https://arxiv.org/pdf/2203.05086v2",
+        "pdf_pages": 16
+      },
+      "evidence": [
+        {
+          "purpose": "Learned regularization and filters actually used",
+          "pdf_page": 3,
+          "quote": "As in [43], we employ a sparsifying regularizer—the\nelastic net [51]—during training to encourage most of the\nfilters to be 0"
+        },
+        {
+          "purpose": "Actual detector data and partition context",
+          "pdf_page": 4,
+          "quote": "We draw training data from the 50,000-second period from GPS times 1,259,197,952 to 1,259,247,952 and\nvalidation and test data respectively from the 10,000second periods from 1,259,247,952 to 1,259,257,952 and\n1,259,257,952 to 1,259,267,952."
+        },
+        {
+          "purpose": "Scope limitation explicitly stated",
+          "pdf_page": 12,
+          "quote": "Additional directions for future work include evaluating the method on other types of glitches and over longer\ntime periods."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -86885,10 +87714,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as deep-learning-assisted GW population inference. Fully connected networks emulate a simulated hierarchical-BBH population density, its selection function and merger-generation fractions; these learned functions enter a hierarchical Bayesian analysis of observed GW catalogues. The neural emulators are substantive inference components, beyond the auxiliary use of ordinary MCMC or KDE alone.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Three DNN emulators predict population densities, detection fractions and hierarchical-merger branching fractions.",
+      "gw_connection": "Astrophysical population inference for hierarchical stellar-mass BBH mergers using 69 selected GW events through GWTC-3.",
+      "limitations": [
+        "Astrophysical conclusions are conditional on simplified single-channel clusterlike populations and approximate selection modeling.",
+        "Mock tests include idealized high-SNR catalogues drawn from the emulator; they do not validate the full selection-and-measurement pipeline.",
+        "The paper reports biased recovery in its least-accurate simulated validation case and does not propagate general emulator modeling uncertainty; admission does not certify its population claims."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:e1efbfda792c8362ed21c8ca9626dd007a99be10c9893c5ebe64e99a7ffae890",
+        "source_version_id": "sv:arxiv-2203.03651v2",
+        "source_url": "https://arxiv.org/pdf/2203.03651v2",
+        "pdf_pages": 29
+      },
+      "evidence": [
+        {
+          "purpose": "Actual population-density neural emulator",
+          "pdf_page": 9,
+          "quote": "To achieve this result, we make use of a fully connected DNN implemented with Google’s tensorflow\ndeep-learning library [123]. The network performs a regression of the KDE values"
+        },
+        {
+          "purpose": "Learned models actually enter observed-GW inference",
+          "pdf_page": 24,
+          "quote": "These applications of deep learning are then combined\nwith (rate-marginalized) hierarchical Bayesian inference\nof the events in GWTC-3, performed here with nested\nsampling, to make measurements of the population-level\nparameters and reconstruct the astrophysical distribution\nof merging stellar-mass binary BHs."
+        },
+        {
+          "purpose": "Explicit bound on validation scope",
+          "pdf_page": 15,
+          "quote": "While the tests performed here are admittedly limited in\nscope, they allow us to assess the renormalization and\nsampling capabilities in the pipeline."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -87771,10 +88637,42 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as GW signal-versus-glitch classification research. SiGMa-Net trains a CNN on paired Hanford/Livingston sine-Gaussian projection maps to distinguish simulated BBH signals in real noise from observed blip glitches, with separate known-event demonstrations. This directly applies AI/ML to a GW detection obstacle.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A supervised multiview CNN classifies merged two-detector sine-Gaussian projection maps.",
+      "gw_connection": "Discrimination of BBH signals from LIGO blip glitches, tested with injections, real blips and catalogued events.",
+      "limitations": [
+        "ROC/FPR results for selected examples are not an end-to-end search FAR or an unconditional sensitivity gain.",
+        "BBH injections use nonspinning IMRPhenomPv2 signals and snippets drawn from a selected 64-second noise segment; broad noise-period and waveform-family generalization is not established.",
+        "The PDF reports differing known-event sample totals in different sections; admission does not reconcile or endorse those denominators."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:751b5a9222482560be3266daed2103dec9c357cb78ea0dbfe2748be895458262",
+        "source_version_id": "sv:arxiv-2202.08671v1",
+        "source_url": "https://arxiv.org/pdf/2202.08671v1",
+        "pdf_pages": 11
+      },
+      "evidence": [
+        {
+          "purpose": "Actual model and learning task",
+          "pdf_page": 5,
+          "quote": "For this classification problem, we use a deep\nlearning algorithm known as Convolutional Neural Network [43–45]. We follow the supervised learning approach\nwhere we train the network on SGP maps belonging to\nboth the BBH and blip classes."
+        },
+        {
+          "purpose": "GW experiment data and simulation distinction",
+          "pdf_page": 3,
+          "quote": "In this study, we work with real blips and simulated\nBBH signals injected in real data. We describe below the\nprocedure followed for fetching the real data and generating the simulated data in the form of a time-series which\nare then used to prepare the SGP maps."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -88358,10 +89256,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as deep-learning parameter estimation for GW signals. Denoising autoencoders feed CNN estimators of chirp-mass and mass-ratio distributions, trained and tested on simulated BBH signals with O2-PSD-colored Gaussian noise and demonstrated separately on ten observed O1/O2 events. This is actual AI/ML use for compact-binary inference.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Denoising autoencoders plus multibranch CNNs predict means and standard deviations for BBH mass parameters.",
+      "gw_connection": "Inference of BBH masses from Hanford and Livingston strain, including simulated tests and known-event comparisons to LALInference.",
+      "limitations": [
+        "Outputs assume Gaussian marginal distributions; the denoiser supplies a point waveform estimate and does not propagate all signal-noise uncertainty.",
+        "Agreement with LALInference on known events is a reference-posterior comparison, not access to true event masses or proof of full posterior calibration.",
+        "Training/testing on colored Gaussian simulations does not establish robustness across real noise periods, glitches, BNS systems or waveform families."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:22+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:c1c5eb4e477ecf63d6d4e968dd602b3d7e29d186766a14dc648ac3e945a99e1a",
+        "source_version_id": "sv:arxiv-2201.11126v1",
+        "source_url": "https://arxiv.org/pdf/2201.11126v1",
+        "pdf_pages": 17
+      },
+      "evidence": [
+        {
+          "purpose": "Actual inference architecture",
+          "pdf_page": 2,
+          "quote": "Both prediction systems consist of a denoising autoencoder, whose\noutput is passed to a dense multi-branched convolutional\nneural network which predicts the relevant parameter."
+        },
+        {
+          "purpose": "Simulated GW test data",
+          "pdf_page": 3,
+          "quote": "The parameter estimator systems were tested on a set\nof 25,000 simulated signals with SNRs between 10 and 30,\nwhich were not part of the training set. The signals were\ninjected into Gaussian noise coloured by the O2 PSD."
+        },
+        {
+          "purpose": "Known-event demonstration distinct from synthetic test",
+          "pdf_page": 4,
+          "quote": "The network was then tested on the real data from the\n10 O1 and O2 BBH events, that had been passed through\nthe denoising autoencoder."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -91922,10 +92857,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Eligible as a direct application of an established neural classifier to GW observations. An ensemble of multilayer perceptrons classifies LIGO windows as BBH signal or noise, and its score time series is fitted to obtain approximate ringdown decay times. The actual LIGO classification and score-based inference qualify independently of architectural novelty or endorsement of the damping interpretation.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "A 500-member shallow MLP ensemble produces signal/noise scores; exponential fits to those scores provide a first-approximation damping estimate.",
+      "gw_connection": "Nine observed BBH events in Hanford and Livingston data, with event-wise train/test experiments and approximate ringdown-time estimates.",
+      "limitations": [
+        "Positive training examples are windows of PyCBC-adjusted signal curves, while negative examples are real noise; this is not a broad raw-strain search validation.",
+        "Classifier-score decay is an approximate proxy and does not by itself establish a calibrated physical quasinormal-mode damping measurement.",
+        "Perfect separation in selected examples does not establish a general false-alarm rate, event/noise independence or applicability beyond BBHs."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+        "pdf_pages": 8
+      },
+      "evidence": [
+        {
+          "purpose": "Actual ensemble used",
+          "pdf_page": 4,
+          "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs"
+        },
+        {
+          "purpose": "Actual GW experiment and event partition",
+          "pdf_page": 4,
+          "quote": "The experiments were planned to verify if the proposed classifier\nbased on ANN can recognize a given gravitational wave BBH event. For\neach experiment, one different gravitational wave event was separated\nfor the ANN ensemble test, and eight events were used to train the ANN\nensemble."
+        },
+        {
+          "purpose": "Explicitly approximate physical interpretation",
+          "pdf_page": 7,
+          "quote": "However, in the same way that this work is a very simple computational procedure, it is also necessary to highlight that it is based\non very simple mathematical modeling for the gravitational waveform."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -92500,30 +93472,44 @@
     "evidence_status": null,
     "inclusion_rationale": {
       "schema_version": 2,
-      "status": "abstract_scope_reviewed",
-      "explanation": "The registered abstract describes convolutional learning for nonlinear auxiliary-noise subtraction in gravitational-wave detectors. This is a qualifying application of learning methods, subject to pending full-text scope verification.",
+      "status": "scope_source_reviewed",
+      "explanation": "This paper trains convolutional models to subtract bilinearly coupled angular-control noise from an Advanced-LIGO-like GW readout. Its conventional and physics-informed slow-fast networks are evaluated on controlled simulated detector and witness channels, with extrapolation and curriculum-learning tests; this establishes a specific GW detector-characterization application of machine learning.",
       "eligibility_route": "research_application",
       "document_role": "application",
-      "ai_ml_role": "A convolutional model with a slow-fast structure learns nonlinear noise coupling; curriculum learning is discussed.",
-      "gw_connection": "Auxiliary control-noise coupling into the Advanced LIGO gravitational-wave readout.",
+      "ai_ml_role": "Convolutional networks learn frequency-dependent witness combinations; a slow-fast multiplication layer represents bilinear angular-noise coupling, and curriculum learning addresses a low target SNR.",
+      "gw_connection": "Angular-control contamination of the Advanced LIGO differential-arm GW readout.",
       "limitations": [
-        "This explanation uses the registered abstract only. PDF version, method/experiment pages, numerical performance and data-partition independence have not been reverified by this record. Earlier evidence profiles, if present, retain their separate provenance."
+        "The reported controlled experiments use simulated LIGO-like channels; this does not establish broadband subtraction in observational LIGO data.",
+        "Physical page 11 explicitly says the CNN has not achieved significant broadband nonlinear-noise reduction on real data.",
+        "No experiment-level independence statuses are upgraded in this inclusion review."
       ],
       "authority": "source_review",
       "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T06:22:13+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "abstract",
-      "review_method": "registered_abstract_reading",
+      "reviewed_at": "2026-12-04T12:01:14+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
+        "asset_id": "sha256:f6a8e1b06d1a2da1ceed8547d71cf59cfc1e56144d0441abe92e1baee5c95617",
+        "source_version_id": "doi:10.3389/frai.2022.811563:published-2022-03-17",
         "source_url": "https://doi.org/10.3389/frai.2022.811563",
-        "text_sha256": "b247cf9fc5739a5c6e2d77349717573071aa7aeb8b0127c78fee7dcd4502ab06"
+        "pdf_pages": 14
       },
       "evidence": [
         {
-          "purpose": "Registered abstract scope",
-          "field": "abstract",
-          "quote": "Currently, the sub-60 Hz sensitivity of gravitational-wave (GW) detectors like Advanced LIGO (aLIGO) is limited by the control noises from auxiliary degrees of freedom which nonlinearly couple to the main GW readout. One promising way to tackle this challenge is to perform nonlinear noise mitigation using convolutional neural networks (CNNs), which we examine in detail in this study. In many cases, the noise coupling is bilinear and can be viewed as a few fast channels' outputs modulated by some slow channels. We show that we can utilize this knowledge of the physical system and adopt an explicit ``slowfast'' structure in the design of the CNN to enhance its performance of noise subtraction. We then examine the requirements in the signal-to-noise ratio (SNR) in both the target channel (i.e"
+          "purpose": "Controlled GW detector noise experiment",
+          "pdf_page": 2,
+          "quote": "In this study, we will focus on using CNNs to mitigate noise\ndue to the angular control system, which is one of the major\nnoise sources limiting the sub-30 Hz sensitivity of aLIGO\ncurrently (Buikema et al., 2020). To make our study controlled,\nwe will use simulated time series for various channels with\ncharacteristics similar to the real aLIGO system. Throughout this\nstudy, we will use a fixed sampling rate of 128 Hz for all the\ntime series."
+        },
+        {
+          "purpose": "Trainable slow-fast convolutional method",
+          "pdf_page": 5,
+          "quote": "We input the 16 slow channels to the slow path and use a series of linear operations (signal\nfiltering and blending) to form 4 super-sensors that effectively monitor the spot position\non each test mass. These super-sensors’ output is then multiplied with the 4 angular\nwitnesses input to the fast path by a multiply layer to eventually become a length signal.\nNote that all the activations are linear as the only nonlinearity is explicitly incorporated by\nthe multiplied layer. This network has about 7,36,000 trainable parameters in total."
+        },
+        {
+          "purpose": "Real-data limitation",
+          "pdf_page": 11,
+          "quote": "On the real data, our CNN has\nnot yet achieved a significant broadband reduction of nonlinearly\ncoupled noises, yet it shows promising signs such as removing\nsidebands around dithering lines that are used to create the ADS\nsignals (Yu and Adhikari, 2021)."
         }
       ]
     },
@@ -95724,10 +96710,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a multimodal network concatenates a 2-D CNN for GW time-frequency images and a 1-D CNN for GRB light curves to regress source redshift. Its concrete GW connection is the paper implements a proof of concept with simulated binary-neutron-star GW injections in Einstein-Telescope-like noise and associated simulated GRB emission.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A multimodal network concatenates a 2-D CNN for GW time-frequency images and a 1-D CNN for GRB light curves to regress source redshift.",
+      "gw_connection": "The paper implements a proof of concept with simulated binary-neutron-star GW injections in Einstein-Telescope-like noise and associated simulated GRB emission.",
+      "limitations": [
+        "The broad multimessenger program is prospective, but the two-input GW/GRB simulation experiment is completed; these must not be conflated.",
+        "Real multimessenger data, other messengers and richer pipelines remain future work. The limited simulated sample shows increasing scatter and redshift underprediction at higher redshift; inclusion does not certify robust inference or independent validation."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:654952d371b4d9696de7588256f522abd6f5b8a32893ebdeca934817d1392639",
+        "source_version_id": "sv:arxiv-2110.09833v1",
+        "source_url": "https://arxiv.org/pdf/2110.09833v1",
+        "pdf_pages": 11
+      },
+      "evidence": [
+        {
+          "purpose": "Actual GW simulations used in multimodal test",
+          "pdf_page": 5,
+          "quote": "We simulated the GW signal\nassociated with the NS-NS mergers using the TaylorF2 waveform model [49]. We simulated\nthe noise data for a GW detector such as the Einstein Telescope [50], where we injected the\nNS-NS merger GW signals."
+        },
+        {
+          "purpose": "Implemented and trained multimodal network",
+          "pdf_page": 6,
+          "quote": "After the last layers, both CNN\nwere ﬂattened and concatenated as one. The concatenated output is fed to a fully connected\nlayer which outputs the prediction for the source redshift."
+        },
+        {
+          "purpose": "Explicit scope of demonstration and future validation",
+          "pdf_page": 7,
+          "quote": "However, with this work we only wanted\nto investigate the feasibility of multi-modal ML analysis; a more detailed study, including a\nlarger simulated dataset and possibly real EM and GW data, will be presented elsewhere."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -96179,10 +97201,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a two-stage CNN distinguishes BBH injections from noise and assigns detected signals to discrete mass-space patches. Its concrete GW connection is the classifier is trained and tested on IMRPhenomD BBH waveforms in Gaussian LIGO-like noise, with patch prediction intended to narrow a subsequent matched-filter template search.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A two-stage CNN distinguishes BBH injections from noise and assigns detected signals to discrete mass-space patches.",
+      "gw_connection": "The classifier is trained and tested on IMRPhenomD BBH waveforms in Gaussian LIGO-like noise, with patch prediction intended to narrow a subsequent matched-filter template search.",
+      "limitations": [
+        "The demonstrated accuracies concern signal/noise and mass-patch classification in simulated Gaussian noise, not a real-noise search FAR or a measured end-to-end matched-filter speedup.",
+        "Patch assignment is explicitly not point parameter estimation. The non-spinning mass/SNR range and fixed waveform/noise model limit interpretation; independent generalization is not established by training/validation curves."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:05+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:182a890b702f5436147073f03895679237a825ecfa1bddbb94a173b4fa0a32b2",
+        "source_version_id": "sv:arxiv-2110.01883v1",
+        "source_url": "https://arxiv.org/pdf/2110.01883v1",
+        "pdf_pages": 10
+      },
+      "evidence": [
+        {
+          "purpose": "Actual GW classifier and patch task",
+          "pdf_page": 3,
+          "quote": "This approach ﬁrst examines the\ndetector output (noisy data) via trained CNN architecture to know if the data contains any GW signal. If data\ncontains a GW signal, it is further sub-classiﬁed into patches P1, P2, · · · , PN."
+        },
+        {
+          "purpose": "Concrete simulation setting and waveform model",
+          "pdf_page": 5,
+          "quote": "We classify between the BBH\nsignals (hidden in the Gaussian noise) and the noise at the ﬁrst level. Fig.3 shows an example of noise and BBH\nsignal embedded in noise. We label them as 0’s and 1’s, respectively, for our training purpose. The BBH signals\nare generated using the IMRPhenomD model."
+        },
+        {
+          "purpose": "Completed learned mass-patch classification",
+          "pdf_page": 6,
+          "quote": "We then train the CNN architecture to distinguish the BBH signals\nfrom any of these patches. Our architecture gives the probability of a presence of a signal in the detector output,\nhaving component mass parameters in one of the deﬁned patches."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -96548,10 +97606,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because k-means clustering is actually applied to posterior source positions and frequencies to disentangle source identities in a multi-source PTA search; DNest itself is the numerical sampler. Its concrete GW connection is the learned clustering separates continuous-GW source assignments in mock pulsar-timing residuals from compact supermassive black-hole binaries.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "K-means clustering is actually applied to posterior source positions and frequencies to disentangle source identities in a multi-source PTA search; DNest itself is the numerical sampler.",
+      "gw_connection": "The learned clustering separates continuous-GW source assignments in mock pulsar-timing residuals from compact supermassive black-hole binaries.",
+      "limitations": [
+        "Scope support comes from the explicit KMeans source-disambiguation component, not from treating ordinary diffusive nested sampling or MCMC as ML.",
+        "The experiment is mock-data analysis, and the clustering is posterior post-processing rather than a trained end-to-end detector. Tempering broadens uncertainties and does not establish calibrated observational source counts.",
+        "This source-specific application does not imply that all papers using conventional sampling or incidental density estimates qualify."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:05+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:fb374f09675d0d30de3b16fe6b69bf752c0f0e4744e84d9f6292b0ca4a2c023e",
+        "source_version_id": "sv:arxiv-2109.00367v1",
+        "source_url": "https://arxiv.org/pdf/2109.00367v1",
+        "pdf_pages": 20
+      },
+      "evidence": [
+        {
+          "purpose": "Actual K-means use for a concrete GW source-identity problem",
+          "pdf_page": 10,
+          "quote": "Sources in the posterior sample can be clustered by K-means algorithm (Lloyd 1982) according to their right ascensions,\ndeclinations and frequencies. The result is shown in Fig. 5(b). Evidently, nine sources are identiﬁed, including the source at the\nright upper corner which have not been identiﬁed in Fig. 4."
+        },
+        {
+          "purpose": "Explicit implemented learning component and source-assignment outcome",
+          "pdf_page": 11,
+          "quote": "(b) After clustering, colors of small dots correspond to different sources one to one.\nThe clustering is performed by KMeans method of the Python module sklearn.cluster (Pedregosa et al. 2011)."
+        },
+        {
+          "purpose": "Actual GW validation setting is simulated PTA data",
+          "pdf_page": 15,
+          "quote": "In this paper, we conduct a mock data analysis to test the performance of DNest method in searching for continuous GW signals\nin pulsar timing residuals."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -97152,10 +98247,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a hidden Markov model with Viterbi decoding tracks continuous-GW rotational phase and frequency using probabilistic transitions and emission statistics. Its concrete GW connection is the extended HMM is evaluated on neutron-star continuous-wave injections with spin wandering and a Sco X-1 mock-data challenge.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A hidden Markov model with Viterbi decoding tracks continuous-GW rotational phase and frequency using probabilistic transitions and emission statistics.",
+      "gw_connection": "The extended HMM is evaluated on neutron-star continuous-wave injections with spin wandering and a Sco X-1 mock-data challenge.",
+      "limitations": [
+        "HMMs are explicitly within the collection policy; a trained neural network or a new architecture is not required for scope eligibility.",
+        "The new-version demonstrations use synthetic Gaussian-noise injections and mock-data tests. Earlier real-LIGO applications of previous HMM versions must not be attributed to this version as new observational detections.",
+        "Sensitivity depends on the assumed wandering process, drift time, noise and false-alarm/dismissal choices; the unknown physical form of astrophysical spin wandering remains a limitation."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:04+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:62ca53e5b6abe87b15a52822363187a0a0da5faa578623e88648d35da61c1374",
+        "source_version_id": "sv:arxiv-2107.12822v1",
+        "source_url": "https://arxiv.org/pdf/2107.12822v1",
+        "pdf_pages": 33
+      },
+      "evidence": [
+        {
+          "purpose": "Actual extension of HMM for a GW problem",
+          "pdf_page": 2,
+          "quote": "In this paper, we extend Version II of the HMM to\ntrack the rotational phase (i.e. the phase of the carrier\nwave) as well as the orbital phase."
+        },
+        {
+          "purpose": "Actual inference solver rather than a neural-training claim",
+          "pdf_page": 3,
+          "quote": "In previous\ngravitational wave applications as well as in this paper,\nwe employ the Viterbi algorithm, [14, 15] whose logic and\npseudocode are summarized brieﬂy in Appendix A. The\nViterbi algorithm is a dynamic programming algorithm."
+        },
+        {
+          "purpose": "Current-version synthetic validation setting",
+          "pdf_page": 9,
+          "quote": "We begin by testing Version III of the HMM on syn-\nthetic data generated by injecting the signal from an iso-\nlated neutron star into additive, Gaussian noise."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -97330,10 +98462,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because cNN, LSTM and GRU autoencoders learn noise reconstruction; elevated reconstruction error serves as an anomaly score for GW signals. Its concrete GW connection is the study evaluates noise-trained autoencoders on modeled BBH and BNS signals in a synthetic two-detector LIGO-like setup and compares supervised classifiers.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "CNN, LSTM and GRU autoencoders learn noise reconstruction; elevated reconstruction error serves as an anomaly score for GW signals.",
+      "gw_connection": "The study evaluates noise-trained autoencoders on modeled BBH and BNS signals in a synthetic two-detector LIGO-like setup and compares supervised classifiers.",
+      "limitations": [
+        "The detector noise is simulated from a prescribed PSD and explicitly omits glitches, blips and other transient artifacts.",
+        "Source-agnostic training means no signal examples are used for autoencoder training; it does not establish sensitivity to arbitrary unknown astrophysical sources or an operational real-noise search FAR."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:04+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:13afd222abf61d8449281f5ea9d7b59e31cfa3560e1bda63d0e3553506adaa18",
+        "source_version_id": "sv:arxiv-2107.12698v3",
+        "source_url": "https://arxiv.org/pdf/2107.12698v3",
+        "pdf_pages": 18
+      },
+      "evidence": [
+        {
+          "purpose": "Actual noise-only learning and anomaly mechanism",
+          "pdf_page": 8,
+          "quote": "The CNN, LSTM, and GRU autoencoders are all trained on unlabeled detector\nnoise data, with no introduction to signal distributions. Doing so, the latent space\nrepresentation returned by the encoder is exclusively a function of detector noise."
+        },
+        {
+          "purpose": "Specific GW signal evaluation rather than unconstrained novelty detection",
+          "pdf_page": 5,
+          "quote": "In absence of exotic signal sources, we use traditional GW signals to assess the\ndetection performance. We consider two kinds of GW sources from binary mergers:\nBinary black hole (BBH) and Binary neutron star (BNS)."
+        },
+        {
+          "purpose": "Explicit synthetic-noise limitation",
+          "pdf_page": 4,
+          "quote": "Detector noise\nis generated with an aLIGOZeroDetHighPower [46,48] power spectral density (PSD)"
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -97881,10 +99049,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a four-convolution-layer 2-D CNN classifies spectrograms as BBH, BNS or noise. Its concrete GW connection is specGrav trains on modeled merger signals injected into real Hanford noise and separately demonstrates classification on known GWTC-1 events.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "A four-convolution-layer 2-D CNN classifies spectrograms as BBH, BNS or noise.",
+      "gw_connection": "SpecGrav trains on modeled merger signals injected into real Hanford noise and separately demonstrates classification on known GWTC-1 events.",
+      "limitations": [
+        "The known-event demonstration is not a blind continuous-data search and supplies no observing-time FAR.",
+        "Noise is sliced with overlap; the stated training/validation counts alone do not establish separation of overlapping parent segments or tuning independence.",
+        "The PDF has no internal arXiv stamp; v1 identity relies on the existing versioned-download same-bytes receipt matched to the current hash."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:eb278ac616a05a581a724cbe7384b8185536b7c0dc847f7761f8ef660db0b93f",
+        "source_version_id": "sv:arxiv-2107.03607v1",
+        "source_url": "https://arxiv.org/pdf/2107.03607v1",
+        "pdf_pages": 7
+      },
+      "evidence": [
+        {
+          "purpose": "Actual CNN implementation and classification task",
+          "pdf_page": 5,
+          "quote": "We used Tensorflow and Keras to build and train our CNN. We have not used any \nregularization techniques like BatchNormalization or Dropout in our neural network. Our neural \nnetwork classifies each input spectrogram as BBH merger signal, BNS merger signal or noise."
+        },
+        {
+          "purpose": "GW injection dataset and overlapping-noise context",
+          "pdf_page": 3,
+          "quote": "We use real LIGO detector noise segments from Hanford detector to create our dataset. The slices \nof these noise segments are made with an overlap of 4 seconds. Noise and waveforms are whitened \nseparately."
+        },
+        {
+          "purpose": "Known-event demonstration distinguished from search validation",
+          "pdf_page": 5,
+          "quote": "For testing the effectiveness of our model in realtime detection of gravitational waves, we evaluate \nit’s performance on real LIGO GW events from GWTC-1."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -99252,10 +100457,41 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because gaussian-process regression reconstructs redshift-dependent GW propagation and source-bias functions through free redshift nodes and a GP kernel. Its concrete GW connection is the application uses mock GW–galaxy angular correlations to reconstruct GW luminosity-distance and clustering-bias ratios relevant to standard-siren cosmology and source origins.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Gaussian-process regression reconstructs redshift-dependent GW propagation and source-bias functions through free redshift nodes and a GP kernel.",
+      "gw_connection": "The application uses mock GW–galaxy angular correlations to reconstruct GW luminosity-distance and clustering-bias ratios relevant to standard-siren cosmology and source origins.",
+      "limitations": [
+        "This is a mock-data reconstruction/forecast under assumed future detector and galaxy-survey configurations, not a measurement from an observed GW catalog.",
+        "The GP supplies best-fit functions through free nodes; the paper does not directly train on measured function values. Assumed galaxy bias, kernel, priors and omitted large-scale relativistic terms condition the reconstruction."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:1b73da1880a022490226d86b8e694760b4d8ae56ee342af9d6f923c6f4a4e435",
+        "source_version_id": "sv:arxiv-2105.04262v1",
+        "source_url": "https://arxiv.org/pdf/2105.04262v1",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "Concrete simulated GW reconstruction performed",
+          "pdf_page": 4,
+          "quote": "The primary goal of the paper is to demonstrate how\nto reconstruct the properties of GW propagation and\nsource clustering as a function of redshift. We do so by\nshowing how to recover an assumed ﬁducial model by\nusing mock angular power spectra with cosmic-variance\nor shot-noise limited uncertainties."
+        },
+        {
+          "purpose": "Actual GP operation rather than direct-observable regression",
+          "pdf_page": 6,
+          "quote": "In or-\nder to use GPs for our problem, we consider a certain\nnumber of redshift nodes for the two functions, referred\nto as training nodes with a slight abuse of terminology.\nThe amplitudes of the nodes are free and, given a node\nconﬁguration, we consider GPs which pass through all\nof these nodes exactly."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -99592,10 +100828,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a compound CNN first regresses auxiliary-channel noise contamination and then classifies the cleaned low-frequency GW signal, with separate and joint training. Its concrete GW connection is the proof of concept assesses early warning of neutron-star-containing mergers using truncated inspiral waveforms, simulated nonstationary O3-like detector noise and simulated auxiliary witnesses.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A compound CNN first regresses auxiliary-channel noise contamination and then classifies the cleaned low-frequency GW signal, with separate and joint training.",
+      "gw_connection": "The proof of concept assesses early warning of neutron-star-containing mergers using truncated inspiral waveforms, simulated nonstationary O3-like detector noise and simulated auxiliary witnesses.",
+      "limitations": [
+        "The study simulates detector noise and auxiliary channels; it does not demonstrate an operational alert on recorded O3 data.",
+        "The reported FAR is defined per 256-second segment. Its stated time conversion retains that denominator and must not be confused with an independently measured real-search background rate.",
+        "Source classes are chirp-mass ranges, not unique composition determinations. Detailed antenna responses and joint multi-detector detection are omitted in favor of an effective-distance scaling."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:05+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:475922f36aeef5ba609daae64a1d59c8f93b6b44b97fbd08238d284f0f26dd24",
+        "source_version_id": "sv:arxiv-2104.09438v1",
+        "source_url": "https://arxiv.org/pdf/2104.09438v1",
+        "pdf_pages": 15
+      },
+      "evidence": [
+        {
+          "purpose": "Actual compound neural method connecting denoising and GW classification",
+          "pdf_page": 4,
+          "quote": "We ﬁrst use the network “CNN-\nnoise” to preform noise reconstruction and then subtract\nits output from the noisy GW readout to form a cleaned\nstrain signal.\nThis is then fed to the network “CNN-\nclass” to achieve signal detection and classiﬁcation."
+        },
+        {
+          "purpose": "Actual synthetic auxiliary-noise learning task",
+          "pdf_page": 6,
+          "quote": "It takes the 20 auxiliary witness channels\nwe simulate as the input and estimates their nonlinear\ncontamination to the main GW readout as the output"
+        },
+        {
+          "purpose": "Explicit experimental false-alarm denominator and time conversion",
+          "pdf_page": 10,
+          "quote": "Note here the rate is measured per 256-second\ndata segment, and as a result, FAR = 0.01 would cor-\nrespond to approximately 1 false alarm every 7.1 hr of\ndetector data."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -99784,10 +101057,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because gaussian processes are fitted to normalized posterior-histogram counts to build continuous density surrogates with model uncertainty. Its concrete GW connection is the trained surrogates post-process GW150914 and GW170817 parameter-estimation samples, including intrinsic, tidal and sky-localization marginals.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Gaussian processes are fitted to normalized posterior-histogram counts to build continuous density surrogates with model uncertainty.",
+      "gw_connection": "The trained surrogates post-process GW150914 and GW170817 parameter-estimation samples, including intrinsic, tidal and sky-localization marginals.",
+      "limitations": [
+        "The GW examples interpolate existing posterior samples; they are not fresh detections or an independent strain-level parameter-inference analysis.",
+        "Resampled surrogate comparisons reuse an original sample set partly used for training. Agreement with those samples does not prove independent posterior calibration or correctness of the originating waveform/noise model."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:3dd49daf7cfafa71c787d7c818fadc858ae444b5f77ec521c2ebea576550a21f",
+        "source_version_id": "sv:arxiv-2104.05357v1",
+        "source_url": "https://arxiv.org/pdf/2104.05357v1",
+        "pdf_pages": 8
+      },
+      "evidence": [
+        {
+          "purpose": "Actual GP training procedure",
+          "pdf_page": 3,
+          "quote": "We train our GP using the normalised histogram counts over\na grid of points, i.e. the centroids of the histogram bins, that\ncover the marginalised parameter space. We then ﬁt our\nGP to this discrete set of points to generate a continuous\nrepresentation of the surface."
+        },
+        {
+          "purpose": "GW sample provenance and comparison dependence",
+          "pdf_page": 4,
+          "quote": "To\nassess the quality of the model in more than one dimension\nwe decide to re-sample the surrogate surface and compare\nthe new samples to the original set, part of which has been\nused for training. All samples used in the following sections\nare taken from the Bilby GWTC-1 catalog (Romero-Shaw\net al. 2020)."
+        },
+        {
+          "purpose": "Specific actual GW posterior application",
+          "pdf_page": 4,
+          "quote": "For this example, we interpolate the marginal poste-\nrior distribution of the intrinsic parameters of the ﬁrst BBH\ndetection GW150914 (Abbott et al. 2016b)"
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -99948,10 +101257,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because romanNet uses a fully connected neural network to regress reduced-basis coefficients of relativistic EMRI harmonic amplitudes within the FEW waveform generator. Its concrete GW connection is the learned amplitude module generates EMRI waveforms for millihertz GW analysis, with reference-waveform comparisons and intrinsic-parameter studies.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "RomanNet uses a fully connected neural network to regress reduced-basis coefficients of relativistic EMRI harmonic amplitudes within the FEW waveform generator.",
+      "gw_connection": "The learned amplitude module generates EMRI waveforms for millihertz GW analysis, with reference-waveform comparisons and intrinsic-parameter studies.",
+      "limitations": [
+        "The fully relativistic model and analysis discussed here are restricted to eccentric Schwarzschild adiabatic waveforms; they do not establish generic Kerr accuracy.",
+        "The slow amplitude reference uses the same underlying amplitude grid as the neural training data, so agreement is not independent physical-model validation.",
+        "The stated studies omit a LISA response function and focus on intrinsic parameters; they are modeled-signal studies rather than observed LISA detections."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:7e0d939c9f1d257b07699225e402ae9c82940f887eed525b431478e3c56b5cfb",
+        "source_version_id": "sv:arxiv-2104.04582v2",
+        "source_url": "https://arxiv.org/pdf/2104.04582v2",
+        "pdf_pages": 26
+      },
+      "evidence": [
+        {
+          "purpose": "Actual learned waveform-amplitude module",
+          "pdf_page": 8,
+          "quote": "Here, however, we use ROMAN to ﬁt the set of mode\namplitudes instead, which leverages the strength of neu-\nral networks for global regression over high-dimensional\ncomplex spaces."
+        },
+        {
+          "purpose": "Neural architecture implemented for amplitude fitting",
+          "pdf_page": 9,
+          "quote": "The neural network architecture is a basic\nfully-connected neural network. It consists of 20 hidden\nlayers. The ﬁrst hidden layer has 4 nodes with the subse-\nquent ﬁve layers increasing each node count by a factor\nof 2 until the node count reaches 256."
+        },
+        {
+          "purpose": "GW analysis performed and detector-response limitation",
+          "pdf_page": 10,
+          "quote": "While these waveforms are pro-\nduced in the detector frame, we do not use a LISA re-\nsponse function as accurate versions are not yet avail-\nable; therefore, we focus on intrinsic parameters dur-\ning any comparisons."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -100484,10 +101830,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because neural regression compresses simulated siren catalogs and an ensemble of mixture-density networks plus a masked autoregressive flow learns the catalog likelihood. Its concrete GW connection is the likelihood-free pipeline infers cosmological parameters from mock binary-neutron-star standard sirens with noisy distance/redshift/velocity observables and GW selection.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Neural regression compresses simulated siren catalogs and an ensemble of mixture-density networks plus a masked autoregressive flow learns the catalog likelihood.",
+      "gw_connection": "The likelihood-free pipeline infers cosmological parameters from mock binary-neutron-star standard sirens with noisy distance/redshift/velocity observables and GW selection.",
+      "limitations": [
+        "The experiments use simplified mock catalogs and a prescribed distance-dependent GW selection rule, not raw observed strain or a real standard-siren catalog.",
+        "Agreement is assessed relative to a traditional inference implementation under the same generative assumptions. Test catalogs are also used to select the compression configuration, so this scope review does not certify untouched-test tuning independence or universal unbiasedness."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:555eb0a24e183c18ab37971c9c1639f596c561c98133d73116502a6af1f6c9bf",
+        "source_version_id": "sv:arxiv-2104.02728v1",
+        "source_url": "https://arxiv.org/pdf/2104.02728v1",
+        "pdf_pages": 19
+      },
+      "evidence": [
+        {
+          "purpose": "Actual neural likelihood estimation for GW-selected data",
+          "pdf_page": 4,
+          "quote": "In particular, we use Density-\nEstimation Likelihood Free Inference (DELFI) [48–51], in\nwhich synthetic mergers sampling the joint parameter-\ndata space (Ω, ˆx) are used to train neural density es-\ntimators (NDEs) to ﬁt P(ˆx|Ω), the probability of ob-\ntaining GW-selected data given the population parame-\nters."
+        },
+        {
+          "purpose": "Actual learned compression component",
+          "pdf_page": 4,
+          "quote": "In this\nwork, we train regression neural networks to compress\ngeneric merger data into estimates of the generative cos-\nmological parameters."
+        },
+        {
+          "purpose": "Model-selection dependence on evaluated bias",
+          "pdf_page": 5,
+          "quote": "The optimal compression network is chosen to be that\nwhich minimizes the standard deviation of the H0 bias,\nprovided its mean bias is consistent with zero."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -101675,10 +103057,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because gaussian-process regression and an artificial neural network reconstruct luminosity-distance functions; GP derivatives also reconstruct expansion and dark-energy functions. Its concrete GW connection is the paper applies these methods to mock future GW standard-siren catalogs, with simulated supernova distances used to test modified GW propagation.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Gaussian-process regression and an artificial neural network reconstruct luminosity-distance functions; GP derivatives also reconstruct expansion and dark-energy functions.",
+      "gw_connection": "The paper applies these methods to mock future GW standard-siren catalogs, with simulated supernova distances used to test modified GW propagation.",
+      "limitations": [
+        "These are forecasts from mock future detector-network catalogs, not current standard-siren measurements or a detection of modified gravity.",
+        "The representative siren realization is selected from 30 mocks; derivative-based reconstruction and fixed fiducial cosmological inputs condition the result. Nonparametric does not mean assumption-free.",
+        "ANN results here concern luminosity-distance and propagation-ratio reconstruction; H(z) and w(z) results are GP-based."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:05+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:af509a28cd9d410f086cb5275acee03c47ca7f20d0ab9e6d63cac76f07087be6",
+        "source_version_id": "sv:arxiv-2103.01923v2",
+        "source_url": "https://arxiv.org/pdf/2103.01923v2",
+        "pdf_pages": 36
+      },
+      "evidence": [
+        {
+          "purpose": "Actual GP implementation and mock-catalog selection",
+          "pdf_page": 21,
+          "quote": "We use the GaPP codes [124] with several improvements for GP reconstruc-\ntions. We adopt the same mock standard sirens as in section 3.1, which is selected from 30\nrealizations to represent a stable and consistent reconstruction (for the mean value) of the\nﬁducial model"
+        },
+        {
+          "purpose": "Actual ANN and GP reconstruction applied to GW cosmology",
+          "pdf_page": 23,
+          "quote": "We use GP and ANN to reconstruct\ndL(z) from GW standard siren and DES SNe separately. The kernel function of GP we choose\nis the Matérn (ν = 9/2) as suggested in [145]. We adopt the optimal ANN model with 1\nhidden layer and 4096 neurons which is derived in the optimizing of [141]. The ANN code we\nuse is ReFANN [141]."
+        },
+        {
+          "purpose": "Specific limit on which model supports each reconstructed observable",
+          "pdf_page": 22,
+          "quote": "At present time we can only use\nANN to reconstruct luminosity distance itself, in this paper we just show the GP results for\nthe reconstructions of H(z) and w(z)."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -103398,10 +104817,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a custom one-dimensional residual convolutional network is trained for three-way noise, BBH and BNS time-series classification. Its concrete GW connection is the dataset uses LALSuite binary-merger waveforms injected into noise, with GW-specific masses, SNR ranges and a neutron-star tidal prescription.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A custom one-dimensional residual convolutional network is trained for three-way noise, BBH and BNS time-series classification.",
+      "gw_connection": "The dataset uses LALSuite binary-merger waveforms injected into noise, with GW-specific masses, SNR ranges and a neutron-star tidal prescription.",
+      "limitations": [
+        "The demonstrated task uses generated waveforms and noise, not an observed-event search or an operational detector pipeline.",
+        "Different parameter grids and SNR values within the same waveform models do not establish waveform-family independence. Unspecified noise-period and tuning isolation remain unverified.",
+        "The PDF has no internal arXiv version stamp. Its v1 assignment is supported by the existing versioned-download same-bytes receipt and the freshly checked blob hash, not a new remote fetch."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:bc7c380efec98d96afc74d3434efd84d0187a66b49ba9bded6bfd95f2d7a9c07",
+        "source_version_id": "sv:arxiv-2101.00195v1",
+        "source_url": "https://arxiv.org/pdf/2101.00195v1",
+        "pdf_pages": 9
+      },
+      "evidence": [
+        {
+          "purpose": "Actual GW signal generator and waveform family",
+          "pdf_page": 3,
+          "quote": "The dataset is generated using LALSuite library by LIGO. To simulate BBH merger signals, I \nuse IMRPhenomD-type waveform which models inspiral, merger and ringdown components \nof the binary coalescence."
+        },
+        {
+          "purpose": "Actual residual-CNN construction",
+          "pdf_page": 5,
+          "quote": "In the neural network, the input taken through the input layer is passed to a convolution layer \nwith 64 filters, kernel size of 11 and stride of 2. It is followed by batch normalization and \nmaxpooling layer. After this, convolution and identity blocks are stacked to form a deep \nneural network."
+        },
+        {
+          "purpose": "Completed training rather than only an architecture proposal",
+          "pdf_page": 6,
+          "quote": "The learning algorithm used was ADAM. I used \nKeras to build and train this network."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -106396,10 +107852,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a ResNet classifier and xResNet regression model with MC dropout operate on detector-network RGB spectrograms. Its concrete GW connection is the conference paper trains on modeled BBH waveforms injected into public O2 detector data and estimates source parameters from GW spectrograms.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "A ResNet classifier and xResNet regression model with MC dropout operate on detector-network RGB spectrograms.",
+      "gw_connection": "The conference paper trains on modeled BBH waveforms injected into public O2 detector data and estimates source parameters from GW spectrograms.",
+      "limitations": [
+        "This six-page IEEE source is reviewed on its own registered bytes; results or source versions from the related longer paper are not silently substituted.",
+        "Validation-set regression and classification ROC results do not establish calibrated Bayesian posteriors, a blind search FAR or full independence across data and waveform families."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:b79b7631597905261a38b7777c7147802dc0e993d3fb77a2aa7c343f0beea004",
+        "source_version_id": "doi:10.1109/cbmi50038.2021.9461893",
+        "source_url": "https://doi.org/10.1109/cbmi50038.2021.9461893",
+        "pdf_pages": 6
+      },
+      "evidence": [
+        {
+          "purpose": "Actual learned classifier choice for signal/background discrimination",
+          "pdf_page": 2,
+          "quote": "Our ﬁrst task is to test whether a Deep Neural Network\n(DNN) can distinguish between possible signal events over a\nrandom background. For this, we choose a Residual Network\n(ResNet) [19]"
+        },
+        {
+          "purpose": "Concrete GW experiment setting",
+          "pdf_page": 1,
+          "quote": "The GW signal waveforms are injected\nin public data from the O2 run of the Advanced LIGO and\nAdvanced Virgo detectors, in time windows that do not coincide\nwith those of known detected signals"
+        },
+        {
+          "purpose": "Regression model actually used, distinct from conventional inference",
+          "pdf_page": 2,
+          "quote": "We based the regression network architecture on a Cross-\nResidual Network (xResNet; see Table II) [23] and following\nthe guidelines in [24] replaced the average pooling layers with\nblur pooling ones. Furthermore, we made use of Dropout\nlayers before pooling in order to approximate a Bayesian\nvariational inference process."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -107198,10 +108690,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because separate CNNs perform BBH/BNS/noise classification and regression of binary-neutron-star component masses. Its concrete GW connection is training and assessment use compact-binary waveforms injected into recorded O2 LIGO noise, with a separate known-event recovery demonstration described in the paper.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Separate CNNs perform BBH/BNS/noise classification and regression of binary-neutron-star component masses.",
+      "gw_connection": "Training and assessment use compact-binary waveforms injected into recorded O2 LIGO noise, with a separate known-event recovery demonstration described in the paper.",
+      "limitations": [
+        "The mass-regression task estimates component masses, not the full source posterior; sky position, distance, spins and tidal-parameter regression are stated future extensions.",
+        "Held-out parameter values within fixed waveform families do not establish waveform-family independence. Classification ROC/FAP and known-event recovery are distinct from a blind search with an observing-time FAR."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:87a7da309e1822c3bf1bd4524ba2d31877fbc1001ce3a7b68e44257708f2ae2e",
+        "source_version_id": "sv:arxiv-2012.13101v3",
+        "source_url": "https://arxiv.org/pdf/2012.13101v3",
+        "pdf_pages": 10
+      },
+      "evidence": [
+        {
+          "purpose": "Actual learned GW tasks and restricted regression output",
+          "pdf_page": 2,
+          "quote": "We use two CNNs with similar architecture – a detec-\ntion neural network for classiﬁcation of BBH and BNS GW\nsignals, and a regression neural network for parameter es-\ntimation of GW signals from BNS mergers."
+        },
+        {
+          "purpose": "Real detector-noise provenance for injection tests",
+          "pdf_page": 3,
+          "quote": "We obtained real LIGO data from the LIGO GW Open\nScience Center (GWOSC) [47], where we used speciﬁcally\nO2 data from the Livingstone detector (L1) sampled at\n4096 Hz which does not contain known GW events."
+        },
+        {
+          "purpose": "Actual parameter-regression data construction",
+          "pdf_page": 4,
+          "quote": "The data sets for our regression CNN are generated from\n∼400 waveform templates of GWs from BNS mergers by\nadding multiple realizations of real LIGO noise and shift-\ning in time."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -107837,10 +109365,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because pretrained ResNet-50 networks are adapted for chirp recognition and merger-time regression, then statically quantized for compact inference. Its concrete GW connection is the networks forecast eccentric compact-binary mergers using modeled waveforms injected into recorded advanced-LIGO noise.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Pretrained ResNet-50 networks are adapted for chirp recognition and merger-time regression, then statically quantized for compact inference.",
+      "gw_connection": "The networks forecast eccentric compact-binary mergers using modeled waveforms injected into recorded advanced-LIGO noise.",
+      "limitations": [
+        "Injection-based early-warning examples are not a blind astrophysical search or a demonstrated alert FAR.",
+        "Quantization calibration explicitly uses images selected from the testing dataset; this does not support a claim of untouched final-test tuning independence.",
+        "Sky areas come from a Fisher-matrix triangulation calculation rather than a learned sky-posterior estimator. Batch- and hardware-specific speedups must retain their conditions."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+        "source_version_id": "sv:arxiv-2012.03963v2",
+        "source_url": "https://arxiv.org/pdf/2012.03963v2",
+        "pdf_pages": 14
+      },
+      "evidence": [
+        {
+          "purpose": "Actual GW-specific use of established CNN architecture",
+          "pdf_page": 3,
+          "quote": "Speciﬁcally, we use ResNet-50 (He et al. 2016) architecture pre-trained on ImageNet (Deng et al. 2009), implemented\nwith PyTorch (Paszke et al. 2019) for our pattern recognition tasks."
+        },
+        {
+          "purpose": "Actual waveform-in-noise training procedure",
+          "pdf_page": 4,
+          "quote": "We separately trained three ResNet-50s on eccentric binary neutron star, black hole-neutron star\nand binary black hole datasets, as described in Section 2.1. We followed the same training strategy for all cases. As\nmentioned above, we ﬁrst injected clean waveforms into advanced LIGO noise data to simulate noisy signals with\ndiﬀerent SNRs."
+        },
+        {
+          "purpose": "Explicit quantization-calibration data caveat",
+          "pdf_page": 5,
+          "quote": "The spectrogram images used for this step are randomly selected from the testing dataset,\nand only 30 images are required to fully calibrate the quantized parameters."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -108424,10 +109989,41 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because residual CNNs classify BBH spectrograms, while an xResNet regression model with Monte Carlo dropout estimates source parameters. Its concrete GW connection is the study builds BBH waveform datasets for single- and multiple-detector classification and luminosity-distance/chirp-mass inference.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Residual CNNs classify BBH spectrograms, while an xResNet regression model with Monte Carlo dropout estimates source parameters.",
+      "gw_connection": "The study builds BBH waveform datasets for single- and multiple-detector classification and luminosity-distance/chirp-mass inference.",
+      "limitations": [
+        "Classification accuracy and PPV are dataset metrics, not an observing-time-normalized GW search FAR.",
+        "The regression datasets assume signal presence, impose SNR and parameter restrictions, and use modeled waveforms. MC-dropout uncertainty is not by itself proof of posterior calibration or waveform-family independence."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+        "source_version_id": "sv:arxiv-2011.10425v1",
+        "source_url": "https://arxiv.org/pdf/2011.10425v1",
+        "pdf_pages": 16
+      },
+      "evidence": [
+        {
+          "purpose": "CNN classification actually applied to GW spectrograms",
+          "pdf_page": 4,
+          "quote": "Our ﬁrst task is to test whether a Deep Convolutional\nNetwork can distinguish between possible signal events\nover a random background. For this we choose a Resid-\nual Network (ResNet) as our base architecture."
+        },
+        {
+          "purpose": "Actual regression architecture and uncertainty approximation",
+          "pdf_page": 6,
+          "quote": "We based the regression network architecture on\na Cross-Residual Network (xResNet; see Table II) [70]\nand following the guidelines in [71] replaced the average\npooling layers with blur pooling ones. Furthermore, we\nmade use of Dropout layers before pooling in order to ap-\nproximate a Bayesian variational inference process."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -108859,10 +110455,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a masked autoregressive normalizing flow emulates simulated binary-black-hole population densities inside hierarchical Bayesian inference. Its concrete GW connection is the learned population emulator is used with posterior samples for 44 GWTC-2 events to infer field/cluster mixing and formation-channel hyperparameters.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A masked autoregressive normalizing flow emulates simulated binary-black-hole population densities inside hierarchical Bayesian inference.",
+      "gw_connection": "The learned population emulator is used with posterior samples for 44 GWTC-2 events to infer field/cluster mixing and formation-channel hyperparameters.",
+      "limitations": [
+        "Astrophysical conclusions depend on the assumed formation channels, population simulations and selection correction; spins and several alternative channels are omitted.",
+        "Random event splits within simulated populations do not demonstrate generalization to independent formation models. The subsequent MCMC is numerical inference; the learned flow is the qualifying ML component."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:82f1e19717291e5cd04c3c52b33024555461238ede1e329f2de58e9bda6ffdf1",
+        "source_version_id": "sv:arxiv-2011.03564v1",
+        "source_url": "https://arxiv.org/pdf/2011.03564v1",
+        "pdf_pages": 9
+      },
+      "evidence": [
+        {
+          "purpose": "Neural density emulator actually trained for population inference",
+          "pdf_page": 7,
+          "quote": "We train a masked autoregressive ﬂow\nnetwork [81] with 10 hidden layers, each layer having\n1024 units with ReLU activation. We include 3 observ-\nables {m1, m2, z} and 3 hyper-parameters {f, α, rv} in\nour training, as tabulated in Table I."
+        },
+        {
+          "purpose": "Actual observed-GW catalog analysis",
+          "pdf_page": 7,
+          "quote": "To evaluate Eq. (A.4), we make use of the posterior sam-\nples presented in Refs. [3] and [2] and released through the\nGravitational-Wave Open Science Center [80]. In particu-\nlar, we use the “PublicationSamples” dataset associated\nwith each event, and restrict to the 44 events with false\nalarm rates < 1 yr−1 following Ref. [4]."
+        },
+        {
+          "purpose": "Scope of physical observables actually used",
+          "pdf_page": 6,
+          "quote": "Since spin is not self consistently calculated in our simu-\nlations, we only use binary component masses and merger\nredshifts in this study."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -109862,10 +111494,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a transfer-learned ResNet CNN supplies spectrogram features and activations for density-based and Gram-matrix outlier detection. Its concrete GW connection is the work searches public LIGO O1/O2 strain spectrograms for unusual GW sources and evaluates the method with simulated signals.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A transfer-learned ResNet CNN supplies spectrogram features and activations for density-based and Gram-matrix outlier detection.",
+      "gw_connection": "The work searches public LIGO O1/O2 strain spectrograms for unusual GW sources and evaluates the method with simulated signals.",
+      "limitations": [
+        "The analyzed public-data subset yielded no promising GW candidate; this is not a discovery of a novel source.",
+        "Glitch-classification accuracy is distinct from search sensitivity. Outlier thresholds are chosen for feasible manual inspection, and full tuning independence is not established by this scope review."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+        "source_version_id": "sv:arxiv-2010.11949v1",
+        "source_url": "https://arxiv.org/pdf/2010.11949v1",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "Actual CNN transfer learning",
+          "pdf_page": 3,
+          "quote": "We take a CNN that was pre-trained on ImageNet – a\nlarge dataset of over 1 million images in 1000 diﬀerent classes – and\nﬁne-tune its weights by re-training it on the dataset described above."
+        },
+        {
+          "purpose": "GW search setting, negative result and simulation distinction",
+          "pdf_page": 2,
+          "quote": "We apply our search to a signiﬁcant subset of public\nLIGO data from the ﬁrst two observing runs (Abbott et al. 2019a) and\nreview our ﬁndings which include no promising candidate source.\nWe test our method via simulations."
+        },
+        {
+          "purpose": "Search-threshold limitation",
+          "pdf_page": 4,
+          "quote": "The choice of the\nthreshold determines how many points are ﬂagged as outliers, there-\nfore we choose it such that it is feasible to go over all the ﬂagged\nspectrograms manually."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -111096,10 +112764,42 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because cNN, bidirectional LSTM and other classifiers are trained to distinguish simulated transient morphologies relevant to GW data analysis. Its concrete GW connection is the generated classes include supernova, cosmic-string cusp and binary-black-hole merger signals as well as modeled instrumental transients.",
+      "eligibility_route": "research_application",
+      "document_role": "application",
+      "ai_ml_role": "CNN, bidirectional LSTM and other classifiers are trained to distinguish simulated transient morphologies relevant to GW data analysis.",
+      "gw_connection": "The generated classes include supernova, cosmic-string cusp and binary-black-hole merger signals as well as modeled instrumental transients.",
+      "limitations": [
+        "The reported test accuracies concern a generated transient dataset, not an operational search in real LIGO noise.",
+        "The text mixes prospective wording with completed training/results; future residual analysis, additional noise types and merger-versus-noise tests must not be presented as completed experiments.",
+        "A stated 80/20 holdout does not establish waveform-family, event, noise-period or tuning independence."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:3bcfde76102101f180a6443b482553395181f328dfd2f5b4f7c5104fb52cdc7a",
+        "source_version_id": "sv:arxiv-2009.12168v1",
+        "source_url": "https://arxiv.org/pdf/2009.12168v1",
+        "pdf_pages": 8
+      },
+      "evidence": [
+        {
+          "purpose": "Specific GW waveform class in the generated dataset",
+          "pdf_page": 2,
+          "quote": "Using the Lazarus approach, these waveforms capture\nthe coalescence radiation emitted from a merger of bi-\nnary black-hole systems."
+        },
+        {
+          "purpose": "Completed model training and holdout assessment",
+          "pdf_page": 4,
+          "quote": "CNN, RNN ,and Deep Filtering\nalgorithm have been trained for 50 epochs with a batch\nsize of 128 whereas the MLP and stacked autoencoder\nhave been trained for 100 epochs with a batch size of 128.\nWe have summarized the accuracy of trained models and\nthe computational time taken for training the models on\nboth a CPU ( i7 8750h ) and a GPU ( Tesla K80 ) respec-\ntively. We have used hold-out cross-validation for testing\nthe performance of the models with a train-test split of\n0.8-0.2 ."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -111262,10 +112962,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because one- and two-dimensional CNNs classify nuclear equations of state from simulated rotating-core-collapse GW sequences and images. Its concrete GW connection is the analysis uses a rotating-core-collapse waveform catalog with 18 EOS labels to study how nuclear physics affects GW signals.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "One- and two-dimensional CNNs classify nuclear equations of state from simulated rotating-core-collapse GW sequences and images.",
+      "gw_connection": "The analysis uses a rotating-core-collapse waveform catalog with 18 EOS labels to study how nuclear physics affects GW signals.",
+      "limitations": [
+        "No simulated or real detector noise is added. EOS-classification accuracy therefore does not measure detectability or EOS inference in observational noise.",
+        "Random catalog splits and catalog-wide preprocessing do not establish independence across waveform models, progenitor families or tuning data. Top-five label accuracy is distinct from unique-EOS classification."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:c5a243f882e558f521523fc5b8b7535c8aa64659a06430886cc5b50e75d421ac",
+        "source_version_id": "sv:arxiv-2009.07367v3",
+        "source_url": "https://arxiv.org/pdf/2009.07367v3",
+        "pdf_pages": 10
+      },
+      "evidence": [
+        {
+          "purpose": "Actual CNNs and specific GW-to-EOS task",
+          "pdf_page": 2,
+          "quote": "In this paper, we train 2D-CNNs with 11 layers\nto explore visual patterns in the rotating core col-\nlapse GW signal images, as well as a 1D-CNN with\n9 layers to learn temporal patterns in the raw GW\n(time series) sequence data, and make predictions\nabout the nuclear EOS in previously unseen test im-\nages/sequences."
+        },
+        {
+          "purpose": "Actual GW simulation catalog",
+          "pdf_page": 5,
+          "quote": "We use the 1824 simulated rotating core collapse\nGW signals of Richers et al [29], and the data is\npublicly available at [28]."
+        },
+        {
+          "purpose": "Explicit noise-free scope of experiment",
+          "pdf_page": 5,
+          "quote": "No noise (simulated or real) is added to the signal\nin this paper as our primary goal is to explore the\nGW signal dependence on the nuclear EOS."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -112150,10 +113886,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a CNN predicts 23 discrete source/type/parameter labels from reshaped time-series inputs using multi-label classification. Its concrete GW connection is the training experiment injects compact-binary, core-collapse and modeled GW-echo signals into selected LIGO strain-noise segments, alongside glitch and mixed-signal classes.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A CNN predicts 23 discrete source/type/parameter labels from reshaped time-series inputs using multi-label classification.",
+      "gw_connection": "The training experiment injects compact-binary, core-collapse and modeled GW-echo signals into selected LIGO strain-noise segments, alongside glitch and mixed-signal classes.",
+      "limitations": [
+        "The output is classification over selected discrete parameter labels, not continuous parameter regression or calibrated posterior inference.",
+        "Only six background strain segments underpin the augmented injection dataset; the reported random partition does not establish parent-noise-segment independence.",
+        "Echo-only constructions and spectrogram-to-time-series glitch synthesis are modeling choices, not evidence for observed GW echoes or realistic reconstruction of all detector artifacts."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:04+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:ca5b580fa3d2547d2abd6b5b77df716807f7eb78ca262d4bdc8426f7c9ebe380",
+        "source_version_id": "sv:arxiv-2008.06550v3",
+        "source_url": "https://arxiv.org/pdf/2008.06550v3",
+        "pdf_pages": 14
+      },
+      "evidence": [
+        {
+          "purpose": "Actual network trained for multi-label outputs",
+          "pdf_page": 6,
+          "quote": "The\nnetwork is 29 layers deep with 13 Convolutional layers (CNL), 13\nDropout layers, 1 Flatten layer, and 2 Dense layers."
+        },
+        {
+          "purpose": "Explicit discrete-label meaning",
+          "pdf_page": 6,
+          "quote": "Labels prepared are one-hot-coded, which means that each label, as\nmentioned in Table-2 has either a 0 or 1 value; 1 corresponding to\nthe presence of the parameter and 0 the absence."
+        },
+        {
+          "purpose": "Actual GW injection dataset",
+          "pdf_page": 4,
+          "quote": "Each GW event discussed in Sec-2 has been synthetically injected\nprimarily as an individual class to the background wave: time-\nseries data segments sampled out from LIGO strain data possessing\nfeatures as described in Sec-4.1.1."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -113865,10 +115638,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a variational Bayesian CNN–LSTM classifier uses weight perturbations and repeated predictions to label signal windows, noise and an uncertainty-based awareness state. Its concrete GW connection is the network is trained and tested on simulated BBH signals injected into recorded LIGO Livingston O2 noise to identify GW events and waveform duration.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A variational Bayesian CNN–LSTM classifier uses weight perturbations and repeated predictions to label signal windows, noise and an uncertainty-based awareness state.",
+      "gw_connection": "The network is trained and tested on simulated BBH signals injected into recorded LIGO Livingston O2 noise to identify GW events and waveform duration.",
+      "limitations": [
+        "The paper's waveform TPR counts awareness states together with triggers; it is not equivalent to a conventional trigger-only detection probability or search FAR.",
+        "Disjoint stated noise dates support a specific noise split, but fixed waveform families and parameter reuse do not establish all independence dimensions. Unknown-source awareness is an uncertainty flag, not confirmation of an unknown astrophysical source."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:04+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:cee0767dc995409abf4726c660b8bd5f688814dcdbac25fcc217acb7ca93570d",
+        "source_version_id": "sv:arxiv-2007.04176v2",
+        "source_url": "https://arxiv.org/pdf/2007.04176v2",
+        "pdf_pages": 17
+      },
+      "evidence": [
+        {
+          "purpose": "Bayesian learned classifier outputs",
+          "pdf_page": 4,
+          "quote": "All Bayesian layers employ both the VI\n[59, 60, 64] and the ﬂipout technique [61] to generate\npseudo-independent weight and bias perturbations in the\nhidden layers."
+        },
+        {
+          "purpose": "Actual GW injection evaluation procedure",
+          "pdf_page": 5,
+          "quote": "In generating various datasets for training, validation,\nand testing, we use the real noise randomly picked up\nfrom the LIGO dataset (Sec. II C 1) for every sample,\nand inject the simulated signals (Sec. II C 2) into half of\nthe samples for each dataset."
+        },
+        {
+          "purpose": "Metric definition limiting detection interpretation",
+          "pdf_page": 6,
+          "quote": "The ﬁrst measure is the ‘true positive rate’ (TPR),\nwhich is the ratio of the trigger states plus the awareness\nstates among all the time windows marked with ‘1’ (with\nGW signals)."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -114446,10 +116255,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because iDQ uses supervised classification, including ordered veto lists, to learn correlations between safe auxiliary channels and non-Gaussian noise in GW strain. Its concrete GW connection is it supplies real-time LIGO detector data-quality information and evaluates glitch identification on recorded interferometer data.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "iDQ uses supervised classification, including ordered veto lists, to learn correlations between safe auxiliary channels and non-Gaussian noise in GW strain.",
+      "gw_connection": "It supplies real-time LIGO detector data-quality information and evaluates glitch identification on recorded interferometer data.",
+      "limitations": [
+        "Glitch-classification ROC curves measure detector-noise identification, not astrophysical GW detection efficiency or an observing-time-normalized search FAR.",
+        "The documented acausal cross-validation and selected detector periods do not by themselves establish all event, noise-period, waveform-family or tuning independence dimensions."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:dea63c4f2374fef2948aaa24c5273f9ad44df45a31b6a0f078449e7e59bed662",
+        "source_version_id": "sv:arxiv-2005.12761v1",
+        "source_url": "https://arxiv.org/pdf/2005.12761v1",
+        "pdf_pages": 29
+      },
+      "evidence": [
+        {
+          "purpose": "Supervised-learning operation for GW detector quality",
+          "pdf_page": 2,
+          "quote": "iDQ provides a framework in which any supervised\nlearning algorithm can be run in real-time. It calibrates\ntheir output into statistical statements about the con-\nﬁdence that non-Gaussian noise is present in the GW\nchannel."
+        },
+        {
+          "purpose": "Actual classifier comparisons on detector data",
+          "pdf_page": 14,
+          "quote": "Figure 9 presents a few ROC curves showing iDQ’s\ntypical performance, also demonstrating iDQ’s ability\nto run multiple classiﬁers simultaneously over the same\ndata. We focus on OVL with 3 diﬀerent choices for the\nranking metric (Appendix B 1)."
+        },
+        {
+          "purpose": "Recorded-data ROC experiments and denominators",
+          "pdf_page": 15,
+          "quote": "Example receiver operating characteristic (ROC) curves generated within iDQ relating the glitch detection eﬃciency\nto the false alarm probability. (left) ROC curves from a batch analysis of LIGO Hanford data from December 18–20, 2015\n(∼2 days, 101 glitches). (right) A batch analysis of LIGO Hanford data from December 22, 2015 (1 hour, 5504 glitches)."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -117144,7 +118989,7 @@
       "status": "pending_review",
       "evidence_basis": "pending_review",
       "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "The reviewed text uses ML for maximum likelihood; a qualifying machine-learning component or GW-AI discussion has not yet been established. The existing bibliographic inclusion is retained pending scope reassessment."
+      "pending_reason": "A qualifying AI/ML learning component or substantive GW-AI/ML discussion has not been established after reviewing the methods, experiments and future-work context. The source explicitly uses ML to mean maximum likelihood. The historical bibliographic entry is retained pending scope reassessment; conventional parametric calibration alone is not treated as evidence of machine learning."
     },
     "classification": {
       "research_objects": [
@@ -118178,10 +120023,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a neural classifier learns likelihood-to-evidence ratios for amortized binary-black-hole parameter inference. Its concrete GW connection is the thesis infers compact-binary parameters from simulated LIGO signals mixed with O1 noise and demonstrates inference on GW150914.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A neural classifier learns likelihood-to-evidence ratios for amortized binary-black-hole parameter inference.",
+      "gw_connection": "The thesis infers compact-binary parameters from simulated LIGO signals mixed with O1 noise and demonstrates inference on GW150914.",
+      "limitations": [
+        "The real-event demonstration compares inferred contours with an existing MCMC analysis; it is not a blind search or proof of independent event validation.",
+        "Training and application are tied to O1 noise, and the thesis reports imperfect credible-region coverage and posterior normalization. Scope eligibility does not certify calibration or generalization."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T11:57:02+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+        "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+        "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf",
+        "pdf_pages": 69
+      },
+      "evidence": [
+        {
+          "purpose": "Actual learned classifier and GW input",
+          "pdf_page": 35,
+          "quote": "As described in Section 4.4, we will build in this section a classiﬁer taking as input a\ngravitational wave x and some parameters ϑ. This classiﬁer will be trained to discriminate\nbetween (x, ϑ) pairs"
+        },
+        {
+          "purpose": "Simulation assessment with a specified sample denominator",
+          "pdf_page": 46,
+          "quote": "To assess\nthe general performance of the method, we compute several statistics on 1000 simulated\nsamples."
+        },
+        {
+          "purpose": "Known-event demonstration and O1 restriction",
+          "pdf_page": 55,
+          "quote": "Since the neural network is trained\non noise samples from the O1 run, we evaluate it on the GW150914 gravitational wave\nwhich comes from this run."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -128759,6 +130640,15 @@
         "review_status": "registered"
       }
     ],
+    "citation": {
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7218009529",
+      "source_title": "Multioutput regression of noisy time series using convolutional neural networks with applications to gravitational waves",
+      "match_basis": "exact_title_and_author",
+      "checked_at": "2026-12-04T12:13:03+00:00"
+    },
     "bibtex": "@article{pacilio2019multioutput,\n  title = {Multioutput Regression of Noisy Time Series Using Convolutional Neural Networks with Applications to Gravitational Waves},\n  author = {Costantino Pacilio},\n  year = {2019}\n}"
   },
   {
@@ -137432,30 +139322,46 @@
     "evidence_status": null,
     "inclusion_rationale": {
       "schema_version": 2,
-      "status": "abstract_scope_reviewed",
-      "explanation": "The registered abstract reports neural classifiers for discriminating supernova-like gravitational-wave bursts from instrumental glitches. This supports an in-scope application rationale at abstract level, without establishing the full experimental conditions.",
+      "status": "scope_source_reviewed",
+      "explanation": "The study trains a backpropagation multilayer perceptron on principal-component representations to distinguish numerical supernova GW bursts from LIGO glitch prototypes, and trains a self-organizing map to cluster instrumental glitches. Its explicitly constructed datasets and cross-validation establish a concrete GW learning-method application.",
       "eligibility_route": "research_application",
-      "document_role": "application",
-      "ai_ml_role": "Neural classifiers use reduced representations to distinguish bursts and classify glitches.",
-      "gw_connection": "Single-detector gravitational-wave burst and glitch datasets with simulated additive noise.",
+      "document_role": "primary_research",
+      "ai_ml_role": "PCA reduces waveform dimension; a trained feedforward MLP classifies burst versus glitch, and a Kohonen self-organizing map learns glitch clusters by competitive updates.",
+      "gw_connection": "Single-detector discrimination of core-collapse-supernova burst waveforms from instrumental transients, plus clustering of LIGO glitch examples.",
       "limitations": [
-        "This explanation uses the registered abstract only. PDF version, method/experiment pages, numerical performance and data-partition independence have not been reverified by this record. Earlier evidence profiles, if present, retain their separate provenance."
+        "This is a small proof of concept using conditioned prototypes and added synthetic noise, not an end-to-end observational burst search.",
+        "The burst/glitch set has 68 simulated bursts and 60 glitches; the separate SOM set has 87 glitches. Their task-specific denominators must not be mixed.",
+        "PCA is described as being applied to the whole dataset before cross-validation. This record does not establish preprocessing isolation or independent final-test calibration.",
+        "No generalization to arbitrary burst families, event/noise-period isolation or FAR per observing time is established by this inclusion review.",
+        "The official arXiv v1 locator returns a publisher-formatted PDF without an internal arXiv stamp; version provenance rests on the logged exact versioned response and pinned returned hash."
       ],
       "authority": "source_review",
       "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T06:22:13+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "abstract",
-      "review_method": "registered_abstract_reading",
+      "reviewed_at": "2026-12-04T12:02:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
-        "source_url": "https://arxiv.org/abs/1401.5941v1",
-        "text_sha256": "fa3866a34674b523ce9828be8964e9b9b223ae60ce65eb2c7803764659c1daef"
+        "asset_id": "sha256:d996fb4609ebe1bfde6daca0d4b5154c02f0e6a847c93e15d0ed0d5651ea2109",
+        "source_version_id": "arxiv:1401.5941v1",
+        "source_url": "https://arxiv.org/pdf/1401.5941v1",
+        "pdf_pages": 17
       },
       "evidence": [
         {
-          "purpose": "Registered abstract scope",
-          "field": "abstract",
-          "quote": "We investigate the potential of neural-network based classifiers for discriminating gravitational wave bursts (GWBs) of a given canonical family (e.g. core-collapse supernova waveforms) from typical transient instrumental artifacts (glitches), in the data of a single detector. The further classification of glitches into typical sets is explored.In order to provide a proof of concept,we use the core-collapse supernova waveform catalog produced by H. Dimmelmeier and co-Workers, and the data base of glitches observed in laser interferometer gravitational wave observatory (LIGO) data maintained by P. Saulson and co-Workers to construct datasets of (windowed) transient waveforms (glitches and bursts) in additive (Gaussian and compound-Gaussian) noise with different signal-tonoise ratios (SNR). "
+          "purpose": "Specific GW/glitch experimental dataset",
+          "pdf_page": 3,
+          "quote": "Finally, our basic data set consists of 68 GWB and 60 glitch waveforms of 150 ms,\nsampled at 16 384 Hz."
+        },
+        {
+          "purpose": "Neural classifier actually used",
+          "pdf_page": 4,
+          "quote": "Here, our goal is to setup a neural network capable of classify observed transients as\nGWBs or noise glitches. The network has been settled as a feedforward MLP-BP."
+        },
+        {
+          "purpose": "Trainable unsupervised glitch-clustering component",
+          "pdf_page": 12,
+          "quote": "A SOM is structured as single layer feed-forward neural network, in which each\nneuron in connected to the others in order to form a lattice, as depicted in Fig. 8.\nThe network is trained using an unsupervised learning algorithm."
         }
       ]
     },
