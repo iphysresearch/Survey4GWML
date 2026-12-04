@@ -312,6 +312,16 @@
         .modal__section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--site-line); }
         .modal__section h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--site-muted); margin-bottom: 8px; font-weight: 650; }
         .modal__section p { font-size: 0.95rem; line-height: 1.6; }
+        .inclusion-rationale { scroll-margin-top: 20px; }
+        .inclusion-rationale dl { margin: 12px 0; }
+        .inclusion-rationale dt { font-size: .8rem; font-weight: 650; color: var(--site-muted); margin-top: 12px; }
+        .inclusion-rationale dd { margin: 3px 0 0; font-size: .92rem; line-height: 1.6; }
+        .inclusion-rationale ul { padding-left: 20px; line-height: 1.6; font-size: .92rem; }
+        .inclusion-rationale details { margin-top: 12px; }
+        .inclusion-rationale summary { cursor: pointer; font-size: .88rem; }
+        .inclusion-rationale blockquote { margin: 10px 0 16px; padding-left: 14px; border-left: 2px solid var(--site-line); white-space: pre-line; font-size: .9rem; line-height: 1.6; }
+        .inclusion-rationale, .inclusion-rationale a { overflow-wrap: anywhere; }
+        .inclusion-rationale__meta { color: var(--site-muted); font-size: .8rem !important; }
         .modal__actions { display: flex; gap: 12px; margin-top: 20px; }
         .btn { padding: 10px 20px; font-size: 0.9rem; border: 1px solid var(--site-line); background: var(--site-surface); color: var(--site-ink); cursor: pointer; font-weight: 600; transition: all 0.2s; }
         .btn:hover { background: var(--site-accent); color: #fff; border-color: var(--site-accent); }
@@ -542,7 +552,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = 'c0b48be92c213f39';
+        const DATA_VERSION = '6204845869fa91d5';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -639,6 +649,7 @@
                     ${p.summary ? `<div class="paper__summary" onclick="this.classList.toggle('expanded')">${escapeHTML(p.summary)}</div>` : ''}
                     ${renderTags(p)}
                     <div class="paper__links">
+                        <a href="#" onclick="showDetail('${p.entry_id.replace(/'/g, "\\'")}', true); return false;">Why included</a>
                         ${p.arxiv_id ? `<a href="https://arxiv.org/abs/${p.arxiv_id}" target="_blank">arXiv:${p.arxiv_id}</a>` : ''}
                         ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank">DOI</a>` : ''}
                         <a href="#" onclick="shareLink('${p.entry_id.replace(/'/g, "\\'")}'); return false;">Share</a>
@@ -1135,7 +1146,39 @@
             `;
         }
 
-        function showDetail(entryId) {
+        function sourcePageLink(sourceUrl, page) {
+            let url;
+            try { url = new URL(sourceUrl); }
+            catch (_) { return `Registered PDF page ${page}`; }
+            if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return `Registered PDF page ${page}`;
+            // DOI and other landing pages cannot provide a physical PDF jump.
+            const isPdf = (url.hostname === 'arxiv.org' && url.pathname.startsWith('/pdf/')) || /\.pdf$/i.test(url.pathname);
+            if (isPdf) url.hash = `page=${page}`;
+            return `<a href="${escapeHTML(url.href)}" target="_blank" rel="noopener">${isPdf ? 'PDF page' : 'Source · registered PDF page'} ${page}</a>`;
+        }
+
+        function renderInclusionRationale(paper) {
+            const reason = paper.inclusion_rationale;
+            const heading = '<h3 id="inclusionHeading">Why included</h3>';
+            if (!reason || reason.status === 'pending_review') {
+                return `<section id="whyIncluded" class="modal__section inclusion-rationale" aria-labelledby="inclusionHeading" data-status="pending_review">${heading}<p>An inclusion rationale has not yet been reviewed under the current collection policy.</p></section>`;
+            }
+            const source = reason.source;
+            const routes = {research_application: 'Research / application', discussion: 'AI/ML discussion', data_resource: 'Data / software resource', editorial_foundational_research: 'Editorial scope decision · foundational research'};
+            return `<section id="whyIncluded" class="modal__section inclusion-rationale" aria-labelledby="inclusionHeading" data-status="${escapeHTML(reason.status)}">
+                ${heading}<p class="inclusion-rationale__explanation">${escapeHTML(reason.explanation)}</p>
+                <dl><dt>Inclusion route / document role</dt><dd>${escapeHTML(routes[reason.eligibility_route])} · ${escapeHTML(beautifyTag(reason.document_role))}</dd>
+                <dt>AI/ML role</dt><dd>${escapeHTML(reason.ai_ml_role)}</dd>
+                <dt>GW connection</dt><dd>${escapeHTML(reason.gw_connection)}</dd></dl>
+                <p><strong>Scope and limitations</strong></p><ul>${reason.limitations.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>
+                <p class="inclusion-rationale__meta">${reason.authority === 'user' ? 'Explicit editorial decision' : 'Source-based scope review'} · Reviewed ${escapeHTML(reason.reviewed_at.slice(0, 10))} · Policy ${escapeHTML(reason.policy_version)}. Inclusion does not endorse every claim or establish experimental independence.</p>
+                <details class="inclusion-rationale__sources"><summary>Source passages · version and physical PDF pages</summary>
+                <p class="inclusion-rationale__meta">Registered version: ${escapeHTML(source.source_version_id)}<br>Asset: ${escapeHTML(source.asset_id)}<br>Page numbers refer to the registered PDF, which may differ from printed page numbers. Quotations retain the original language.</p>
+                ${reason.evidence.map(item => `<p><strong>${escapeHTML(item.purpose)}</strong> · ${sourcePageLink(source.source_url, item.pdf_page)}</p><blockquote>${escapeHTML(item.quote)}</blockquote>`).join('')}</details>
+                </section>`;
+        }
+
+        function showDetail(entryId, focusInclusion = false) {
             const paper = allPapers.find(p => p.entry_id === entryId || p.aliases?.includes(entryId));
             if (!paper) return;
 
@@ -1146,11 +1189,12 @@
                     ${escapeHTML(formatAuthors(paper.authors))} · ${paper.year || 'N/A'}
                     ${paper.publication_status === 'published' ? '<span class="badge badge--published" style="margin-left: 10px;">Published</span>' : paper.publication_status === 'preprint' ? '<span class="badge badge--preprint" style="margin-left: 10px;">Preprint</span>' : ''}
                 </div>
+                ${renderInclusionRationale(paper)}
                 ${paper.discussion_source ? `
                     <div class="modal__section">
                         <h3>Document scope</h3>
                         <p>${escapeHTML(beautifyTag(paper.document_role))}. ${escapeHTML(paper.discussion_source.note)}</p>
-                        <p>Registered version ${escapeHTML(paper.discussion_source.version)} · PDF pages ${paper.discussion_source.pdf_pages.map(page => `<a href="${escapeHTML(paper.discussion_source.url)}#page=${page}" target="_blank" rel="noopener">${page}</a>`).join(', ')}</p>
+                        <p>Registered version ${escapeHTML(paper.discussion_source.version)} · ${paper.discussion_source.pdf_pages.map(page => sourcePageLink(paper.discussion_source.url, page)).join(', ')}</p>
                     </div>
                 ` : ''}
 
@@ -1223,6 +1267,7 @@
 
             document.getElementById('modalBody').innerHTML = html;
             document.getElementById('detailModal').classList.add('active');
+            if (focusInclusion) document.getElementById('whyIncluded').scrollIntoView({block: 'start'});
 
             // Trigger MathJax rendering for modal
             if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
