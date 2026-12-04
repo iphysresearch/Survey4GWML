@@ -96712,7 +96712,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a multimodal network concatenates a 2-D CNN for GW time-frequency images and a 1-D CNN for GRB light curves to regress source redshift. Its concrete GW connection is the paper implements a proof of concept with simulated binary-neutron-star GW injections in Einstein-Telescope-like noise and associated simulated GRB emission.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A multimodal network concatenates a 2-D CNN for GW time-frequency images and a 1-D CNN for GRB light curves to regress source redshift. The paper implements a proof of concept with simulated binary-neutron-star GW injections in Einstein-Telescope-like noise and associated simulated GRB emission.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A multimodal network concatenates a 2-D CNN for GW time-frequency images and a 1-D CNN for GRB light curves to regress source redshift.",
@@ -97203,7 +97203,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a two-stage CNN distinguishes BBH injections from noise and assigns detected signals to discrete mass-space patches. Its concrete GW connection is the classifier is trained and tested on IMRPhenomD BBH waveforms in Gaussian LIGO-like noise, with patch prediction intended to narrow a subsequent matched-filter template search.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A two-stage CNN distinguishes BBH injections from noise and assigns detected signals to discrete mass-space patches. The classifier is trained and tested on IMRPhenomD BBH waveforms in Gaussian LIGO-like noise, with patch prediction intended to narrow a subsequent matched-filter template search.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A two-stage CNN distinguishes BBH injections from noise and assigns detected signals to discrete mass-space patches.",
@@ -97608,7 +97608,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because k-means clustering is actually applied to posterior source positions and frequencies to disentangle source identities in a multi-source PTA search; DNest itself is the numerical sampler. Its concrete GW connection is the learned clustering separates continuous-GW source assignments in mock pulsar-timing residuals from compact supermassive black-hole binaries.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. K-means clustering is actually applied to posterior source positions and frequencies to disentangle source identities in a multi-source PTA search; DNest itself is the numerical sampler. The learned clustering separates continuous-GW source assignments in mock pulsar-timing residuals from compact supermassive black-hole binaries.",
       "eligibility_route": "research_application",
       "document_role": "application",
       "ai_ml_role": "K-means clustering is actually applied to posterior source positions and frequencies to disentangle source identities in a multi-source PTA search; DNest itself is the numerical sampler.",
@@ -98249,7 +98249,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a hidden Markov model with Viterbi decoding tracks continuous-GW rotational phase and frequency using probabilistic transitions and emission statistics. Its concrete GW connection is the extended HMM is evaluated on neutron-star continuous-wave injections with spin wandering and a Sco X-1 mock-data challenge.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A hidden Markov model with Viterbi decoding tracks continuous-GW rotational phase and frequency using probabilistic transitions and emission statistics. The extended HMM is evaluated on neutron-star continuous-wave injections with spin wandering and a Sco X-1 mock-data challenge.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A hidden Markov model with Viterbi decoding tracks continuous-GW rotational phase and frequency using probabilistic transitions and emission statistics.",
@@ -98464,7 +98464,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because cNN, LSTM and GRU autoencoders learn noise reconstruction; elevated reconstruction error serves as an anomaly score for GW signals. Its concrete GW connection is the study evaluates noise-trained autoencoders on modeled BBH and BNS signals in a synthetic two-detector LIGO-like setup and compares supervised classifiers.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. CNN, LSTM and GRU autoencoders learn noise reconstruction; elevated reconstruction error serves as an anomaly score for GW signals. The study evaluates noise-trained autoencoders on modeled BBH and BNS signals in a synthetic two-detector LIGO-like setup and compares supervised classifiers.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "CNN, LSTM and GRU autoencoders learn noise reconstruction; elevated reconstruction error serves as an anomaly score for GW signals.",
@@ -99051,7 +99051,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a four-convolution-layer 2-D CNN classifies spectrograms as BBH, BNS or noise. Its concrete GW connection is specGrav trains on modeled merger signals injected into real Hanford noise and separately demonstrates classification on known GWTC-1 events.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A four-convolution-layer 2-D CNN classifies spectrograms as BBH, BNS or noise. SpecGrav trains on modeled merger signals injected into real Hanford noise and separately demonstrates classification on known GWTC-1 events.",
       "eligibility_route": "research_application",
       "document_role": "application",
       "ai_ml_role": "A four-convolution-layer 2-D CNN classifies spectrograms as BBH, BNS or noise.",
@@ -100459,7 +100459,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because gaussian-process regression reconstructs redshift-dependent GW propagation and source-bias functions through free redshift nodes and a GP kernel. Its concrete GW connection is the application uses mock GW–galaxy angular correlations to reconstruct GW luminosity-distance and clustering-bias ratios relevant to standard-siren cosmology and source origins.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. Gaussian-process regression reconstructs redshift-dependent GW propagation and source-bias functions through free redshift nodes and a GP kernel. The application uses mock GW–galaxy angular correlations to reconstruct GW luminosity-distance and clustering-bias ratios relevant to standard-siren cosmology and source origins.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "Gaussian-process regression reconstructs redshift-dependent GW propagation and source-bias functions through free redshift nodes and a GP kernel.",
@@ -100830,7 +100830,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a compound CNN first regresses auxiliary-channel noise contamination and then classifies the cleaned low-frequency GW signal, with separate and joint training. Its concrete GW connection is the proof of concept assesses early warning of neutron-star-containing mergers using truncated inspiral waveforms, simulated nonstationary O3-like detector noise and simulated auxiliary witnesses.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A compound CNN first regresses auxiliary-channel noise contamination and then classifies the cleaned low-frequency GW signal, with separate and joint training. The proof of concept assesses early warning of neutron-star-containing mergers using truncated inspiral waveforms, simulated nonstationary O3-like detector noise and simulated auxiliary witnesses.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A compound CNN first regresses auxiliary-channel noise contamination and then classifies the cleaned low-frequency GW signal, with separate and joint training.",
@@ -101059,7 +101059,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because gaussian processes are fitted to normalized posterior-histogram counts to build continuous density surrogates with model uncertainty. Its concrete GW connection is the trained surrogates post-process GW150914 and GW170817 parameter-estimation samples, including intrinsic, tidal and sky-localization marginals.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. Gaussian processes are fitted to normalized posterior-histogram counts to build continuous density surrogates with model uncertainty. The trained surrogates post-process GW150914 and GW170817 parameter-estimation samples, including intrinsic, tidal and sky-localization marginals.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "Gaussian processes are fitted to normalized posterior-histogram counts to build continuous density surrogates with model uncertainty.",
@@ -101259,7 +101259,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because romanNet uses a fully connected neural network to regress reduced-basis coefficients of relativistic EMRI harmonic amplitudes within the FEW waveform generator. Its concrete GW connection is the learned amplitude module generates EMRI waveforms for millihertz GW analysis, with reference-waveform comparisons and intrinsic-parameter studies.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. RomanNet uses a fully connected neural network to regress reduced-basis coefficients of relativistic EMRI harmonic amplitudes within the FEW waveform generator. The learned amplitude module generates EMRI waveforms for millihertz GW analysis, with reference-waveform comparisons and intrinsic-parameter studies.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "RomanNet uses a fully connected neural network to regress reduced-basis coefficients of relativistic EMRI harmonic amplitudes within the FEW waveform generator.",
@@ -101832,7 +101832,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because neural regression compresses simulated siren catalogs and an ensemble of mixture-density networks plus a masked autoregressive flow learns the catalog likelihood. Its concrete GW connection is the likelihood-free pipeline infers cosmological parameters from mock binary-neutron-star standard sirens with noisy distance/redshift/velocity observables and GW selection.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. Neural regression compresses simulated siren catalogs and an ensemble of mixture-density networks plus a masked autoregressive flow learns the catalog likelihood. The likelihood-free pipeline infers cosmological parameters from mock binary-neutron-star standard sirens with noisy distance/redshift/velocity observables and GW selection.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "Neural regression compresses simulated siren catalogs and an ensemble of mixture-density networks plus a masked autoregressive flow learns the catalog likelihood.",
@@ -103059,7 +103059,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because gaussian-process regression and an artificial neural network reconstruct luminosity-distance functions; GP derivatives also reconstruct expansion and dark-energy functions. Its concrete GW connection is the paper applies these methods to mock future GW standard-siren catalogs, with simulated supernova distances used to test modified GW propagation.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. Gaussian-process regression and an artificial neural network reconstruct luminosity-distance functions; GP derivatives also reconstruct expansion and dark-energy functions. The paper applies these methods to mock future GW standard-siren catalogs, with simulated supernova distances used to test modified GW propagation.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "Gaussian-process regression and an artificial neural network reconstruct luminosity-distance functions; GP derivatives also reconstruct expansion and dark-energy functions.",
@@ -104819,7 +104819,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a custom one-dimensional residual convolutional network is trained for three-way noise, BBH and BNS time-series classification. Its concrete GW connection is the dataset uses LALSuite binary-merger waveforms injected into noise, with GW-specific masses, SNR ranges and a neutron-star tidal prescription.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A custom one-dimensional residual convolutional network is trained for three-way noise, BBH and BNS time-series classification. The dataset uses LALSuite binary-merger waveforms injected into noise, with GW-specific masses, SNR ranges and a neutron-star tidal prescription.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A custom one-dimensional residual convolutional network is trained for three-way noise, BBH and BNS time-series classification.",
@@ -107854,7 +107854,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a ResNet classifier and xResNet regression model with MC dropout operate on detector-network RGB spectrograms. Its concrete GW connection is the conference paper trains on modeled BBH waveforms injected into public O2 detector data and estimates source parameters from GW spectrograms.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A ResNet classifier and xResNet regression model with MC dropout operate on detector-network RGB spectrograms. The conference paper trains on modeled BBH waveforms injected into public O2 detector data and estimates source parameters from GW spectrograms.",
       "eligibility_route": "research_application",
       "document_role": "application",
       "ai_ml_role": "A ResNet classifier and xResNet regression model with MC dropout operate on detector-network RGB spectrograms.",
@@ -108692,7 +108692,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because separate CNNs perform BBH/BNS/noise classification and regression of binary-neutron-star component masses. Its concrete GW connection is training and assessment use compact-binary waveforms injected into recorded O2 LIGO noise, with a separate known-event recovery demonstration described in the paper.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. Separate CNNs perform BBH/BNS/noise classification and regression of binary-neutron-star component masses. Training and assessment use compact-binary waveforms injected into recorded O2 LIGO noise, with a separate known-event recovery demonstration described in the paper.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "Separate CNNs perform BBH/BNS/noise classification and regression of binary-neutron-star component masses.",
@@ -109367,7 +109367,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because pretrained ResNet-50 networks are adapted for chirp recognition and merger-time regression, then statically quantized for compact inference. Its concrete GW connection is the networks forecast eccentric compact-binary mergers using modeled waveforms injected into recorded advanced-LIGO noise.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. Pretrained ResNet-50 networks are adapted for chirp recognition and merger-time regression, then statically quantized for compact inference. The networks forecast eccentric compact-binary mergers using modeled waveforms injected into recorded advanced-LIGO noise.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "Pretrained ResNet-50 networks are adapted for chirp recognition and merger-time regression, then statically quantized for compact inference.",
@@ -109991,7 +109991,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because residual CNNs classify BBH spectrograms, while an xResNet regression model with Monte Carlo dropout estimates source parameters. Its concrete GW connection is the study builds BBH waveform datasets for single- and multiple-detector classification and luminosity-distance/chirp-mass inference.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. Residual CNNs classify BBH spectrograms, while an xResNet regression model with Monte Carlo dropout estimates source parameters. The study builds BBH waveform datasets for single- and multiple-detector classification and luminosity-distance/chirp-mass inference.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "Residual CNNs classify BBH spectrograms, while an xResNet regression model with Monte Carlo dropout estimates source parameters.",
@@ -110457,7 +110457,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a masked autoregressive normalizing flow emulates simulated binary-black-hole population densities inside hierarchical Bayesian inference. Its concrete GW connection is the learned population emulator is used with posterior samples for 44 GWTC-2 events to infer field/cluster mixing and formation-channel hyperparameters.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A masked autoregressive normalizing flow emulates simulated binary-black-hole population densities inside hierarchical Bayesian inference. The learned population emulator is used with posterior samples for 44 GWTC-2 events to infer field/cluster mixing and formation-channel hyperparameters.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A masked autoregressive normalizing flow emulates simulated binary-black-hole population densities inside hierarchical Bayesian inference.",
@@ -111496,7 +111496,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a transfer-learned ResNet CNN supplies spectrogram features and activations for density-based and Gram-matrix outlier detection. Its concrete GW connection is the work searches public LIGO O1/O2 strain spectrograms for unusual GW sources and evaluates the method with simulated signals.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A transfer-learned ResNet CNN supplies spectrogram features and activations for density-based and Gram-matrix outlier detection. The work searches public LIGO O1/O2 strain spectrograms for unusual GW sources and evaluates the method with simulated signals.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A transfer-learned ResNet CNN supplies spectrogram features and activations for density-based and Gram-matrix outlier detection.",
@@ -112766,7 +112766,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because cNN, bidirectional LSTM and other classifiers are trained to distinguish simulated transient morphologies relevant to GW data analysis. Its concrete GW connection is the generated classes include supernova, cosmic-string cusp and binary-black-hole merger signals as well as modeled instrumental transients.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. CNN, bidirectional LSTM and other classifiers are trained to distinguish simulated transient morphologies relevant to GW data analysis. The generated classes include supernova, cosmic-string cusp and binary-black-hole merger signals as well as modeled instrumental transients.",
       "eligibility_route": "research_application",
       "document_role": "application",
       "ai_ml_role": "CNN, bidirectional LSTM and other classifiers are trained to distinguish simulated transient morphologies relevant to GW data analysis.",
@@ -112964,7 +112964,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because one- and two-dimensional CNNs classify nuclear equations of state from simulated rotating-core-collapse GW sequences and images. Its concrete GW connection is the analysis uses a rotating-core-collapse waveform catalog with 18 EOS labels to study how nuclear physics affects GW signals.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. One- and two-dimensional CNNs classify nuclear equations of state from simulated rotating-core-collapse GW sequences and images. The analysis uses a rotating-core-collapse waveform catalog with 18 EOS labels to study how nuclear physics affects GW signals.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "One- and two-dimensional CNNs classify nuclear equations of state from simulated rotating-core-collapse GW sequences and images.",
@@ -113888,7 +113888,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a CNN predicts 23 discrete source/type/parameter labels from reshaped time-series inputs using multi-label classification. Its concrete GW connection is the training experiment injects compact-binary, core-collapse and modeled GW-echo signals into selected LIGO strain-noise segments, alongside glitch and mixed-signal classes.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A CNN predicts 23 discrete source/type/parameter labels from reshaped time-series inputs using multi-label classification. The training experiment injects compact-binary, core-collapse and modeled GW-echo signals into selected LIGO strain-noise segments, alongside glitch and mixed-signal classes.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A CNN predicts 23 discrete source/type/parameter labels from reshaped time-series inputs using multi-label classification.",
@@ -115640,7 +115640,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a variational Bayesian CNN–LSTM classifier uses weight perturbations and repeated predictions to label signal windows, noise and an uncertainty-based awareness state. Its concrete GW connection is the network is trained and tested on simulated BBH signals injected into recorded LIGO Livingston O2 noise to identify GW events and waveform duration.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A variational Bayesian CNN–LSTM classifier uses weight perturbations and repeated predictions to label signal windows, noise and an uncertainty-based awareness state. The network is trained and tested on simulated BBH signals injected into recorded LIGO Livingston O2 noise to identify GW events and waveform duration.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A variational Bayesian CNN–LSTM classifier uses weight perturbations and repeated predictions to label signal windows, noise and an uncertainty-based awareness state.",
@@ -116257,7 +116257,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because iDQ uses supervised classification, including ordered veto lists, to learn correlations between safe auxiliary channels and non-Gaussian noise in GW strain. Its concrete GW connection is it supplies real-time LIGO detector data-quality information and evaluates glitch identification on recorded interferometer data.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. iDQ uses supervised classification, including ordered veto lists, to learn correlations between safe auxiliary channels and non-Gaussian noise in GW strain. It supplies real-time LIGO detector data-quality information and evaluates glitch identification on recorded interferometer data.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "iDQ uses supervised classification, including ordered veto lists, to learn correlations between safe auxiliary channels and non-Gaussian noise in GW strain.",
@@ -120025,7 +120025,7 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "Included because a neural classifier learns likelihood-to-evidence ratios for amortized binary-black-hole parameter inference. Its concrete GW connection is the thesis infers compact-binary parameters from simulated LIGO signals mixed with O1 noise and demonstrates inference on GW150914.",
+      "explanation": "Included as research using AI/ML for gravitational-wave science. A neural classifier learns likelihood-to-evidence ratios for amortized binary-black-hole parameter inference. The thesis infers compact-binary parameters from simulated LIGO signals mixed with O1 noise and demonstrates inference on GW150914.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
       "ai_ml_role": "A neural classifier learns likelihood-to-evidence ratios for amortized binary-black-hole parameter inference.",
