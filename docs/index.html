@@ -313,13 +313,6 @@
         .modal__section h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--site-muted); margin-bottom: 8px; font-weight: 650; }
         .modal__section p { font-size: 0.95rem; line-height: 1.6; }
         .inclusion-rationale { scroll-margin-top: 20px; }
-        .inclusion-rationale dl { margin: 12px 0; }
-        .inclusion-rationale dt { font-size: .8rem; font-weight: 650; color: var(--site-muted); margin-top: 12px; }
-        .inclusion-rationale dd { margin: 3px 0 0; font-size: .92rem; line-height: 1.6; }
-        .inclusion-rationale ul { padding-left: 20px; line-height: 1.6; font-size: .92rem; }
-        .inclusion-rationale details { margin-top: 12px; }
-        .inclusion-rationale summary { cursor: pointer; font-size: .88rem; }
-        .inclusion-rationale blockquote { margin: 10px 0 16px; padding-left: 14px; border-left: 2px solid var(--site-line); white-space: pre-line; font-size: .9rem; line-height: 1.6; }
         .inclusion-rationale, .inclusion-rationale a { overflow-wrap: anywhere; }
         .inclusion-rationale__meta { color: var(--site-muted); font-size: .8rem !important; }
         .modal__actions { display: flex; gap: 12px; margin-top: 20px; }
@@ -553,7 +546,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '79cc175bce723ac7';
+        const DATA_VERSION = 'fd642e6437a78768';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -1035,164 +1028,17 @@
             filterPapers();
         }
 
-        function renderModelSources(paper) {
-            if (!paper.model_provenance?.length && !paper.model_review) return '';
-            const details = document.createElement('details'); details.className = 'modal__section';
-            const summary = document.createElement('summary'); summary.textContent = 'Model label sources'; details.append(summary);
-            if (paper.model_review) { const explanation = document.createElement('p'); explanation.textContent = paper.model_review.reason; details.append(explanation); }
-            const basis = {catalogue_primary: 'Registered primary model', catalogue_secondary: 'Registered component', method_text_review: 'Method-text review', legacy_ai_label: 'Legacy AI label; not individually reverified', model_family: 'Model-family relation'};
-            const list = document.createElement('ul');
-            for (const source of paper.model_provenance || []) {
-                const item = document.createElement('li'); item.textContent = beautifyTag(source.model_type) + ' - ' + (basis[source.basis] || source.basis);
-                if (source.quote) { const quote = document.createElement('p'); quote.textContent = source.quote; item.append(quote); }
-                if (source.source_url) { const link = document.createElement('a'); link.href = source.source_url; link.textContent = 'PDF p. ' + source.pdf_page; link.target = '_blank'; link.rel = 'noopener'; item.append(link); }
-                list.append(item);
-            }
-            details.append(list); return details.outerHTML;
-        }
-
-        function renderP3Evidence(paper) {
-            if (!paper.p3_evidence?.length) return '';
-
-            const section = document.createElement('section');
-            section.className = 'modal__section';
-            const heading = document.createElement('h3');
-            heading.textContent = 'P3 source evidence';
-            section.append(heading);
-            if (paper.p3_source_access) {
-                const version = document.createElement('p');
-                version.textContent = 'Registered edition — ' + paper.p3_source_access.registered_version_label;
-                const access = document.createElement('p');
-                access.textContent = paper.p3_source_access.notice;
-                section.append(version, access);
-            }
-            const list = document.createElement('ul');
-            for (const evidence of paper.p3_evidence) {
-                const item = document.createElement('li');
-                item.textContent = evidence.note + ' ';
-                const link = document.createElement('a');
-                link.href = evidence.source_url;
-                link.target = '_blank';
-                link.rel = 'noopener';
-                const isPageLink = paper.p3_source_access?.link_type !== 'source_page'
-                    && evidence.source_url.includes(`#page=${evidence.page}`);
-                link.textContent = isPageLink ? `PDF p. ${evidence.page}` : 'Source page';
-                if (!isPageLink) {
-                    const page = document.createElement('span');
-                    page.textContent = `Registered PDF p. ${evidence.page} · `;
-                    item.append(page);
-                }
-                item.append(link);
-                list.append(item);
-            }
-            section.append(list);
-            const source = paper.p3_evidence[0];
-            const provenance = document.createElement('details');
-            const label = document.createElement('summary');
-            label.textContent = 'Registered PDF source';
-            const identity = document.createElement('p');
-            identity.style.overflowWrap = 'anywhere';
-            identity.textContent = source.source_version_id + ' · ' + source.asset_id;
-            provenance.append(label, identity);
-            if (paper.p3_source_notice) {
-                const notice = document.createElement('p');
-                notice.textContent = paper.p3_source_notice;
-                provenance.append(notice);
-            }
-            section.append(provenance);
-            return section.outerHTML;
-        }
-
-        function renderValidationEvidence(paper) {
-            if (!paper.validation_experiments?.length) return '';
-
-            const escape = value => String(value).replace(/[&<>"']/g, character => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            })[character]);
-            const labels = {
-                event: 'Event', noise_period: 'Noise period',
-                waveform_family: 'Waveform family', tuning_data: 'Tuning data'
-            };
-            const statuses = {
-                verified: 'Verified', unverified: 'Unverified', shared: 'Shared',
-                partial: 'Partially verified', not_applicable: 'Not applicable'
-            };
-            const source = paper.validation_source;
-            const sourceUrl = source.url;
-            const isArxiv = sourceUrl.startsWith('https://arxiv.org/pdf/');
-            const isDoi = sourceUrl.startsWith('https://doi.org/');
-            return `
-                <div class="modal__section">
-                    <h3>Validation evidence</h3>
-                    <p>Source version ${escape(source.version)}</p>
-                    ${paper.validation_experiments.map(experiment => {
-                        const pages = experiment.pdf_pages.map(page =>
-                            isArxiv ? `<a href="${escape(sourceUrl)}#page=${page}" target="_blank" rel="noopener">${page}</a>` : page
-                        ).join(', ');
-                        const independence = Object.entries(experiment.independence).map(([axis, status]) =>
-                            `${labels[axis]} · ${statuses[status]}`
-                        ).join(' / ');
-                        return `
-                            <details>
-                                <summary>${escape(experiment.name)}</summary>
-                                <p><strong>Evaluation data</strong> ${escape(experiment.evaluation_data)}</p>
-                                <p><strong>Metrics</strong> ${escape(experiment.metrics)}</p>
-                                <p><strong>Denominator</strong> ${escape(experiment.denominator)}</p>
-                                <p><strong>Independence</strong> ${escape(independence)}</p>
-                                <p><strong>PDF pages</strong> ${pages}
-                                    ${isDoi ? ` · <a href="${escape(sourceUrl)}" target="_blank" rel="noopener">Publisher</a>` : ''}
-                                </p>
-                            </details>
-                        `;
-                    }).join('')}
-                </div>
-            `;
-        }
-
-        function sourcePageLink(sourceUrl, page) {
-            let url;
-            try { url = new URL(sourceUrl); }
-            catch (_) { return `Registered PDF page ${page}`; }
-            if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return `Registered PDF page ${page}`;
-            // DOI and other landing pages cannot provide a physical PDF jump.
-            const isPdf = (url.hostname === 'arxiv.org' && url.pathname.startsWith('/pdf/')) || /\.pdf$/i.test(url.pathname);
-            if (isPdf) url.hash = `page=${page}`;
-            return `<a href="${escapeHTML(url.href)}" target="_blank" rel="noopener">${isPdf ? 'PDF page' : 'Source · registered PDF page'} ${page}</a>`;
-        }
-
-        function sourceDocumentLink(value, label) {
-            try {
-                const url = new URL(value);
-                if (['http:', 'https:'].includes(url.protocol) && !url.username && !url.password)
-                    return `<a href="${escapeHTML(url.href)}" target="_blank" rel="noopener">${escapeHTML(label)}</a>`;
-            } catch (_) {}
-            return escapeHTML(label);
-        }
-
         function renderInclusionRationale(paper) {
             const reason = paper.inclusion_rationale;
             const heading = '<h3 id="inclusionHeading">Why included</h3>';
-            if (!reason || reason.status === 'pending_review') {
-                return `<section id="whyIncluded" class="modal__section inclusion-rationale" aria-labelledby="inclusionHeading" data-status="pending_review">${heading}<p>An inclusion rationale has not yet been reviewed under the current collection policy.</p>${reason?.pending_reason ? `<p>${escapeHTML(reason.pending_reason)}</p>` : ''}</section>`;
-            }
-            const source = reason.source;
-            const basis = reason.evidence_basis || 'full_text';
-            const basisLabels = {full_text: 'Full-text passages reviewed', abstract: 'Abstract only · full-text scope review pending', human_decision: 'Editorial decision · GW–AI/ML scope not established by full-text evidence'};
-            const routes = {research_application: 'Research / application', discussion: 'AI/ML discussion', data_resource: 'Data / software resource', editorial_foundational_research: 'Editorial scope decision · foundational research', editorial_related_research: 'Editorial selection · related research'};
-            let sources;
-            if (basis === 'full_text') sources = `<details class="inclusion-rationale__sources"><summary>Source passages · version and physical PDF pages</summary>
-                <p class="inclusion-rationale__meta">Registered version: ${escapeHTML(source.source_version_id)}<br>Asset: ${escapeHTML(source.asset_id)}<br>Page numbers refer to the registered PDF, which may differ from printed page numbers. Quotations retain the original language.</p>
-                ${reason.evidence.map(item => `<p><strong>${escapeHTML(item.purpose)}</strong> · ${sourcePageLink(source.source_url, item.pdf_page)}</p><blockquote>${escapeHTML(item.quote)}</blockquote>`).join('')}</details>`;
-            else if (basis === 'abstract') sources = `<details class="inclusion-rationale__sources"><summary>Source abstract · no PDF page verification</summary><p>${sourceDocumentLink(source.source_url, 'Source record')}</p><p class="inclusion-rationale__meta">Registered abstract SHA-256: ${escapeHTML(source.text_sha256)}. Quotations retain their original language.</p>${reason.evidence.map(item => `<blockquote>${escapeHTML(item.quote)}</blockquote>`).join('')}</details>`;
-            else sources = `<details class="inclusion-rationale__sources"><summary>Editorial decision record</summary><p class="inclusion-rationale__meta">Decision for ${escapeHTML(source.decision_entry_id)} · instruction SHA-256: ${escapeHTML(source.instruction_sha256)}. This records the editor's selection; it is not a PDF passage or a completed scientific validation.</p></details>`;
-            return `<section id="whyIncluded" class="modal__section inclusion-rationale" aria-labelledby="inclusionHeading" data-status="${escapeHTML(reason.status)}">
-                ${heading}<p class="inclusion-rationale__meta">Evidence basis: ${escapeHTML(basisLabels[basis])}</p><p class="inclusion-rationale__explanation">${escapeHTML(reason.explanation)}</p>
-                <dl><dt>Inclusion route / document role</dt><dd>${escapeHTML(routes[reason.eligibility_route])} · ${escapeHTML(beautifyTag(reason.document_role))}</dd>
-                <dt>AI/ML role</dt><dd>${escapeHTML(reason.ai_ml_role)}</dd>
-                <dt>GW connection</dt><dd>${escapeHTML(reason.gw_connection)}</dd></dl>
-                <p><strong>Scope and limitations</strong></p><ul>${reason.limitations.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>
-                <p class="inclusion-rationale__meta">${reason.authority === 'user' ? 'Explicit editorial admission' : 'Source-based scope decision'} · Explanation reviewed ${escapeHTML(reason.reviewed_at.slice(0, 10))} · Policy ${escapeHTML(reason.policy_version)}. Inclusion does not endorse every claim or establish experimental independence.</p>
-                ${sources}
+            const pending = !reason || reason.status === 'pending_review';
+            const text = pending
+                ? (reason?.pending_reason || 'An inclusion rationale has not yet been reviewed under the current collection policy.')
+                : reason.explanation;
+            const basis = pending ? 'Review pending' : ({abstract: 'Abstract-based', human_decision: 'Editorial selection'}[reason.evidence_basis] || '');
+            return `<section id="whyIncluded" class="modal__section inclusion-rationale" aria-labelledby="inclusionHeading" data-status="${escapeHTML(reason?.status || 'pending_review')}">
+                ${heading}${basis ? `<p class="inclusion-rationale__meta">${basis}</p>` : ''}
+                <p>${escapeHTML(text)}</p>
                 </section>`;
         }
 
@@ -1207,16 +1053,12 @@
                     ${escapeHTML(formatAuthors(paper.authors))} · ${paper.year || 'N/A'}
                     ${paper.publication_status === 'published' ? '<span class="badge badge--published" style="margin-left: 10px;">Published</span>' : paper.publication_status === 'preprint' ? '<span class="badge badge--preprint" style="margin-left: 10px;">Preprint</span>' : ''}
                 </div>
-                ${renderInclusionRationale(paper)}
-                ${paper.discussion_source ? `
-                    <div class="modal__section">
-                        <h3>Document scope</h3>
-                        <p>${escapeHTML(beautifyTag(paper.document_role))}. ${escapeHTML(paper.discussion_source.note)}</p>
-                        <p>Registered version ${escapeHTML(paper.discussion_source.version)} · ${paper.discussion_source.pdf_pages.map(page => sourcePageLink(paper.discussion_source.url, page)).join(', ')}</p>
-                    </div>
-                ` : ''}
+                <div class="paper__links">
+                    ${paper.arxiv_id ? `<a href="https://arxiv.org/abs/${escapeHTML(paper.arxiv_id)}" target="_blank" rel="noopener">arXiv:${escapeHTML(paper.arxiv_id)}</a>` : ''}
+                    ${paper.doi ? `<a href="https://doi.org/${escapeHTML(paper.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}
+                </div>
 
-                ${paper.publication_venue ? `<div style="margin-bottom: 16px; font-style: italic; color: var(--site-muted);"><strong style="color: var(--site-ink);">${escapeHTML(paper.publication_venue)}</strong></div>` : ''}
+                ${renderInclusionRationale(paper)}
 
                 ${paper.abstract ? `
                     <div class="modal__section">
@@ -1231,16 +1073,6 @@
                         <p>${escapeHTML(paper.summary)}</p>
                     </div>
                 ` : ''}
-
-                <div class="modal__section">
-                    <h3>Publication record</h3>
-                    ${paper.publication ? `<p>${escapeHTML(paper.publication.status === 'proceedings' ? 'Conference proceedings' : 'Journal article')} · ${escapeHTML(paper.publication.stage === 'online_first' ? 'Online first' : 'Volume/issue assigned')} · ${escapeHTML(paper.publication.date)}</p><p><a href="${escapeHTML(paper.publication.source_url)}" target="_blank" rel="noopener">Crossref metadata</a> · identity checked by DOI/title and author · checked ${escapeHTML((paper.publication.checked_at || '').slice(0, 10))}</p>` : `<p>Formal publication metadata not independently verified.</p>${paper.reported_journal_reference ? `<p>arXiv-reported reference: ${escapeHTML(paper.reported_journal_reference)}</p>` : ''}`}
-                </div>
-                ${renderValidationEvidence(paper)}
-                ${renderP3Evidence(paper)}
-                ${renderModelSources(paper)}
-
-                ${paper.inference_methods?.length ? `<div class="modal__section"><h3>Inference methods</h3><p>${paper.inference_methods.map(beautifyTag).join(', ')}</p></div>` : ''}
 
                 <!-- Tags with colors -->
                 ${(paper.detector?.length > 0 || paper.signal_type?.length > 0 || cls.research_objects?.length > 0 || cls.task_types?.length > 0 || cls.model_types?.length > 0) ? `
@@ -1267,20 +1099,10 @@
                     <pre class="bibtex-content" id="bibtex-${entryId}">${escapeHTML(generateBibtex(paper))}</pre>
                     <div class="bibtex-actions">
                         <button class="btn-sm" onclick="downloadBibtex('${entryId}')">💾 Download .bib file</button>
+                        <button class="btn-sm" onclick="shareLink('${entryId}')">Share Link</button>
                     </div>
                 </div>
 
-                <div class="modal__section">
-                    <h3>Links</h3>
-                    <div style="display: flex; gap: 12px;">
-                        ${paper.arxiv_id ? `<a href="https://arxiv.org/abs/${paper.arxiv_id}" target="_blank">arXiv:${paper.arxiv_id}</a>` : ''}
-                        ${paper.doi ? `<a href="https://doi.org/${paper.doi}" target="_blank">DOI: ${paper.doi}</a>` : ''}
-                    </div>
-                </div>
-
-                <div class="modal__actions">
-                    <button class="btn" onclick="shareLink('${entryId}')">Share Link</button>
-                </div>
             `;
 
             document.getElementById('modalBody').innerHTML = html;
