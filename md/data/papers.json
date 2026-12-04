@@ -4338,6 +4338,136 @@
     "bibtex": "@article{arxiv:2610.39785,\n  title = {Robust statistical significance for Gravitational Wave inference},\n  author = {A. Göttel},\n  year = {2026},\n  eprint = {2610.39785},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.39785}\n}"
   },
   {
+    "entry_id": "arxiv:2610.06776",
+    "title": "Puncture Evolution with Physics-Informed Neural Networks",
+    "authors": [
+      "Estuti Shukla",
+      "Ashwin Suriyanarayanan",
+      "D. Radice",
+      "Romit Maulik",
+      "S. Bernuzzi"
+    ],
+    "author_names": [
+      "Estuti Shukla",
+      "Ashwin Suriyanarayanan",
+      "D. Radice",
+      "Romit Maulik",
+      "S. Bernuzzi"
+    ],
+    "year": 2026,
+    "date": "2026-10-05",
+    "abstract": "We investigate the application of physics-informed neural networks (PINNs) to solve the vacuum Einstein equations in spherical symmetry. Our neural network architecture is designed to solve the 1+1D moving-puncture evolution, by minimizing a loss that combines a data term, the Ricci tensor of the reconstructed spacetime, and the moving-puncture gauge conditions. It represents the lapse, the shift and the Z4c conformal variables $\\chi$ and $\\widetilde{\\gamma}_{rr}$, which remain regular at the puncture. We consider the evolution of a single, non-spinning black-hole in the puncture gauge and show that PINNs can interpolate numerical relativity (NR) data, predict its evolution, and reconstruct spacetime in regions where no data is provided. As an interpolant, the network provides a compact, differentiable representation of the NR data. Given only early-time and outer-boundary data, it evolves the puncture forward in time and reproduces the main features of the NR solution. Given only exterior data and no gauge condition, an ill-posed inverse problem, it recovers the interior of a Schwarzschild spacetime in coordinates of its own choosing, which we verify by learning the coordinate transformation to the Kerr--Schild form. Finally, we assess the strengths and limitations of PINNs for NR and outline their prospects for future applications.",
+    "arxiv_id": "2610.06776",
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/abs/2610.06776",
+    "journal": null,
+    "entry_type": null,
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "document_role": "primary_research",
+    "evidence_status": "fulltext_scope_reviewed",
+    "classification": {
+      "research_objects": [
+        "general"
+      ],
+      "task_types": [
+        "modeling"
+      ],
+      "model_types": [
+        "physics_informed_neural_network"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Applies physics-informed neural networks to single-black-hole numerical relativity. No binary-black-hole evolution or gravitational-wave radiation experiment is demonstrated.",
+    "detector": [],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "publication_status": "unverified",
+    "validation_type": "single_black_hole_spacetime_benchmark",
+    "experiment_type": [
+      "single_black_hole_spacetime_benchmark"
+    ],
+    "independence": {
+      "event": "not_applicable",
+      "noise_period": "not_applicable",
+      "waveform_family": "not_applicable",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2610.06776v1",
+      "url": "https://arxiv.org/pdf/2610.06776v1"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "single_black_hole_spacetime_benchmark",
+        "name": "Single-hole NR interpolation",
+        "evaluation_data": "Single nonspinning black-hole NR spacetime fields",
+        "metrics": "Field reconstruction and residual errors",
+        "denominator": "NR grid points held out from training; one spherically symmetric spacetime",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5
+        ]
+      },
+      {
+        "experiment_type": "single_black_hole_spacetime_benchmark",
+        "name": "Single-hole evolution forecast",
+        "evaluation_data": "Early-time and outer-boundary NR data",
+        "metrics": "Forecast metric fields against later-time NR data",
+        "denominator": "Training labels only at early times or outer boundary; same single-hole solution",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          7
+        ]
+      },
+      {
+        "experiment_type": "single_black_hole_spacetime_benchmark",
+        "name": "Single-hole interior reconstruction",
+        "evaluation_data": "Analytic Schwarzschild exterior data",
+        "metrics": "Reconstructed metric fields and learned gauge transformation",
+        "denominator": "Exterior labels; analytic single-hole reference after coordinate mapping",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          6
+        ]
+      }
+    ],
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-10-05",
+      "precision": "day",
+      "source": "recorded_publication_date",
+      "sort_key": "2026-10-05"
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "physics_informed_neural_network",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "bibtex": "@article{arxiv:2610.06776,\n  title = {Puncture Evolution with Physics-Informed Neural Networks},\n  author = {Estuti Shukla and Ashwin Suriyanarayanan and D. Radice and Romit Maulik and S. Bernuzzi},\n  year = {2026},\n  eprint = {2610.06776},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.06776}\n}"
+  },
+  {
     "entry_id": "arxiv:2610.05121",
     "title": "Fast Bayesian Updating of the Neutron-Star Equation of State with Neural Posterior and Evidence Estimation",
     "authors": [
