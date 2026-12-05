@@ -9678,11 +9678,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "The abstract and full text describe three boundary identification methods (AMPS, FLARE, CRISP) paired with subtraction techniques (adaptive spline fitting, wavelet shrinkage). AMPS uses amplitude thresholds, FLARE uses spline fitness from particle swarm optimization, and CRISP uses spectrogram power. Gravity Spy's convolutional neural network is mentioned as an existing glitch classification tool used to label the input data, not as a method developed or applied by this work. Section VI mentions a planned machine-learning-based parameter search as future work. The source does not establish that this work uses or develops AI/ML methods for the boundary identification or subtraction tasks presented."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included for discussing learned methods for GW glitch subtraction and proposing a machine learning search for glitch-identification thresholds.",
+      "eligibility_route": "discussion",
+      "document_role": "primary_research",
+      "ai_ml_role": "The body discusses DeepClean convolutional mappings from auxiliary channels to strain noise and DeepExtractor U-Net reconstruction, and proposes a machine learning parameter search on a larger automatically labelled glitch sample.",
+      "gw_connection": "The discussion and proposed search address transient-noise identification and subtraction in LIGO data, including threshold selection for preserving overlapping GW signals.",
+      "limitations": [
+        "The qualifying machine learning parameter search is explicitly future work. The current boundary-identification, spline-fitting and wavelet-shrinkage tests are not completed validation of that future ML proposal.",
+        "The present numerical study uses five glitch instances and threshold values tuned to individual instances or a small handful of them. GW170817 is its one real overlapping-signal case; the other recovery tests use synthetic chirps. These bounds do not prevent the separate discussion route."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:50:00+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:1f5fc998641c957bcfd909d7ea6c95a7d348cfd47063cb9068acfc4ca8376c43",
+        "source_version_id": "arxiv:2608.29295v2",
+        "source_url": "https://arxiv.org/pdf/2608.29295v2",
+        "pdf_pages": 22
+      },
+      "evidence": [
+        {
+          "purpose": "Substantive body discussion of learned mappings for GW strain-noise subtraction",
+          "pdf_page": 6,
+          "quote": "glitch-\nschen applies probabilistic principal component analy-\nsis to a library of known glitches to build a paramet-\nric model [15], while DeepClean and related convolu-\ntional architectures learn a nonlinear mapping from aux-\niliary channels to the noise component of the strain [39?\n]. More recently, DeepExtractor has reframed sub-\ntraction as a background-noise reconstruction problem,\nusing a U-Net to predict and remove the noise compo-\nnent directly without a glitch template [40]"
+        },
+        {
+          "purpose": "Concrete future machine-learning parameter search for GW glitch thresholds, explicitly not completed",
+          "pdf_page": 16,
+          "quote": "Building that sam-\nple by hand is impractical, since instances of the same\nmorphological class carry substantially different glitch\nSNR and background conditions even within one class. A\nmachine-learning-based parameter search across a larger,\nautomatically labeled sample is a natural next step for\nfixing threshold values that currently rest on a small\nnumber of hand-checked instances."
+        },
+        {
+          "purpose": "Boundary between the qualifying ML discussion and the methods actually tested in this paper",
+          "pdf_page": 6,
+          "quote": "In this work, glitch subtraction is carried out us-\ning adaptive spline fitting, followed by wavelet shrinkage,\nboth described below."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -21501,93 +21536,6 @@
       "checked_at": "2026-12-03T01:32:18+00:00"
     },
     "bibtex": "@article{doi:10.1016/j.asej.2026.104463,\n  title = {Energy-efficient GW detection with adaptive expert layers an adaptive expert-driven AI for GW detection},\n  author = {Maryam Zulfiqar and Adil Mansoor and Asif Jabbar and Salma Idris and Muhammad I. Khan and Tariq Mahmood},\n  year = {2026},\n  doi = {10.1016/j.asej.2026.104463},\n  journal = {Ain Shams Engineering Journal},\n  volume = {17},\n  number = {12},\n  pages = {104463},\n  eid = {104463},\n  publisher = {Elsevier BV},\n  url = {https://doi.org/10.1016/j.asej.2026.104463}\n}"
-  },
-  {
-    "entry_id": "cv:hewang-2026-hybrid-precessing-bbh",
-    "title": "Hybrid waveform model for precessing binary black holes based on linear combination of existing models",
-    "authors": [
-      "Zun Wang",
-      "Ruijun Shi",
-      "He Wang",
-      "Zhoujian Cao"
-    ],
-    "author_names": [
-      "Zun Wang",
-      "Ruijun Shi",
-      "He Wang",
-      "Zhoujian Cao"
-    ],
-    "year": 2026,
-    "date": "",
-    "abstract": "",
-    "arxiv_id": null,
-    "doi": null,
-    "bibliographic_aliases": [],
-    "url": "https://iphysresearch.github.io/blog/uploads/%e7%8e%8b%e8%b5%ab-%e7%ae%80%e5%8e%86.pdf",
-    "journal": null,
-    "entry_type": "unpublished",
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "unpublished_manuscript",
-    "evidence_status": "metadata_only_fulltext_pending",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "editorial_decision",
-      "explanation": "Included by the curator’s explicit selection of related research: Hybrid waveform model for precessing binary black holes based on linear combination of existing models.",
-      "eligibility_route": "editorial_related_research",
-      "document_role": "primary_research",
-      "ai_ml_role": "The specific AI/ML role is not confirmed by a matching full-text scope review; admission follows the recorded curator instruction.",
-      "gw_connection": "Related research selected explicitly by the curator from the CV; no additional GW experiment is inferred.",
-      "limitations": [
-        "This explanation records editorial admission authority, not full-text or experimental confirmation."
-      ],
-      "authority": "user",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:41:43+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "human_decision",
-      "review_method": "explicit_user_instruction",
-      "source": {
-        "instruction_sha256": "0bc24a5ab24092b23fa497239ea7dd76629eb2e37441eaea3856caf1206359a9",
-        "decision_entry_id": "cv:hewang-2026-hybrid-precessing-bbh"
-      },
-      "evidence": []
-    },
-    "classification": {
-      "research_objects": [
-        "gw_signals"
-      ],
-      "task_types": [
-        "waveform_modeling"
-      ],
-      "model_types": []
-    },
-    "registered_models": {},
-    "summary": "An unpublished manuscript listed in the author’s CV studies a hybrid precessing binary-black-hole waveform model formed from a linear combination of existing models. The CV reports submission to Physical Review D in October 2026. No public manuscript or independent full-text validation is available.",
-    "detector": [],
-    "signal_type": [
-      "bbh"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "bbh",
-        "source": "explicit_title_target",
-        "value": "Hybrid waveform model for precessing binary black holes based on linear combination of existing models"
-      }
-    ],
-    "publication_status": "unverified",
-    "bibliographic_year": 2026,
-    "first_publication": {
-      "date": "2026",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2026-00-00"
-    },
-    "inference_methods": [],
-    "model_provenance": [],
-    "bibtex": "@unpublished{cv:hewang-2026-hybrid-precessing-bbh,\n  title = {Hybrid waveform model for precessing binary black holes based on linear combination of existing models},\n  author = {Zun Wang and Ruijun Shi and He Wang and Zhoujian Cao},\n  year = {2026},\n  url = {https://iphysresearch.github.io/blog/uploads/%e7%8e%8b%e8%b5%ab-%e7%ae%80%e5%8e%86.pdf},\n  note = {Unpublished manuscript; formal publication not verified}\n}"
   },
   {
     "entry_id": "doi:10.1088/1361-6382/ae7791",
@@ -33534,105 +33482,6 @@
     "bibtex": "@article{liang2025Unlocking,\n  title = {Unlocking New Paths for Science with Extreme-Mass-Ratio Inspirals: Machine Learning-Enhanced MCMC for Accurate Parameter Inversion},\n  author = {Bo Liang and Chang Liu and Hanlin Song and Zhenwei Lyu and Minghui Du and Peng Xu and Ziren Luo and Sensen He and Haohao Gu and Tianyu Zhao and Manjia Liang Yuxiang Xu and Li-e Qiang and Mingming Sun and Wei-Liang Qian},\n  year = {2025},\n  eprint = {2508.00348},\n  archivePrefix = {arXiv},\n  doi = {10.48550/arXiv.2508.00348},\n  journal = {ArXiv},\n  url = {https://doi.org/10.48550/arXiv.2508.00348}\n}"
   },
   {
-    "entry_id": "doi:10.36227/techrxiv.175321744.43581339/v1",
-    "title": "Real-Time Galactic Neutral Hydrogen Signals HI Detection: “Probing the 1.42 GHz, 21-cm Line” with Fabricated Conical Horn Radio Astronomy Telescope",
-    "authors": [
-      "Zin Nandar Win",
-      "Zhijiao Chen",
-      "Yongxiao Li",
-      "Jinglong Yu",
-      "He Wang",
-      "Hla Myo Tun",
-      "Palvannazirova Nasiba"
-    ],
-    "author_names": [
-      "Zin Nandar Win",
-      "Zhijiao Chen",
-      "Yongxiao Li",
-      "Jinglong Yu",
-      "He Wang",
-      "Hla Myo Tun",
-      "Palvannazirova Nasiba"
-    ],
-    "year": 2025,
-    "date": "2025-07-22",
-    "abstract": "The study presents the detection of galactic neutral hydrogen (HI) signals at the 1.42 GHz frequency, corresponding to the 21-cm spectral line, using a fabricated conical horn antenna installing at Beijing University of Posts and Telecommunications(BUPT) with the aid of educational purposes for radio astronomy applications. The 21-cm line arises from the hyperfine transition in neutral hydrogen and serves as a key tracer of the interstellar medium (ISM), enabling studies of galactic structure, dynamics, and large-scale distribution. The antenna was designed with a 60°conical geometry and constructed using a copper, most common of antennas, low-cost and high conductivity (perfect electric conductor) model to ensure high gain and efficient impedance matching at the target frequency. The real-time experimental setup, including a spectrum analyzer and preamplifier, was optimized to detect the weak emissions from hydrogen gas in the Milky Way. Measurements yielded a signal strength of-87.48 dBm as received power and a realized gain of 11 dB, demonstrating the antenna's sensitivity and effectiveness in isolating the 21-cm emission line. The results validate the potential of this compact and low-cost horn antenna design for galactic HI weak signal observations. The study contributes to the development of accessible radio astronomy instrumentation and provides a platform for future enhancements, including low-noise amplification and sky-mapping applications, in the ongoing exploration of neutral hydrogen in the universe.",
-    "arxiv_id": null,
-    "doi": "10.36227/techrxiv.175321744.43581339/v1",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.36227/techrxiv.175321744.43581339/v1",
-    "journal": null,
-    "entry_type": "misc",
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "author_selected_related_research",
-    "evidence_status": "metadata_only_fulltext_pending",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "editorial_decision",
-      "explanation": "Included by the curator’s explicit selection of related research: Real-Time Galactic Neutral Hydrogen Signals HI Detection: “Probing the 1.42 GHz, 21-cm Line” with Fabricated Conical Horn Radio Astronomy Telescope.",
-      "eligibility_route": "editorial_related_research",
-      "document_role": "primary_research",
-      "ai_ml_role": "The specific AI/ML role is not confirmed by a matching full-text scope review; admission follows the recorded curator instruction.",
-      "gw_connection": "Related research selected explicitly by the curator from the CV; no additional GW experiment is inferred.",
-      "limitations": [
-        "This explanation records editorial admission authority, not full-text or experimental confirmation."
-      ],
-      "authority": "user",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:41:43+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "human_decision",
-      "review_method": "explicit_user_instruction",
-      "source": {
-        "instruction_sha256": "0bc24a5ab24092b23fa497239ea7dd76629eb2e37441eaea3856caf1206359a9",
-        "decision_entry_id": "doi:10.36227/techrxiv.175321744.43581339/v1"
-      },
-      "evidence": []
-    },
-    "classification": {
-      "research_objects": [],
-      "task_types": [
-        "data_analysis",
-        "detection"
-      ],
-      "model_types": []
-    },
-    "registered_models": {},
-    "summary": "This preprint reports a fabricated conical horn telescope and an experimental setup for detecting Galactic neutral-hydrogen emission at the 21-cm line. Included by explicit author selection as related radio instrumentation. Detailed full-text evidence remains to be curated; no AI or gravitational-wave performance is attributed.",
-    "detector": [],
-    "signal_type": [],
-    "signal_type_provenance": [],
-    "publication_status": "unverified",
-    "bibliographic_year": 2025,
-    "first_publication": {
-      "date": "2025-07-22",
-      "precision": "day",
-      "source": "recorded_publication_date",
-      "sort_key": "2025-07-22"
-    },
-    "original_labels": {
-      "task_types": [
-        "detection",
-        "data_analysis"
-      ]
-    },
-    "inference_methods": [],
-    "model_provenance": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 0,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4412566238",
-      "source_title": "Real-Time Galactic Neutral HydrogenSignalsHI Detection: “Probing the 1.42GHz, 21-cmLine” with Fabricated Conical HornRadioAstronomy Telescope",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-03T01:32:18+00:00"
-    },
-    "bibtex": "@misc{doi:10.36227/techrxiv.175321744.43581339/v1,\n  title = {Real-Time Galactic Neutral Hydrogen Signals HI Detection: “Probing the 1.42 GHz, 21-cm Line” with Fabricated Conical Horn Radio Astronomy Telescope},\n  author = {Zin Nandar Win and Zhijiao Chen and Yongxiao Li and Jinglong Yu and He Wang and Hla Myo Tun and Palvannazirova Nasiba},\n  year = {2025},\n  doi = {10.36227/techrxiv.175321744.43581339/v1},\n  url = {https://doi.org/10.36227/techrxiv.175321744.43581339/v1}\n}"
-  },
-  {
     "entry_id": "arxiv:2507.14827",
     "title": "Radio Afterglow Detection and AI-driven Response (RADAR): A Federated Framework for Gravitational-wave Event Follow-up",
     "authors": [
@@ -38706,207 +38555,6 @@
       "checked_at": "2026-12-03T01:32:18+00:00"
     },
     "bibtex": "@article{arxiv:2504.12420,\n  title = {gwharmone: first data-driven surrogate for eccentric harmonics in binary black hole merger waveforms},\n  author = {T. Islam and T. Venumadhav and Ajit Kumar Mehta and Isha Anantpurkar and D. Wadekar and Javier Roulet and Jonathan Mushkin and B. Zackay and M. Zaldarriaga},\n  year = {2025},\n  eprint = {2504.12420},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2504.12420}\n}"
-  },
-  {
-    "entry_id": "arxiv:2504.09679",
-    "title": "Source Confusion of Massive Black Hole Binaries for the Taiji Mission",
-    "authors": [
-      "Qing Diao",
-      "Hongxin Wang",
-      "Manjia Liang",
-      "He Wang",
-      "Ziren Luo",
-      "Minghui Du",
-      "Peng Xu"
-    ],
-    "author_names": [
-      "Qing Diao",
-      "Hongxin Wang",
-      "Manjia Liang",
-      "He Wang",
-      "Ziren Luo",
-      "Minghui Du",
-      "Peng Xu"
-    ],
-    "year": 2025,
-    "date": "2025-04-13",
-    "abstract": "We systematically investigate the source confusion of massive black hole binaries (MBHBs) for the Taiji space-based gravitational wave mission. Source confusion, arising from the overlap of signals in both time and frequency domains, can degrade parameter recovery accuracy. To assess this effect, we simulate three representative models MBHB populations to estimate event overlap events. Assuming 100 detections per year, only 0.31-4.2 overlaps are expected annually. Based on Fisher information matrix with the $\\texttt{IMRPhenomD}$ and $\\texttt{IMRPhenomHM}$ waveform models, we find that overlap significantly enlarges parameter uncertainties, while the inclusion of higher-order modes (HMs) effectively mitigates this effect. Severe confusion ($Δ\\mathcal{M}_z / \\mathcal{M}_z<$ 0.2%) occurs in fewer than 0.14% across the three population models. The full Bayesian analysis further corroborates the Fisher predictions, and also reveals that HMs help break key parameter degeneracies, with or without signal overlap. These findings underscore the importance of incorporating HMs for accurate inference in future space-based observations.",
-    "arxiv_id": "2504.09679v2",
-    "doi": "10.1103/15ln-mtps",
-    "bibliographic_aliases": [
-      {
-        "arxiv_id": "2504.09679",
-        "doi": "10.1103/15ln-mtps",
-        "identity_basis": "verified_author_profile_and_bibliographic_reconciliation",
-        "identity_verified": true,
-        "source": "inspire",
-        "title": "Source confusion of massive black-hole binaries for the Taiji mission"
-      },
-      {
-        "arxiv_id": "2504.09679",
-        "doi": "10.1103/15ln-mtps",
-        "identity_basis": "verified_author_profile_and_bibliographic_reconciliation",
-        "identity_verified": true,
-        "source": "orcid",
-        "title": "Source confusion of massive black-hole binaries for the Taiji mission"
-      }
-    ],
-    "url": "https://arxiv.org/abs/2504.09679",
-    "journal": "Physical Review D",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": "123057",
-      "checked_at": "2026-12-05T02:48:11+00:00",
-      "date": "2026-06-22",
-      "dates": {
-        "published": "2026-06-22",
-        "published-online": "2026-06-22"
-      },
-      "doi": "10.1103/15ln-mtps",
-      "identity_basis": "arxiv_doi_exact_title",
-      "issue": "12",
-      "journal": "Physical Review D",
-      "pages": null,
-      "publisher": "American Physical Society (APS)",
-      "source_url": "https://api.crossref.org/works/10.1103/15ln-mtps",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "113",
-      "year": 2026
-    },
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "gw_context_research",
-    "evidence_status": null,
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "editorial_decision",
-      "explanation": "Included by the curator as related research on massive-black-hole-binary source confusion and parameter inference for Taiji.",
-      "eligibility_route": "editorial_related_research",
-      "document_role": "primary_research",
-      "ai_ml_role": "The documented analysis uses waveform comparisons, Fisher calculations and Bayesian sampling.",
-      "gw_connection": "Massive-black-hole-binary source confusion for Taiji, retained by explicit editorial selection.",
-      "limitations": [
-        "The reviewed experiment establishes gravitational-wave context, not a machine-learning application. No neural architecture is inferred from conventional Bayesian sampling."
-      ],
-      "authority": "user",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:41:43+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "human_decision",
-      "review_method": "explicit_user_instruction",
-      "source": {
-        "instruction_sha256": "0bc24a5ab24092b23fa497239ea7dd76629eb2e37441eaea3856caf1206359a9",
-        "decision_entry_id": "arxiv:2504.09679"
-      },
-      "evidence": []
-    },
-    "classification": {
-      "research_objects": [
-        "astrophysical_sources",
-        "gw_signals"
-      ],
-      "task_types": [
-        "data_analysis",
-        "parameter_estimation"
-      ],
-      "model_types": [],
-      "inference_methods": [
-        "bayesian_inference",
-        "fisher_information",
-        "mcmc"
-      ]
-    },
-    "registered_models": {},
-    "summary": "This study simulates overlapping massive-black-hole binary signals for Taiji and compares parameter uncertainty using Fisher calculations and Bayesian sampling. It examines the effect of higher waveform modes on source confusion and parameter degeneracies. It is catalogued as gravitational-wave context research.",
-    "detector": [
-      "taiji"
-    ],
-    "signal_type": [
-      "mbhb"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "mbhb",
-        "source": "registered_signal_type",
-        "value": "mbhb"
-      },
-      {
-        "signal": "mbhb",
-        "source": "explicit_title_target",
-        "value": "Source Confusion of Massive Black Hole Binaries for the Taiji Mission"
-      }
-    ],
-    "arxiv_first_published": "2025-04-13",
-    "arxiv_date_source": "https://arxiv.org/abs/2504.09679",
-    "publication_status": "published",
-    "publication_venue": "Physical Review D, 113, 12, 123057",
-    "validation_type": "simulation_benchmark",
-    "experiment_type": [
-      "simulation_benchmark"
-    ],
-    "independence": {
-      "event": "unverified",
-      "noise_period": "unverified",
-      "waveform_family": "unverified",
-      "tuning_data": "unverified"
-    },
-    "validation_source": {
-      "version": "arxiv:2504.09679v2",
-      "url": "https://arxiv.org/pdf/2504.09679v2"
-    },
-    "validation_experiments": [
-      {
-        "experiment_type": "simulation_benchmark",
-        "name": "Source-confusion forecast and posterior comparisons",
-        "evaluation_data": "PopIII, Q3d and Q3nod MBHB populations and single/overlapping source cases, comparing higher-mode and dominant-mode waveform models.",
-        "metrics": "Overlap occurrence, Fisher-uncertainty ratios and Bayesian posterior correlations.",
-        "denominator": "Simulated population realizations and selected source configurations; no measured detector discovery rate is asserted.",
-        "independence": {
-          "event": "unverified",
-          "noise_period": "unverified",
-          "waveform_family": "unverified",
-          "tuning_data": "unverified"
-        },
-        "pdf_pages": [
-          9
-        ]
-      }
-    ],
-    "bibliographic_year": 2026,
-    "first_publication": {
-      "date": "2025-04-13",
-      "precision": "day",
-      "source": "cached_arxiv_original_submission",
-      "sort_key": "2025-04-13"
-    },
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "astrophysical_sources"
-      ],
-      "task_types": [
-        "parameter_estimation",
-        "data_analysis"
-      ]
-    },
-    "inference_methods": [
-      "bayesian_inference",
-      "fisher_information",
-      "mcmc"
-    ],
-    "model_provenance": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 5,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4415158027",
-      "source_title": "Source confusion of massive black-hole binaries for the Taiji mission",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-03T01:32:18+00:00"
-    },
-    "bibtex": "@article{arxiv:2504.09679,\n  title = {Source Confusion of Massive Black Hole Binaries for the Taiji Mission},\n  author = {Qing Diao and Hongxin Wang and Manjia Liang and He Wang and Ziren Luo and Minghui Du and Peng Xu},\n  year = {2026},\n  eprint = {2504.09679v2},\n  archivePrefix = {arXiv},\n  doi = {10.1103/15ln-mtps},\n  journal = {Physical Review D},\n  volume = {113},\n  number = {12},\n  eid = {123057},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2504.09679}\n}"
   },
   {
     "entry_id": "arxiv:2504.08839",
@@ -74858,11 +74506,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "No confirmed local PDF and no informative registered abstract."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This article uses a genetic algorithm to search simulated LISA data for gravitational waves from inspiralling massive black-hole binaries.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "An evolutionary population of waveform templates is updated using likelihood-based selection, crossover, mutation and search accelerators. This is a genetic search, not neural-network training.",
+      "gw_connection": "The study searches simulated LISA TDI data for a single massive-black-hole binary and estimates selected source parameters.",
+      "limitations": [
+        "The experiments use a single signal and Gaussian instrumental noise with several parameters fixed; this is not an observed-data or full multi-source LISA search.",
+        "The long-wavelength detector response and sky-position degeneracies affect the reported parameter results; no numerical performance or broad independence claim is validated here.",
+        "Exact local-edition registration remains parent-owned. The 10-page asset includes a cover plus the nine-page article; no VOR status or new download is asserted."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:49:47+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:7c566648ddbb5acd85135d76e069f15552061031cbb7d4045dfcc5895e97d144",
+        "source_version_id": "doi:10.1088/0264-9381/26/20/204011:local-layout-sha256-7c566648ddbb",
+        "source_url": "https://doi.org/10.1088/0264-9381/26/20/204011",
+        "pdf_pages": 10
+      },
+      "evidence": [
+        {
+          "purpose": "Actual evolutionary search mechanism",
+          "pdf_page": 5,
+          "quote": "These two processes, selection and breeding, are used in the genetic\nalgorithm for making a new generation. Since the best organisms are most likely to participate\nin breeding, the new generation should be better than the previous one (at least no worse). In\norder to increase the exploration of the possible organisms, a third process, called mutation,\nhas been introduced. One needs to associate some measure of ‘goodness’ with each organism.\nIn our case, it is the logarithm of the likelihood (log L), which we want to ‘improve’ through\nthe evolution of the organisms."
+        },
+        {
+          "purpose": "Specific reduced GW search task",
+          "pdf_page": 8,
+          "quote": "We consider a single GW signal in the instrumental noise. Further\nwe have ﬁxed all the parameters to their true values besides masses, sky location and time\nof coalescence."
+        },
+        {
+          "purpose": "Actual simulated LISA experiment",
+          "pdf_page": 9,
+          "quote": "We have analyzed 1 year of simulated LISA data including the signal with following\nparameters: signal-to-noise ratio SNR = 1250 (β = −0.388 96 rad, λ = 3.289 92 rad,\ntc = 19 706 568.3273 s, Mc = 1589 213.34 M⊙, η = 0.236 47 ). We have run GA 50\ntimes with different random initial states and for 2000 generations each (usually enough to\nget to the answer)."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -81393,11 +81077,46 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "The work relies on GravitySpy ML classifications as input but does not itself develop or apply AI/ML methods. The core glitch model is a quasi-physical parametric waveform with physically interpretable parameters fitted via standard Bayesian inference and matched filtering. While the authors contrast their approach with neural networks, they do not use learning methods themselves. Clarification needed on whether using ML-generated training labels alone (without applying ML in the research) qualifies under the discussion or data_resource routes."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included for using GravitySpy machine learning classifications to select and study LIGO/Virgo glitches for modelling and subtraction.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "The study adopts the automated classifications produced by GravitySpy’s trained model and applies a classifier-confidence selection to its glitch sample. The quasi-physical waveform and Bayesian fitting stage are separate from this established learning component.",
+      "gw_connection": "The present study analyzes May 2019 O3a glitches from LIGO Hanford, LIGO Livingston and Virgo, fitting and subtracting selected noise transients and assessing their residual power.",
+      "limitations": [
+        "The classifier labels are adopted from GravitySpy rather than produced by newly trained models in this paper. The residual-power assessment tests the subsequent glitch-subtraction model, not independent classifier accuracy.",
+        "The paper reports misidentified and multiple-glitch cases and less effective koi-fish removal. This scope reading establishes neither event/noise-period separation nor general recovery of overlapping astrophysical signals."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:50:00+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:da5a79775bb3d3a2ee3a470bbbe17f418591da4f0410cdd25e99b55d99edd2c6",
+        "source_version_id": "arxiv:2309.06594v1",
+        "source_url": "https://arxiv.org/pdf/2309.06594v1",
+        "pdf_pages": 13
+      },
+      "evidence": [
+        {
+          "purpose": "Adopted mature machine-learning classifier defining the glitch classes",
+          "pdf_page": 3,
+          "quote": "As an initial glitch classification, we use GravitySpy\n[11, 13]. The GravitySpy pipeline analyzes any Omicron\ntrigger with an SNR above 7.5; weaker glitches are diffi-\ncult to identify because they are obscured by noise. The\nclassification is from the appearance of the Q scan. Cit-\nizen scientist volunteers have made more than a million\nclassifications and have also proposed new categories of\nglitches [25].\nA machine learning model trained using\nthis information now makes automated classifications,\nstill based on the Q scan."
+        },
+        {
+          "purpose": "Actual LIGO/Virgo observing-run sample selected using the learned classifications",
+          "pdf_page": 3,
+          "quote": "We take May 2019, during the LVK O3a observing pe-\nriod, as our dataset for this paper. The classifications\nthrough O3 are discussed in [26] and the classifications\nare publicly released on Zenodo [27].\nWe consider all\nGravitySpy classified glitches with a machine-learning\nconfidence score above 50% (though the confidence is\nstrongly peaked toward 100%. In the L1 (Livingston) de-\ntector, there are 485 blip, 1544 low-frequency blip, 2920\ntomte, and 1185 koi fish glitches. In H1 (Hanford), there\nare 738 blips, 325 low-frequency blips, 136 tomte, and\n1156 koi fish. In V1 (Virgo), there are 264 blips, 0 low-\nfrequency blips, 96 tomte, and 196 koi fish. In our further\nanalysis, we will use up to 500 of each type of glitch from\neach detector, chosen at random from the sample [26]."
+        },
+        {
+          "purpose": "Present-study experiment on the selected real detector glitches, not a future ML validation claim",
+          "pdf_page": 6,
+          "quote": "To test the reliability of the subtraction on the en-\ntire dataset, we compute the residual power after each\nglitch subtraction. An ideal removal would result in P\nconsistent with the expected scaled chi-squared distribu-\ntion. Fig. 6 shows the residual power compared to the\npower before removal."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -93053,11 +92772,29 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local doctoral dissertation is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This doctoral dissertation develops convolutional-network searches for binary-black-hole gravitational waves and applies trained searches to LIGO observing-run data.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Convolutional classifiers learn from simulated merger waveforms and Gaussian or measured detector noise, with architecture and training-state selection studies.",
+      "gw_connection": "The dissertation includes a GW search challenge and an application to O3b data cross-referenced against GWTC-3.",
+      "limitations": [
+        "The user admission is protected; the exact local dissertation source still requires formal primary-locator provenance.",
+        "Search sensitivity depends on the trained mass range and noise distribution, and very low false-alarm estimates have limited background support.",
+        "Only selected method/challenge/application pages were read; no all-thesis review or independent detection-performance verification is claimed."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "2023ZelenkaApplicationsmachinelearning"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
@@ -93474,212 +93211,6 @@
       "checked_at": "2026-12-03T01:32:18+00:00"
     },
     "bibtex": "@article{KimAutoregressiveSearchGravitational,\n  title = {Autoregressive Search of Gravitational Waves: I. Denoising},\n  author = {Sangin Kim and C Y Hui and Jianqi Yan and Alex P Leung and Kwangmin Oh and A K H Kong},\n  year = {2023},\n  eprint = {2404.05364},\n  archivePrefix = {arXiv},\n  doi = {10.1103/PhysRevD.109.102003},\n  url = {https://arxiv.org/abs/2404.05364}\n}"
-  },
-  {
-    "entry_id": "GunnyBridgingmachinelearning",
-    "title": "Bridging the Machine Learning Deployment Gap in Gravitational Wave Physics",
-    "authors": [
-      "Gunny, Alec",
-      "Marx, Ethan",
-      "Benoit, William",
-      "Coughlin, Michael",
-      "Harris, Philip",
-      "Moreno, Eric",
-      "Rankin, Dylan",
-      "Saleem, Muhammed"
-    ],
-    "author_names": [
-      "Alec Gunny",
-      "Ethan Marx",
-      "William Benoit",
-      "Michael Coughlin",
-      "Philip Harris",
-      "Eric Moreno",
-      "Dylan Rankin",
-      "Muhammed Saleem"
-    ],
-    "year": 2023,
-    "date": "",
-    "abstract": "Deep learning algorithms have achieved state-of-the-art performance across a wide array of settings in recent years, and with this success has come an abundance of papers applying these methods to gravitational wave physics problems. Despite this, there are still comparatively few deep learning models planned for online deployment during the O4 data collection run of the LIGO-Virgo-KAGRA collaboration. One reason for this disparity is a lack of standardized software tooling adequate to quickly implement and iterate upon novel ideas and validate them on sufficiently large volumes of data to achieve confidence in production performance. In this work, we describe a suite of libraries intended to bridge this gap, ml4gw and hermes, and outline how their use in two specific applications has led to increases in efficiency and model robustness.",
-    "arxiv_id": null,
-    "doi": "",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 1.0,
-    "document_role": null,
-    "evidence_status": null,
-    "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local presentation deck was found. Confirm whether this record should represent presentation material and provide its primary source; it has not been identified as an article."
-    },
-    "classification": {
-      "research_objects": [
-        "detector_characterization",
-        "detector_data"
-      ],
-      "task_types": [
-        "detection",
-        "parameter_estimation"
-      ],
-      "model_types": [
-        "cnn",
-        "neural_network"
-      ],
-      "confidence": 0.85
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.dnn",
-      "secondary": []
-    },
-    "summary": "ML4GW is an open-source framework bridging the deployment gap between machine learning research and production gravitational wave physics through specialized training utilities (ml4gw) and inference-as-a-service infrastructure (hermes).",
-    "detector": [
-      "kagra",
-      "ligo",
-      "virgo"
-    ],
-    "signal_type": [
-      "mixed"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "mixed",
-        "source": "registered_signal_type",
-        "value": "mixed"
-      }
-    ],
-    "publication_status": "unverified",
-    "bibliographic_year": 2023,
-    "first_publication": {
-      "date": "2023",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2023-00-00"
-    },
-    "original_labels": {
-      "research_objects": [
-        "detector_data",
-        "detector_characterization"
-      ],
-      "detector": [
-        "ligo",
-        "virgo",
-        "kagra"
-      ],
-      "model_types": [
-        "cnn"
-      ]
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.dnn",
-        "review_status": "registered"
-      }
-    ],
-    "bibtex": "@article{GunnyBridgingmachinelearning,\n  title = {Bridging the Machine Learning Deployment Gap in Gravitational Wave Physics},\n  author = {Alec Gunny and Ethan Marx and William Benoit and Michael Coughlin and Philip Harris and Eric Moreno and Dylan Rankin and Muhammed Saleem},\n  year = {2023}\n}"
-  },
-  {
-    "entry_id": "2023MouldCalibratingunphysicaldetection",
-    "title": "Calibrating Unphysical Detection Models to Observed Catalogs",
-    "authors": [
-      "Mould, Matthew",
-      "Moore, Chris",
-      "Gerosa, Davide"
-    ],
-    "author_names": [
-      "Matthew Mould",
-      "Chris Moore",
-      "Davide Gerosa"
-    ],
-    "year": 2023,
-    "date": "",
-    "abstract": "Physical models for gravitational-wave signal detection depend only on the observed data. However, unphysical models that depend on the true source parameters are commonly used. We show how the parameters of unphysical models can be calibrated to the results of real searches that produced observational catalogs. We apply this to a detection model that thresholds the network optimal signal-to-noise ratio using the binary black-hole mergers detected up to the end of the third observing run.",
-    "arxiv_id": null,
-    "doi": "",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": null,
-    "evidence_status": null,
-    "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local presentation deck was found. Confirm whether this record should represent presentation material and provide its primary source; it has not been identified as an article."
-    },
-    "classification": {
-      "research_objects": [
-        "astrophysical_sources",
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "detection",
-        "parameter_estimation"
-      ],
-      "model_types": [],
-      "confidence": 0.85
-    },
-    "registered_models": {},
-    "summary": "This paper calibrates simplified 'unphysical' gravitational wave detection models (using optimal SNR thresholds) to match real observed catalogs produced by complex physical detection pipelines, finding an optimal SNR threshold of 9.2 for the O3 observing run.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "mixed"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "mixed",
-        "source": "registered_signal_type",
-        "value": "mixed"
-      }
-    ],
-    "publication_status": "unverified",
-    "bibliographic_year": 2023,
-    "first_publication": {
-      "date": "2023",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2023-00-00"
-    },
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data",
-        "astrophysical_sources"
-      ],
-      "model_types": [
-        "bayesian"
-      ]
-    },
-    "inference_methods": [
-      "bayesian_inference"
-    ],
-    "model_provenance": [],
-    "bibtex": "@article{2023MouldCalibratingunphysicaldetection,\n  title = {Calibrating Unphysical Detection Models to Observed Catalogs},\n  author = {Matthew Mould and Chris Moore and Davide Gerosa},\n  year = {2023}\n}"
   },
   {
     "entry_id": "PhysRevD.108.084027",
@@ -94500,154 +94031,6 @@
     "bibtex": "@inproceedings{doi:10.1145/3654446.3654482,\n  title = {Deep learning for multi-data fusion in gravitational wave search},\n  author = {Chunliang Ma and Jun Ye and Wei Wang and G. He},\n  year = {2023},\n  doi = {10.1145/3654446.3654482},\n  booktitle = {Proceedings of the 2nd International Conference on Signal Processing, Computer Networks and Communications},\n  pages = {204-209},\n  publisher = {ACM},\n  url = {https://doi.org/10.1145/3654446.3654482}\n}"
   },
   {
-    "entry_id": "BenoitDetectingBinaryBlack",
-    "title": "Detecting Binary Black Hole Mergers with Effective Machine Learning Infrastructure",
-    "authors": [
-      "Benoit, Will",
-      "Gunny, Alec",
-      "Marx, Ethan",
-      "Chatterjee, Deep",
-      "Saleem, Muhammed",
-      "Moreno, Eric",
-      "Raikman, Ryan",
-      "Coughlin, Michael",
-      "Katsavounidis, Erik",
-      "Harris, Philip"
-    ],
-    "author_names": [
-      "Will Benoit",
-      "Alec Gunny",
-      "Ethan Marx",
-      "Deep Chatterjee",
-      "Muhammed Saleem",
-      "Eric Moreno",
-      "Ryan Raikman",
-      "Michael Coughlin",
-      "Erik Katsavounidis",
-      "Philip Harris"
-    ],
-    "year": 2023,
-    "date": "",
-    "abstract": "Deep learning models have quickly become a popular alternative to traditional matched filtering analyses for the identification of gravitational wave signals. The reduced computational cost and the potential for real-time, higher confidence detections have made these techniques an attractive avenue to explore; however, work remains in developing a network that can be effectively deployed on live data during a data collection run of the LIGO-Virgo-KAGRA detectors. We present here the preliminary results of a model for identifying binary black hole mergers, BBHNet, which has been built using libraries that address this gap, hermes and ml4gw. We demonstrate that our model is capable of event identification, and show that our design choices allow for rapid iteration and effective analysis of model performance.",
-    "arxiv_id": null,
-    "doi": "",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": null,
-    "evidence_status": null,
-    "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local presentation deck was found. Confirm whether this record should represent presentation material and provide its primary source; it has not been identified as an article."
-    },
-    "classification": {
-      "research_objects": [
-        "astrophysical_sources",
-        "detector_characterization",
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "data_quality",
-        "detection"
-      ],
-      "model_types": [
-        "cnn",
-        "neural_network"
-      ],
-      "confidence": 0.95
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.dnn",
-      "secondary": []
-    },
-    "summary": "BBHNet is a machine learning pipeline for detecting binary black hole mergers in gravitational wave data that uses GPU-accelerated infrastructure (hermes/ml4gw) and strategic data augmentation to achieve competitive sensitivity with reduced computational cost compared to traditional template-based searches.",
-    "detector": [
-      "kagra",
-      "ligo",
-      "virgo"
-    ],
-    "signal_type": [
-      "bbh",
-      "cbc"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "bbh",
-        "source": "registered_signal_type",
-        "value": "bbh"
-      },
-      {
-        "signal": "cbc",
-        "source": "registered_signal_type",
-        "value": "cbc"
-      },
-      {
-        "signal": "bbh",
-        "source": "registered_research_object",
-        "value": "compact_binary.bbh"
-      },
-      {
-        "signal": "bbh",
-        "source": "explicit_title_target",
-        "value": "Detecting Binary Black Hole Mergers with Effective Machine Learning Infrastructure"
-      }
-    ],
-    "publication_status": "unverified",
-    "bibliographic_year": 2023,
-    "first_publication": {
-      "date": "2023",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2023-00-00"
-    },
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data",
-        "astrophysical_sources",
-        "detector_characterization"
-      ],
-      "task_types": [
-        "detection",
-        "classification",
-        "data_quality"
-      ],
-      "detector": [
-        "ligo",
-        "virgo",
-        "kagra"
-      ],
-      "model_types": [
-        "cnn"
-      ]
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.dnn",
-        "review_status": "registered"
-      }
-    ],
-    "bibtex": "@article{BenoitDetectingBinaryBlack,\n  title = {Detecting Binary Black Hole Mergers with Effective Machine Learning Infrastructure},\n  author = {Will Benoit and Alec Gunny and Ethan Marx and Deep Chatterjee and Muhammed Saleem and Eric Moreno and Ryan Raikman and Michael Coughlin and Erik Katsavounidis and Philip Harris},\n  year = {2023}\n}"
-  },
-  {
     "entry_id": "excel_row_379",
     "title": "GWSkyNet II : A Reﬁned Machine Learning Pipeline for Real-Time Classiﬁcation of Public Gravitational Wave Alerts",
     "authors": [
@@ -94864,144 +94247,6 @@
       "checked_at": "2026-12-03T19:52:01+00:00"
     },
     "bibtex": "@article{excel_row_379,\n  title = {GWSkyNet II : A Reﬁned Machine Learning Pipeline for Real-Time Classiﬁcation of Public Gravitational Wave Alerts},\n  author = {Man Leong, Jess McIver, Ashish Mahabal, Daryl Haggard, Nayyer Raza, Yannick Lecoeuche, Becca Ewing, et al. Chan},\n  year = {2024},\n  eprint = {2408.06491v1},\n  archivePrefix = {arXiv},\n  doi = {10.3847/1538-4357/ad496a},\n  journal = {The Astrophysical Journal},\n  volume = {972},\n  number = {1},\n  pages = {50},\n  publisher = {American Astronomical Society}\n}"
-  },
-  {
-    "entry_id": "MarxNormalizingFlowsRapid",
-    "title": "Normalizing Flows for Rapid Parameter Estimation of Burst Gravitational Wave Sources",
-    "authors": [
-      "Marx, Ethan",
-      "Chatterjee, Deep",
-      "Katsavounidis, Erik"
-    ],
-    "author_names": [
-      "Ethan Marx",
-      "Deep Chatterjee",
-      "Erik Katsavounidis"
-    ],
-    "year": 2023,
-    "date": "",
-    "abstract": "",
-    "arxiv_id": null,
-    "doi": "",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": null,
-    "evidence_status": null,
-    "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local presentation deck was found. Confirm whether this record should represent presentation material and provide its primary source; it has not been identified as an article."
-    },
-    "classification": {
-      "research_objects": [
-        "astrophysical_sources",
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "parameter_estimation"
-      ],
-      "model_types": [
-        "neural_network",
-        "normalizing_flow"
-      ],
-      "confidence": 0.95
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "generative_model.nflow",
-      "secondary": []
-    },
-    "summary": "A machine learning approach using normalizing flows to perform rapid Bayesian parameter estimation for burst gravitational wave sources, achieving sub-second inference compared to traditional methods that take minutes to days.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "burst"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "burst",
-        "source": "registered_signal_type",
-        "value": "burst"
-      },
-      {
-        "signal": "burst",
-        "source": "registered_research_object",
-        "value": "transient_signals.burst"
-      }
-    ],
-    "publication_status": "unverified",
-    "bibliographic_year": 2023,
-    "first_publication": {
-      "date": "2023",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2023-00-00"
-    },
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data",
-        "astrophysical_sources"
-      ],
-      "model_types": [
-        "bayesian"
-      ]
-    },
-    "model_review": {
-      "normalizing_flow": true,
-      "reason": "Paper explicitly uses normalizing flows as the primary architecture for Bayesian parameter estimation. Title and methodology sections confirm invertible flow transforms.",
-      "basis": "available_method_text",
-      "scope": "model_labels_only"
-    },
-    "inference_methods": [
-      "bayesian_inference",
-      "sbi"
-    ],
-    "model_provenance": [
-      {
-        "model_type": "normalizing_flow",
-        "basis": "method_text_review",
-        "role": "primary",
-        "source_field": "title",
-        "quote": "Normalizing Flows for Rapid Parameter Estimation of Burst Gravitational Wave Sources",
-        "review_status": "text_supported"
-      },
-      {
-        "model_type": "normalizing_flow",
-        "basis": "method_text_review",
-        "role": "primary",
-        "source_field": "methodology",
-        "quote": "use invertible normalizing flow transforms to map simple to complex distributions",
-        "review_status": "text_supported"
-      },
-      {
-        "model_type": "neural_network",
-        "basis": "method_text_review",
-        "role": "primary",
-        "source_field": "methodology",
-        "quote": "Train neural network (~10^5 parameters) on simulated sine-Gaussian waveforms",
-        "review_status": "text_supported"
-      },
-      {
-        "model_type": "normalizing_flow",
-        "basis": "method_text_review",
-        "role": "primary",
-        "source_field": "contributions",
-        "quote": "Simulation-based inference using normalizing flows to approximate posteriors without repeated likelihood evaluations",
-        "review_status": "text_supported"
-      }
-    ],
-    "bibtex": "@article{MarxNormalizingFlowsRapid,\n  title = {Normalizing Flows for Rapid Parameter Estimation of Burst Gravitational Wave Sources},\n  author = {Ethan Marx and Deep Chatterjee and Erik Katsavounidis},\n  year = {2023}\n}"
   },
   {
     "entry_id": "10134809",
@@ -95363,114 +94608,6 @@
       "checked_at": "2026-12-03T01:32:18+00:00"
     },
     "bibtex": "@article{2023PoghosyanRandomConvolutionalKernels,\n  title = {Random Convolutional Kernels for Space-Detector Based Gravitational Wave Signals},\n  author = {Ruben Poghosyan and Yuan Luo},\n  year = {2023},\n  doi = {10.3390/electronics12204360},\n  journal = {Electronics},\n  volume = {12},\n  number = {20},\n  pages = {4360},\n  publisher = {MDPI AG},\n  url = {https://doi.org/10.3390/electronics12204360}\n}"
-  },
-  {
-    "entry_id": "McIverRapidvalidationgravitational",
-    "title": "Rapid Validation of Gravitational Wave Candidates with Machine Learning",
-    "authors": [
-      "McIver, Dr Jess"
-    ],
-    "author_names": [
-      "Dr Jess McIver"
-    ],
-    "year": 2023,
-    "date": "",
-    "abstract": "Seminar at the Department of Physics of Pisa University and INFN section of Pisa, Italy",
-    "arxiv_id": null,
-    "doi": "",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": null,
-    "evidence_status": null,
-    "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local presentation deck was found. Confirm whether this record should represent presentation material and provide its primary source; it has not been identified as an article."
-    },
-    "classification": {
-      "research_objects": [
-        "detector_characterization",
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "anomaly_detection",
-        "data_quality",
-        "detection"
-      ],
-      "model_types": [
-        "cnn",
-        "neural_network"
-      ],
-      "confidence": 0.85
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.ann",
-      "secondary": []
-    },
-    "summary": "This paper presents machine learning tools to rapidly distinguish real gravitational wave signals from detector noise (glitches), enabling faster validation of detections and more reliable alerts for multi-messenger astronomy.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "mixed"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "mixed",
-        "source": "registered_signal_type",
-        "value": "mixed"
-      }
-    ],
-    "publication_status": "unverified",
-    "bibliographic_year": 2023,
-    "first_publication": {
-      "date": "2023",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2023-00-00"
-    },
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data",
-        "detector_characterization"
-      ],
-      "task_types": [
-        "detection",
-        "classification",
-        "data_quality",
-        "anomaly_detection"
-      ],
-      "model_types": [
-        "cnn",
-        "classical_ml"
-      ]
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
-      }
-    ],
-    "bibtex": "@article{McIverRapidvalidationgravitational,\n  title = {Rapid Validation of Gravitational Wave Candidates with Machine Learning},\n  author = {Dr Jess McIver},\n  year = {2023}\n}"
   },
   {
     "entry_id": "PhysRevD.108.063028",
@@ -96197,121 +95334,6 @@
       }
     ],
     "bibtex": "@article{LeginUnbiasedGravitationalWaveParameter,\n  title = {Towards Unbiased Gravitational-Wave Parameter Estimation  Using Score-Based Likelihood Characterization},\n  author = {Ronan Legin and Maximiliano Isi and Kaze Wong and Alexandre Adam and Laurence Perreault-Levasseur and Yashar Hezaveh},\n  year = {2023}\n}"
-  },
-  {
-    "entry_id": "GranadosUnmodeledGWtransients",
-    "title": "Unmodeled GW Transients Searches on Spectrograms",
-    "authors": [
-      "Granados, Alex",
-      "Seshadri, Gokul",
-      "Hong, Harry",
-      "Pham, Kiet",
-      "Penders, Sam"
-    ],
-    "author_names": [
-      "Alex Granados",
-      "Gokul Seshadri",
-      "Harry Hong",
-      "Kiet Pham",
-      "Sam Penders"
-    ],
-    "year": 2023,
-    "date": "",
-    "abstract": "With the rapid expansion of Gravitational Wave Astronomy since the first gravitational wave signal was detected in 2015, techniques to increase the sensitivity of the instruments are desired. In this report, We assessed the segmentation capability of 3 different convolutional neuro networks models: Unet, Residual Unet, and Residual Unet ++ in classifying classes of pixels in a time-frequency spectrogram. They were conditioned similarly with the same amount of training across three different simulated waveform amplitudes. All three models were proven to work well with high amplitude signals while the different variations of Unet with residual connections (ResUnet and ResUnet++) performed better with the more intermediate and low amplitude ones.",
-    "arxiv_id": null,
-    "doi": "",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": null,
-    "evidence_status": null,
-    "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local presentation deck was found. Confirm whether this record should represent presentation material and provide its primary source; it has not been identified as an article."
-    },
-    "classification": {
-      "research_objects": [
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "anomaly_detection",
-        "detection"
-      ],
-      "model_types": [
-        "cnn",
-        "unet"
-      ],
-      "confidence": 0.95
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.cnn.unet",
-      "secondary": []
-    },
-    "summary": "This project applies U-Net-based convolutional neural networks (U-Net, ResU-Net, ResU-Net++) to detect unmodeled long-duration gravitational wave transients in spectrograms, finding that ResU-Net models outperform baseline U-Net with 42-44% recall and 91-93% precision on mid-amplitude signals.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "burst"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "burst",
-        "source": "registered_research_object",
-        "value": "transient_signals.burst"
-      }
-    ],
-    "publication_status": "unverified",
-    "bibliographic_year": 2023,
-    "first_publication": {
-      "date": "2023",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2023-00-00"
-    },
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data"
-      ],
-      "task_types": [
-        "detection",
-        "anomaly_detection"
-      ],
-      "model_types": [
-        "cnn"
-      ]
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "unet",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn.unet",
-        "review_status": "registered"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "model_family",
-        "child": "unet"
-      }
-    ],
-    "bibtex": "@article{GranadosUnmodeledGWtransients,\n  title = {Unmodeled GW Transients Searches on Spectrograms},\n  author = {Alex Granados and Gokul Seshadri and Harry Hong and Kiet Pham and Sam Penders},\n  year = {2023}\n}"
   },
   {
     "entry_id": "2022ChatterjeePremergerskylocalization",
@@ -112887,11 +111909,29 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local doctoral dissertation is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This doctoral dissertation trains convolutional networks to identify the early inspiral of binary-neutron-star gravitational waves for premerger alerts.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "CNN classifiers are trained with cross-entropy objectives and curriculum strategies on one-dimensional strain inputs.",
+      "gw_connection": "The early-warning studies use simulated BNS waveforms in Gaussian noise and measured O3 noise.",
+      "limitations": [
+        "Admission is authorized by the user; the local dissertation still lacks confirmed formal primary-locator provenance.",
+        "Injected BNS studies are not an observed premerger alert, and the source discusses residual false positives and limited low-SNR sensitivity.",
+        "The separate sub-solar matched-filter search is not labeled as ML. Only selected relevant chapters/pages were read."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "baltus2022machine"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
@@ -116173,11 +115213,29 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local bachelor thesis is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This bachelor’s thesis trains inverse autoregressive spline flows to infer binary-black-hole parameters from simulated gravitational-wave strain.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Residual MADE conditioners parameterize rational-quadratic spline flows, conditioned on strain or its reduced representation.",
+      "gw_connection": "The learned posterior targets mass ratio, chirp mass and aligned spins for simulated IMRPhenomPv2 binary-black-hole signals.",
+      "limitations": [
+        "Formal admission is based on the user instruction; the observed local thesis remains separate from missing primary source provenance.",
+        "The demonstrated target is a limited simulated parameter-inference problem, not complete multi-detector observed-event inference.",
+        "Independent waveform-family generalization and calibration were not established by this scope readback; several broader comparisons remain future work."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "TsatsevParameterInferenceGravitational"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
@@ -132970,11 +132028,30 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local bachelor thesis is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This bachelor’s thesis trains convolutional networks with dilation and inception modules for early detection of simulated binary-neutron-star gravitational waves.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "One-dimensional convolutional networks incorporate adapted inception blocks and dilated convolutions.",
+      "gw_connection": "The network classifies early-inspiral BNS waveforms injected into colored Gaussian noise.",
+      "limitations": [
+        "The explicit user decision supplies admission authority; the local thesis edition and primary locator remain separate provenance work.",
+        "The study uses simulated heavy-BNS signals and Gaussian noise, not an issued observational early-warning alert.",
+        "The source calls FP/(FP+TN) a false-alarm rate, but this is a sample false-positive probability without an observation-time denominator.",
+        "Only the listed identity/method/data/results pages were read; broader source-family and tuning independence remain unverified."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "2021LieshoutSparseDeepNeural"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
@@ -158844,11 +157921,29 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local conference paper is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This conference paper trains a support-vector machine on sky-map similarity features to distinguish gravitational-wave candidates from background.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "An SVM learns from mean-square-error, structural-similarity and fidelity features comparing localization maps.",
+      "gw_connection": "The maps come from GW transient-localization methods, with simulated events, background examples and known-event checks.",
+      "limitations": [
+        "The explicit user decision authorizes inclusion; the observed conference edition still lacks a verified primary work locator.",
+        "The article’s train/test and reported-support denominators differ, and broader background coverage is discussed as incomplete; no classification-performance claim is adopted.",
+        "Known-event checks are distinct from a calibrated end-to-end GW discovery search. All six paper pages were read."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "deligiannidis2019case"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
@@ -159223,11 +158318,29 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local masters thesis is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This master’s thesis learns binary-black-hole waveform models using principal-component analysis and mixture-of-experts regression for gravitational-wave inference.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "PCA compresses waveform amplitude and phase, and mixture-of-experts models learn their dependence on source parameters.",
+      "gw_connection": "The learned waveform generator is evaluated against EOB reference waveforms and used in parameter inference for GW150914.",
+      "limitations": [
+        "Admission is user-authorized; the software repository does not establish a primary document locator or the exact thesis-edition relationship.",
+        "The source limits model validity to its training parameter/time domain and reports problematic high-spin regions.",
+        "Only the listed method, reference-comparison and event-inference pages were read; no independent numerical reproduction is claimed."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "2019SchmidtGWModelling"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
@@ -159521,11 +158634,30 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local masters thesis is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This master’s thesis trains convolutional networks to infer binary-black-hole masses from simulated noisy gravitational-wave time series.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A convolutional regressor is trained with mean-squared error and curriculum learning over noise levels.",
+      "gw_connection": "The inputs are IMRPhenomD binary-black-hole waveforms with added white Gaussian noise, targeting component masses or total/chirp mass.",
+      "limitations": [
+        "The user authorizes inclusion; the local thesis still lacks verified primary document provenance for a formal full-text rationale.",
+        "The demonstrated regression is a limited nonspinning simulated problem in white Gaussian noise, not an observed-strain analysis.",
+        "The network outputs point estimates without posterior uncertainty; waveform-family and broader parameter independence remain unverified.",
+        "Only the listed source/method/data/result pages were read, not the entire thesis."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "pacilio2019multioutput"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
@@ -159643,11 +158775,29 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local doctoral dissertation is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This doctoral dissertation trains convolutional neural networks to search for long-lived gravitational waves from neutron stars, with Hough-transform follow-up of candidate signals.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "CNNs learn signal/noise patterns in reduced-resolution time–frequency maps; the Hough transform provides a separate parameter-estimation and follow-up stage.",
+      "gw_connection": "The read chapters test long-duration neutron-star signals and apply a CNN-assisted search to detector data after GW170817.",
+      "limitations": [
+        "Admission follows the explicit user decision; the pinned local edition still lacks a confirmed formal primary-locator/edition relation for this rationale.",
+        "Read selected identity, architecture, training and search pages, not the entire dissertation.",
+        "The search reported no surviving remnant candidate; the card does not claim a GW170817-remnant detection or independently verified search performance."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "2019MILLERUsingMachineLearning"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
@@ -163970,11 +163120,47 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local conference paper is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This conference paper trains XGBoost classifiers on wavelet features to distinguish transient morphologies relevant to gravitational-wave detector characterization.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Wavelet detection and denoising extract features; supervised XGBoost performs binary and multiclass classification.",
+      "gw_connection": "The study classifies simulated glitches and chirp-like transients embedded in LIGO-design colored Gaussian noise.",
+      "limitations": [
+        "The tested inputs are simulated transients in colored Gaussian noise, not an observed-data astrophysical search.",
+        "The small analysis window can split longer transients; classification scores and random splits do not certify broad search sensitivity or independent waveform families.",
+        "The exact EUSIPCO local edition needs parent registration. Its DOI is a known work locator, not an internal PDF DOI stamp or a newly fetched publisher response."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:49:47+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:e848c0e14f99d882abc453799a08cb4eb70f315b6fb710a01e2d4a7bd4218c4d",
+        "source_version_id": "sv:local-eusipco-2018-sha256-e848c0e14f99d882abc4",
+        "source_url": "https://doi.org/10.23919/eusipco.2018.8553393",
+        "pdf_pages": 5
+      },
+      "evidence": [
+        {
+          "purpose": "Actual supervised XGBoost pipeline",
+          "pdf_page": 2,
+          "quote": "In this work we set up a new version of the\npipeline based on a ﬁrst stage where the WDF algorithm is\napplied and a second stage where the XGBoost [8] supervised\nclassiﬁer was used to identify the main types of signals."
+        },
+        {
+          "purpose": "Specific detector-noise simulation",
+          "pdf_page": 2,
+          "quote": "transients have been added to a Gaussian colored by the\nsensitivity curve (the power spectral density of the detector\nstrain) of real interferometers. We used the design sensitivity\nof LIGO Hanford detector (H1) available online1."
+        },
+        {
+          "purpose": "Actual training and split construction",
+          "pdf_page": 4,
+          "quote": "To prepare our training data we selected only the coincident\ntriggers, adding almost 2000 not coincident glitches labeled\nas ’NOISE’, for a total of\n25000 triggers. We then create\ntrain/validation/test sets in the ratio 70/15/15, by random\nshufﬂing the input data set."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -166804,11 +165990,29 @@
     "document_role": null,
     "evidence_status": null,
     "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "pending_review",
-      "evidence_basis": "pending_review",
-      "explanation": "An inclusion rationale has not yet been reviewed under the current collection policy.",
-      "pending_reason": "A matching local workshop paper is available, but this record’s primary publication or repository locator remains unconfirmed. Confirm its bibliographic identity and source before upgrading the scope explanation."
+      "schema_version": 2,
+      "status": "editorial_decision",
+      "explanation": "This workshop paper trains dilated fully convolutional networks to tag binary-black-hole gravitational-wave signals in multi-detector strain.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A dilated fully convolutional network learns continuous time-series labels, with weighted cross-entropy and fuzzy label boundaries.",
+      "gw_connection": "The model is trained/evaluated with simulated BBH waveforms injected into measured Hanford/Livingston strain and includes a known-event check.",
+      "limitations": [
+        "The user explicitly admits this workshop paper; the local file is a prose paper, not standalone presentation slides.",
+        "Primary document/edition provenance remains separate from the user instruction and local scope facts.",
+        "Injection classification and a known-event check do not establish independent end-to-end search sensitivity or universal cross-detector generalization."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "direct_gw_experiment": null,
+      "evidence_basis": "human_decision",
+      "review_method": "explicit_user_instruction",
+      "source": {
+        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
+        "decision_entry_id": "gebhard2017convwave"
+      },
+      "evidence": []
     },
     "classification": {
       "research_objects": [
