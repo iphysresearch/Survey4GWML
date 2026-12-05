@@ -282,6 +282,10 @@
         .filter-more { flex-basis: 100%; margin-left: 0; }
         .filter-more summary { cursor: pointer; font-size: 0.85rem; color: var(--site-accent); }
         .filter-more__options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .advanced-filters { margin: 10px 0 18px; padding: 12px 0; border-block: 1px solid var(--site-line); }
+        .advanced-filters > summary { cursor: pointer; color: var(--site-accent); font-size: 0.9rem; }
+        .advanced-filters[open] > summary { margin-bottom: 16px; }
+        .advanced-filters .filter-row { gap: 8px; margin-bottom: 12px; }
         .results-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 26px 0 10px; font-size: 0.9rem; color: var(--site-muted); }
         .paper__date { font-size: 0.84rem; color: var(--site-muted); margin: 6px 0; }
         .load-more { margin: 24px 0; }
@@ -300,6 +304,7 @@
         .statistics-table caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
         .statistics-table th, .statistics-table td { padding: 7px 10px; border-bottom: 1px solid var(--site-line); text-align: left; overflow-wrap: anywhere; }
         .statistics-table th:first-child { width: 60%; }
+        .statistics-table--usage th:first-child { width: 36%; }
         .statistics-table th:nth-child(n+2), .statistics-table td:nth-child(n+2) { text-align: right; }
 
         /* Detail Modal */
@@ -373,7 +378,7 @@
         <div class="wrap">
             <img class="hero-banner" src="assets/banners/survey4gwml-banner-v2.webp" width="2172" height="724" fetchpriority="high" decoding="async" alt="Concept illustration of a gravitational-wave chirp passing through a sparse layered neural network into learned features.">
             <h1>Gravitational Wave Machine Learning Literature Database</h1>
-            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>922</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
+            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>935</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
         </div>
     </section>
 
@@ -381,7 +386,7 @@
     <section id="statistics" class="section">
         <div class="wrap">
             <h2>Statistics & Trends</h2>
-            <p class="section__intro">Counts cover all <span data-paper-count>922</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
+            <p class="section__intro">Counts cover all <span data-paper-count>935</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
 
             <div class="chart-grid">
                 <div class="chart-box chart-box--wide">
@@ -396,7 +401,7 @@
                 </div>
                 <div class="chart-box chart-box--wide">
                     <h3>Model labels over time</h3>
-                    <p class="chart-note">Five most frequent model labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <p class="chart-note">Five most frequent model labels, counted by first-publication year. Labels do not establish actual use or training; source-supported usage counts are in the complete tables. Select a legend label to hide or show its line.</p>
                     <div class="trend-plot"><canvas id="modelTrendChart" class="chart-canvas" role="img" aria-label="Model labels over time"></canvas></div>
                 </div>
                 <div class="chart-box">
@@ -458,7 +463,7 @@
     <section id="papers" class="section">
         <div class="wrap">
             <h2>Browse Papers</h2>
-            <p class="section__intro">Search and filter through <span data-paper-count>922</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
+            <p class="section__intro">Search and filter through <span data-paper-count>935</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
             <p class="section__intro">Download the complete index: <a href="data/papers.json">JSON</a> · <a href="data/papers.bib" download>BibTeX</a> · <a href="data/papers.csv" download>CSV</a>.</p>
 
             <div class="search-box">
@@ -475,6 +480,13 @@
             <div class="filter-row" id="inferenceFilters" role="group" aria-label="Inference method filters"></div>
             <div class="filter-row" id="detectorFilters" role="group" aria-label="Detector filters"></div>
             <div class="filter-row" id="signalFilters" role="group" aria-label="Signal type filters"></div>
+            <details class="advanced-filters" id="advancedFilters">
+                <summary>Document role, scope evidence and model usage</summary>
+                <div class="filter-row" id="roleFilters" role="group" aria-label="Document role filters"></div>
+                <div class="filter-row" id="evidenceFilters" role="group" aria-label="Scope evidence filters"></div>
+                <div class="filter-row" id="usageFilters" role="group" aria-label="Model usage filters"></div>
+                <p class="filter-note">No selection means All. One primary document role is counted per work. Scope evidence supports inclusion, not every scientific claim. Model usage requires model-specific source evidence; unknown usage stays unreviewed. With a model selected, usage refers to that model.</p>
+            </details>
             <p class="filter-note">Selections within a row are combined with OR; different rows use AND. Detection / Classification combines signal-presence and event/glitch categorization tasks.</p>
 
             <div class="results-bar" aria-live="polite">
@@ -499,11 +511,11 @@
             <h2>About This Database</h2>
             <p class="section__intro">Survey4GWML is a systematically curated literature database for gravitational-wave machine learning research.</p>
             <div style="max-width: var(--site-reading); color: var(--site-muted); font-size: 0.95rem;">
-                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>922</span> unique papers from <span data-year-range>2000–2026</span>, with structured research objectives, task types and machine learning methods.</p>
+                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>935</span> unique papers from <span data-year-range>2001–2026</span>, with structured research objectives, task types and machine learning methods.</p>
                 <p id="updateCoverage" style="margin-bottom: 12px;"></p>
                 <p id="inclusionCoverage" style="margin-bottom: 12px;"></p>
                 <p style="margin-bottom: 12px;">Daily monitoring covers gr-qc and all astro-ph categories. The collection includes original methods, applications of established AI/ML models, and documents discussing AI/ML in gravitational-wave science. Source versions and page references support curation; publication metadata is checked against arXiv and Crossref.</p>
-                <details id="collectionPolicy" class="collection-policy" data-policy-version="2026-12-05-inclusive-gw-ml-document-types"><summary>Collection scope and inclusion criteria</summary><div class="collection-policy__body"><p>Survey4GWML includes research that uses, develops, reviews or discusses AI/ML in gravitational-wave science. Algorithmic novelty and new experimental results are not universal requirements for inclusion.</p><ul><li><strong>Research and applications.</strong> Include both new methods and applications of established AI/ML models to gravitational-wave problems. Direct use of a mature model is eligible; a new architecture or substantial algorithmic modification is not required.</li><li><strong>Reviews and forward-looking documents.</strong> Reviews, white papers, roadmaps and proposals are eligible when they discuss AI/ML in a gravitational-wave context, even without a new algorithm or experiment. A reference-list mention alone does not establish such discussion.</li><li><strong>Scientific and methodological scope.</strong> Coverage includes detection, inference, waveform modeling, detector characterization, populations, multimessenger studies and related GW physics. Neural networks, Gaussian processes, hidden Markov models, symbolic regression, learned surrogates, support vector machines (SVM) and gradient-boosted trees such as XGBoost are AI/ML methods. Established SVM or XGBoost applications are eligible without a new algorithm. Real data, simulations, reference waveforms and relevant physical observables are valid settings.</li><li><strong>Traceable evidence.</strong> Normal automatic admission requires an identifiable full text, its registered PDF version and source passages with page numbers. Research records document the method used and the corresponding GW analysis. Discussion documents cite the relevant GW and AI/ML discussion; they are not required to supply experimental evidence.</li><li><strong>Validation context.</strong> Inclusion does not endorse every claim. Classification, simulated injections, actual searches and known-event fits are described separately. Missing information about data splits, tuning or independent evaluation is marked unverified. Plans and reviews are labeled as discussion, not as completed validation.</li><li><strong>Publication status and deduplication.</strong> Preprints, journal and conference papers, doctoral dissertations, master’s and bachelor’s theses, and relevant written reports are eligible when they establish a GW–AI/ML use or substantive discussion. There is no citation-count, venue or year threshold. Standalone presentation slides, seminar decks and course slide decks are excluded; an associated thesis or paper is assessed separately. Preprint and published versions are linked and deduplicated. A DOI alone does not establish journal publication.</li><li><strong>Exclusions, pending cases and editorial decisions.</strong> Exclude work without a GW–AI/ML connection, including ordinary physical modeling or standard numerical inference with no AI/ML use or discussion. Missing full text or unresolved scope is tracked for review. Explicit editorial inclusion decisions are retained, with any missing full-text evidence clearly identified.</li></ul><p class="collection-policy__date">Policy updated <time datetime="2026-12-05">2026-12-05</time>.</p></div></details>
+                <details id="collectionPolicy" class="collection-policy" data-policy-version="2026-12-05-inclusive-gw-ml-scope-boundaries"><summary>Collection scope and inclusion criteria</summary><div class="collection-policy__body"><p>Survey4GWML includes research that uses, develops, reviews or discusses AI/ML in gravitational-wave science. Algorithmic novelty and new experimental results are not universal requirements for inclusion.</p><ul><li><strong>Research and applications.</strong> Include both new methods and applications of established AI/ML models to gravitational-wave problems. Direct use of a mature model is eligible; a new architecture or substantial algorithmic modification is not required.</li><li><strong>Reviews and forward-looking documents.</strong> Reviews, white papers, roadmaps and proposals are eligible when they discuss AI/ML in a gravitational-wave context, even without a new algorithm or experiment. A reference-list mention alone does not establish such discussion.</li><li><strong>Scientific and methodological scope.</strong> Coverage includes detection, inference, waveform modeling, detector characterization, populations, multimessenger studies and related GW physics. Neural networks, Gaussian processes, hidden Markov models, symbolic regression, learned surrogates, support vector machines (SVM) and gradient-boosted trees such as XGBoost are AI/ML methods. Established SVM or XGBoost applications are eligible without a new algorithm. Real data, simulations, reference waveforms and relevant physical observables are valid settings.</li><li><strong>Traceable evidence.</strong> Normal automatic admission requires an identifiable full text, its registered PDF version and source passages with page numbers. Research records document the method used and the corresponding GW analysis. Discussion documents cite the relevant GW and AI/ML discussion; they are not required to supply experimental evidence.</li><li><strong>Validation context.</strong> Inclusion does not endorse every claim. Classification, simulated injections, actual searches and known-event fits are described separately. Missing information about data splits, tuning or independent evaluation is marked unverified. Plans and reviews are labeled as discussion, not as completed validation.</li><li><strong>Publication status and deduplication.</strong> Preprints, journal and conference papers, doctoral dissertations, master’s and bachelor’s theses, and relevant written reports are eligible when they establish a GW–AI/ML use or substantive discussion. There is no citation-count, venue or year threshold. Standalone presentation slides, seminar decks and course slide decks are excluded; an associated thesis or paper is assessed separately. Preprint and published versions are linked and deduplicated. A DOI alone does not establish journal publication.</li><li><strong>Exclusions, pending cases and editorial decisions.</strong> Exclude work without a GW–AI/ML connection, including ordinary physical modeling or standard numerical inference with no AI/ML use or discussion. Missing full text or unresolved scope is tracked for review. Explicit editorial inclusion decisions are retained, with any missing full-text evidence clearly identified.</li><li><strong>Adjacent black-hole, gravity and cosmology research.</strong> General black-hole formation, static-metric solvers or non-GW cosmological inference are excluded when their GW connection is only introductory motivation or a passing citation. A concrete GW–AI/ML application or substantive explanation of a GW–AI/ML use is required; a new GW experiment is not required for a genuine discussion.</li><li><strong>Signal processing and numerical inference.</strong> Per-record EMD/HHT/tvf-EMD, ordinary local least-squares tracking, fixed Hough voting, Burg/LSL whitening, Wiener filters and routine recursive spectral estimation do not by themselves establish AI/ML. An additional qualifying learned component or substantive GW–AI/ML discussion can make a work eligible. SVD is eligible when it actually fits an example-ensemble representation for a GW task; arbitrary matrix algebra is not sufficient.</li><li><strong>Differentiable physical optimization.</strong> Automatic differentiation, gradient updates or simulated annealing used only to fit physical waveform parameters do not by themselves establish an AI/ML application. The work needs an identifiable qualifying AI/ML component or substantive GW–AI/ML discussion; using a machine-learning software library alone is insufficient.</li><li><strong>Discussion must identify a concrete AI/ML use.</strong> A brief statement that ML searches exist is insufficient without explaining a concrete learned input/output, method component or scientifically motivated AI/ML use in GW science. A BayesWave-only future workflow without an identified qualifying learning component is also insufficient. One clear sentence can establish a concrete use; neither length, algorithmic novelty nor a completed experiment is a universal requirement.</li></ul><p class="collection-policy__date">Policy updated <time datetime="2026-12-05">2026-12-05</time>.</p></div></details>
                 <p style="margin-bottom: 12px;">The database is maintained by <a href="https://iphysresearch.github.io/hewang-group/">He Wang's research group</a> at <a href="https://ictp-ap.org/" target="_blank" rel="noopener">ICTP-AP</a>, <a href="https://www.ucas.ac.cn/" target="_blank" rel="noopener">UCAS</a>. For questions or contributions, contact <a href="mailto:hewang@ucas.ac.cn">hewang@ucas.ac.cn</a>.</p>
                 <p style="margin-bottom: 12px;">The earlier static survey and reading guide was archived on <time datetime="2026-12-01">1 December 2026</time>. It is preserved as a historical snapshot: <a href="https://iphysresearch.github.io/Survey4GWML/archive/2026-12-01/">open the archived survey</a>.</p>
                 <p>Source code and data: <a href="https://github.com/iphysresearch/Survey4GWML" target="_blank">github.com/iphysresearch/Survey4GWML</a></p>
@@ -541,12 +553,12 @@
     <script>
         let allPapers = [];
         let statistics = {};
-        let activeFilters = { object: [], task: [], model: [], inference: [], detector: [], signal: [] };
+        let activeFilters = { object: [], task: [], model: [], inference: [], detector: [], signal: [], role: [], evidence: [], usage: [] };
         let currentPapers = [];
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '44e3b07e7cc4a45f';
+        const DATA_VERSION = '703e50369b91ea15';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -664,6 +676,12 @@
 
         // Tag beautification map
         const TAG_LABELS = {
+            'primary_research': 'Original research', 'application': 'Application', 'review': 'Review',
+            'white_paper': 'White paper', 'roadmap': 'Roadmap', 'proposal': 'Proposal / plan',
+            'perspective': 'Perspective', 'data_resource': 'Data resource', 'unknown': 'Unknown',
+            'scope_source_reviewed': 'Full-text scope', 'abstract_scope_reviewed': 'Abstract-based scope',
+            'editorial_decision': 'Editorial decision', 'pending_review': 'Review pending',
+            'actual_use': 'Actual use', 'discussion': 'Discussion', 'baseline': 'Baseline', 'unreviewed': 'Unreviewed',
             'ligo': 'LIGO', 'virgo': 'Virgo', 'kagra': 'KAGRA', 'lisa': 'LISA',
             'einstein_telescope': 'Einstein Telescope', 'cosmic_explorer': 'Cosmic Explorer',
             'pulsar_timing': 'PTA', 'generic': 'Generic',
@@ -732,7 +750,10 @@
             const groups = {
                 object: ['Research object', statistics.research_objects],
                 task: ['Task', statistics.task_types], model: ['Model', statistics.model_types],
-                inference: ['Inference method', statistics.inference_methods], detector: ['Detector', statistics.detectors], signal: ['Signal type', statistics.signal_types]
+                inference: ['Inference method', statistics.inference_methods], detector: ['Detector', statistics.detectors], signal: ['Signal type', statistics.signal_types],
+                role: ['Document role', statistics.document_roles || {}],
+                evidence: ['Scope evidence', statistics.evidence_status_counts || {}],
+                usage: ['Model usage', statistics.model_usage_counts || {}]
             };
             for (const [group, [label, counts]] of Object.entries(groups)) {
                 const row = document.getElementById(group + 'Filters');
@@ -740,7 +761,7 @@
                 heading.className = 'filter-label'; heading.textContent = label + ':';
                 row.append(heading);
                 const entries = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-                const visibleLimit = group === 'model' ? 12 : 8;
+                const visibleLimit = ['role', 'evidence', 'usage'].includes(group) ? 20 : group === 'model' ? 12 : 8;
                 let extra;
                 entries.forEach(([value, count], index) => {
                     const button = document.createElement('button');
@@ -771,6 +792,9 @@
                 ['Task labels', statistics.task_types, statistics.label_coverage.task_types.unlabeled],
                 ['Research object labels', statistics.research_objects, statistics.label_coverage.research_objects.unlabeled],
                 ['Model labels', statistics.model_types, statistics.label_coverage.model_types.unlabeled],
+                ['Primary document roles (mutually exclusive)', statistics.document_roles || {}],
+                ['Scope evidence', statistics.evidence_status_counts || {}],
+                ['Model usage (roles may overlap)', statistics.model_usage_counts || {}],
                 ['Detector labels', statistics.detectors, statistics.label_coverage.detector.unlabeled],
                 ['Signal type labels', statistics.signal_types, statistics.label_coverage.signal_type.unlabeled]
             ];
@@ -784,7 +808,7 @@
                 }
                 const tbody = table.createTBody();
                 const entries = Object.entries(counts).sort(isYear ? (a,b) => Number(b[0]) - Number(a[0]) : (a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-                for (const [key, count] of [...entries, ['Unrecorded', missing]]) {
+                for (const [key, count] of missing == null ? entries : [...entries, ['Unrecorded', missing]]) {
                     const row = tbody.insertRow();
                     for (const text of [isYear || key === 'Unrecorded' ? key : beautifyTag(key), count, (100 * count / statistics.total_papers).toFixed(1)]) {
                         row.insertCell().textContent = text;
@@ -792,6 +816,19 @@
                 }
                 body.append(table);
             }
+            const usageTable = document.createElement('table'); usageTable.className = 'statistics-table statistics-table--usage';
+            const usageCaption = document.createElement('caption'); usageCaption.textContent = 'Model-specific usage · one count per work, model and source-supported role';
+            usageTable.append(usageCaption);
+            const usageHeader = usageTable.createTHead().insertRow();
+            for (const label of ['Model', 'Actual use', 'Discussion', 'Baseline', 'Unreviewed']) {
+                const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = label; usageHeader.append(cell);
+            }
+            const usageBody = usageTable.createTBody();
+            for (const [model, counts] of Object.entries(statistics.model_usage_by_model || {})) {
+                const row = usageBody.insertRow();
+                for (const value of [beautifyTag(model), counts.actual_use, counts.discussion, counts.baseline, counts.unreviewed]) row.insertCell().textContent = value;
+            }
+            body.append(usageTable);
             const generated = statistics.generated_at.slice(0, 10);
             document.getElementById('statisticsProvenance').textContent = `${statistics.source_records} indexed source records consolidated to ${statistics.total_papers} papers (${statistics.duplicate_records_merged} duplicate records merged). Updated ${generated}.`;
             document.getElementById('lastUpdated').textContent = `Site data built ${generated}`;
@@ -999,6 +1036,8 @@
                 });
             }
 
+            filtered = filtered.filter(p => paperMatchesRoleFilters(p, activeFilters));
+
             // Search
             const search = document.getElementById('searchInput').value.toLowerCase();
             if (search) {
@@ -1017,7 +1056,7 @@
         }
 
         function resetFilters() {
-            activeFilters = { object: [], task: [], model: [], inference: [], detector: [], signal: [] };
+            activeFilters = { object: [], task: [], model: [], inference: [], detector: [], signal: [], role: [], evidence: [], usage: [] };
             document.getElementById('searchInput').value = '';
             document.getElementById('yearFilter').value = '';
             document.querySelectorAll('.filter-btn').forEach(button => {
@@ -1025,7 +1064,19 @@
                 button.setAttribute('aria-pressed', 'false');
             });
             document.querySelectorAll('.filter-more').forEach(details => { details.open = false; });
+            document.getElementById('advancedFilters').open = false;
             filterPapers();
+        }
+
+        function paperMatchesRoleFilters(paper, filters) {
+            if (filters.role?.length && !filters.role.includes(paper.document_role || 'unknown')) return false;
+            if (filters.evidence?.length && !filters.evidence.includes(paper.evidence_status || 'unreviewed')) return false;
+            if (filters.usage?.length) {
+                const usage = paper.model_usage || (paper.classification?.model_types || []).map(model => ({model_type: model, usage_roles: ['unreviewed']}));
+                return usage.some(row => (!filters.model?.length || filters.model.includes(row.model_type)) &&
+                    filters.usage.some(role => row.usage_roles.includes(role)));
+            }
+            return true;
         }
 
         function renderInclusionRationale(paper) {
