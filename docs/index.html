@@ -386,7 +386,7 @@
         <div class="wrap">
             <img class="hero-banner" src="assets/banners/survey4gwml-banner-v2.webp" width="2172" height="724" fetchpriority="high" decoding="async" alt="Concept illustration of a gravitational-wave chirp passing through a sparse layered neural network into learned features.">
             <h1>Gravitational Wave Machine Learning Literature Database</h1>
-            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>960</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
+            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>2081</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
         </div>
     </section>
 
@@ -394,17 +394,17 @@
     <section id="statistics" class="section">
         <div class="wrap">
             <h2>Statistics & Trends</h2>
-            <p class="section__intro">Counts cover all <span data-paper-count>960</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
+            <p class="section__intro">Counts cover all <span data-paper-count>2081</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
 
             <div class="chart-grid">
                 <div class="chart-box chart-box--wide">
                     <h3>Task labels over time</h3>
-                    <p class="chart-note">All task labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <p class="chart-note">Ten most frequent task labels, counted by first-publication year. Complete label counts remain in the tables below. Select a legend label to hide or show its line.</p>
                     <div class="trend-plot"><canvas id="taskTrendChart" class="chart-canvas" role="img" aria-label="Task labels over time"></canvas></div>
                 </div>
                 <div class="chart-box chart-box--wide">
                     <h3>Research object labels over time</h3>
-                    <p class="chart-note">All research object labels, counted by first-publication year. Select a legend label to hide or show its line.</p>
+                    <p class="chart-note">Ten most frequent research object labels, counted by first-publication year. Complete label counts remain in the tables below. Select a legend label to hide or show its line.</p>
                     <div class="trend-plot"><canvas id="objectTrendChart" class="chart-canvas" role="img" aria-label="Research object labels over time"></canvas></div>
                 </div>
                 <div class="chart-box chart-box--wide">
@@ -476,7 +476,7 @@
     <section id="papers" class="section">
         <div class="wrap">
             <h2>Browse Papers</h2>
-            <p class="section__intro">Search and filter through <span data-paper-count>960</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
+            <p class="section__intro">Search and filter through <span data-paper-count>2081</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
             <p class="section__intro">Download the complete index: <a href="data/papers.json">JSON</a> · <a href="data/papers.bib" download>BibTeX</a> · <a href="data/papers.csv" download>CSV</a>.</p>
 
             <div class="search-box">
@@ -524,7 +524,7 @@
             <h2>About This Database</h2>
             <p class="section__intro">Survey4GWML is a systematically curated literature database for gravitational-wave machine learning research.</p>
             <div style="max-width: var(--site-reading); color: var(--site-muted); font-size: 0.95rem;">
-                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>960</span> unique papers from <span data-year-range>2001–2026</span>, with structured research objectives, task types and machine learning methods.</p>
+                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>2081</span> unique papers from <span data-year-range>2001–2026</span>, with structured research objectives, task types and machine learning methods.</p>
                 <p id="updateCoverage" style="margin-bottom: 12px;"></p>
                 <p id="inclusionCoverage" style="margin-bottom: 12px;"></p>
                 <p style="margin-bottom: 12px;">Daily monitoring covers gr-qc and all astro-ph categories. The collection includes original methods, applications of established AI/ML models, and documents discussing AI/ML in gravitational-wave science. Source versions and page references support curation; publication metadata is checked against arXiv and Crossref.</p>
@@ -571,7 +571,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = 'f4919bfdf63b7dc7';
+        const DATA_VERSION = 'e0f61b625fed50de';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -955,8 +955,8 @@
                     options: {...options, interaction: {mode: 'index', intersect: false}, plugins: {...options.plugins, legend: {display: true, position: 'bottom', labels: {font: {size: 11}, padding: 10, boxWidth: 12, boxHeight: 3, usePointStyle: false}}}}
                 });
             }
-            trend('taskTrendChart', 'task_types');
-            trend('objectTrendChart', 'research_objects');
+            trend('taskTrendChart', 'task_types', 10);
+            trend('objectTrendChart', 'research_objects', 10);
             trend('modelTrendChart', 'model_types', 5);
             trend('detectorTrendChart', 'detector_groups');
         }
