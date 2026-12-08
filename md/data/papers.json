@@ -1,5 +1,764 @@
 [
   {
+    "entry_id": "arxiv:2612.10394",
+    "title": "PhyTS: A Benchmark for Weak-Signal Recovery in Physics Time Series",
+    "authors": [
+      "PhyTS Collaboration: Benedict Armstrong",
+      "Jeroen Audenaert",
+      "Hannah P. Binney",
+      "Alice Cheng",
+      "Maarten De Vos",
+      "Luis Felipe Koehler Domingues",
+      "Allison Eto",
+      "Mary Feliz",
+      "Joseph Formaggio",
+      "Jessica T. Fry",
+      "Philip Harris",
+      "Ilay Kamai",
+      "Erik Katsavounidis",
+      "Mykyta Kliapets",
+      "Konstantinos Kontras",
+      "Aobo Li",
+      "Paul Pu Liang",
+      "Daniel Muthukrishna",
+      "Christina Reissel",
+      "Daniela Rus",
+      "T. Konstantin Rusch",
+      "Avi Shporer",
+      "Penny L. Slocum",
+      "Talia E. Weiss",
+      "Lindley A. Winslow",
+      "Kyungseop Yoon"
+    ],
+    "author_names": [
+      "PhyTS Collaboration: Benedict Armstrong",
+      "Jeroen Audenaert",
+      "Hannah P. Binney",
+      "Alice Cheng",
+      "Maarten De Vos",
+      "Luis Felipe Koehler Domingues",
+      "Allison Eto",
+      "Mary Feliz",
+      "Joseph Formaggio",
+      "Jessica T. Fry",
+      "Philip Harris",
+      "Ilay Kamai",
+      "Erik Katsavounidis",
+      "Mykyta Kliapets",
+      "Konstantinos Kontras",
+      "Aobo Li",
+      "Paul Pu Liang",
+      "Daniel Muthukrishna",
+      "Christina Reissel",
+      "Daniela Rus",
+      "T. Konstantin Rusch",
+      "Avi Shporer",
+      "Penny L. Slocum",
+      "Talia E. Weiss",
+      "Lindley A. Winslow",
+      "Kyungseop Yoon"
+    ],
+    "year": 2026,
+    "date": "2026-12-07",
+    "abstract": "We introduce PhyTS, a benchmark suite of precision physics time series datasets for machine learning, spanning experiments in gravitational-wave detection, dark matter searches, neutrino mass determination, and stellar variability detection. Despite their diverse physics goals, these domains share a common challenge: recovering weak, structured signals and estimating underlying physical parameters from noise-dominated measurements. Unlike standard sequence modeling benchmarks such as audio and speech, these data exhibit non-Gaussian and non-stationary noise, long-range temporal correlations, detector-specific systematics, irregular sampling, and signals that are sparse, weak, or only partially modeled. As a result, they provide a challenging testbed for evaluating whether modern AI methods can support downstream scientific inference. We provide standardized tasks, data splits, and evaluation protocols for denoising, signal recovery, and parameter inference across physics domains, along with baseline results. By unifying diverse weak-signal inference problems under a common framework, this benchmark aims to enable reproducible evaluation and accelerate the development of more robust, interpretable, and physically grounded methods for physics time series analysis.",
+    "arxiv_id": "2612.10394",
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/abs/2612.10394",
+    "journal": null,
+    "entry_type": null,
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "document_role": "data_resource",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This paper introduces PhyTS, a benchmark suite for physics time series that includes a gravitational-wave detection subset based on LIGO data. The work uses and evaluates multiple AI/ML methods (LinOSS, S4D, CNNs, and six time-series foundation models) for gravitational-wave parameter estimation tasks, specifically binary neutron star chirp-mass regression from detector strain data. The dataset contains 1.9 million two-channel samples with real LIGO detector noise and simulated BNS signals. The paper trains and benchmarks multiple neural architectures on this GW task and reports detailed performance metrics.",
+      "eligibility_route": "data_resource",
+      "document_role": "data_resource",
+      "ai_ml_role": "The paper trains and evaluates three task-specific supervised ML architectures: LinOSS (oscillatory state-space model), S4D (diagonal state-space model), and vanilla CNN. Additionally evaluates six pretrained time series foundation models (MOMENT, Chronos, Time-MoE, Granite-TTM, TimesFM, MOIRAI) in zero-shot and fine-tuned settings on the various physics tasks including gravitational-wave parameter estimation.",
+      "gw_connection": "Binary neutron star chirp-mass regression from two-channel LIGO detector strain time series for rapid parameter estimation enabling multi-messenger astronomy follow-up",
+      "limitations": [
+        "GW signals are simulated using IMRPhenomPv2 waveform approximant, not real detections",
+        "Real detector noise from LIGO O3 observing run provides authentic backgrounds",
+        "Training uses O3b data while test uses O3a for cross-run generalization evaluation",
+        "TESS, ABRACADABRA, and Project 8 components involve different physics domains",
+        "Foundation model fine-tuning experiments only performed on TESS subset due to computational constraints"
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-independent-basis-excluding-gp-pca",
+      "reviewed_at": "2026-12-08T11:09:55+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "model_assisted_source_review",
+      "source": {
+        "asset_id": "sha256:87a6d46a8bea05555c4095dfe129614189cabcd23ed85b46220aedf8fd25f424",
+        "source_version_id": "arxiv:2612.10394v1",
+        "source_url": "https://arxiv.org/pdf/2612.10394v1",
+        "pdf_pages": 24
+      },
+      "evidence": [
+        {
+          "purpose": "AI/ML method or discussion",
+          "pdf_page": 7,
+          "quote": "developed that build on the same architectures, are pretrained on generic time series data, and aim to be universally adaptable across many time series domains. We evaluate our benchmark tasks using task-specific supervised models with ML architectures: LinOSS [40], S4D [41], and a vanilla CNN. We in particular focus on state-space models because of their strong performance and efficiency on long-range temporal dependencies. We additionally"
+        },
+        {
+          "purpose": "GW connection",
+          "pdf_page": 4,
+          "quote": "a standard reference for BNS performance evaluation. The dataset contains 1,900,000 two-channel samples, one channel per Laser Interferometer Gravitational-Wave Observatory (LIGO) detector [28]. Each sample is a 64 s segment sampled at 2048 Hz, consisting of real detector background with an injected, chirp-like signal that mimics the response of the two detectors to a gravitational wave from a BNS merger. Backgrounds are drawn from LIGO’s"
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "binary_neutron_star_mergers",
+        "detector_noise_characterization",
+        "gravitational_wave_strain_data"
+      ],
+      "task_types": [
+        "parameter_estimation",
+        "signal_detection"
+      ],
+      "model_types": [
+        "convolutional_neural_networks",
+        "mixture_of_experts",
+        "state_space_models",
+        "transformer"
+      ],
+      "inference_methods": [
+        "supervised_learning",
+        "transfer_learning",
+        "zero_shot_learning",
+        "fine_tuning"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Full-text review supports relevance to gravitational-wave machine learning. A concise display summary is awaiting editorial review.",
+    "detector": [
+      "ligo_hanford",
+      "ligo_livingston"
+    ],
+    "signal_type": [
+      "real_detector_noise",
+      "simulated_gw_injections"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "simulated_gw_injections",
+        "source": "registered_signal_type",
+        "value": "simulated_gw_injections"
+      },
+      {
+        "signal": "real_detector_noise",
+        "source": "registered_signal_type",
+        "value": "real_detector_noise"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-12-07",
+    "arxiv_date_source": "https://arxiv.org/abs/2612.10394",
+    "publication_status": "unverified",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "other",
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2612.10394v1",
+      "url": "https://arxiv.org/pdf/2612.10394v1"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "LIGO BNS chirp-mass regression",
+        "evaluation_data": "1.9 million two-channel 64-second samples with real LIGO O3 detector noise and simulated BNS signals generated with IMRPhenomPv2, split 720k training (O3b), 180k validation (O3a), 1M test (O3a), SNR 5-50",
+        "metrics": "RMSE in solar masses and R-squared on held-out injection set",
+        "denominator": "1 million test samples from LIGO O3a observing period with injected BNS signals",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          4,
+          6,
+          7,
+          16
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "LIGO baseline and architecture comparison",
+        "evaluation_data": "Same 1M test set from LIGO O3a with BNS injections SNR 5-50",
+        "metrics": "RMSE and R-squared for chirp-mass regression comparing LinOSS, S4D, CNN, and six foundation models",
+        "denominator": "1 million test samples evaluated across multiple architectures",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          4,
+          7,
+          8,
+          16
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2612.10394",
+      "reviewed_at": "2026-12-08T11:09:55+00:00",
+      "source": {
+        "asset_id": "sha256:87a6d46a8bea05555c4095dfe129614189cabcd23ed85b46220aedf8fd25f424",
+        "source_version_id": "arxiv:2612.10394v1",
+        "source_url": "https://arxiv.org/pdf/2612.10394v1",
+        "pdf_pages": 24
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-independent-basis-excluding-gp-pca",
+      "legacy_values": [
+        {
+          "entry_id": "arxiv:2612.10394",
+          "field": "analysis.document_role",
+          "value": "data_resource"
+        },
+        {
+          "entry_id": "arxiv:2612.10394",
+          "field": "raw.metadata.document_role",
+          "value": "data_resource"
+        },
+        {
+          "entry_id": "arxiv:2612.10394",
+          "field": "document_role",
+          "value": "data_resource"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-12-07",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-12-07"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo_hanford",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2612.10394",
+        "registered_value": "ligo_hanford"
+      },
+      {
+        "label": "ligo_livingston",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2612.10394",
+        "registered_value": "ligo_livingston"
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "binary_neutron_star_mergers",
+        "gravitational_wave_strain_data",
+        "detector_noise_characterization"
+      ],
+      "model_types": [
+        "state_space_models",
+        "convolutional_neural_networks",
+        "transformer",
+        "mixture_of_experts"
+      ]
+    },
+    "training_methods": [
+      "supervised_learning",
+      "transfer_learning"
+    ],
+    "inference_methods": [
+      "fine_tuning",
+      "zero_shot_learning"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "convolutional_neural_networks",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "mixture_of_experts",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "state_space_models",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "transformer",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "convolutional_neural_networks",
+        "usage_roles": [
+          "unreviewed"
+        ],
+        "evidence_status": "unreviewed",
+        "evidence": []
+      },
+      {
+        "model_type": "mixture_of_experts",
+        "usage_roles": [
+          "unreviewed"
+        ],
+        "evidence_status": "unreviewed",
+        "evidence": []
+      },
+      {
+        "model_type": "state_space_models",
+        "usage_roles": [
+          "unreviewed"
+        ],
+        "evidence_status": "unreviewed",
+        "evidence": []
+      },
+      {
+        "model_type": "transformer",
+        "usage_roles": [
+          "unreviewed"
+        ],
+        "evidence_status": "unreviewed",
+        "evidence": []
+      }
+    ],
+    "citation": {
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7240112856",
+      "source_title": "PhyTS : A benchmark for weak-signal recovery in Physics Time Series",
+      "match_basis": "exact_title_and_author",
+      "checked_at": "2026-12-08T11:11:34+00:00"
+    },
+    "bibtex": "@article{arxiv:2612.10394,\n  title = {PhyTS: A Benchmark for Weak-Signal Recovery in Physics Time Series},\n  author = {PhyTS Collaboration: Benedict Armstrong and Jeroen Audenaert and Hannah P. Binney and Alice Cheng and Maarten De Vos and Luis Felipe Koehler Domingues and Allison Eto and Mary Feliz and Joseph Formaggio and Jessica T. Fry and Philip Harris and Ilay Kamai and Erik Katsavounidis and Mykyta Kliapets and Konstantinos Kontras and Aobo Li and Paul Pu Liang and Daniel Muthukrishna and Christina Reissel and Daniela Rus and T. Konstantin Rusch and Avi Shporer and Penny L. Slocum and Talia E. Weiss and Lindley A. Winslow and Kyungseop Yoon},\n  year = {2026},\n  eprint = {2612.10394},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.10394}\n}"
+  },
+  {
+    "entry_id": "arxiv:2612.08908",
+    "title": "An Enhanced Feature-Driven Framework for Early Detection and Time-to-Merger Estimation of BNS and NSBH Inspirals in Next-Generation GW Detector Networks",
+    "authors": [
+      "Grigorios Papigkiotis",
+      "Georgios Vardakas",
+      "Nikolaos Stergioulas"
+    ],
+    "author_names": [
+      "Grigorios Papigkiotis",
+      "Georgios Vardakas",
+      "Nikolaos Stergioulas"
+    ],
+    "year": 2026,
+    "date": "2026-12-05",
+    "abstract": "Next-generation GW observatories such as the ET and CE are expected to detect BNS and NSBH inspirals with high SNRs and long in-band durations, making pre-merger alerts increasingly realistic for multimessenger astronomy. We extend our feature-driven early-warning framework to coincident observations in networks of next-generation detectors. The resulting methodology, GW-FALCON II, constructs multi-detector datasets from coincident observational time windows containing simulated partial-inspiral signals embedded in colored Gaussian noise, together with noise-only samples, using ET and CE design PSDs. Detector-specific statistical, temporal, and spectral features are combined into network-level inputs for compact feed-forward ANNs. Furthermore, dedicated regression ANNs estimate the residual time to merger using detector-frame chirp masses obtained from the injected source parameters. We evaluate BNS and NSBH populations across ET+CE, CE+CE, and ET+CE+CE configurations. The classifiers achieve test accuracies above $97\\%$ for BNS and $98\\%$ for NSBH, with FAP below $1\\%$ across the corresponding network test datasets. The regression ANNs reproduce the $\\Delta t(\\mathcal{M}_{c,\\mathrm{det}})$ relation, achieving median absolute relative errors below $1.41\\%$ for BNS and $2.88\\%$ for NSBH on the corresponding test sets. The central $90\\%$ relative-error intervals extend to at most $3.59\\%$ for BNS and $10.25\\%$ for NSBH, while the maximum absolute relative errors reach $7.93\\%$ and $19.27\\%$, respectively. These results demonstrate the potential of feature-based multi-detector inference for computationally efficient early-warning detection, complemented by residual-time-to-merger estimation at the investigated inspiral stages. To the best of our knowledge, this is the first DL framework combining feature-based network BNS/NSBH early-warning detection with residual-time-to-merger estimation.",
+    "arxiv_id": "2612.08908",
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/abs/2612.08908",
+    "journal": null,
+    "entry_type": null,
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "The paper uses and develops artificial neural networks (ANNs) for early-warning detection of binary neutron star (BNS) and neutron star–black hole (NSBH) gravitational-wave inspirals in next-generation detector networks (Einstein Telescope and Cosmic Explorer). The work includes simulated injection experiments with colored Gaussian noise, feature-based multi-detector classification, and regression models for time-to-merger estimation. This constitutes a direct application of deep learning to a GW scientific task.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Feed-forward artificial neural networks (ANNs) used for early-warning classification and time-to-merger regression, trained on features extracted from simulated multi-detector strain data",
+      "gw_connection": "Early-warning detection and time-to-merger estimation for BNS and NSBH inspirals in next-generation detector networks",
+      "limitations": [
+        "Validation limited to simulated colored Gaussian noise from ET and CE design sensitivities",
+        "BNS and NSBH populations use chirp-distance sampling",
+        "Non-spinning systems only",
+        "Real detector noise with glitches and nonstationarity not included",
+        "No validation on real GW data"
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-independent-basis-excluding-gp-pca",
+      "reviewed_at": "2026-12-08T11:08:23+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "model_assisted_source_review",
+      "source": {
+        "asset_id": "sha256:f8eb3480ea3ad71ed69793e612176b4ee94e714f7ce62bcbd0ce62e68d008c33",
+        "source_version_id": "arxiv:2612.08908v1",
+        "source_url": "https://arxiv.org/pdf/2612.08908v1",
+        "pdf_pages": 43
+      },
+      "evidence": [
+        {
+          "purpose": "AI/ML method or discussion",
+          "pdf_page": 1,
+          "quote": "The resulting methodology, denoted GW-FALCON II, constructs multi- detector datasets from coincident observational time windows containing simulated partial-inspiral signals embedded in colored Gaussian noise, together with corresponding noise-only samples, gener- ated from ET and CE design power spectral densities, extracts detector-specific statistical, temporal, and spectral features, and combines them into unified network-level inputs for compact feed-forward artificial neural networks (ANNs). In parallel, we develop dedicated"
+        },
+        {
+          "purpose": "GW connection",
+          "pdf_page": 8,
+          "quote": "detector-response relation introduced in Eq. 4, we generated an ensemble of 106 redshifted detector- frame waveforms hdet,k(t; ⃗θ) for each of the BNS and NSBH systems and injected them into simulated strain data. For each GW injection, we drew a single parameter set ⃗θ, shared across detectors, and constructed the correspond- ing detector-dependent responses across the network. In each case, the detector background was modeled"
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "binary_neutron_star",
+        "neutron_star_black_hole"
+      ],
+      "task_types": [
+        "detection",
+        "early_warning",
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "feedforward_neural_network"
+      ],
+      "inference_methods": [
+        "supervised_learning"
+      ]
+    },
+    "registered_models": {},
+    "summary": "GW-FALCON II extends a feature-driven deep-learning early-warning framework to multi-detector networks of next-generation gravitational-wave observatories. The authors construct coincident datasets from simulated BNS and NSBH partial-inspiral signals embedded in colored Gaussian noise generated from ET and CE design sensitivities. Detector-specific time-series features are extracted and concatenated into network-level inputs for compact feed-forward ANNs. Separate classifiers are trained for two- and three-detector configurations across multiple inspiral stages. The BNS classifiers achieve test accuracies above ninety-seven percent and the NSBH classifiers above ninety-eight percent, with false-alarm probabilities below one percent. Dedicated regression ANNs estimate the residual time to merger from detector-frame chirp masses. The pipeline is demonstrated on simulated continuous detector streams with persistence-based triggering. This is the first deep-learning framework for early-warning BNS and NSBH detection in next-generation networks that integrates feature-based classification with residual-time-to-merger estimation.",
+    "detector": [
+      "cosmic_explorer",
+      "einstein_telescope"
+    ],
+    "signal_type": [
+      "bns",
+      "nsbh",
+      "simulated_injection"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "simulated_injection",
+        "source": "registered_signal_type",
+        "value": "simulated_injection"
+      },
+      {
+        "signal": "bns",
+        "source": "registered_research_object",
+        "value": "binary_neutron_star"
+      },
+      {
+        "signal": "nsbh",
+        "source": "registered_research_object",
+        "value": "neutron_star_black_hole"
+      },
+      {
+        "signal": "bns",
+        "source": "explicit_title_target",
+        "value": "An Enhanced Feature-Driven Framework for Early Detection and Time-to-Merger Estimation of BNS and NSBH Inspirals in Next-Generation GW Detector Networks"
+      },
+      {
+        "signal": "nsbh",
+        "source": "explicit_title_target",
+        "value": "An Enhanced Feature-Driven Framework for Early Detection and Time-to-Merger Estimation of BNS and NSBH Inspirals in Next-Generation GW Detector Networks"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-12-05",
+    "arxiv_date_source": "https://arxiv.org/abs/2612.08908",
+    "publication_status": "unverified",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "end_to_end_search",
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2612.08908v1",
+      "url": "https://arxiv.org/pdf/2612.08908v1"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "BNS early-warning classification in ET+CE two-detector networks",
+        "evaluation_data": "One million simulated BNS inspirals with component masses one to three solar masses, embedded in colored Gaussian noise from ET-D and CE-wideband PSDs, using SpinTaylorT4 approximant. Eleven frequency cutoffs from fourteen to thirty Hz. Chirp-distance sampling. Train-test split eighty-twenty",
+        "metrics": "Test accuracy ninety-seven to ninety-nine percent, recall ninety-six to ninety-eight percent, false-alarm probability below one percent across datasets",
+        "denominator": "Two hundred thousand test samples per dataset per network, containing one hundred thousand foreground and one hundred thousand background coincident observational time windows",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          1,
+          8,
+          13
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "BNS early-warning classification in CE+CE two-detector network",
+        "evaluation_data": "Same BNS injection population as above, embedded in CE1+CE2 detector noise with twenty and forty km arm lengths",
+        "metrics": "Test accuracy ninety-eight to ninety-nine percent, recall ninety-seven to ninety-nine percent, false-alarm probability zero point zero five to zero point five percent",
+        "denominator": "Two hundred thousand test samples per dataset",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          1,
+          8,
+          13,
+          17
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "BNS early-warning classification in ET+CE+CE three-detector networks",
+        "evaluation_data": "Same BNS injection population, embedded in three-detector ET+CE+CE network configurations",
+        "metrics": "Test accuracy above ninety-nine percent across all datasets, recall ninety-eight to ninety-nine percent, false-alarm probability zero point zero four to zero point three four percent",
+        "denominator": "Two hundred thousand test samples per dataset per network",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          1,
+          8,
+          13,
+          18
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "NSBH early-warning classification in ET+CE and CE+CE two-detector networks",
+        "evaluation_data": "One million simulated NSBH inspirals with NS masses one to three solar masses and BH masses three to twenty solar masses, embedded in colored Gaussian noise, using SpinTaylorT4 approximant. Nine frequency cutoffs from fourteen to twenty-five Hz. Chirp-distance sampling",
+        "metrics": "Test accuracy ninety-eight to ninety-nine percent, recall ninety-seven to ninety-nine percent, false-alarm probability below one percent",
+        "denominator": "Two hundred thousand test samples per dataset per network",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          1,
+          8,
+          13,
+          22
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "NSBH early-warning classification in ET+CE+CE three-detector networks",
+        "evaluation_data": "Same NSBH injection population as above, embedded in three-detector ET+CE+CE networks",
+        "metrics": "Test accuracy ninety-nine to ninety-nine point nine percent, recall ninety-nine to ninety-nine point seven percent, false-alarm probability zero point zero one to zero point one seven percent",
+        "denominator": "Two hundred thousand test samples per dataset per network",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          1,
+          8,
+          13,
+          22
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "BNS residual-time-to-merger regression",
+        "evaluation_data": "Detector-frame chirp masses from one million BNS injections paired with residual time to merger for eleven frequency cutoffs",
+        "metrics": "Median absolute relative error below one point four one percent, ninety percent interval contained within zero point zero four to three point five nine percent, maximum absolute relative deviation seven point nine three percent",
+        "denominator": "Two hundred thousand test samples per model, one model per frequency cutoff",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          1,
+          16,
+          25
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "NSBH residual-time-to-merger regression",
+        "evaluation_data": "Detector-frame chirp masses from one million NSBH injections paired with residual time to merger for nine frequency cutoffs",
+        "metrics": "Median absolute relative error below two point eight eight percent, ninety percent interval ranging from zero point one two to ten point two five percent, maximum absolute relative deviation nineteen point two seven percent",
+        "denominator": "Two hundred thousand test samples per model, one model per frequency cutoff",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          1,
+          16,
+          25
+        ]
+      },
+      {
+        "experiment_type": "end_to_end_search",
+        "name": "Persistence-based triggering in simulated detector streams: BNS example",
+        "evaluation_data": "GW170817-like BNS signal with detector-frame masses one point four six and one point two seven solar masses at four hundred Mpc luminosity distance, embedded in ET2+CE1 colored Gaussian noise. Sliding forty-second windows advanced in four-second steps. Persistence criterion requires five consecutive triggers with ranking statistic above one",
+        "metrics": "Earliest alert at four hundred seventy-six seconds before merger from model one. Eleven models produce sustained high-confidence activations. No persistent background events observed in approximately one year of simulated noise-only data for model one",
+        "denominator": "One simulated injection plus approximately one year analyzed background livetime for false-alarm calibration",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "not_applicable"
+        },
+        "pdf_pages": [
+          28,
+          32
+        ]
+      },
+      {
+        "experiment_type": "end_to_end_search",
+        "name": "Persistence-based triggering in simulated detector streams: NSBH example",
+        "evaluation_data": "NSBH signal with detector-frame masses ten and one point four solar masses at eight hundred Mpc, embedded in ET2+CE1 noise. Same sliding-window and persistence procedure as BNS case",
+        "metrics": "Earliest alert at one hundred twelve seconds before merger from model one. Nine models produce clustered activations. No persistent background events observed in approximately one year of simulated noise-only data for model one",
+        "denominator": "One simulated injection plus approximately one year analyzed background livetime",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "not_applicable"
+        },
+        "pdf_pages": [
+          28,
+          32
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2612.08908",
+      "reviewed_at": "2026-12-08T11:08:23+00:00",
+      "source": {
+        "asset_id": "sha256:f8eb3480ea3ad71ed69793e612176b4ee94e714f7ce62bcbd0ce62e68d008c33",
+        "source_version_id": "arxiv:2612.08908v1",
+        "source_url": "https://arxiv.org/pdf/2612.08908v1",
+        "pdf_pages": 43
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-independent-basis-excluding-gp-pca",
+      "legacy_values": [
+        {
+          "entry_id": "arxiv:2612.08908",
+          "field": "analysis.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2612.08908",
+          "field": "raw.metadata.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2612.08908",
+          "field": "document_role",
+          "value": "primary_research"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-12-05",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-12-05"
+    },
+    "detector_provenance": [
+      {
+        "label": "cosmic_explorer",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2612.08908",
+        "registered_value": "cosmic_explorer"
+      },
+      {
+        "label": "einstein_telescope",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2612.08908",
+        "registered_value": "einstein_telescope"
+      }
+    ],
+    "original_labels": {
+      "detector": [
+        "einstein_telescope",
+        "cosmic_explorer"
+      ]
+    },
+    "training_methods": [
+      "supervised_learning"
+    ],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "feedforward_neural_network",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "feedforward_neural_network",
+        "usage_roles": [
+          "unreviewed"
+        ],
+        "evidence_status": "unreviewed",
+        "evidence": []
+      }
+    ],
+    "citation": {
+      "status": "not_matched",
+      "citation_count": null,
+      "source": "OpenAlex",
+      "checked_at": "2026-12-08T11:11:34+00:00"
+    },
+    "bibtex": "@article{arxiv:2612.08908,\n  title = {An Enhanced Feature-Driven Framework for Early Detection and Time-to-Merger Estimation of BNS and NSBH Inspirals in Next-Generation GW Detector Networks},\n  author = {Grigorios Papigkiotis and Georgios Vardakas and Nikolaos Stergioulas},\n  year = {2026},\n  eprint = {2612.08908},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.08908}\n}"
+  },
+  {
     "entry_id": "arxiv:2612.06190",
     "title": "Accelerating Bayesian inference of GWTC-4.0 with GPU-native samplers",
     "authors": [
@@ -20958,6 +21717,388 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{arxiv:2610.17446,\n  title = {Einstein Telescope: the triangle in a network and the impact of the relative orientation of detectors},\n  author = {G. Bruno and Antonin Oswald and F. De Lillo},\n  year = {2026},\n  eprint = {2610.17446},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2610.17446v1}\n}"
+  },
+  {
+    "entry_id": "arxiv:2610.16130",
+    "title": "Equation of State Classification of Core-Collapse Supernovae with a Network of Gravitational-Wave Detectors",
+    "authors": [
+      "A. Akhmetali",
+      "Y. S. Abylkairov",
+      "J. A. Font",
+      "M. Zanolin",
+      "E. Abdikamalov"
+    ],
+    "author_names": [
+      "A. Akhmetali",
+      "Y. S. Abylkairov",
+      "J. A. Font",
+      "M. Zanolin",
+      "E. Abdikamalov"
+    ],
+    "year": 2026,
+    "date": "2026-10-12",
+    "abstract": "Gravitational waves from core-collapse supernovae may provide a unique probe of the equation of state (EOS) of dense nuclear matter. In previous work, we assessed the potential of machine-learning methods for EOS classification for rapidly rotating supernovae using individual gravitational-wave detectors. Here, we extend the framework to detector networks and investigate the impact of detector configuration, source distance, arrival time, and sky location on the classification. Using convolutional neural networks, we perform 10-class EOS classification directly from noisy detector data for both second- and third-generation observatories. We find that detector geometry strongly influences classification performance. For Galactic events, current detector networks can achieve promising classification performance, but the reach depends sensitively on the detector network antenna response. Adding detectors improves time-averaged performance and produces more uniform classification across the sky. Third-generation observatories extend the classification reach above 100 kpc for favorable source orientations but do not remove the dependence on detector geometry.",
+    "arxiv_id": "2610.16130",
+    "doi": "10.1103/j5v2-dp1m",
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/abs/2610.16130",
+    "journal": "Physical Review D",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-08T11:11:21+00:00",
+      "date": "2026-12-02",
+      "dates": {
+        "published": "2026-12-02",
+        "published-online": "2026-12-02"
+      },
+      "doi": "10.1103/j5v2-dp1m",
+      "identity_basis": "arxiv_doi_exact_title",
+      "issue": null,
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/j5v2-dp1m",
+      "stage": "online_first",
+      "status": "published",
+      "volume": null,
+      "year": 2026
+    },
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This paper applies convolutional neural networks to classify the equation of state of nuclear matter from gravitational-wave signals of rapidly rotating core-collapse supernovae observed by detector networks. It performs 10-class EOS classification directly from simulated noisy detector data for both second- and third-generation observatories, evaluating performance as a function of distance, arrival time, and sky location. The work uses an established machine-learning method (CNNs) for a GW scientific task, satisfying collection criteria without requiring algorithmic novelty.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Convolutional neural networks perform 10-class EOS classification directly from noisy detector data for both second- and third-generation observatories",
+      "gw_connection": "Classification of nuclear equation of state from gravitational waves emitted during rotating core-collapse supernovae observed by detector networks",
+      "limitations": [
+        "Limited to rapidly rotating core-collapse supernovae comprising approximately 1 percent of all events",
+        "Restricted to axisymmetric simulations with only plus polarization present",
+        "Considers finite set of 10 equation-of-state classes and three progenitor models",
+        "Analysis focuses on bounce and early post-bounce phase (-2 to 6 ms) only",
+        "Assumes stationary Gaussian noise, does not capture non-stationary and non-Gaussian transients in real detector data",
+        "Third-generation detector locations and orientations are representative configurations, not finalized designs"
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-independent-basis-excluding-gp-pca",
+      "reviewed_at": "2026-12-08T11:09:57+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "model_assisted_source_review",
+      "source": {
+        "asset_id": "sha256:96f3f604764358beec049a85eaac1e457b3081ba7293ac4558cf6cdc058d10b0",
+        "source_version_id": "arxiv:2610.16130v2",
+        "source_url": "https://arxiv.org/pdf/2610.16130v2",
+        "pdf_pages": 18
+      },
+      "evidence": [
+        {
+          "purpose": "AI/ML method or discussion",
+          "pdf_page": 1,
+          "quote": "time, and sky location on the classification. Using convolutional neural networks, we perform 10-class EOS classification directly from noisy detector data for both second- and third-generation observatories. We find that detector geometry strongly influences classification performance. For Galactic events, current detector networks can achieve promising classification performance, but the reach depends sensitively on the detector network an- tenna response. Adding detectors improves time-averaged performance and"
+        },
+        {
+          "purpose": "GW connection",
+          "pdf_page": 1,
+          "quote": "Gravitational waves (GWs) have emerged as a power- ful probe of the most extreme astrophysical phenomena. Observations of compact binary mergers are now routine, advancing our understanding of neutron stars and black holes [1]. Core-collapse supernovae (CCSNe) are another major class of expected GW sources [2]. A detection of GWs from a nearby CCSN would offer an unobstructed view of the supernova central engine, revealing"
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "core_collapse_supernova_gravitational_waves",
+        "equation_of_state",
+        "proto_neutron_star"
+      ],
+      "task_types": [
+        "detection",
+        "parameter_inference"
+      ],
+      "model_types": [
+        "cnn"
+      ],
+      "inference_methods": [
+        "supervised_learning"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Convolutional neural networks classify nuclear equation of state directly from simulated gravitational-wave detector data for rotating core-collapse supernovae. Ten-class classification uses axisymmetric waveforms injected into simulated Gaussian noise for second- and third-generation detector networks, evaluating performance dependence on distance, arrival time, sky location, and network configuration.",
+    "detector": [
+      "cosmic_explorer",
+      "einstein_telescope",
+      "kagra",
+      "ligo_hanford",
+      "ligo_india",
+      "ligo_livingston",
+      "virgo"
+    ],
+    "signal_type": [
+      "ccsn",
+      "simulated_core_collapse_supernova"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "simulated_core_collapse_supernova",
+        "source": "registered_signal_type",
+        "value": "simulated_core_collapse_supernova"
+      },
+      {
+        "signal": "ccsn",
+        "source": "explicit_title_target",
+        "value": "Equation of State Classification of Core-Collapse Supernovae with a Network of Gravitational-Wave Detectors"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-10-12",
+    "arxiv_date_source": "https://arxiv.org/abs/2610.16130",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2610.16130v2",
+      "url": "https://arxiv.org/pdf/2610.16130v2"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "10-class EOS classification for second-generation detector networks as a function of distance",
+        "evaluation_data": "3790 axisymmetric rotating core-collapse supernova waveforms spanning 3 progenitors (15, 27, 40 solar masses), 10 equations of state, rotation parameters 0.02 ≤ T/W ≤ 0.18, injected into simulated Gaussian noise for HL, HLV, HLVK, HLVKA networks at distances ranging from 0.1 to 100 kpc",
+        "metrics": "Classification accuracy as a function of distance for favorable and unfavorable arrival times; distance reach defined as distance at which accuracy falls below 0.7",
+        "denominator": "Test set comprising 10 percent of 3790 waveforms, evaluated over 20 independent random train-test splits",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "10-class EOS classification for second-generation detector networks as a function of arrival time",
+        "evaluation_data": "Same 3790-waveform dataset injected into simulated Gaussian noise for HL, HLV, HLVK, HLVKA networks at fixed Galactic Center location (8.2 kpc) with arrival time varied over 24-hour period",
+        "metrics": "Classification accuracy as a function of arrival time over 24 hours; normalized area under curve quantifying time-averaged performance",
+        "denominator": "Test set comprising 10 percent of 3790 waveforms, evaluated over 20 independent random train-test splits",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "10-class EOS classification for second-generation detector networks as a function of sky location",
+        "evaluation_data": "Same 3790-waveform dataset injected into simulated Gaussian noise for HL, HLV, HLVK, HLVKA networks at fixed Galactic Center distance (8.2 kpc) and favorable arrival time, with sky location varied isotropically",
+        "metrics": "Classification accuracy distribution across sky positions; fraction of sky exceeding accuracy thresholds from 0.4 to 1.0",
+        "denominator": "Test set comprising 10 percent of 3790 waveforms sampled across isotropic sky positions, evaluated over 20 independent random train-test splits",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          8,
+          9
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "10-class EOS classification for third-generation detector networks as a function of distance",
+        "evaluation_data": "Same 3790-waveform dataset injected into simulated Gaussian noise for ET+CE20, ET+CE40, CE20+CE40, ET+CE20+CE40 networks at fixed Galactic Center location with distances ranging from 0.1 to 1000 kpc",
+        "metrics": "Classification accuracy as a function of distance for favorable and unfavorable arrival times; distance reach defined as distance at which accuracy falls below 0.7",
+        "denominator": "Test set comprising 10 percent of 3790 waveforms, evaluated over 20 independent random train-test splits",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          8,
+          10
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "10-class EOS classification for second-generation detector networks with realistic O4-era sensitivities",
+        "evaluation_data": "Same 3790-waveform dataset injected into simulated Gaussian noise using O4-low sensitivity for LIGO Hanford and Livingston, O3 sensitivity for Virgo, and 10 Mpc BNS range for KAGRA, evaluated for HL, HLV, HLVK networks",
+        "metrics": "Classification accuracy as a function of arrival time over 24 hours and as a function of distance for favorable and unfavorable cases; normalized area under curve for time-averaged performance",
+        "denominator": "Test set comprising 10 percent of 3790 waveforms, evaluated over 20 independent random train-test splits",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "not_applicable",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          10,
+          11
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2610.16130",
+      "reviewed_at": "2026-12-08T11:09:57+00:00",
+      "source": {
+        "asset_id": "sha256:96f3f604764358beec049a85eaac1e457b3081ba7293ac4558cf6cdc058d10b0",
+        "source_version_id": "arxiv:2610.16130v2",
+        "source_url": "https://arxiv.org/pdf/2610.16130v2",
+        "pdf_pages": 18
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-independent-basis-excluding-gp-pca",
+      "legacy_values": [
+        {
+          "entry_id": "arxiv:2610.16130",
+          "field": "analysis.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2610.16130",
+          "field": "raw.metadata.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2610.16130",
+          "field": "document_role",
+          "value": "primary_research"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-10-12",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-10-12"
+    },
+    "detector_provenance": [
+      {
+        "label": "cosmic_explorer",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2610.16130",
+        "registered_value": "cosmic_explorer"
+      },
+      {
+        "label": "einstein_telescope",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2610.16130",
+        "registered_value": "einstein_telescope"
+      },
+      {
+        "label": "kagra",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2610.16130",
+        "registered_value": "kagra"
+      },
+      {
+        "label": "ligo_hanford",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2610.16130",
+        "registered_value": "ligo_hanford"
+      },
+      {
+        "label": "ligo_india",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2610.16130",
+        "registered_value": "ligo_india"
+      },
+      {
+        "label": "ligo_livingston",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2610.16130",
+        "registered_value": "ligo_livingston"
+      },
+      {
+        "label": "virgo",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2610.16130",
+        "registered_value": "virgo"
+      }
+    ],
+    "original_labels": {
+      "task_types": [
+        "classification",
+        "parameter_inference"
+      ],
+      "model_types": [
+        "convolutional_neural_network"
+      ],
+      "detector": [
+        "ligo_hanford",
+        "ligo_livingston",
+        "virgo",
+        "kagra",
+        "ligo_india",
+        "einstein_telescope",
+        "cosmic_explorer"
+      ]
+    },
+    "training_methods": [
+      "supervised_learning"
+    ],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "unreviewed"
+        ],
+        "evidence_status": "unreviewed",
+        "evidence": []
+      }
+    ],
+    "citation": {
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7221774102",
+      "source_title": "Equation of state classification of core-collapse supernovae with a network of gravitational-wave detectors",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-08T11:11:34+00:00"
+    },
+    "bibtex": "@article{arxiv:2610.16130,\n  title = {Equation of State Classification of Core-Collapse Supernovae with a Network of Gravitational-Wave Detectors},\n  author = {A. Akhmetali and Y. S. Abylkairov and J. A. Font and M. Zanolin and E. Abdikamalov},\n  year = {2026},\n  eprint = {2610.16130},\n  archivePrefix = {arXiv},\n  doi = {10.1103/j5v2-dp1m},\n  journal = {Physical Review D},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2610.16130}\n}"
   },
   {
     "entry_id": "arxiv:2610.09834",

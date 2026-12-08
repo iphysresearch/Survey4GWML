@@ -1,35 +1,36 @@
 {
   "state": {
     "arxiv_coverage_through": "2026-12-08",
-    "arxiv_checked_at": "2026-12-08T02:11:07+00:00",
-    "source_latest_submission": "2026-12-05T09:21:54Z",
-    "feed_from": "2026-12-05",
-    "feed_records": 308,
+    "arxiv_checked_at": "2026-12-08T11:05:35+00:00",
+    "source_latest_submission": "2026-12-07T18:59:10Z",
+    "feed_from": "2026-12-06",
+    "feed_records": 587,
     "decisions": {
-      "excluded": 305,
+      "excluded": 575,
       "duplicate": 2,
-      "hold": 1
+      "hold": 7,
+      "included": 3
     },
     "model": "claude-opus-5-5",
-    "publication_checked_at": "2026-12-08T07:02:38+00:00",
+    "publication_checked_at": "2026-12-08T11:11:30+00:00",
     "publication_as_of": "2026-12-08",
-    "publication_checked": 2221,
-    "publication_unresolved": 611,
+    "publication_checked": 2224,
+    "publication_unresolved": 613,
     "publication_request_errors": 0,
-    "oai_response_date": "2026-12-08T02:08:45Z",
+    "oai_response_date": "2026-12-08T11:05:35Z",
     "arxiv_primary_source": "oai_pmh",
     "arxiv_overlap_days": 2
   },
   "publication_audit": {
-    "checked_at": "2026-12-08T07:02:38+00:00",
+    "checked_at": "2026-12-08T11:11:30+00:00",
     "as_of": "2026-12-08",
-    "total_checked": 2221,
-    "verified_publications": 1623,
-    "metadata_updated": 0,
-    "unresolved": 611,
+    "total_checked": 2224,
+    "verified_publications": 1624,
+    "metadata_updated": 1,
+    "unresolved": 613,
     "requests": {
-      "matched": 1628,
-      "no_exact_match": 496,
+      "matched": 1629,
+      "no_exact_match": 498,
       "not_found": 15,
       "identity_unverified": 82
     },
@@ -39,6 +40,26 @@
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.10394",
+      "title": "PhyTS: A Benchmark for Weak-Signal Recovery in Physics Time Series",
+      "first_publication": {
+        "date": "2026-12-07",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-07"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.08908",
+      "title": "An Enhanced Feature-Driven Framework for Early Detection and Time-to-Merger Estimation of BNS and NSBH Inspirals in Next-Generation GW Detector Networks",
+      "first_publication": {
+        "date": "2026-12-05",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-05"
+      }
+    },
     {
       "entry_id": "arxiv:2612.06190",
       "title": "Accelerating Bayesian inference of GWTC-4.0 with GPU-native samplers",
@@ -212,26 +233,6 @@
     {
       "entry_id": "arxiv:2612.01409",
       "title": "Separating the strong field from the mass in gravitational-wave scattering by Kerr black holes",
-      "first_publication": {
-        "date": "2026-12-01",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-01"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.00845",
-      "title": "Spectral Physics-Informed Neural Networks for Excited Quasinormal Modes of Black Holes",
-      "first_publication": {
-        "date": "2026-12-01",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-01"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.01044",
-      "title": "The DESI Transients Survey. II: Convolutional Neural Networks and Transformers for the Automated Classification of Transients (CoNNTACT)",
       "first_publication": {
         "date": "2026-12-01",
         "precision": "day",
