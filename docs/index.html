@@ -263,6 +263,7 @@
         .year-plot .chart-canvas { max-height: none; }
         .bar-plot .chart-canvas { max-height: none; }
         .ranking-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 20px; align-items: start; }
+        .ranking-grid.rankings-aligned { align-items: stretch; }
         .chart-box > .chart-note { font-size: 0.82rem; line-height: 1.45; margin: 4px 0 12px; }
         .ranking-grid table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
         .ranking-grid th, .ranking-grid td { padding: 9px 6px; border-bottom: 1px solid var(--site-line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
@@ -455,11 +456,11 @@
                   <summary>Authors by indexed papers</summary>
                   <div class="chart-box">
                     <h3 class="ranking-detail-title">Authors by indexed papers</h3>
-                    <p class="chart-note">Top 10 by unique indexed papers, rather than total career publications. Names with ambiguous initials remain separate.</p>
+                    <p class="chart-note">Up to 20 authors by unique indexed papers, rather than total career publications. Names with ambiguous initials remain separate.</p>
                     <canvas id="authorChart" class="chart-canvas" role="img" aria-label="Authors by indexed papers"></canvas>
                   </div>
                 </details>
-                <details class="ranking-panel">
+                <details class="ranking-panel" id="citationRankingPanel">
                   <summary>Most-cited indexed papers · top 10</summary>
                   <div class="chart-box">
                     <h3 class="ranking-detail-title">Most-cited indexed papers · top 10</h3>
@@ -571,7 +572,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '014366d2d0a2e13c';
+        const DATA_VERSION = 'fb5c8221ff3408ac';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -606,10 +607,8 @@
             setupEventListeners();
             renderStatisticsTables();
             renderRankings();
-            document.getElementById('authorRankingPanel').addEventListener('toggle', event => {
-                if (event.currentTarget.open) chartInstances.authorChart?.resize();
-            });
             window.SurveyChartExport?.attach({charts: chartInstances, statistics});
+            setupRankingAlignment();
             document.getElementById('loading').style.display = 'none';
                 console.log('=== Initialize complete ===');
             } catch(e) { console.error('Initialize error:', e); throw e; }
@@ -884,6 +883,42 @@
             });
         }
 
+        function setupRankingAlignment() {
+            const authors = document.getElementById('authorRankingPanel');
+            const citations = document.getElementById('citationRankingPanel');
+            const grid = authors.closest('.ranking-grid');
+            const plot = authors.querySelector('.bar-plot');
+            if (!plot) return;
+            let pending = false;
+            const align = () => {
+                if (pending) return;
+                pending = true;
+                requestAnimationFrame(() => {
+                    pending = false;
+                    const previousHeight = plot.style.height;
+                    plot.style.height = '';
+                    const sameRow = authors.open && citations.open &&
+                        Math.abs(authors.getBoundingClientRect().top - citations.getBoundingClientRect().top) < 2;
+                    grid.classList.toggle('rankings-aligned', sameRow);
+                    if (sameRow) {
+                        const body = authors.querySelector('.chart-box');
+                        const heading = authors.querySelector('summary');
+                        const extra = body.getBoundingClientRect().height - plot.getBoundingClientRect().height;
+                        const height = Math.max(parseFloat(plot.style.minHeight) || 0,
+                            Math.floor(citations.getBoundingClientRect().height - heading.getBoundingClientRect().height - extra - 2));
+                        plot.style.height = `${height}px`;
+                    }
+                    if (authors.open && (previousHeight !== plot.style.height || !sameRow)) chartInstances.authorChart?.resize();
+                });
+            };
+            authors.addEventListener('toggle', align);
+            citations.addEventListener('toggle', align);
+            window.addEventListener('resize', align);
+            if (window.ResizeObserver) new ResizeObserver(align).observe(citations);
+            document.fonts?.ready.then(align);
+            align();
+        }
+
         function renderCharts() {
             if (typeof Chart === 'undefined') {
                 document.getElementById('chartStatus').hidden = false;
@@ -937,7 +972,7 @@
             bar('modelChart', statistics.model_types, true);
             bar('detectorChart', statistics.detectors, true);
             bar('signalChart', statistics.signal_types, true);
-            bar('authorChart', Object.fromEntries((statistics.author_rankings || []).slice(0,10).map(row => [row.author, row.paper_count])), true);
+            bar('authorChart', Object.fromEntries((statistics.author_rankings || []).slice(0,20).map(row => [row.author, row.paper_count])), true, 20);
             const years = Object.keys(statistics.years).sort((a, b) => Number(a) - Number(b));
             function trend(id, field, limit = null) {
                 let labels = field === 'detector_groups' ? statistics.detector_group_definitions.map(row => [row.key, row.label]) : Object.entries(statistics[field]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
