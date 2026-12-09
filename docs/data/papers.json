@@ -59714,8 +59714,9 @@
     ],
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-02-27",
-    "arxiv_date_source": "https://arxiv.org/abs/2602.24079v2",
+    "arxiv_date_source": "https://arxiv.org/abs/2602.24079",
     "publication_status": "unverified",
+    "reported_journal_reference": "Phys. Rev. D 114, 083010, 2026",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -85353,6 +85354,298 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.1103/tbgw-vnb7,\n  title = {Archival inference for eccentric stellar-mass binary black holes in space-based gravitational wave observations},\n  author = {Han Wang and Michael J. Williams and I. Harry and Yi-Ming Hu},\n  year = {2026},\n  eprint = {2510.07174},\n  archivePrefix = {arXiv},\n  doi = {10.1103/tbgw-vnb7},\n  journal = {Physical Review D},\n  volume = {113},\n  number = {6},\n  eid = {063040},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2510.07174v2}\n}"
+  },
+  {
+    "entry_id": "arxiv:2510.07228",
+    "title": "Revisiting GW231123: More glitch, less spin, and a lower mass ratio",
+    "authors": [
+      "Anarya Ray",
+      "Sharan Banagiri",
+      "Eric Thrane",
+      "Paul D. Lasky"
+    ],
+    "author_names": [
+      "Anarya Ray",
+      "Sharan Banagiri",
+      "Eric Thrane",
+      "Paul D. Lasky"
+    ],
+    "year": 2025,
+    "date": "2025-10-08",
+    "abstract": "The binary black hole merger, GW231123, has been reported to have unusually large masses and spins that make its formation difficult to understand. Initial analyses by LIGO-Virgo-KAGRA also revealed significant waveform systematics in the inferred binary parameters. We suggest that initial parameter estimates were biased due to unmodeled non-Gaussian transient noise in the detectors. We present evidence of a population of \\textit{microglitches}: weak but frequent short-duration transients in the data. We show that microglitches coincident with a high-mass binary black hole merger can bias the inferred parameters. We reanalyze GW231123 with a noise model that accounts for microglitches. We find that the data prefer the glitch hypothesis with a Bayes factor $>100$ and that the inferred black hole parameters are substantially different from previous estimates: the mass ratio is lower, the luminosity distance is higher, and the secondary spin is less well-measured than previously inferred. In light of these revised parameter estimates, GW231123 is more easily explained as a hierarchical merger of a $\\approx 70 M_\\odot + 125 M_\\odot$ binary. When weak glitches are accounted for, we observe much smaller systematic error between different waveforms, suggesting that the previously documented discrepancies are likely a result of noise model misspecification.",
+    "arxiv_id": "2510.07228",
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/abs/2510.07228",
+    "journal": null,
+    "entry_type": null,
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This paper applies machine-learning glitch detection techniques to gravitational-wave parameter estimation for GW231123. The work uses a phenomenological chirplet glitch model with Bayesian inference and analytical likelihood marginalization to jointly infer GW signal and transient noise parameters. The paper presents microglitch rate estimation from real LIGO data, injection studies validating the method, and re-analysis of GW231123 accounting for coincident microglitches. This is a direct application of ML-informed noise modeling to GW parameter estimation with completed experiments on simulated and real GW data.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Machine-learning glitch identification techniques independently characterized scattered-light glitches in GW231123 data. The authors build on ML-informed microglitch investigations to develop a phenomenological chirplet noise model for joint signal-glitch parameter estimation.",
+      "gw_connection": "Parameter estimation for GW231123, the most massive binary black hole merger detected by LIGO-Virgo-KAGRA, to determine whether coincident microglitches biased inferred masses, spins, and distance",
+      "limitations": [
+        "The ML connection is through glitch-detection and characterization techniques that inform the noise model, rather than a neural network or tree-based classifier applied directly in this work. The phenomenological chirplet model itself is not explicitly trained via supervised learning, but the microglitch concept and its application to GW analysis are informed by prior ML-based glitch studies. Independence of real-noise analysis segments and event-specific tuning data is unverified."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-09T15:03:21+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "model_assisted_source_review",
+      "source": {
+        "asset_id": "sha256:db8228bd04f4c49905893d0bef50dc8751054d31f9e2742b87449cde2e5c6ba1",
+        "source_version_id": "arxiv:2510.07228v3",
+        "source_url": "https://arxiv.org/pdf/2510.07228v3",
+        "pdf_pages": 16
+      },
+      "evidence": [
+        {
+          "purpose": "AI/ML method or discussion",
+          "pdf_page": 2,
+          "quote": "al. 2026). Gravitational-wave data are contaminated by transient noise artifacts known as glitches. Clear glitches are present in the analysis win- dow for GW231123, including a scattered-light glitch in- dependently characterized using machine-learning tech- niques (Chatterjee et al. 2025). However, since they are not precisely coincident with the signal, Abac et al. (2025) concluded that these specific glitches do not im- pact parameter estimation for"
+        },
+        {
+          "purpose": "GW connection",
+          "pdf_page": 1,
+          "quote": "systematic error between different waveforms, suggesting that the previously documented discrepancies are likely a result of noise model misspecification. 1. INTRODUCTION On 23 November 2023, the LIGO-Virgo-KAGRA (LVK) detector network (Aasi et al. 2015; Acernese et al. 2015; Akutsu et al. 2021) recorded gravitational waves (GWs) from GW23112 135430 (henceforth, GW231123), the most massive binary black hole (BBH) merger to date (Abac et al. 2025)."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "binary_black_hole_merger",
+        "microglitch_population",
+        "transient_noise_artifact"
+      ],
+      "task_types": [
+        "glitch_detection",
+        "model_selection",
+        "noise_characterization",
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "phenomenological_chirplet_model"
+      ],
+      "inference_methods": [
+        "bayesian_model_selection",
+        "likelihood_marginalization",
+        "poisson_mixture_model"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Develops a phenomenological chirplet noise model for joint gravitational-wave signal and glitch parameter estimation. Applies the model to GW231123, a binary black hole merger in LIGO detector data, and to simulated signals with injected coincident microglitches, assessing whether microglitches bias inferred masses, spins, and distance.",
+    "detector": [
+      "ligo_hanford",
+      "ligo_livingston"
+    ],
+    "signal_type": [
+      "glitch",
+      "real_gw_event",
+      "simulated_injection"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "simulated_injection",
+        "source": "registered_signal_type",
+        "value": "simulated_injection"
+      },
+      {
+        "signal": "real_gw_event",
+        "source": "registered_signal_type",
+        "value": "real_gw_event"
+      },
+      {
+        "signal": "glitch",
+        "source": "explicit_title_target",
+        "value": "Revisiting GW231123: More glitch, less spin, and a lower mass ratio"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "arxiv_first_published": "2025-10-08",
+    "arxiv_date_source": "https://arxiv.org/abs/2510.07228",
+    "publication_status": "unverified",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "known_event_fit",
+      "other",
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2510.07228v3",
+      "url": "https://arxiv.org/pdf/2510.07228v3"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Microglitch impact on massive BBH parameter estimation",
+        "evaluation_data": "Simulated GW231123-like binary black hole signal with injected coincident microglitches in both LIGO detectors, using parameters from Table 2",
+        "metrics": "Recovered mass ratio, component masses, spin magnitudes, luminosity distance, and waveform systematic discrepancies between NRSurDq4 and XO4a approximants",
+        "denominator": "Single simulated signal analyzed with glitch-inclusive versus CBC-only likelihood; waveform systematics measured as parameter disagreement between two approximants",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "not_applicable"
+        },
+        "pdf_pages": [
+          5
+        ]
+      },
+      {
+        "experiment_type": "known_event_fit",
+        "name": "GW231123 re-analysis with glitch-inclusive model",
+        "evaluation_data": "Real LIGO Hanford and Livingston data containing GW231123",
+        "metrics": "Bayes factor for glitch hypothesis versus CBC-only hypothesis, maximum log-likelihood difference, inferred source parameters (masses, spins, distance), waveform systematic reduction",
+        "denominator": "Single real event analyzed with two waveform approximants (NRSurDq4 and XO4a) under glitch-inclusive versus CBC-only hypotheses",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          6
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Microglitch rate estimation from background data",
+        "evaluation_data": "250 segments of 8-second LIGO data near GW231123, analyzed for microglitch content",
+        "metrics": "Duty cycle (fraction of segments containing microglitches), microglitch rate in Hz, probability of coincident microglitch affecting at least one GWTC-4 event",
+        "denominator": "250 data segments of 8 seconds each; 218 events in GWTC-4.0 catalog for coincidence probability calculation",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "unverified",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          4
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2510.07228",
+      "reviewed_at": "2026-12-09T15:03:21+00:00",
+      "source": {
+        "asset_id": "sha256:db8228bd04f4c49905893d0bef50dc8751054d31f9e2742b87449cde2e5c6ba1",
+        "source_version_id": "arxiv:2510.07228v3",
+        "source_url": "https://arxiv.org/pdf/2510.07228v3",
+        "pdf_pages": 16
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [
+        {
+          "entry_id": "arxiv:2510.07228",
+          "field": "analysis.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2510.07228",
+          "field": "raw.metadata.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2510.07228",
+          "field": "document_role",
+          "value": "primary_research"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2025,
+    "first_publication": {
+      "date": "2025-10-08",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2025-10-08"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo_hanford",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2510.07228",
+        "registered_value": "ligo_hanford"
+      },
+      {
+        "label": "ligo_livingston",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2510.07228",
+        "registered_value": "ligo_livingston"
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "binary_black_hole_merger",
+        "transient_noise_artifact",
+        "microglitch_population"
+      ],
+      "task_types": [
+        "parameter_estimation",
+        "noise_characterization",
+        "model_selection",
+        "glitch_detection"
+      ],
+      "model_types": [
+        "bayesian_inference",
+        "phenomenological_chirplet_model"
+      ]
+    },
+    "inference_methods": [
+      "bayesian_inference",
+      "bayesian_model_selection",
+      "likelihood_marginalization",
+      "poisson_mixture_model"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "phenomenological_chirplet_model",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "phenomenological_chirplet_model",
+        "usage_roles": [
+          "unreviewed"
+        ],
+        "evidence_status": "unreviewed",
+        "evidence": []
+      }
+    ],
+    "citation": {
+      "status": "matched",
+      "citation_count": 32,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W4415097707",
+      "source_title": "GW231123: extreme spins or microglitches?",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-09T15:04:25+00:00"
+    },
+    "bibtex": "@article{arxiv:2510.07228,\n  title = {Revisiting GW231123: More glitch, less spin, and a lower mass ratio},\n  author = {Anarya Ray and Sharan Banagiri and Eric Thrane and Paul D. Lasky},\n  year = {2025},\n  eprint = {2510.07228},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2510.07228}\n}"
   },
   {
     "entry_id": "arxiv:2510.06273v1",
