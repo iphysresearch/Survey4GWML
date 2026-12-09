@@ -2076,7 +2076,8 @@
     "classification": {
       "inference_methods": [],
       "model_types": [
-        "other"
+        "agent",
+        "llm"
       ],
       "research_objects": [
         "pbh",
@@ -2121,15 +2122,101 @@
       "sort_key": "2026-12-02"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "AgenticEvolve explicitly maintains persistent agent sessions that write/run scripts, commit candidates, receive numerical evaluator metrics and retrieve archived candidates. This source supports Agent as well as LLM; labeling does not change the existing admission decision.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only",
+      "agent_harness": {
+        "evidence": [
+          {
+            "anchor": "We perform the search with AgenticEvolve [42], an\nevolutionary program search framework driven by LLM\nagents.\nEach run consists of several parallel searches,\ncalled islands.\nOn each island, one agent carries out\nthe search in a persistent session (Fig. 1).\nThe agent\nconducts experiments by writing and executing analysis\nscripts, uses their output to revise the candidate pro-\ngram, and commits it for formal evaluation. The evalu-\nator computes the candidate’s metrics and returns them\nto the agent. Because the session lasts for the entire run,\nthe agent can draw on earlier experiments and evalua-\ntions when deciding how to revise the program.\nFor this work, we extended AgenticEvolve so that a\ntask can provide a computational interface for the agent’s\nanalysis scripts. In our task, the interface is the numeri-\ncal solver used by the evaluator. The solver computes the\ninflationary background, the curvature power spectrum\nand the PBH mass function (Sec. III). Before each com-\nmit, the agent can therefore compute these quantities for\ntrial potentials and scan their parameters.\nEvery committed program is stored in an archive. Each\nisland also maintains a MAP-Elites grid [43] that groups\nevaluated programs by features computed by the evalua-\ntor. Each cell covers a range of feature values and retains\nthe highest-fitness program within that range. The grid\nthus preserves candidates with different features along-\nside the best program.\nAfter each commit, the agent\nreceives a summary of the grid and can retrieve any\narchived program for further modification. In this work,\nthe islands do not exchange programs.",
+            "pdf_page": 2
+          }
+        ],
+        "feedback_or_state": "Evaluator metrics, an archive and the MAP-Elites summary are returned after each commit.",
+        "orchestration": "Persistent sessions on parallel search islands drive candidate revisions and formal commits.",
+        "status": "source_supported",
+        "tools_or_actions": "Agents write and execute analysis scripts through the task numerical-solver interface."
+      }
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "other",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "llm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We perform the search with AgenticEvolve [42], an\nevolutionary program search framework driven by LLM\nagents.\nEach run consists of several parallel searches,\ncalled islands.\nOn each island, one agent carries out\nthe search in a persistent session (Fig. 1).\nThe agent\nconducts experiments by writing and executing analysis\nscripts, uses their output to revise the candidate pro-\ngram, and commits it for formal evaluation. The evalu-\nator computes the candidate’s metrics and returns them\nto the agent. Because the session lasts for the entire run,\nthe agent can draw on earlier experiments and evalua-\ntions when deciding how to revise the program.\nFor this work, we extended AgenticEvolve so that a\ntask can provide a computational interface for the agent’s\nanalysis scripts. In our task, the interface is the numeri-\ncal solver used by the evaluator. The solver computes the\ninflationary background, the curvature power spectrum\nand the PBH mass function (Sec. III). Before each com-\nmit, the agent can therefore compute these quantities for\ntrial potentials and scan their parameters.\nEvery committed program is stored in an archive. Each\nisland also maintains a MAP-Elites grid [43] that groups\nevaluated programs by features computed by the evalua-\ntor. Each cell covers a range of feature values and retains\nthe highest-fitness program within that range. The grid\nthus preserves candidates with different features along-\nside the best program.\nAfter each commit, the agent\nreceives a summary of the grid and can retrieve any\narchived program for further modification. In this work,\nthe islands do not exchange programs.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 2,
+        "asset_id": "sha256:75c363e8556a81dcf57b4f6b4148ec2c0bc79e0d5f42fc7423782b3be08ab6ed",
+        "source_version_id": "arxiv:2612.03968v1",
+        "source_url": "https://arxiv.org/pdf/2612.03968v1"
+      },
+      {
+        "model_type": "agent",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We perform the search with AgenticEvolve [42], an\nevolutionary program search framework driven by LLM\nagents.\nEach run consists of several parallel searches,\ncalled islands.\nOn each island, one agent carries out\nthe search in a persistent session (Fig. 1).\nThe agent\nconducts experiments by writing and executing analysis\nscripts, uses their output to revise the candidate pro-\ngram, and commits it for formal evaluation. The evalu-\nator computes the candidate’s metrics and returns them\nto the agent. Because the session lasts for the entire run,\nthe agent can draw on earlier experiments and evalua-\ntions when deciding how to revise the program.\nFor this work, we extended AgenticEvolve so that a\ntask can provide a computational interface for the agent’s\nanalysis scripts. In our task, the interface is the numeri-\ncal solver used by the evaluator. The solver computes the\ninflationary background, the curvature power spectrum\nand the PBH mass function (Sec. III). Before each com-\nmit, the agent can therefore compute these quantities for\ntrial potentials and scan their parameters.\nEvery committed program is stored in an archive. Each\nisland also maintains a MAP-Elites grid [43] that groups\nevaluated programs by features computed by the evalua-\ntor. Each cell covers a range of feature values and retains\nthe highest-fitness program within that range. The grid\nthus preserves candidates with different features along-\nside the best program.\nAfter each commit, the agent\nreceives a summary of the grid and can retrieve any\narchived program for further modification. In this work,\nthe islands do not exchange programs.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 2,
+        "asset_id": "sha256:75c363e8556a81dcf57b4f6b4148ec2c0bc79e0d5f42fc7423782b3be08ab6ed",
+        "source_version_id": "arxiv:2612.03968v1",
+        "source_url": "https://arxiv.org/pdf/2612.03968v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "other"
+      ]
+    },
     "model_usage": [
+      {
+        "model_type": "agent",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2612.03968",
+            "source": {
+              "asset_id": "sha256:75c363e8556a81dcf57b4f6b4148ec2c0bc79e0d5f42fc7423782b3be08ab6ed",
+              "source_version_id": "arxiv:2612.03968v1",
+              "source_url": "https://arxiv.org/pdf/2612.03968v1"
+            },
+            "pdf_page": 2,
+            "quote": "We perform the search with AgenticEvolve [42], an\nevolutionary program search framework driven by LLM\nagents.\nEach run consists of several parallel searches,\ncalled islands.\nOn each island, one agent carries out\nthe search in a persistent session (Fig. 1).\nThe agent\nconducts experiments by writing and executing analysis\nscripts, uses their output to revise the candidate pro-\ngram, and commits it for formal evaluation. The evalu-\nator computes the candidate’s metrics and returns them\nto the agent. Because the session lasts for the entire run,\nthe agent can draw on earlier experiments and evalua-\ntions when deciding how to revise the program.\nFor this work, we extended AgenticEvolve so that a\ntask can provide a computational interface for the agent’s\nanalysis scripts. In our task, the interface is the numeri-\ncal solver used by the evaluator. The solver computes the\ninflationary background, the curvature power spectrum\nand the PBH mass function (Sec. III). Before each com-\nmit, the agent can therefore compute these quantities for\ntrial potentials and scan their parameters.\nEvery committed program is stored in an archive. Each\nisland also maintains a MAP-Elites grid [43] that groups\nevaluated programs by features computed by the evalua-\ntor. Each cell covers a range of feature values and retains\nthe highest-fitness program within that range. The grid\nthus preserves candidates with different features along-\nside the best program.\nAfter each commit, the agent\nreceives a summary of the grid and can retrieve any\narchived program for further modification. In this work,\nthe islands do not exchange programs.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
+      },
+      {
+        "model_type": "llm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2612.03968",
+            "source": {
+              "asset_id": "sha256:75c363e8556a81dcf57b4f6b4148ec2c0bc79e0d5f42fc7423782b3be08ab6ed",
+              "source_version_id": "arxiv:2612.03968v1",
+              "source_url": "https://arxiv.org/pdf/2612.03968v1"
+            },
+            "pdf_page": 2,
+            "quote": "We perform the search with AgenticEvolve [42], an\nevolutionary program search framework driven by LLM\nagents.\nEach run consists of several parallel searches,\ncalled islands.\nOn each island, one agent carries out\nthe search in a persistent session (Fig. 1).\nThe agent\nconducts experiments by writing and executing analysis\nscripts, uses their output to revise the candidate pro-\ngram, and commits it for formal evaluation. The evalu-\nator computes the candidate’s metrics and returns them\nto the agent. Because the session lasts for the entire run,\nthe agent can draw on earlier experiments and evalua-\ntions when deciding how to revise the program.\nFor this work, we extended AgenticEvolve so that a\ntask can provide a computational interface for the agent’s\nanalysis scripts. In our task, the interface is the numeri-\ncal solver used by the evaluator. The solver computes the\ninflationary background, the curvature power spectrum\nand the PBH mass function (Sec. III). Before each com-\nmit, the agent can therefore compute these quantities for\ntrial potentials and scan their parameters.\nEvery committed program is stored in an archive. Each\nisland also maintains a MAP-Elites grid [43] that groups\nevaluated programs by features computed by the evalua-\ntor. Each cell covers a range of feature values and retains\nthe highest-fitness program within that range. The grid\nthus preserves candidates with different features along-\nside the best program.\nAfter each commit, the agent\nreceives a summary of the grid and can retrieve any\narchived program for further modification. In this work,\nthe islands do not exchange programs.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
+      },
       {
         "model_type": "other",
         "usage_roles": [
@@ -3250,7 +3337,9 @@
     },
     "registered_models": {},
     "summary": "A normalized wavelet likelihood handles gaps separating different noise amplitudes in simulated gravitational wave data, alongside discussion of neural reconstruction as an alternative gap filling method.",
-    "detector": [],
+    "detector": [
+      "taiji"
+    ],
     "signal_type": [],
     "signal_type_provenance": [],
     "bibliographic_metadata": null,
@@ -3282,7 +3371,18 @@
       "source": "cached_arxiv_original_submission",
       "sort_key": "2026-12-02"
     },
-    "detector_provenance": [],
+    "detector_provenance": [
+      {
+        "label": "taiji",
+        "basis": "explicit_human_detector_scope",
+        "authority": "user",
+        "decision": "include",
+        "decision_id": "user-detector-20261209-D001",
+        "entry_id": "arxiv:2612.03307",
+        "decided_at": "2026-12-09",
+        "generalize": false
+      }
+    ],
     "original_labels": {
       "task_types": [
         "data_analysis",
@@ -3324,7 +3424,22 @@
         "source_url": "https://arxiv.org/pdf/2612.03307v1",
         "source_version_id": "arxiv:2612.03307v1"
       },
-      "title": "Normalized WDM Inference for Gravitational-Wave Data with Noise Power Jumps Across Gaps"
+      "title": "Normalized WDM Inference for Gravitational-Wave Data with Noise Power Jumps Across Gaps",
+      "human_decisions": [
+        {
+          "authority": "user",
+          "case_id": "D001",
+          "decided_at": "2026-12-09",
+          "decision": "include",
+          "decision_id": "user-detector-20261209-D001",
+          "entry_id": "arxiv:2612.03307",
+          "generalize": false,
+          "label": "taiji",
+          "reason_en": "The curator explicitly assigns this individual work to Taiji based on first-hand knowledge of its authors. This editorial counting decision does not assert an executed mission-specific experiment and is not a general affiliation-based classification rule.",
+          "schema_version": 1,
+          "user_instruction": "D001, D111, 都应该计入Taiji, 主要是因为我知道作者都是Taiji成员, 所以不需要把对这些文章的判断作为项目的判据; L041 这个应该算LISA, 因为我知道他们是LISA的人."
+        }
+      ]
     },
     "inference_methods": [
       "bayesian_inference"
@@ -4890,7 +5005,7 @@
     "classification": {
       "inference_methods": [],
       "model_types": [
-        "large_language_model"
+        "llm"
       ],
       "research_objects": [
         "black_holes",
@@ -4946,19 +5061,22 @@
         "gravitational_lensing",
         "theoretical_modeling",
         "mathematical_reasoning"
+      ],
+      "model_types": [
+        "large_language_model"
       ]
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "large_language_model",
+        "model_type": "llm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
     ],
     "model_usage": [
       {
-        "model_type": "large_language_model",
+        "model_type": "llm",
         "usage_roles": [
           "actual_use"
         ],
@@ -6133,7 +6251,7 @@
     "classification": {
       "inference_methods": [],
       "model_types": [
-        "other"
+        "llm"
       ],
       "research_objects": [
         "cbc"
@@ -6177,15 +6295,55 @@
       "sort_key": "2026-11-30"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "LLM assistance is explicitly acknowledged for mathematical rigor and algebraic cross-checks (Codex), and manuscript preparation (ChatGPT), on physical PDF page 47. The passage does not establish a task-orchestration/tool-execution harness, so Agent is not assigned. Product names alone do not establish a harness.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "other",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "llm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "GK acknowledges OpenAI for providing access to ChatGPT and\nCodex through the ChatGPT for Academic Researchers program. AI disclaimer: The\nscientific ideas, conceptual framework, and research strategy are entirely our own and\nbuild on the B2B methodology established in our previous papers [39–41], much before the\nAIpocalypse. We employed the assistance of OpenAI Codex mostly to assess the rigor of\nmathematical arguments and to perform algebraic cross-checks, all based on our original\nwork. OpenAI ChatGPT also provided assistance with manuscript preparation. The results\nand interpretations are entirely our own and we take full responsibility.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 47,
+        "asset_id": "sha256:feaa5ec4ab0fa1b3aa12b77991546a1ab57c4ea3452b8f459ec61241e79a9499",
+        "source_version_id": "arxiv:2611.41896v1",
+        "source_url": "https://arxiv.org/pdf/2611.41896v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "other"
+      ]
+    },
     "model_usage": [
+      {
+        "model_type": "llm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2611.41896",
+            "source": {
+              "asset_id": "sha256:feaa5ec4ab0fa1b3aa12b77991546a1ab57c4ea3452b8f459ec61241e79a9499",
+              "source_version_id": "arxiv:2611.41896v1",
+              "source_url": "https://arxiv.org/pdf/2611.41896v1"
+            },
+            "pdf_page": 47,
+            "quote": "GK acknowledges OpenAI for providing access to ChatGPT and\nCodex through the ChatGPT for Academic Researchers program. AI disclaimer: The\nscientific ideas, conceptual framework, and research strategy are entirely our own and\nbuild on the B2B methodology established in our previous papers [39–41], much before the\nAIpocalypse. We employed the assistance of OpenAI Codex mostly to assess the rigor of\nmathematical arguments and to perform algebraic cross-checks, all based on our original\nwork. OpenAI ChatGPT also provided assistance with manuscript preparation. The results\nand interpretations are entirely our own and we take full responsibility.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
+      },
       {
         "model_type": "other",
         "usage_roles": [
@@ -6485,7 +6643,7 @@
     "classification": {
       "inference_methods": [],
       "model_types": [
-        "other"
+        "llm"
       ],
       "research_objects": [
         "general"
@@ -6530,15 +6688,55 @@
       "sort_key": "2026-11-30"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Claude assists the GW-tail source identity, proof development and symbolic/numerical checks, as explicitly disclosed on physical PDF page 11. This establishes LLM use; it does not describe a harness/controller workflow, so Agent is not assigned.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "other",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "llm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Claude (an\nAI model developed by Anthropic) found that the tail-\nrelevant part of the second-order sources has the form\nLℓ[F], Eq. (38), which turned the evidence for the van-\nishing of the second-order gravitational tails, presented\nat the beginning of Sec. IV C, into the proof given at its\nend. The proofs of the identity (37) given in Appendix A\nemerged from a detailed discussion between the author\nand Claude, prompted by the author’s critical reading of\nan earlier, heuristic version of the argument. Claude was\nalso used for independent symbolic and numerical checks\nof the formulae (in particular, of the tail mimickers in\nSec. IV D and of the fits in Fig. 1), and for editing and\nrevising the text. The author takes full responsibility for\nthe content of the article and for any remaining mistakes.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 11,
+        "asset_id": "sha256:7facc9fcafa4428782dcd7d692af434830e559a99515948b18221128e5950def",
+        "source_version_id": "arxiv:2612.00198v1",
+        "source_url": "https://arxiv.org/pdf/2612.00198v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "other"
+      ]
+    },
     "model_usage": [
+      {
+        "model_type": "llm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2612.00198",
+            "source": {
+              "asset_id": "sha256:7facc9fcafa4428782dcd7d692af434830e559a99515948b18221128e5950def",
+              "source_version_id": "arxiv:2612.00198v1",
+              "source_url": "https://arxiv.org/pdf/2612.00198v1"
+            },
+            "pdf_page": 11,
+            "quote": "Claude (an\nAI model developed by Anthropic) found that the tail-\nrelevant part of the second-order sources has the form\nLℓ[F], Eq. (38), which turned the evidence for the van-\nishing of the second-order gravitational tails, presented\nat the beginning of Sec. IV C, into the proof given at its\nend. The proofs of the identity (37) given in Appendix A\nemerged from a detailed discussion between the author\nand Claude, prompted by the author’s critical reading of\nan earlier, heuristic version of the argument. Claude was\nalso used for independent symbolic and numerical checks\nof the formulae (in particular, of the tail mimickers in\nSec. IV D and of the fits in Fig. 1), and for editing and\nrevising the text. The author takes full responsibility for\nthe content of the article and for any remaining mistakes.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
+      },
       {
         "model_type": "other",
         "usage_roles": [
@@ -17923,7 +18121,7 @@
     "classification": {
       "inference_methods": [],
       "model_types": [
-        "large_language_model"
+        "llm"
       ],
       "research_objects": [
         "compact_binary_coalescence",
@@ -17968,17 +18166,22 @@
       "sort_key": "2026-11-09"
     },
     "detector_provenance": [],
+    "original_labels": {
+      "model_types": [
+        "large_language_model"
+      ]
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "large_language_model",
+        "model_type": "llm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
     ],
     "model_usage": [
       {
-        "model_type": "large_language_model",
+        "model_type": "llm",
         "usage_roles": [
           "actual_use"
         ],
@@ -34174,6 +34377,8 @@
         "waveform_modeling"
       ],
       "model_types": [
+        "agent",
+        "llm",
         "symbolic_regression"
       ]
     },
@@ -34249,15 +34454,155 @@
       },
       "title": "MOT-SR: Multi-Objective Tool-Augmented Scientific Equation Discovery with Large Language Models"
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "MOT-SR implements two cooperating LLM roles, autonomously selected analysis tools, a Pareto-front archive and iterative strategy/equation feedback. Both LLM and Agent are source-supported; the existing symbolic-regression label is retained.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only",
+      "agent_harness": {
+        "evidence": [
+          {
+            "anchor": "To address the above limitations, we propose MOT-SR (Multi-Objective\nTool-augmented Symbolic Regression), a unified framework that\nintegrates external data analysis tools, multi-objective evaluation,\nand cooperative LLMs to enhance equation quality and search ef-\nficiency. MOT-SR first extracts structural priors by analyzing vari-\nable relationships with diverse analytical tools. It then introduces a\nmulti-objective evaluation mechanism that jointly considers fitting\nerror, equation complexity, and generalization, dynamically main-\ntaining a Pareto front through non-dominated sorting. Finally, two\ncomplementary LLMs work in tandem: one generates structural\nrefinement strategies, while the other synthesizes candidate equa-\ntions accordingly, forming a closed-loop process that continuously\nguides and improves equation discovery.",
+            "pdf_page": 3
+          },
+          {
+            "anchor": "Meta Strategy Generator. 𝜋stg formulates equation search strate-\ngies by synthesizing variable-level insights and structural abstrac-\ntion. At each iteration, given the current Pareto front 𝒫∗\n𝑡−1, 𝜋stg\nautonomously selects a subset of tools 𝒜⊆Toolbox, applies them\nto the dataset 𝐷train, and summarizes key relationships as natural\nlanguage descriptions ℛvarrel to guide downstream generation.\nIn parallel, 𝜋stg performs structural abstraction over 𝒫∗\n𝑡−1, pro-\nducing complementary guidance ℛstruct through: 1) Commonality\nExtraction, which identifies frequent substructures that define pre-\nvailing symbolic motifs; 2) Disparity Analysis, which diagnoses re-\ngional residual patterns to uncover structural weaknesses; and 3)\nBlind Spot Discovery, which detects unexplored symbolic compo-\nnents to encourage diversity. The final strategy 𝒮𝑡= (ℛvarrel, ℛstruct)\nis passed to equation generator 𝜋eq to steer the next round of gen-\neration.",
+            "pdf_page": 4
+          }
+        ],
+        "feedback_or_state": "Current Pareto-front candidates and residual/structure diagnostics guide the next generation.",
+        "orchestration": "Meta Strategy Generator and Equation Generator coordinate successive equation-search iterations.",
+        "status": "source_supported",
+        "tools_or_actions": "The strategy generator selects analytical tools and applies them to the training data."
+      }
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "symbolic_regression",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "llm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To address the above limitations, we propose MOT-SR (Multi-Objective\nTool-augmented Symbolic Regression), a unified framework that\nintegrates external data analysis tools, multi-objective evaluation,\nand cooperative LLMs to enhance equation quality and search ef-\nficiency. MOT-SR first extracts structural priors by analyzing vari-\nable relationships with diverse analytical tools. It then introduces a\nmulti-objective evaluation mechanism that jointly considers fitting\nerror, equation complexity, and generalization, dynamically main-\ntaining a Pareto front through non-dominated sorting. Finally, two\ncomplementary LLMs work in tandem: one generates structural\nrefinement strategies, while the other synthesizes candidate equa-\ntions accordingly, forming a closed-loop process that continuously\nguides and improves equation discovery.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 3,
+        "asset_id": "sha256:0aa45780ad7c3073431ccce2c943076e2a524229ae0921c022d18eb1d3aab12c",
+        "source_version_id": "arxiv:2607.29561v1",
+        "source_url": "https://arxiv.org/pdf/2607.29561v1"
+      },
+      {
+        "model_type": "llm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Meta Strategy Generator. 𝜋stg formulates equation search strate-\ngies by synthesizing variable-level insights and structural abstrac-\ntion. At each iteration, given the current Pareto front 𝒫∗\n𝑡−1, 𝜋stg\nautonomously selects a subset of tools 𝒜⊆Toolbox, applies them\nto the dataset 𝐷train, and summarizes key relationships as natural\nlanguage descriptions ℛvarrel to guide downstream generation.\nIn parallel, 𝜋stg performs structural abstraction over 𝒫∗\n𝑡−1, pro-\nducing complementary guidance ℛstruct through: 1) Commonality\nExtraction, which identifies frequent substructures that define pre-\nvailing symbolic motifs; 2) Disparity Analysis, which diagnoses re-\ngional residual patterns to uncover structural weaknesses; and 3)\nBlind Spot Discovery, which detects unexplored symbolic compo-\nnents to encourage diversity. The final strategy 𝒮𝑡= (ℛvarrel, ℛstruct)\nis passed to equation generator 𝜋eq to steer the next round of gen-\neration.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 4,
+        "asset_id": "sha256:0aa45780ad7c3073431ccce2c943076e2a524229ae0921c022d18eb1d3aab12c",
+        "source_version_id": "arxiv:2607.29561v1",
+        "source_url": "https://arxiv.org/pdf/2607.29561v1"
+      },
+      {
+        "model_type": "agent",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To address the above limitations, we propose MOT-SR (Multi-Objective\nTool-augmented Symbolic Regression), a unified framework that\nintegrates external data analysis tools, multi-objective evaluation,\nand cooperative LLMs to enhance equation quality and search ef-\nficiency. MOT-SR first extracts structural priors by analyzing vari-\nable relationships with diverse analytical tools. It then introduces a\nmulti-objective evaluation mechanism that jointly considers fitting\nerror, equation complexity, and generalization, dynamically main-\ntaining a Pareto front through non-dominated sorting. Finally, two\ncomplementary LLMs work in tandem: one generates structural\nrefinement strategies, while the other synthesizes candidate equa-\ntions accordingly, forming a closed-loop process that continuously\nguides and improves equation discovery.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 3,
+        "asset_id": "sha256:0aa45780ad7c3073431ccce2c943076e2a524229ae0921c022d18eb1d3aab12c",
+        "source_version_id": "arxiv:2607.29561v1",
+        "source_url": "https://arxiv.org/pdf/2607.29561v1"
+      },
+      {
+        "model_type": "agent",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Meta Strategy Generator. 𝜋stg formulates equation search strate-\ngies by synthesizing variable-level insights and structural abstrac-\ntion. At each iteration, given the current Pareto front 𝒫∗\n𝑡−1, 𝜋stg\nautonomously selects a subset of tools 𝒜⊆Toolbox, applies them\nto the dataset 𝐷train, and summarizes key relationships as natural\nlanguage descriptions ℛvarrel to guide downstream generation.\nIn parallel, 𝜋stg performs structural abstraction over 𝒫∗\n𝑡−1, pro-\nducing complementary guidance ℛstruct through: 1) Commonality\nExtraction, which identifies frequent substructures that define pre-\nvailing symbolic motifs; 2) Disparity Analysis, which diagnoses re-\ngional residual patterns to uncover structural weaknesses; and 3)\nBlind Spot Discovery, which detects unexplored symbolic compo-\nnents to encourage diversity. The final strategy 𝒮𝑡= (ℛvarrel, ℛstruct)\nis passed to equation generator 𝜋eq to steer the next round of gen-\neration.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 4,
+        "asset_id": "sha256:0aa45780ad7c3073431ccce2c943076e2a524229ae0921c022d18eb1d3aab12c",
+        "source_version_id": "arxiv:2607.29561v1",
+        "source_url": "https://arxiv.org/pdf/2607.29561v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "symbolic_regression"
+      ]
+    },
     "model_usage": [
+      {
+        "model_type": "agent",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.29561",
+            "source": {
+              "asset_id": "sha256:0aa45780ad7c3073431ccce2c943076e2a524229ae0921c022d18eb1d3aab12c",
+              "source_version_id": "arxiv:2607.29561v1",
+              "source_url": "https://arxiv.org/pdf/2607.29561v1"
+            },
+            "pdf_page": 3,
+            "quote": "To address the above limitations, we propose MOT-SR (Multi-Objective\nTool-augmented Symbolic Regression), a unified framework that\nintegrates external data analysis tools, multi-objective evaluation,\nand cooperative LLMs to enhance equation quality and search ef-\nficiency. MOT-SR first extracts structural priors by analyzing vari-\nable relationships with diverse analytical tools. It then introduces a\nmulti-objective evaluation mechanism that jointly considers fitting\nerror, equation complexity, and generalization, dynamically main-\ntaining a Pareto front through non-dominated sorting. Finally, two\ncomplementary LLMs work in tandem: one generates structural\nrefinement strategies, while the other synthesizes candidate equa-\ntions accordingly, forming a closed-loop process that continuously\nguides and improves equation discovery.",
+            "reviewed_at": "2026-12-09"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.29561",
+            "source": {
+              "asset_id": "sha256:0aa45780ad7c3073431ccce2c943076e2a524229ae0921c022d18eb1d3aab12c",
+              "source_version_id": "arxiv:2607.29561v1",
+              "source_url": "https://arxiv.org/pdf/2607.29561v1"
+            },
+            "pdf_page": 4,
+            "quote": "Meta Strategy Generator. 𝜋stg formulates equation search strate-\ngies by synthesizing variable-level insights and structural abstrac-\ntion. At each iteration, given the current Pareto front 𝒫∗\n𝑡−1, 𝜋stg\nautonomously selects a subset of tools 𝒜⊆Toolbox, applies them\nto the dataset 𝐷train, and summarizes key relationships as natural\nlanguage descriptions ℛvarrel to guide downstream generation.\nIn parallel, 𝜋stg performs structural abstraction over 𝒫∗\n𝑡−1, pro-\nducing complementary guidance ℛstruct through: 1) Commonality\nExtraction, which identifies frequent substructures that define pre-\nvailing symbolic motifs; 2) Disparity Analysis, which diagnoses re-\ngional residual patterns to uncover structural weaknesses; and 3)\nBlind Spot Discovery, which detects unexplored symbolic compo-\nnents to encourage diversity. The final strategy 𝒮𝑡= (ℛvarrel, ℛstruct)\nis passed to equation generator 𝜋eq to steer the next round of gen-\neration.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
+      },
+      {
+        "model_type": "llm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.29561",
+            "source": {
+              "asset_id": "sha256:0aa45780ad7c3073431ccce2c943076e2a524229ae0921c022d18eb1d3aab12c",
+              "source_version_id": "arxiv:2607.29561v1",
+              "source_url": "https://arxiv.org/pdf/2607.29561v1"
+            },
+            "pdf_page": 3,
+            "quote": "To address the above limitations, we propose MOT-SR (Multi-Objective\nTool-augmented Symbolic Regression), a unified framework that\nintegrates external data analysis tools, multi-objective evaluation,\nand cooperative LLMs to enhance equation quality and search ef-\nficiency. MOT-SR first extracts structural priors by analyzing vari-\nable relationships with diverse analytical tools. It then introduces a\nmulti-objective evaluation mechanism that jointly considers fitting\nerror, equation complexity, and generalization, dynamically main-\ntaining a Pareto front through non-dominated sorting. Finally, two\ncomplementary LLMs work in tandem: one generates structural\nrefinement strategies, while the other synthesizes candidate equa-\ntions accordingly, forming a closed-loop process that continuously\nguides and improves equation discovery.",
+            "reviewed_at": "2026-12-09"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.29561",
+            "source": {
+              "asset_id": "sha256:0aa45780ad7c3073431ccce2c943076e2a524229ae0921c022d18eb1d3aab12c",
+              "source_version_id": "arxiv:2607.29561v1",
+              "source_url": "https://arxiv.org/pdf/2607.29561v1"
+            },
+            "pdf_page": 4,
+            "quote": "Meta Strategy Generator. 𝜋stg formulates equation search strate-\ngies by synthesizing variable-level insights and structural abstrac-\ntion. At each iteration, given the current Pareto front 𝒫∗\n𝑡−1, 𝜋stg\nautonomously selects a subset of tools 𝒜⊆Toolbox, applies them\nto the dataset 𝐷train, and summarizes key relationships as natural\nlanguage descriptions ℛvarrel to guide downstream generation.\nIn parallel, 𝜋stg performs structural abstraction over 𝒫∗\n𝑡−1, pro-\nducing complementary guidance ℛstruct through: 1) Commonality\nExtraction, which identifies frequent substructures that define pre-\nvailing symbolic motifs; 2) Disparity Analysis, which diagnoses re-\ngional residual patterns to uncover structural weaknesses; and 3)\nBlind Spot Discovery, which detects unexplored symbolic compo-\nnents to encourage diversity. The final strategy 𝒮𝑡= (ℛvarrel, ℛstruct)\nis passed to equation generator 𝜋eq to steer the next round of gen-\neration.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
+      },
       {
         "model_type": "symbolic_regression",
         "usage_roles": [
@@ -48433,7 +48778,8 @@
         "detection"
       ],
       "model_types": [
-        "agentic_tool_workflow"
+        "agent",
+        "llm"
       ]
     },
     "registered_models": {},
@@ -48472,22 +48818,100 @@
       "sort_key": "2026-05-11"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "GW-Eyes explicitly implements Collector/Executor sub-agents, domain tools exposed via MCP, database updates and planned counterpart-association tool calls. The source therefore supports both Agent and LLM.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only",
+      "agent_harness": {
+        "evidence": [
+          {
+            "anchor": "GW-Eyes is a general LLM-driven agentic system designed for GW counterpart association. As\nillustrated in Figure 1A, it comprises two sub-agents, Collector and Executor, and integrates\ndomain-specific tools through the Model Context Protocol. Collector is responsible for data\nacquisition and initial preprocessing, including the retrieval of GW posterior information, public\nEM event catalogs, and real-time circulars from General Coordinates Network (GCN). Executor\noperates on the database to perform counterpart association tasks, as well as auxiliary functions\nsuch as visualization and rapid verification.\nUpon receiving a data-acquisition task, such as updating GCN circular records, Collector first\nretrieves the relevant online GCN circular contents (see Figure 1A). These records are typically\nhuman-generated text, where key event information, such as sky position and redshift, is embed-\nded in natural language. Collector then automatically interprets and extracts the information\nrelevant to counterpart association, performs rule-based and optional self-consistency checks,\nand stores it in the database according to predefined rules and thereby enabling subsequent\nanalyses by the Executor.\nFor counterpart association tasks, such as searching for EM counterpart candidates to a given\nGW event, Executor first decomposes the request and formulates an analysis strategy. It then\ninvokes tools to access GW posteriors and EM catalogs, and evaluates their spatial associations\nusing statistical metrics. After generating a list of candidates, Executor can provide visualiza-\ntions, including sky-localization maps and the luminosity distance posterior, together with a\ndetailed report summarizing the selection criteria and final results. The association analysis\ncan be performed in either direction: starting from a GW event to identify potential EM coun-\nterparts, or from an EM transient to identify candidate GW events. With its modular agentic\narchitecture, GW-Eyes provides a flexible framework that is not limited to specific class of EM\ntransients.",
+            "pdf_page": 2
+          }
+        ],
+        "feedback_or_state": "Persistent catalog/database state is updated after extraction and checks; Executor decomposes requests and reports selection criteria.",
+        "orchestration": "Collector and Executor perform delegated acquisition/preprocessing and association workflows.",
+        "status": "source_supported",
+        "tools_or_actions": "MCP tools retrieve catalogs/GCN/GW posteriors, update the database, evaluate associations and visualize results."
+      }
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "agentic_tool_workflow",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "llm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "GW-Eyes is a general LLM-driven agentic system designed for GW counterpart association. As\nillustrated in Figure 1A, it comprises two sub-agents, Collector and Executor, and integrates\ndomain-specific tools through the Model Context Protocol. Collector is responsible for data\nacquisition and initial preprocessing, including the retrieval of GW posterior information, public\nEM event catalogs, and real-time circulars from General Coordinates Network (GCN). Executor\noperates on the database to perform counterpart association tasks, as well as auxiliary functions\nsuch as visualization and rapid verification.\nUpon receiving a data-acquisition task, such as updating GCN circular records, Collector first\nretrieves the relevant online GCN circular contents (see Figure 1A). These records are typically\nhuman-generated text, where key event information, such as sky position and redshift, is embed-\nded in natural language. Collector then automatically interprets and extracts the information\nrelevant to counterpart association, performs rule-based and optional self-consistency checks,\nand stores it in the database according to predefined rules and thereby enabling subsequent\nanalyses by the Executor.\nFor counterpart association tasks, such as searching for EM counterpart candidates to a given\nGW event, Executor first decomposes the request and formulates an analysis strategy. It then\ninvokes tools to access GW posteriors and EM catalogs, and evaluates their spatial associations\nusing statistical metrics. After generating a list of candidates, Executor can provide visualiza-\ntions, including sky-localization maps and the luminosity distance posterior, together with a\ndetailed report summarizing the selection criteria and final results. The association analysis\ncan be performed in either direction: starting from a GW event to identify potential EM coun-\nterparts, or from an EM transient to identify candidate GW events. With its modular agentic\narchitecture, GW-Eyes provides a flexible framework that is not limited to specific class of EM\ntransients.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 2,
+        "asset_id": "sha256:aac19c0e04aad47c208322affe2346bfd35f68fdffeefb166d1f54f1ac56fa8d",
+        "source_version_id": "arxiv:2605.10584v2",
+        "source_url": "https://arxiv.org/pdf/2605.10584v2"
+      },
+      {
+        "model_type": "agent",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "GW-Eyes is a general LLM-driven agentic system designed for GW counterpart association. As\nillustrated in Figure 1A, it comprises two sub-agents, Collector and Executor, and integrates\ndomain-specific tools through the Model Context Protocol. Collector is responsible for data\nacquisition and initial preprocessing, including the retrieval of GW posterior information, public\nEM event catalogs, and real-time circulars from General Coordinates Network (GCN). Executor\noperates on the database to perform counterpart association tasks, as well as auxiliary functions\nsuch as visualization and rapid verification.\nUpon receiving a data-acquisition task, such as updating GCN circular records, Collector first\nretrieves the relevant online GCN circular contents (see Figure 1A). These records are typically\nhuman-generated text, where key event information, such as sky position and redshift, is embed-\nded in natural language. Collector then automatically interprets and extracts the information\nrelevant to counterpart association, performs rule-based and optional self-consistency checks,\nand stores it in the database according to predefined rules and thereby enabling subsequent\nanalyses by the Executor.\nFor counterpart association tasks, such as searching for EM counterpart candidates to a given\nGW event, Executor first decomposes the request and formulates an analysis strategy. It then\ninvokes tools to access GW posteriors and EM catalogs, and evaluates their spatial associations\nusing statistical metrics. After generating a list of candidates, Executor can provide visualiza-\ntions, including sky-localization maps and the luminosity distance posterior, together with a\ndetailed report summarizing the selection criteria and final results. The association analysis\ncan be performed in either direction: starting from a GW event to identify potential EM coun-\nterparts, or from an EM transient to identify candidate GW events. With its modular agentic\narchitecture, GW-Eyes provides a flexible framework that is not limited to specific class of EM\ntransients.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 2,
+        "asset_id": "sha256:aac19c0e04aad47c208322affe2346bfd35f68fdffeefb166d1f54f1ac56fa8d",
+        "source_version_id": "arxiv:2605.10584v2",
+        "source_url": "https://arxiv.org/pdf/2605.10584v2"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "agentic_tool_workflow"
+      ]
+    },
     "model_usage": [
       {
-        "model_type": "agentic_tool_workflow",
+        "model_type": "agent",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2605.10584",
+            "source": {
+              "asset_id": "sha256:aac19c0e04aad47c208322affe2346bfd35f68fdffeefb166d1f54f1ac56fa8d",
+              "source_version_id": "arxiv:2605.10584v2",
+              "source_url": "https://arxiv.org/pdf/2605.10584v2"
+            },
+            "pdf_page": 2,
+            "quote": "GW-Eyes is a general LLM-driven agentic system designed for GW counterpart association. As\nillustrated in Figure 1A, it comprises two sub-agents, Collector and Executor, and integrates\ndomain-specific tools through the Model Context Protocol. Collector is responsible for data\nacquisition and initial preprocessing, including the retrieval of GW posterior information, public\nEM event catalogs, and real-time circulars from General Coordinates Network (GCN). Executor\noperates on the database to perform counterpart association tasks, as well as auxiliary functions\nsuch as visualization and rapid verification.\nUpon receiving a data-acquisition task, such as updating GCN circular records, Collector first\nretrieves the relevant online GCN circular contents (see Figure 1A). These records are typically\nhuman-generated text, where key event information, such as sky position and redshift, is embed-\nded in natural language. Collector then automatically interprets and extracts the information\nrelevant to counterpart association, performs rule-based and optional self-consistency checks,\nand stores it in the database according to predefined rules and thereby enabling subsequent\nanalyses by the Executor.\nFor counterpart association tasks, such as searching for EM counterpart candidates to a given\nGW event, Executor first decomposes the request and formulates an analysis strategy. It then\ninvokes tools to access GW posteriors and EM catalogs, and evaluates their spatial associations\nusing statistical metrics. After generating a list of candidates, Executor can provide visualiza-\ntions, including sky-localization maps and the luminosity distance posterior, together with a\ndetailed report summarizing the selection criteria and final results. The association analysis\ncan be performed in either direction: starting from a GW event to identify potential EM coun-\nterparts, or from an EM transient to identify candidate GW events. With its modular agentic\narchitecture, GW-Eyes provides a flexible framework that is not limited to specific class of EM\ntransients.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
+      },
+      {
+        "model_type": "llm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2605.10584",
+            "source": {
+              "asset_id": "sha256:aac19c0e04aad47c208322affe2346bfd35f68fdffeefb166d1f54f1ac56fa8d",
+              "source_version_id": "arxiv:2605.10584v2",
+              "source_url": "https://arxiv.org/pdf/2605.10584v2"
+            },
+            "pdf_page": 2,
+            "quote": "GW-Eyes is a general LLM-driven agentic system designed for GW counterpart association. As\nillustrated in Figure 1A, it comprises two sub-agents, Collector and Executor, and integrates\ndomain-specific tools through the Model Context Protocol. Collector is responsible for data\nacquisition and initial preprocessing, including the retrieval of GW posterior information, public\nEM event catalogs, and real-time circulars from General Coordinates Network (GCN). Executor\noperates on the database to perform counterpart association tasks, as well as auxiliary functions\nsuch as visualization and rapid verification.\nUpon receiving a data-acquisition task, such as updating GCN circular records, Collector first\nretrieves the relevant online GCN circular contents (see Figure 1A). These records are typically\nhuman-generated text, where key event information, such as sky position and redshift, is embed-\nded in natural language. Collector then automatically interprets and extracts the information\nrelevant to counterpart association, performs rule-based and optional self-consistency checks,\nand stores it in the database according to predefined rules and thereby enabling subsequent\nanalyses by the Executor.\nFor counterpart association tasks, such as searching for EM counterpart candidates to a given\nGW event, Executor first decomposes the request and formulates an analysis strategy. It then\ninvokes tools to access GW posteriors and EM catalogs, and evaluates their spatial associations\nusing statistical metrics. After generating a list of candidates, Executor can provide visualiza-\ntions, including sky-localization maps and the luminosity distance posterior, together with a\ndetailed report summarizing the selection criteria and final results. The association analysis\ncan be performed in either direction: starting from a GW event to identify potential EM coun-\nterparts, or from an EM transient to identify candidate GW events. With its modular agentic\narchitecture, GW-Eyes provides a flexible framework that is not limited to specific class of EM\ntransients.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
       }
     ],
     "translations": {
@@ -65356,6 +65780,7 @@
         "noise_characterization"
       ],
       "model_types": [
+        "agent",
         "llm"
       ]
     },
@@ -65404,22 +65829,154 @@
         "registered_value": "ligo"
       }
     ],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "MARVEL explicitly implements planning, helper-agent/tool coordination and a System-2/DeepSearch controller, rather than language-model chat alone. LLM describes its language models and Agent describes its source-supported orchestration. Future detector-control actions are not treated as implemented.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only",
+      "agent_harness": {
+        "evidence": [
+          {
+            "anchor": "query is submitted, the system requests clarifications when\nneeded through a short interaction implemented using a finite-state machine. Based on the inferred intent,\nthe planning agent selects the required data sources and utility tools for retrieval, re-ranking, verification, and\nreport generation. The helper agents and the retrieval-augmented generation work together to produce a cited\nanswer. The main subcomponents of MARVEL are described in the following sections.",
+            "pdf_page": 4
+          },
+          {
+            "anchor": "Figure 3: MARVEL workflow. A user query is first processed by the primary agent for task planning, domain\ndetection, and initial reasoning (System-1). If agreement between fast-path answers is low, the query escalates\nto the System-2 orchestrator for retrieval-augmented generation (RAG) using hybrid semantic, lexical, and web-\nbased searches. Relevant contexts are re-ranked, verified, and merged before synthesis into a citation-grounded\ndraft. When necessary, the DeepSearch controller invokes a Monte Carlo Tree Search (MCTS) based exploration\nto collect complementary information, allowing the system to generate a cited report even when the evidence\nis spread across multiple sources.",
+            "pdf_page": 5
+          }
+        ],
+        "feedback_or_state": "Agreement between fast-path answers controls escalation; retrieved evidence is verified and merged.",
+        "orchestration": "Primary planner routes to helper tools and a System-2/DeepSearch controller as required.",
+        "status": "source_supported",
+        "tools_or_actions": "Hybrid retrieval, re-ranking, verification and report generation; DeepSearch can use MCTS."
+      }
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "llm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "query is submitted, the system requests clarifications when\nneeded through a short interaction implemented using a finite-state machine. Based on the inferred intent,\nthe planning agent selects the required data sources and utility tools for retrieval, re-ranking, verification, and\nreport generation. The helper agents and the retrieval-augmented generation work together to produce a cited\nanswer. The main subcomponents of MARVEL are described in the following sections.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 4,
+        "asset_id": "sha256:93780056619dbdeffae08152101388fe72dedce21d70e5ef664c622878d868a2",
+        "source_version_id": "arxiv:2601.03436v1",
+        "source_url": "https://arxiv.org/pdf/2601.03436v1"
+      },
+      {
+        "model_type": "llm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Figure 3: MARVEL workflow. A user query is first processed by the primary agent for task planning, domain\ndetection, and initial reasoning (System-1). If agreement between fast-path answers is low, the query escalates\nto the System-2 orchestrator for retrieval-augmented generation (RAG) using hybrid semantic, lexical, and web-\nbased searches. Relevant contexts are re-ranked, verified, and merged before synthesis into a citation-grounded\ndraft. When necessary, the DeepSearch controller invokes a Monte Carlo Tree Search (MCTS) based exploration\nto collect complementary information, allowing the system to generate a cited report even when the evidence\nis spread across multiple sources.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 5,
+        "asset_id": "sha256:93780056619dbdeffae08152101388fe72dedce21d70e5ef664c622878d868a2",
+        "source_version_id": "arxiv:2601.03436v1",
+        "source_url": "https://arxiv.org/pdf/2601.03436v1"
+      },
+      {
+        "model_type": "agent",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "query is submitted, the system requests clarifications when\nneeded through a short interaction implemented using a finite-state machine. Based on the inferred intent,\nthe planning agent selects the required data sources and utility tools for retrieval, re-ranking, verification, and\nreport generation. The helper agents and the retrieval-augmented generation work together to produce a cited\nanswer. The main subcomponents of MARVEL are described in the following sections.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 4,
+        "asset_id": "sha256:93780056619dbdeffae08152101388fe72dedce21d70e5ef664c622878d868a2",
+        "source_version_id": "arxiv:2601.03436v1",
+        "source_url": "https://arxiv.org/pdf/2601.03436v1"
+      },
+      {
+        "model_type": "agent",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Figure 3: MARVEL workflow. A user query is first processed by the primary agent for task planning, domain\ndetection, and initial reasoning (System-1). If agreement between fast-path answers is low, the query escalates\nto the System-2 orchestrator for retrieval-augmented generation (RAG) using hybrid semantic, lexical, and web-\nbased searches. Relevant contexts are re-ranked, verified, and merged before synthesis into a citation-grounded\ndraft. When necessary, the DeepSearch controller invokes a Monte Carlo Tree Search (MCTS) based exploration\nto collect complementary information, allowing the system to generate a cited report even when the evidence\nis spread across multiple sources.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-09",
+        "pdf_page": 5,
+        "asset_id": "sha256:93780056619dbdeffae08152101388fe72dedce21d70e5ef664c622878d868a2",
+        "source_version_id": "arxiv:2601.03436v1",
+        "source_url": "https://arxiv.org/pdf/2601.03436v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "llm"
+      ]
+    },
     "model_usage": [
+      {
+        "model_type": "agent",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.03436",
+            "source": {
+              "asset_id": "sha256:93780056619dbdeffae08152101388fe72dedce21d70e5ef664c622878d868a2",
+              "source_version_id": "arxiv:2601.03436v1",
+              "source_url": "https://arxiv.org/pdf/2601.03436v1"
+            },
+            "pdf_page": 4,
+            "quote": "query is submitted, the system requests clarifications when\nneeded through a short interaction implemented using a finite-state machine. Based on the inferred intent,\nthe planning agent selects the required data sources and utility tools for retrieval, re-ranking, verification, and\nreport generation. The helper agents and the retrieval-augmented generation work together to produce a cited\nanswer. The main subcomponents of MARVEL are described in the following sections.",
+            "reviewed_at": "2026-12-09"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.03436",
+            "source": {
+              "asset_id": "sha256:93780056619dbdeffae08152101388fe72dedce21d70e5ef664c622878d868a2",
+              "source_version_id": "arxiv:2601.03436v1",
+              "source_url": "https://arxiv.org/pdf/2601.03436v1"
+            },
+            "pdf_page": 5,
+            "quote": "Figure 3: MARVEL workflow. A user query is first processed by the primary agent for task planning, domain\ndetection, and initial reasoning (System-1). If agreement between fast-path answers is low, the query escalates\nto the System-2 orchestrator for retrieval-augmented generation (RAG) using hybrid semantic, lexical, and web-\nbased searches. Relevant contexts are re-ranked, verified, and merged before synthesis into a citation-grounded\ndraft. When necessary, the DeepSearch controller invokes a Monte Carlo Tree Search (MCTS) based exploration\nto collect complementary information, allowing the system to generate a cited report even when the evidence\nis spread across multiple sources.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
+      },
       {
         "model_type": "llm",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.03436",
+            "source": {
+              "asset_id": "sha256:93780056619dbdeffae08152101388fe72dedce21d70e5ef664c622878d868a2",
+              "source_version_id": "arxiv:2601.03436v1",
+              "source_url": "https://arxiv.org/pdf/2601.03436v1"
+            },
+            "pdf_page": 4,
+            "quote": "query is submitted, the system requests clarifications when\nneeded through a short interaction implemented using a finite-state machine. Based on the inferred intent,\nthe planning agent selects the required data sources and utility tools for retrieval, re-ranking, verification, and\nreport generation. The helper agents and the retrieval-augmented generation work together to produce a cited\nanswer. The main subcomponents of MARVEL are described in the following sections.",
+            "reviewed_at": "2026-12-09"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.03436",
+            "source": {
+              "asset_id": "sha256:93780056619dbdeffae08152101388fe72dedce21d70e5ef664c622878d868a2",
+              "source_version_id": "arxiv:2601.03436v1",
+              "source_url": "https://arxiv.org/pdf/2601.03436v1"
+            },
+            "pdf_page": 5,
+            "quote": "Figure 3: MARVEL workflow. A user query is first processed by the primary agent for task planning, domain\ndetection, and initial reasoning (System-1). If agreement between fast-path answers is low, the query escalates\nto the System-2 orchestrator for retrieval-augmented generation (RAG) using hybrid semantic, lexical, and web-\nbased searches. Relevant contexts are re-ranked, verified, and merged before synthesis into a citation-grounded\ndraft. When necessary, the DeepSearch controller invokes a Monte Carlo Tree Search (MCTS) based exploration\nto collect complementary information, allowing the system to generate a cited report even when the evidence\nis spread across multiple sources.",
+            "reviewed_at": "2026-12-09"
+          }
+        ]
       }
     ],
     "translations": {
@@ -67445,7 +68002,7 @@
         "detector_characterization"
       ],
       "model_types": [
-        "large_language_model"
+        "llm"
       ],
       "inference_methods": [
         "multimodal_inference"
@@ -67485,19 +68042,24 @@
       "sort_key": "2026-00-00"
     },
     "detector_provenance": [],
+    "original_labels": {
+      "model_types": [
+        "large_language_model"
+      ]
+    },
     "inference_methods": [
       "multimodal_inference"
     ],
     "model_provenance": [
       {
-        "model_type": "large_language_model",
+        "model_type": "llm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
     ],
     "model_usage": [
       {
-        "model_type": "large_language_model",
+        "model_type": "llm",
         "usage_roles": [
           "actual_use"
         ],
@@ -97015,7 +97577,7 @@
       ],
       "model_types": [
         "evolutionary_algorithm",
-        "large_language_model"
+        "llm"
       ],
       "inference_methods": []
     },
@@ -97136,7 +97698,7 @@
         "review_status": "not_individually_reverified"
       },
       {
-        "model_type": "large_language_model",
+        "model_type": "llm",
         "basis": "legacy_ai_label",
         "review_status": "not_individually_reverified"
       }
@@ -97151,7 +97713,7 @@
         "evidence": []
       },
       {
-        "model_type": "large_language_model",
+        "model_type": "llm",
         "usage_roles": [
           "unreviewed"
         ],
@@ -215719,6 +216281,7 @@
     "summary": "This paper applies the Noise2Noise unsupervised deep learning method to denoise gravitational reference sensor and accelerometer data from space missions without requiring clean reference signals.",
     "detector": [
       "generic",
+      "taiji",
       "taiji_1"
     ],
     "signal_type": [
@@ -215777,6 +216340,16 @@
         "pdf_pages": [
           3
         ]
+      },
+      {
+        "label": "taiji",
+        "basis": "explicit_human_detector_scope",
+        "authority": "user",
+        "decision": "include",
+        "decision_id": "user-detector-20261209-D111",
+        "entry_id": "2023YangUnsupervisednoisereductions",
+        "decided_at": "2026-12-09",
+        "generalize": false
       }
     ],
     "original_labels": {
@@ -215838,7 +216411,22 @@
         "source_url": "https://arxiv.org/pdf/2305.06735v1",
         "source_version_id": "sv:arxiv-2305.06735v1"
       },
-      "title": "Unsupervised Noise Reductions for Gravitational Reference Sensors or Accelerometers Based on Noise2Noise Method"
+      "title": "Unsupervised Noise Reductions for Gravitational Reference Sensors or Accelerometers Based on Noise2Noise Method",
+      "human_decisions": [
+        {
+          "authority": "user",
+          "case_id": "D111",
+          "decided_at": "2026-12-09",
+          "decision": "include",
+          "decision_id": "user-detector-20261209-D111",
+          "entry_id": "2023YangUnsupervisednoisereductions",
+          "generalize": false,
+          "label": "taiji",
+          "reason_en": "The curator explicitly assigns this individual work to Taiji based on first-hand knowledge of its authors. This editorial counting decision does not assert an executed mission-specific experiment and is not a general affiliation-based classification rule.",
+          "schema_version": 1,
+          "user_instruction": "D001, D111, 都应该计入Taiji, 主要是因为我知道作者都是Taiji成员, 所以不需要把对这些文章的判断作为项目的判据; L041 这个应该算LISA, 因为我知道他们是LISA的人."
+        }
+      ]
     },
     "inference_methods": [],
     "model_provenance": [
@@ -218932,16 +219520,20 @@
         "registered_value": "ligo"
       },
       {
-        "label": "lisa",
-        "basis": "registered_detector",
-        "entry_id": "bhardwaj2023Sequential",
-        "registered_value": "lisa"
-      },
-      {
         "label": "virgo",
         "basis": "registered_detector",
         "entry_id": "bhardwaj2023Sequential",
         "registered_value": "virgo"
+      },
+      {
+        "label": "lisa",
+        "basis": "explicit_human_detector_scope",
+        "authority": "user",
+        "decision": "include",
+        "decision_id": "user-detector-20261209-L041",
+        "entry_id": "bhardwaj2023Sequential",
+        "decided_at": "2026-12-09",
+        "generalize": false
       }
     ],
     "original_labels": {
@@ -218986,7 +219578,22 @@
         "source_url": "https://arxiv.org/pdf/2304.02035v2",
         "source_version_id": "sv:arxiv-2304.02035v2"
       },
-      "title": "Sequential Simulation-Based Inference for Gravitational Wave Signals"
+      "title": "Sequential Simulation-Based Inference for Gravitational Wave Signals",
+      "human_decisions": [
+        {
+          "authority": "user",
+          "case_id": "L041",
+          "decided_at": "2026-12-09",
+          "decision": "include",
+          "decision_id": "user-detector-20261209-L041",
+          "entry_id": "bhardwaj2023Sequential",
+          "generalize": false,
+          "label": "lisa",
+          "reason_en": "The curator explicitly assigns this individual work to LISA based on first-hand knowledge of its authors. This editorial counting decision does not assert an executed mission-specific experiment and is not a general affiliation-based classification rule.",
+          "schema_version": 1,
+          "user_instruction": "D001, D111, 都应该计入Taiji, 主要是因为我知道作者都是Taiji成员, 所以不需要把对这些文章的判断作为项目的判据; L041 这个应该算LISA, 因为我知道他们是LISA的人."
+        }
+      ]
     },
     "inference_methods": [
       "bayesian_inference"
