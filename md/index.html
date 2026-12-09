@@ -443,7 +443,7 @@
                     <canvas id="signalChart" class="chart-canvas"></canvas>
                 </div>
             </div>
-            <p class="chart-note">Category bars show up to 10 most frequent labels. Year bars and trend charts show all years, including zero-count years. Model labels use catalogue registrations and targeted method-text reviews. Detector scope combines registrations and explicit title targets; CBC may overlap with BBH, BNS and NSBH.</p>
+            <p class="chart-note">Category bars show up to 10 most frequent labels. Year bars and trend charts show all years, including zero-count years. Model labels use catalogue registrations and targeted method-text reviews. Detector labels describe paper scope, including simulations and substantive discussion; CBC may overlap with BBH, BNS and NSBH.</p>
             <p class="chart-note" id="statisticsProvenance"></p>
             <p class="chart-note" id="chartStatus" hidden>Charts are unavailable. The complete counts remain available in the tables below.</p>
             <details class="statistics-tables" id="statisticsTables">
@@ -562,7 +562,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script src="assets/chart-export.js?v=dc3253f79dc2b436"></script>
+    <script src="assets/chart-export.js?v=762089d7f4389736"></script>
     <script>
         let allPapers = [];
         let statistics = {};
@@ -571,7 +571,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '97e25f6a4d534993';
+        const DATA_VERSION = '4b4eb54fd593575e';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -717,7 +717,8 @@
             'neural_likelihood_estimation': 'Neural Likelihood Estimation',
             'neural_ratio_estimation': 'Neural Ratio Estimation', 'mcmc': 'MCMC',
             'hidden_markov_model': 'Hidden Markov Model', 'random_forest': 'Random Forest',
-            'hierarchical_inference': 'Hierarchical Inference', 'flow_matching': 'Flow Matching'
+            'hierarchical_inference': 'Hierarchical Inference', 'flow_matching': 'Flow Matching',
+            'taiji': 'Taiji', 'tianqin': 'TianQin', 'taiji_1': 'Taiji-1', 'pta': 'PTA'
         };
 
         function beautifyTag(tag) {
