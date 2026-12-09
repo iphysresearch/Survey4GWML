@@ -478,7 +478,6 @@
         <div class="wrap">
             <h2>Browse Papers</h2>
             <p class="section__intro">Search and filter through <span data-paper-count>1673</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
-            <p class="section__intro">Download the complete index: <a href="data/papers.json">JSON</a> · <a href="data/papers.bib" download>BibTeX</a> · <a href="data/papers.csv" download>CSV</a>.</p>
 
             <div class="search-box">
                 <input type="search" id="searchInput" aria-label="Search papers" placeholder="Search by title, author, arXiv ID or DOI...">
@@ -572,7 +571,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '6d53dc68653fcccd';
+        const DATA_VERSION = '97e25f6a4d534993';
 
         async function loadData() {
             console.log("=== Loading data ===");
