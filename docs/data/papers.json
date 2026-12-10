@@ -240651,7 +240651,10 @@
       ],
       "model_types": [
         "cnn",
-        "ensemble"
+        "ensemble",
+        "logistic_regression",
+        "svm",
+        "xgboost"
       ],
       "confidence": 0.95
     },
@@ -240660,7 +240663,7 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "The paper proposes using pre-trained deep learning models (Inception-v3, ResNet-50) as feature extractors for machine learning classifiers to rapidly identify glitch types in LIGO gravitational wave detector data, achieving 93.98% accuracy with 24-31x faster training than fine-tuning approaches.",
+    "summary": "The study combines frozen Inception-v3 or ResNet-50 features with PCA and SVM, logistic-regression or XGBoost classifiers for LIGO glitch images. It reports 93.98% accuracy with a 37.6-second training configuration; the training-time comparison is specific to the evaluated feature pipelines and fine-tuning baselines.",
     "detector": [
       "ligo"
     ],
@@ -240730,41 +240733,369 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Replace generic classifier coverage with the explicitly used SVM, logistic-regression and XGBoost heads; CNNs are frozen feature extractors. PCA does not supply the independent admission basis.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:30.758228+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+        "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+        "source_url": "https://doi.org/10.1016/j.ascom.2022.100683"
+      },
+      {
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:30.758228+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+        "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+        "source_url": "https://doi.org/10.1016/j.ascom.2022.100683"
+      },
+      {
+        "model_type": "logistic_regression",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:30.758228+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+        "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+        "source_url": "https://doi.org/10.1016/j.ascom.2022.100683"
+      },
+      {
+        "model_type": "xgboost",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:30.758228+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+        "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+        "source_url": "https://doi.org/10.1016/j.ascom.2022.100683"
       },
       {
         "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:30.758228+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+        "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+        "source_url": "https://doi.org/10.1016/j.ascom.2022.100683"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M01",
+      "entry_id": "2023Bişkinfasttimeefficientglitch",
+      "title": "A Fast and Time-Efficient Glitch Classification Method: A Deep Learning-Based Visual Feature Extractor for Machine Learning Algorithms",
+      "source": {
+        "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+        "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+        "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+        "pdf_pages": 12
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:30.758228+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        1,
+        3
+      ],
+      "old_public_summary": "The paper proposes using pre-trained deep learning models (Inception-v3, ResNet-50) as feature extractors for machine learning classifiers to rapidly identify glitch types in LIGO gravitational wave detector data, achieving 93.98% accuracy with 24-31x faster training than fine-tuning approaches.",
+      "summary_source_sha256": "7455a2d6244a8950e8fb296ed4b136525533d4fe2fd897b87a6dcd75b6559a44",
+      "replacement_summary": "The study combines frozen Inception-v3 or ResNet-50 features with PCA and SVM, logistic-regression or XGBoost classifiers for LIGO glitch images. It reports 93.98% accuracy with a 37.6-second training configuration; the training-time comparison is specific to the evaluated feature pipelines and fine-tuning baselines.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+          "purpose": "Actually implemented feature/classifier pipeline.",
+          "native_start_offset": 822,
+          "native_end_offset": 1502,
+          "native_page_text_sha256": "d49f3635e9cadad9b445c612dd49eef6db8ecb29067f86052f44a6101f6f35bf"
+        },
+        {
+          "pdf_page": 1,
+          "quote": "With the approach\nhaving the lowest training time of 37.6 s, we were able to acquire a classification accuracy of 93.98%.\nCompared to the model trained with fine-tuning, transfer learning provides 24 and 31 times faster\ntraining time in ResNet-50 and Inception-v3, respectively,",
+          "purpose": "Reported accuracy and configuration-specific training cost.",
+          "native_start_offset": 1930,
+          "native_end_offset": 2208,
+          "native_page_text_sha256": "cfd943ca705a61566e9aadb870bea4ffda51bf4e24304308578436ffb8a34b4d"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "Glitch feature-pipeline comparison",
+          "experiment_type": "classification",
+          "evaluation_data": "Evaluated Q-transform glitch images",
+          "metric_and_value": "93.98% accuracy; 37.6 s training in the stated configuration",
+          "denominator_or_baseline": "Correct labels among evaluated image examples; fine-tuned ResNet-50/Inception-v3 training-time baselines",
+          "scope": "Training-time ratios are not search throughput or astrophysical sensitivity.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "cnn",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+            "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+            "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+            "pdf_pages": 12
+          },
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:30.758215+00:00"
+        },
+        {
+          "model_type": "svm",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+            "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+            "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+            "pdf_pages": 12
+          },
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:30.758222+00:00"
+        },
+        {
+          "model_type": "logistic_regression",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+            "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+            "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+            "pdf_pages": 12
+          },
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:30.758224+00:00"
+        },
+        {
+          "model_type": "xgboost",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+            "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+            "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+            "pdf_pages": 12
+          },
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:30.758225+00:00"
+        },
+        {
+          "model_type": "ensemble",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+            "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+            "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+            "pdf_pages": 12
+          },
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:30.758227+00:00"
+        }
+      ],
+      "additional_models": [
+        "svm",
+        "logistic_regression",
+        "xgboost"
+      ],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        },
+        {
+          "model_type": "ensemble",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023Bişkinfasttimeefficientglitch",
+            "source": {
+              "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+              "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+              "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+              "pdf_pages": 12
+            },
+            "pdf_page": 3,
+            "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+            "reviewed_at": "2026-12-10T08:37:30.758215+00:00"
+          }
+        ]
       },
       {
         "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023Bişkinfasttimeefficientglitch",
+            "source": {
+              "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+              "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+              "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+              "pdf_pages": 12
+            },
+            "pdf_page": 3,
+            "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+            "reviewed_at": "2026-12-10T08:37:30.758227+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "logistic_regression",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023Bişkinfasttimeefficientglitch",
+            "source": {
+              "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+              "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+              "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+              "pdf_pages": 12
+            },
+            "pdf_page": 3,
+            "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+            "reviewed_at": "2026-12-10T08:37:30.758224+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "svm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023Bişkinfasttimeefficientglitch",
+            "source": {
+              "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+              "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+              "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+              "pdf_pages": 12
+            },
+            "pdf_page": 3,
+            "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+            "reviewed_at": "2026-12-10T08:37:30.758222+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "xgboost",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023Bişkinfasttimeefficientglitch",
+            "source": {
+              "asset_id": "sha256:d25efe8f4e85984b712f0c75a34f181c189305d06108a072a3b3b82f5155b393",
+              "source_version_id": "doi:10.1016/j.ascom.2022.100683:local-layout-sha256-d25efe8f4e85",
+              "source_url": "https://doi.org/10.1016/j.ascom.2022.100683",
+              "pdf_pages": 12
+            },
+            "pdf_page": 3,
+            "quote": "Thus, we propose\neliminating training of the non-freezing layers and utilizing fast-\ntrainable machine learning algorithms such as SVM, Extreme Gra-\ndient Boost (XGBoost), and logistic regression (LR) instead. Our\nstrategy consists of two stages. In the first stage, pre-trained deep\nlearning models are used to extract features from Q-transformed\nimages of glitches. In the second phase, the dimension of features\nis reduced by choosing the first 100 principal components having\nthe highest variance as a result of the application of principal\ncomponent analysis (PCA). The second phase is completed with\nthe utilization of SVM, LR, and XGBoost algorithms for training\nML models.",
+            "reviewed_at": "2026-12-10T08:37:30.758225+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -249879,7 +250210,7 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_network"
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -249888,7 +250219,7 @@
       "primary": "deep_learning.ann",
       "secondary": []
     },
-    "summary": "This paper introduces mlgw_bns, a machine learning surrogate model that accelerates frequency-domain gravitational waveform generation for binary neutron star mergers by ~35x while maintaining the accuracy of state-of-the-art effective-one-body models.",
+    "summary": "mlgw_bns uses a feed-forward MLP to predict PCA coefficients of frequency-domain BNS waveforms generated by TEOBResumSPA. The reported waveform-generation speedup reaches about 35× on compressed frequency grids with few points; accuracy is evaluated against the source approximant.",
     "detector": [
       "generic"
     ],
@@ -249969,23 +250300,147 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source identifies MLPRegressor rather than an unspecified neural-network architecture.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "A feed-forward neural network is trained to reconstruct\nthe map θ →ex, where θ is the vector of the 5 intrinsic\nparameters considered, while ex is a 30-dimensional PCA\nrepresentation of the residuals corresponding to the wave-\nform generated by the EOB model with the given param-\neters.\nAs our neural network we employ a MLPRegressor\nfrom the scikit-learn library [66], and the training is\nperformed with the Adam algorithm for stochastic gra-\ndient descent [67].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:46.791054+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:be0f5cdab8af7ca74f3461def0723cb2887acc9553a5002fb24e2457a427a2ba",
+        "source_version_id": "sv:arxiv-2210.15684v2",
+        "source_url": "https://arxiv.org/pdf/2210.15684v2"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M05",
+      "entry_id": "2022TissinoCombiningeffectiveonebodyaccuracy",
+      "title": "Combining Effective-One-Body Accuracy and Reduced-Order-Quadrature Speed for Binary Neutron Star Merger Parameter Estimation with Machine Learning",
+      "source": {
+        "asset_id": "sha256:be0f5cdab8af7ca74f3461def0723cb2887acc9553a5002fb24e2457a427a2ba",
+        "source_version_id": "sv:arxiv-2210.15684v2",
+        "source_url": "https://arxiv.org/pdf/2210.15684v2",
+        "pdf_pages": 20
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:46.791054+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        9,
+        10
+      ],
+      "old_public_summary": "This paper introduces mlgw_bns, a machine learning surrogate model that accelerates frequency-domain gravitational waveform generation for binary neutron star mergers by ~35x while maintaining the accuracy of state-of-the-art effective-one-body models.",
+      "summary_source_sha256": "ec3adf3bb6a97143e2e401ec80e48e48a8ae81fd973286969741d486c40659d5",
+      "replacement_summary": "mlgw_bns uses a feed-forward MLP to predict PCA coefficients of frequency-domain BNS waveforms generated by TEOBResumSPA. The reported waveform-generation speedup reaches about 35× on compressed frequency grids with few points; accuracy is evaluated against the source approximant.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "quote": "A feed-forward neural network is trained to reconstruct\nthe map θ →ex, where θ is the vector of the 5 intrinsic\nparameters considered, while ex is a 30-dimensional PCA\nrepresentation of the residuals corresponding to the wave-\nform generated by the EOB model with the given param-\neters.\nAs our neural network we employ a MLPRegressor\nfrom the scikit-learn library [66], and the training is\nperformed with the Adam algorithm for stochastic gra-\ndient descent [67].",
+          "purpose": "Specific MLPRegressor architecture.",
+          "native_start_offset": 1211,
+          "native_end_offset": 1675,
+          "native_page_text_sha256": "db2a2d8d1a503dd53e1b93d92ecee565e147e34e0a4cc98a3682d5ebec65e006"
+        },
+        {
+          "pdf_page": 10,
+          "quote": "The signiﬁcant acceleration provided by mlgw bns is\nmaximised when using compressed frequency grids with a\nsmall number of points, where it attains speedup factors\nof ∼35.",
+          "purpose": "Compressed-grid condition for the reported speedup.",
+          "native_start_offset": 2939,
+          "native_end_offset": 3110,
+          "native_page_text_sha256": "b69b3e04e7bfdfd300f7340b394ce60e42742f49622b57e111be2c67fe72e571"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "Waveform generation timing",
+          "experiment_type": "reference_waveform_comparison",
+          "evaluation_data": "BNS waveform evaluations on compressed frequency grids",
+          "metric_and_value": "Speedup factors about 35 in the few-point regime",
+          "denominator_or_baseline": "TEOBResumSPA waveform-generation time at the corresponding frequency sampling",
+          "scope": "Waveform evaluation is not full parameter-estimation runtime; no independent waveform-family accuracy is inferred.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "mlp",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:be0f5cdab8af7ca74f3461def0723cb2887acc9553a5002fb24e2457a427a2ba",
+            "source_version_id": "sv:arxiv-2210.15684v2",
+            "source_url": "https://arxiv.org/pdf/2210.15684v2",
+            "pdf_pages": 20
+          },
+          "evidence": [
+            {
+              "pdf_page": 9,
+              "quote": "A feed-forward neural network is trained to reconstruct\nthe map θ →ex, where θ is the vector of the 5 intrinsic\nparameters considered, while ex is a 30-dimensional PCA\nrepresentation of the residuals corresponding to the wave-\nform generated by the EOB model with the given param-\neters.\nAs our neural network we employ a MLPRegressor\nfrom the scikit-learn library [66], and the training is\nperformed with the Adam algorithm for stochastic gra-\ndient descent [67]."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:46.791047+00:00"
+        }
+      ],
+      "additional_models": [
+        "mlp"
+      ],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "neural_network",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022TissinoCombiningeffectiveonebodyaccuracy",
+            "source": {
+              "asset_id": "sha256:be0f5cdab8af7ca74f3461def0723cb2887acc9553a5002fb24e2457a427a2ba",
+              "source_version_id": "sv:arxiv-2210.15684v2",
+              "source_url": "https://arxiv.org/pdf/2210.15684v2",
+              "pdf_pages": 20
+            },
+            "pdf_page": 9,
+            "quote": "A feed-forward neural network is trained to reconstruct\nthe map θ →ex, where θ is the vector of the 5 intrinsic\nparameters considered, while ex is a 30-dimensional PCA\nrepresentation of the residuals corresponding to the wave-\nform generated by the EOB model with the given param-\neters.\nAs our neural network we employ a MLPRegressor\nfrom the scikit-learn library [66], and the training is\nperformed with the Adam algorithm for stochastic gra-\ndient descent [67].",
+            "reviewed_at": "2026-12-10T08:37:46.791047+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -254981,7 +255436,7 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "MLGWSC-1 evaluated machine learning algorithms for detecting gravitational waves from binary black hole mergers, finding that the best ML methods achieved 95% of matched-filtering sensitivity on simulated Gaussian noise but only 70% on real detector noise.",
+    "summary": "MLGWSC-1 compares submitted searches on one month of previously withheld test data. At FAR of one per month, the best ML methods reach up to 95% of matched-filtering sensitive distance in Gaussian noise and 70% in real O3a noise; these are distances rather than sensitive-volume ratios.",
     "detector": [
       "generic"
     ],
@@ -255055,33 +255510,152 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "CNN submissions are explicitly evaluated. The legacy ensemble facet is retained as unreviewed, not upgraded by the paper’s admission or by generic challenge participation.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "MFCNN is a semi-coherent\nsearch model.\nThe basic idea of the model is to use\nwaveform templates as learnable weights in neural net-\nwork layers.\nAnalogously to the standard coincident\nmatched-ﬁltering searches the output of each matched-\nﬁltering layer is maximized and normalized in the unit\nof matched-ﬁltering SNRs for each GW detector. How-\never, triggers are not generated on a single detector. The\nremaining part of the neural network is a usual convo-\nlutional neural network that is employed afterwards to\njointly analyze the output from all detectors.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:47.470379+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+        "source_version_id": "sv:arxiv-2209.11146v1",
+        "source_url": "https://arxiv.org/pdf/2209.11146v1"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M08",
+      "entry_id": "2022SchäferMLGWSC1firstMachine",
+      "title": "First Machine Learning Gravitational-Wave Search Mock Data Challenge",
+      "source": {
+        "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+        "source_version_id": "sv:arxiv-2209.11146v1",
+        "source_url": "https://arxiv.org/pdf/2209.11146v1",
+        "pdf_pages": 25
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:47.470379+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        1,
+        8
+      ],
+      "old_public_summary": "MLGWSC-1 evaluated machine learning algorithms for detecting gravitational waves from binary black hole mergers, finding that the best ML methods achieved 95% of matched-filtering sensitivity on simulated Gaussian noise but only 70% on real detector noise.",
+      "summary_source_sha256": "61182a151c7207f6e4f7a03761c100b54b5a9c6db69ad453e72867a5e8c1fe15",
+      "replacement_summary": "MLGWSC-1 compares submitted searches on one month of previously withheld test data. At FAR of one per month, the best ML methods reach up to 95% of matched-filtering sensitive distance in Gaussian noise and 70% in real O3a noise; these are distances rather than sensitive-volume ratios.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 1,
+          "quote": "We present the average sensitivity distance and runtime for the 6 entered\nalgorithms derived from 1 month of test data unknown to the participants prior to submission. Of\nthese, 4 are machine learning algorithms. We ﬁnd that the best machine learning based algorithms\nare able to achieve up to 95% of the sensitive distance of matched-ﬁltering based production anal-\nyses for simulated Gaussian noise at a false-alarm rate (FAR) of one per month. In contrast, for\nreal noise, the leading machine learning search achieved 70%.",
+          "purpose": "Metric, dataset and FAR for the two ratios.",
+          "native_start_offset": 2636,
+          "native_end_offset": 3161,
+          "native_page_text_sha256": "c4afb528ccce292a8ef97b0e89eabba98cb57e3a00a5bb1a40e3e39b65339afa"
+        },
+        {
+          "pdf_page": 8,
+          "quote": "MFCNN is a semi-coherent\nsearch model.\nThe basic idea of the model is to use\nwaveform templates as learnable weights in neural net-\nwork layers.\nAnalogously to the standard coincident\nmatched-ﬁltering searches the output of each matched-\nﬁltering layer is maximized and normalized in the unit\nof matched-ﬁltering SNRs for each GW detector. How-\never, triggers are not generated on a single detector. The\nremaining part of the neural network is a usual convo-\nlutional neural network that is employed afterwards to\njointly analyze the output from all detectors.",
+          "purpose": "CNN is an evaluated submitted architecture.",
+          "native_start_offset": 3612,
+          "native_end_offset": 4172,
+          "native_page_text_sha256": "4053fcd56b14ccbcc0e7fb3cf3da652dad7d7930cd329a544e6b4ed6b9e1f55b"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "MLGWSC-1 search challenge",
+          "experiment_type": "search_injections",
+          "evaluation_data": "One month of withheld challenge data; Gaussian and real O3a noise datasets",
+          "metric_and_value": "Up to 95% and 70% of comparator sensitive distance",
+          "denominator_or_baseline": "Matched-filtering production analysis at FAR 1/month",
+          "scope": "Distances are not VT ratios; performance depends on the challenge dataset.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            0
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "cnn",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+            "source_version_id": "sv:arxiv-2209.11146v1",
+            "source_url": "https://arxiv.org/pdf/2209.11146v1",
+            "pdf_pages": 25
+          },
+          "evidence": [
+            {
+              "pdf_page": 8,
+              "quote": "MFCNN is a semi-coherent\nsearch model.\nThe basic idea of the model is to use\nwaveform templates as learnable weights in neural net-\nwork layers.\nAnalogously to the standard coincident\nmatched-ﬁltering searches the output of each matched-\nﬁltering layer is maximized and normalized in the unit\nof matched-ﬁltering SNRs for each GW detector. How-\never, triggers are not generated on a single detector. The\nremaining part of the neural network is a usual convo-\nlutional neural network that is employed afterwards to\njointly analyze the output from all detectors."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:47.470374+00:00"
+        }
+      ],
+      "additional_models": [],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        },
+        {
+          "model_type": "ensemble",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022SchäferMLGWSC1firstMachine",
+            "source": {
+              "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+              "source_version_id": "sv:arxiv-2209.11146v1",
+              "source_url": "https://arxiv.org/pdf/2209.11146v1",
+              "pdf_pages": 25
+            },
+            "pdf_page": 8,
+            "quote": "MFCNN is a semi-coherent\nsearch model.\nThe basic idea of the model is to use\nwaveform templates as learnable weights in neural net-\nwork layers.\nAnalogously to the standard coincident\nmatched-ﬁltering searches the output of each matched-\nﬁltering layer is maximized and normalized in the unit\nof matched-ﬁltering SNRs for each GW detector. How-\never, triggers are not generated on a single detector. The\nremaining part of the neural network is a usual convo-\nlutional neural network that is employed afterwards to\njointly analyze the output from all detectors.",
+            "reviewed_at": "2026-12-10T08:37:47.470374+00:00"
+          }
+        ]
       },
       {
         "model_type": "ensemble",
@@ -259446,7 +260020,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "Preconditioned Monte Carlo (PMC) is a Bayesian inference method that uses Normalizing Flows to transform complex parameter distributions into simpler ones, then samples them with Sequential Monte Carlo, achieving 25-50× speedups over Nested Sampling in astronomical applications.",
+    "summary": "Preconditioned Monte Carlo trains a masked autoregressive normalizing flow to simplify sampling. In the GW inference example, it uses about 0.4 million model evaluations versus 10.2 million for nested sampling and 4.6 million for SMC; the roughly 25× comparison concerns model calls rather than total wall time.",
     "detector": [],
     "signal_type": [
       "bbh"
@@ -259526,40 +260100,144 @@
     },
     "model_review": {
       "normalizing_flow": true,
-      "reason": "The paper explicitly uses Normalizing Flows as a preconditioning component within the PMC framework. The flow transforms the parameter space geometry before Sequential Monte Carlo sampling.",
-      "basis": "available_method_text",
+      "reason": "The actual transformation is a Masked Autoregressive Flow. The GW performance comparison counts model evaluations rather than total wall time.",
+      "basis": "registered_pdf",
       "scope": "model_labels_only"
     },
     "inference_methods": [
-      "bayesian_inference",
-      "sequential_monte_carlo"
+      "bayesian_inference"
     ],
     "model_provenance": [
       {
         "model_type": "normalizing_flow",
         "basis": "method_text_review",
-        "role": "component",
-        "source_field": "abstract",
-        "quote": "PMC utilises a Normalising Flow (NF) in order to decorrelate the parameters of the distribution",
-        "review_status": "text_supported"
-      },
-      {
-        "model_type": "normalizing_flow",
-        "basis": "method_text_review",
-        "role": "component",
-        "source_field": "summary",
-        "quote": "Preconditioned Monte Carlo (PMC) is a Bayesian inference method that uses Normalizing Flows to transform complex parameter distributions into simpler ones",
-        "review_status": "text_supported"
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To this end, we chose to use the Masked Autoregressive Flow\n(MAF), which has been used many times successfully for density",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:47.802849+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:74102661fd41a51535d6588d209fbde2e945bad6b143781fe359933dec54cf98",
+        "source_version_id": "sv:arxiv-2207.05652v1",
+        "source_url": "https://arxiv.org/pdf/2207.05652v1"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M10",
+      "entry_id": "2022KaramanisAcceleratingastronomicalcosmological",
+      "title": "Accelerating Astronomical and Cosmological Inference with Preconditioned Monte Carlo",
+      "source": {
+        "asset_id": "sha256:74102661fd41a51535d6588d209fbde2e945bad6b143781fe359933dec54cf98",
+        "source_version_id": "sv:arxiv-2207.05652v1",
+        "source_url": "https://arxiv.org/pdf/2207.05652v1",
+        "pdf_pages": 10
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:47.802849+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        3,
+        7
+      ],
+      "old_public_summary": "Preconditioned Monte Carlo (PMC) is a Bayesian inference method that uses Normalizing Flows to transform complex parameter distributions into simpler ones, then samples them with Sequential Monte Carlo, achieving 25-50× speedups over Nested Sampling in astronomical applications.",
+      "summary_source_sha256": "4b655ceb18c1295f656bded172827465d86435cdecd1a01db4c71c216e427c85",
+      "replacement_summary": "Preconditioned Monte Carlo trains a masked autoregressive normalizing flow to simplify sampling. In the GW inference example, it uses about 0.4 million model evaluations versus 10.2 million for nested sampling and 4.6 million for SMC; the roughly 25× comparison concerns model calls rather than total wall time.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "quote": "To this end, we chose to use the Masked Autoregressive Flow\n(MAF), which has been used many times successfully for density",
+          "purpose": "Selected masked autoregressive flow.",
+          "native_start_offset": 2547,
+          "native_end_offset": 2669,
+          "native_page_text_sha256": "3360f8f80d550c82f97e2fdbfe042957b7c3dfeba113d7375c64e183c8a605fc"
+        },
+        {
+          "pdf_page": 7,
+          "quote": "The total computational cost of PMC, NS,\nand SMC is 0.4 × 106, 10.2 × 106, and 4.6 × 106 model evaluations\nrespectively. PMC requires approximately 1/25 of the number of\nmodel evaluations that NS does and 1/11 of those that SMC does.",
+          "purpose": "GW benchmark model-evaluation counts and baselines.",
+          "native_start_offset": 715,
+          "native_end_offset": 948,
+          "native_page_text_sha256": "ce30de0c7b2f7403da69256c5c9f6ac3f6d1f0362fd4071966d2dadcc7dccc06"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "GW parameter-inference benchmark",
+          "experiment_type": "posterior_inference",
+          "evaluation_data": "The paper’s GW likelihood application",
+          "metric_and_value": "PMC 0.4M, NS 10.2M, SMC 4.6M model evaluations",
+          "denominator_or_baseline": "Nested sampling and unpreconditioned SMC on the same reported benchmark",
+          "scope": "Likelihood/model call count is not a measured overall wall-time ratio.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            1
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "normalizing_flow",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:74102661fd41a51535d6588d209fbde2e945bad6b143781fe359933dec54cf98",
+            "source_version_id": "sv:arxiv-2207.05652v1",
+            "source_url": "https://arxiv.org/pdf/2207.05652v1",
+            "pdf_pages": 10
+          },
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "To this end, we chose to use the Masked Autoregressive Flow\n(MAF), which has been used many times successfully for density"
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:47.802843+00:00"
+        }
+      ],
+      "additional_models": [],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
         "model_type": "normalizing_flow",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022KaramanisAcceleratingastronomicalcosmological",
+            "source": {
+              "asset_id": "sha256:74102661fd41a51535d6588d209fbde2e945bad6b143781fe359933dec54cf98",
+              "source_version_id": "sv:arxiv-2207.05652v1",
+              "source_url": "https://arxiv.org/pdf/2207.05652v1",
+              "pdf_pages": 10
+            },
+            "pdf_page": 3,
+            "quote": "To this end, we chose to use the Masked Autoregressive Flow\n(MAF), which has been used many times successfully for density",
+            "reviewed_at": "2026-12-10T08:37:47.802843+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -263312,7 +263990,7 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_network"
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -263321,7 +263999,7 @@
       "primary": "deep_learning.ann",
       "secondary": []
     },
-    "summary": "This paper develops SEOBNN v4PHM, a neural network surrogate that accelerates gravitational waveform generation for precessing binary black holes by ~100× on CPU compared to SEOBNRv4PHM, reducing inference time from weeks to hours.",
+    "summary": "SEOBNN v4PHM uses feed-forward neural surrogates for coprecessing modes and Euler angles over a restricted binary-parameter domain. It reports CPU waveform generation about two orders of magnitude faster than SEOBNRv4PHM in that domain; batched GPU evaluation is a separate timing experiment.",
     "detector": [
       "generic"
     ],
@@ -263384,13 +264062,26 @@
         "registered_value": "generic"
       }
     ],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source identifies fully connected feed-forward component networks; CPU waveform timing is separate from a completed end-to-end inference run.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The neural net-\nwork is shown by the red and teal rectangles, where the\nred ones represent the four fully-connected hidden layers,\neach with 320 neurons for this component and a Softplus\nactivation function, and the teal ones show the input and\noutput layers: 4 neurons for the intrinsic parameters X\n, and 29 for the output layer as this is the number of\nempirical time nodes Ti for this component. The output\ncan then be reinterpolated onto the full uniform time\ngrid, and inverse scaled to produce the full coprecessing\n(2, 2)-mode phase φ22. For this particular component we\nhave applied scaling to the X and Y data, as shown by\nthe blue rectangles. For all ANNs we use 4 input neu-\nrons, but the detailed architecture is adapted for each\ncomponent.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:47.046620+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:c7f06a46cc088caee0194178b05f9108663e1480deaf1c32733f863c206dc278",
+        "source_version_id": "sv:arxiv-2205.14066v3",
+        "source_url": "https://arxiv.org/pdf/2205.14066v3"
       }
     ],
     "original_labels": {
@@ -263398,14 +264089,124 @@
         "classical_ml"
       ]
     },
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M06",
+      "entry_id": "2022ThomasAcceleratingmultimodalgravitational",
+      "title": "Accelerating Multimodal Gravitational Waveforms from Precessing Compact Binaries with Artificial Neural Networks",
+      "source": {
+        "asset_id": "sha256:c7f06a46cc088caee0194178b05f9108663e1480deaf1c32733f863c206dc278",
+        "source_version_id": "sv:arxiv-2205.14066v3",
+        "source_url": "https://arxiv.org/pdf/2205.14066v3",
+        "pdf_pages": 19
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:47.046620+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        6,
+        13
+      ],
+      "old_public_summary": "This paper develops SEOBNN v4PHM, a neural network surrogate that accelerates gravitational waveform generation for precessing binary black holes by ~100× on CPU compared to SEOBNRv4PHM, reducing inference time from weeks to hours.",
+      "summary_source_sha256": "0d71452185eb336a596645caa13e409c698f0f1b3b1436ccfe145e51933cc4c5",
+      "replacement_summary": "SEOBNN v4PHM uses feed-forward neural surrogates for coprecessing modes and Euler angles over a restricted binary-parameter domain. It reports CPU waveform generation about two orders of magnitude faster than SEOBNRv4PHM in that domain; batched GPU evaluation is a separate timing experiment.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "quote": "The neural net-\nwork is shown by the red and teal rectangles, where the\nred ones represent the four fully-connected hidden layers,\neach with 320 neurons for this component and a Softplus\nactivation function, and the teal ones show the input and\noutput layers: 4 neurons for the intrinsic parameters X\n, and 29 for the output layer as this is the number of\nempirical time nodes Ti for this component. The output\ncan then be reinterpolated onto the full uniform time\ngrid, and inverse scaled to produce the full coprecessing\n(2, 2)-mode phase φ22. For this particular component we\nhave applied scaling to the X and Y data, as shown by\nthe blue rectangles. For all ANNs we use 4 input neu-\nrons, but the detailed architecture is adapted for each\ncomponent.",
+          "purpose": "Fully connected component architecture and variant-dependent widths.",
+          "native_start_offset": 5188,
+          "native_end_offset": 5941,
+          "native_page_text_sha256": "f64534192eebe9ba6a3817f86305c701ea72c3e1321e18459c7c9c4aeaa4f5d7"
+        },
+        {
+          "pdf_page": 13,
+          "quote": "We\nalso show that this model is computationally eﬃcient,\nproducing waveforms on a CPU two orders of magnitude\nfaster than the underlying SEOBNRv4PHM model, and al-\nmost three times as fast as the recently developed sur-\nrogate model [74] in the restricted intrinsic parameter\nspace covered by our ANN model.",
+          "purpose": "CPU speed comparison and restricted domain.",
+          "native_start_offset": 4000,
+          "native_end_offset": 4307,
+          "native_page_text_sha256": "a54b9c030f5dc10fb184b3886c4639e827a7d20b230e922c9f0f1c8392a7b59f"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "CPU waveform surrogate",
+          "experiment_type": "reference_waveform_comparison",
+          "evaluation_data": "Waveforms in the restricted intrinsic parameter space",
+          "metric_and_value": "About two orders of magnitude faster CPU generation",
+          "denominator_or_baseline": "Underlying SEOBNRv4PHM waveform evaluation",
+          "scope": "This does not demonstrate a weeks-to-hours end-to-end inference run.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            1
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "mlp",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:c7f06a46cc088caee0194178b05f9108663e1480deaf1c32733f863c206dc278",
+            "source_version_id": "sv:arxiv-2205.14066v3",
+            "source_url": "https://arxiv.org/pdf/2205.14066v3",
+            "pdf_pages": 19
+          },
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "The neural net-\nwork is shown by the red and teal rectangles, where the\nred ones represent the four fully-connected hidden layers,\neach with 320 neurons for this component and a Softplus\nactivation function, and the teal ones show the input and\noutput layers: 4 neurons for the intrinsic parameters X\n, and 29 for the output layer as this is the number of\nempirical time nodes Ti for this component. The output\ncan then be reinterpolated onto the full uniform time\ngrid, and inverse scaled to produce the full coprecessing\n(2, 2)-mode phase φ22. For this particular component we\nhave applied scaling to the X and Y data, as shown by\nthe blue rectangles. For all ANNs we use 4 input neu-\nrons, but the detailed architecture is adapted for each\ncomponent."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:47.046614+00:00"
+        }
+      ],
+      "additional_models": [
+        "mlp"
+      ],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "neural_network",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022ThomasAcceleratingmultimodalgravitational",
+            "source": {
+              "asset_id": "sha256:c7f06a46cc088caee0194178b05f9108663e1480deaf1c32733f863c206dc278",
+              "source_version_id": "sv:arxiv-2205.14066v3",
+              "source_url": "https://arxiv.org/pdf/2205.14066v3",
+              "pdf_pages": 19
+            },
+            "pdf_page": 6,
+            "quote": "The neural net-\nwork is shown by the red and teal rectangles, where the\nred ones represent the four fully-connected hidden layers,\neach with 320 neurons for this component and a Softplus\nactivation function, and the teal ones show the input and\noutput layers: 4 neurons for the intrinsic parameters X\n, and 29 for the output layer as this is the number of\nempirical time nodes Ti for this component. The output\ncan then be reinterpolated onto the full uniform time\ngrid, and inverse scaled to produce the full coprecessing\n(2, 2)-mode phase φ22. For this particular component we\nhave applied scaling to the X and Y data, as shown by\nthe blue rectangles. For all ANNs we use 4 input neu-\nrons, but the detailed architecture is adapted for each\ncomponent.",
+            "reviewed_at": "2026-12-10T08:37:47.046614+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -266838,12 +267639,12 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml"
+        "ordered_veto_list"
       ],
       "confidence": 0.85
     },
     "registered_models": {},
-    "summary": "The paper presents a method to incorporate LIGO data quality streams (including machine learning predictions and manually-generated flags) into the PyCBC gravitational wave search pipeline, improving signal detection sensitivity by up to 20%.",
+    "summary": "The method adds data-quality information to the PyCBC ranking statistic. The evaluated iDQ stream uses an Ordered Veto List classifier trained on auxiliary-channel triggers. Reported gains reach 5% using ML predictions and 20% when combined with manual flags, relative to the corresponding search without data-quality streams.",
     "detector": [
       "ligo",
       "virgo"
@@ -266924,24 +267725,161 @@
         "detection",
         "data_quality",
         "classification"
+      ],
+      "model_types": [
+        "classical_ml"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The selected iDQ path is OVL, not an assumed random forest or every classifier iDQ supports.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "ordered_veto_list",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The\nlow-latency log-likelihood time series were produced by\niDQ using the OVL classiﬁer [51, 52].\nThis classiﬁer\nwas trained using triggers from 844 LIGO auxiliary data\nstreams at each detector.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:31.068219+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:726d3a1a37806648e28d1c7d3d6afd63de45d9cec79dd6a1144900929e4f7662",
+        "source_version_id": "sv:arxiv-2204.03091v1",
+        "source_url": "https://arxiv.org/pdf/2204.03091v1"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M02",
+      "entry_id": "2022DavisIncorporatinginformationLIGO",
+      "title": "Incorporating Information from LIGO Data Quality Streams into the PyCBC Search for Gravitational Waves",
+      "source": {
+        "asset_id": "sha256:726d3a1a37806648e28d1c7d3d6afd63de45d9cec79dd6a1144900929e4f7662",
+        "source_version_id": "sv:arxiv-2204.03091v1",
+        "source_url": "https://arxiv.org/pdf/2204.03091v1",
+        "pdf_pages": 14
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:31.068219+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        1,
+        6,
+        7
+      ],
+      "old_public_summary": "The paper presents a method to incorporate LIGO data quality streams (including machine learning predictions and manually-generated flags) into the PyCBC gravitational wave search pipeline, improving signal detection sensitivity by up to 20%.",
+      "summary_source_sha256": "9a1c3c559386cd177e161d2e6d351f024980cecd13524e44a1dee8c4634b9483",
+      "replacement_summary": "The method adds data-quality information to the PyCBC ranking statistic. The evaluated iDQ stream uses an Ordered Veto List classifier trained on auxiliary-channel triggers. Reported gains reach 5% using ML predictions and 20% when combined with manual flags, relative to the corresponding search without data-quality streams.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "quote": "The\nlow-latency log-likelihood time series were produced by\niDQ using the OVL classiﬁer [51, 52].\nThis classiﬁer\nwas trained using triggers from 844 LIGO auxiliary data\nstreams at each detector.",
+          "purpose": "Selected OVL classifier, not all algorithms supported by iDQ.",
+          "native_start_offset": 191,
+          "native_end_offset": 385,
+          "native_page_text_sha256": "5491973890c95a25bc2fffc4867f7d9c052b48e51d9625153ba2fd7a66088e27"
+        },
+        {
+          "pdf_page": 1,
+          "quote": "This method allows data from machine learning predictions of\nthe detector state to be included as part of the PyCBC search, increasing the the total number of\ndetectable gravitational-wave signals by up to 5%. When both machine learning classiﬁcations and\nmanually-generated ﬂags are used to search data from LIGO-Virgo’s third observing run, the total\nnumber of detectable gravitational-wave signals is increased by up to 20% compared to not using\nany data quality streams.",
+          "purpose": "ML-only and combined-DQ gains have different inputs.",
+          "native_start_offset": 874,
+          "native_end_offset": 1348,
+          "native_page_text_sha256": "5a1f4ac8bd9a57c9a0a1f3fa7271294321ffe4102cdb1f806b0cd37968261aa3"
+        },
+        {
+          "pdf_page": 6,
+          "quote": "We compare the sensitivity of the search with and\nwithout incorporating data quality information by com-\nparing the volume-time (VT) of the search in each case.\nThis is done using a large number of simulated signals\nthat are recovered by the PyCBC search pipeline.\nThe\ndistance at which a simulated signal can be detected is\nthen used to estimate the sensitive volume. This volume\nmultiplied by the duration of the analysis is the VT of\nthe search.",
+          "purpose": "VT measurement using recovered simulated signals.",
+          "native_start_offset": 4507,
+          "native_end_offset": 4955,
+          "native_page_text_sha256": "102b2ad6b722c69a3a14e3c6be0659bab6d577b2cd89ac282021d0a71e9cbcc1"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "Data-quality re-ranking",
+          "experiment_type": "search_injections",
+          "evaluation_data": "Simulated signals recovered in O3 PyCBC search",
+          "metric_and_value": "Up to 5% ML-only and 20% combined-DQ gain reported",
+          "denominator_or_baseline": "Corresponding no-DQ ranking statistic; sensitive VT measured with recovered injections",
+          "scope": "Combined manual flags and ML streams must not be credited entirely to ML.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "ordered_veto_list",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:726d3a1a37806648e28d1c7d3d6afd63de45d9cec79dd6a1144900929e4f7662",
+            "source_version_id": "sv:arxiv-2204.03091v1",
+            "source_url": "https://arxiv.org/pdf/2204.03091v1",
+            "pdf_pages": 14
+          },
+          "evidence": [
+            {
+              "pdf_page": 7,
+              "quote": "The\nlow-latency log-likelihood time series were produced by\niDQ using the OVL classiﬁer [51, 52].\nThis classiﬁer\nwas trained using triggers from 844 LIGO auxiliary data\nstreams at each detector."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:31.068213+00:00"
+        }
+      ],
+      "additional_models": [
+        "ordered_veto_list"
+      ],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "classical_ml",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
-        "model_type": "classical_ml",
+        "model_type": "ordered_veto_list",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022DavisIncorporatinginformationLIGO",
+            "source": {
+              "asset_id": "sha256:726d3a1a37806648e28d1c7d3d6afd63de45d9cec79dd6a1144900929e4f7662",
+              "source_version_id": "sv:arxiv-2204.03091v1",
+              "source_url": "https://arxiv.org/pdf/2204.03091v1",
+              "pdf_pages": 14
+            },
+            "pdf_page": 7,
+            "quote": "The\nlow-latency log-likelihood time series were produced by\niDQ using the OVL classiﬁer [51, 52].\nThis classiﬁer\nwas trained using triggers from 844 LIGO auxiliary data\nstreams at each detector.",
+            "reviewed_at": "2026-12-10T08:37:31.068213+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -268477,9 +269415,7 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "cnn",
-        "ensemble",
-        "neural_network"
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -268488,7 +269424,7 @@
       "primary": "deep_learning.ann",
       "secondary": []
     },
-    "summary": "This paper improves gravitational wave surrogate model accuracy by training a second neural network to learn and correct the residual errors of the first network, achieving a 13.4x reduction in maximum waveform mismatch.",
+    "summary": "The study adds a second neural network to correct residual errors of an ANN waveform surrogate. In its reference-waveform validation, maximum mismatch improves by up to 13.4× relative to the baseline, at about twice the deployment computational overhead.",
     "detector": [
       "generic"
     ],
@@ -268550,49 +269486,201 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target explicitly builds baseline and residual ANNs. Retire the legacy CNN and ensemble facets for this study; adding a residual correction is not evidence for a CNN or ensemble voting architecture.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We implemented the idea and baseline ANN model which\nfollowed the architecture from [100] and compared our proposed model with\nthis baseline. There were 4 hidden layers with 320 neurons in each.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:47.289517+00:00",
+        "pdf_page": 13,
+        "asset_id": "sha256:b81cbbf45c7afef5d7caf78919f492a559d8898f4ff53905b752e8efb4aeea11",
+        "source_version_id": "sv:arxiv-2203.08434v2",
+        "source_url": "https://arxiv.org/pdf/2203.08434v2"
       },
       {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We design and train a neural network to model the residual errors of\nthe surrogate model network.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:47.289517+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:b81cbbf45c7afef5d7caf78919f492a559d8898f4ff53905b752e8efb4aeea11",
+        "source_version_id": "sv:arxiv-2203.08434v2",
+        "source_url": "https://arxiv.org/pdf/2203.08434v2"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M07",
+      "entry_id": "2022FragkouliDeepResidualError",
+      "title": "Deep Residual Error and Bag-of-Tricks Learning for Gravitational Wave Surrogate Modeling",
+      "source": {
+        "asset_id": "sha256:b81cbbf45c7afef5d7caf78919f492a559d8898f4ff53905b752e8efb4aeea11",
+        "source_version_id": "sv:arxiv-2203.08434v2",
+        "source_url": "https://arxiv.org/pdf/2203.08434v2",
+        "pdf_pages": 48
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:47.289517+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        6,
+        13,
+        30
+      ],
+      "old_public_summary": "This paper improves gravitational wave surrogate model accuracy by training a second neural network to learn and correct the residual errors of the first network, achieving a 13.4x reduction in maximum waveform mismatch.",
+      "summary_source_sha256": "b853ae84605b72b653de2ca2ecb25b51c9611bf4b8b6f38cd95905fa58ece872",
+      "replacement_summary": "The study adds a second neural network to correct residual errors of an ANN waveform surrogate. In its reference-waveform validation, maximum mismatch improves by up to 13.4× relative to the baseline, at about twice the deployment computational overhead.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "quote": "We implemented the idea and baseline ANN model which\nfollowed the architecture from [100] and compared our proposed model with\nthis baseline. There were 4 hidden layers with 320 neurons in each.",
+          "purpose": "Actual fully connected baseline, not a CNN.",
+          "native_start_offset": 930,
+          "native_end_offset": 1124,
+          "native_page_text_sha256": "a89fa3a0c015e880e9d6aa1b1bd66e757f8fd2763c6ac10f2fe8e46020cf7e38"
+        },
+        {
+          "pdf_page": 6,
+          "quote": "We design and train a neural network to model the residual errors of\nthe surrogate model network.",
+          "purpose": "Residual network as the studied correction.",
+          "native_start_offset": 1020,
+          "native_end_offset": 1117,
+          "native_page_text_sha256": "6968a360b67813f997b1ba61d1455fdc093aaad85760b5b18994d93304d52326"
+        },
+        {
+          "pdf_page": 30,
+          "quote": "the proposed residual\nerror modeling method can achieve up to 13.4 times improved mismatch\nat about two times the computational overhead compared to the baseline\nmethod.",
+          "purpose": "Mismatch gain and explicit deployment cost.",
+          "native_start_offset": 2328,
+          "native_end_offset": 2497,
+          "native_page_text_sha256": "2da6fa2bc163f72aaff489505bde9a3af85e6ab3744552803c9ea0a8b89f5801"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "Residual-corrected surrogate",
+          "experiment_type": "reference_waveform_comparison",
+          "evaluation_data": "SEOBNRv4-based validation waveform set",
+          "metric_and_value": "Up to 13.4× improvement in maximum mismatch",
+          "denominator_or_baseline": "Baseline ANN surrogate; about 2× computational deployment overhead",
+          "scope": "Maximum mismatch on this reference-model set is not average astrophysical accuracy.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            2
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "mlp",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:b81cbbf45c7afef5d7caf78919f492a559d8898f4ff53905b752e8efb4aeea11",
+            "source_version_id": "sv:arxiv-2203.08434v2",
+            "source_url": "https://arxiv.org/pdf/2203.08434v2",
+            "pdf_pages": 48
+          },
+          "evidence": [
+            {
+              "pdf_page": 13,
+              "quote": "We implemented the idea and baseline ANN model which\nfollowed the architecture from [100] and compared our proposed model with\nthis baseline. There were 4 hidden layers with 320 neurons in each."
+            },
+            {
+              "pdf_page": 6,
+              "quote": "We design and train a neural network to model the residual errors of\nthe surrogate model network."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:47.289511+00:00"
+        }
+      ],
+      "additional_models": [
+        "mlp"
+      ],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        },
+        {
+          "model_type": "ensemble",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        },
+        {
+          "model_type": "neural_network",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
-        "model_type": "cnn",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
-      {
-        "model_type": "ensemble",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
-      {
-        "model_type": "neural_network",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022FragkouliDeepResidualError",
+            "source": {
+              "asset_id": "sha256:b81cbbf45c7afef5d7caf78919f492a559d8898f4ff53905b752e8efb4aeea11",
+              "source_version_id": "sv:arxiv-2203.08434v2",
+              "source_url": "https://arxiv.org/pdf/2203.08434v2",
+              "pdf_pages": 48
+            },
+            "pdf_page": 13,
+            "quote": "We implemented the idea and baseline ANN model which\nfollowed the architecture from [100] and compared our proposed model with\nthis baseline. There were 4 hidden layers with 320 neurons in each.",
+            "reviewed_at": "2026-12-10T08:37:47.289511+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022FragkouliDeepResidualError",
+            "source": {
+              "asset_id": "sha256:b81cbbf45c7afef5d7caf78919f492a559d8898f4ff53905b752e8efb4aeea11",
+              "source_version_id": "sv:arxiv-2203.08434v2",
+              "source_url": "https://arxiv.org/pdf/2203.08434v2",
+              "pdf_pages": 48
+            },
+            "pdf_page": 6,
+            "quote": "We design and train a neural network to model the residual errors of\nthe surrogate model network.",
+            "reviewed_at": "2026-12-10T08:37:47.289511+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -276467,12 +277555,14 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml"
+        "linear_discriminant_analysis",
+        "logistic_regression",
+        "svm"
       ],
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper applies Common Spatial Patterns (CSP), a feature extraction algorithm from brain-computer interfaces, to detect gravitational wave events in multi-detector strain data, achieving 93.72% accuracy with logistic regression.",
+    "summary": "Common spatial patterns feed logistic-regression, SVM and linear-discriminant classifiers for paired LIGO strain snippets. Logistic regression reports peak accuracy of 93.72 ± 0.04% in the paper’s 10×5 cross-validation study; this is snippet classification after window and frequency-band selection.",
     "detector": [
       "generic"
     ],
@@ -276531,24 +277621,296 @@
       "task_types": [
         "detection",
         "classification"
+      ],
+      "model_types": [
+        "classical_ml"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Name logistic regression and the actually evaluated SVM/LDA comparators. A classifier named as a possible alternative is not sufficient; their execution is explicitly stated on page 2.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "logistic_regression",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:46.607988+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+        "source_version_id": "sv:arxiv-2201.04086v1",
+        "source_url": "https://arxiv.org/pdf/2201.04086v1"
+      },
+      {
+        "model_type": "logistic_regression",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The peak accuracy, validated using 10 × 5 cross-\nvalidation,\nwas produced by Logistic Regression at\n93.72 ± 0.04% (mean ± standard deviation).\nIt was\nproduced through a four-step algorithm, which involved\nWindow Selection (start = event GPS time - 0.06s,\nlength = 0.16s, Signal Filtering (whitening + bandpass\nat [22, 272] Hz), Common Spatial Patterns (CSP), and\none of the above classiﬁer. The shrinkage regularization\nfor estimating covariance matrix was set to 0.69. The\nLogReg classiﬁer used L1 penalty with regularization pa-\nrameter, C = 0.56, and it was iterated 708 times.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:46.607988+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+        "source_version_id": "sv:arxiv-2201.04086v1",
+        "source_url": "https://arxiv.org/pdf/2201.04086v1"
+      },
+      {
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:46.607988+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+        "source_version_id": "sv:arxiv-2201.04086v1",
+        "source_url": "https://arxiv.org/pdf/2201.04086v1"
+      },
+      {
+        "model_type": "linear_discriminant_analysis",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:46.607988+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+        "source_version_id": "sv:arxiv-2201.04086v1",
+        "source_url": "https://arxiv.org/pdf/2201.04086v1"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M03",
+      "entry_id": "2022DahalApplicationCommonSpatial",
+      "title": "Application of Common Spatial Patterns in Gravitational Waves Detection",
+      "source": {
+        "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+        "source_version_id": "sv:arxiv-2201.04086v1",
+        "source_url": "https://arxiv.org/pdf/2201.04086v1",
+        "pdf_pages": 5
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:46.607988+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        2
+      ],
+      "old_public_summary": "This paper applies Common Spatial Patterns (CSP), a feature extraction algorithm from brain-computer interfaces, to detect gravitational wave events in multi-detector strain data, achieving 93.72% accuracy with logistic regression.",
+      "summary_source_sha256": "70f72d68643b43d3e370e51656751f1514e7fb5aa7f090e977ef5e3705164d7b",
+      "replacement_summary": "Common spatial patterns feed logistic-regression, SVM and linear-discriminant classifiers for paired LIGO strain snippets. Logistic regression reports peak accuracy of 93.72 ± 0.04% in the paper’s 10×5 cross-validation study; this is snippet classification after window and frequency-band selection.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 2,
+          "quote": "Our dataset will include strains of two classes: i) “event\nstrains” consisting of GW transients and ii) “baseline\nstrains” sampled from random times within 4096s from\neach event strains.",
+          "purpose": "Event and nearby baseline strain examples.",
+          "native_start_offset": 1613,
+          "native_end_offset": 1799,
+          "native_page_text_sha256": "0cbb21b4fd5996cd9921871a7c59eae187bd74039eb8a5ff3fa0fcd1a7677454"
+        },
+        {
+          "pdf_page": 2,
+          "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA).",
+          "purpose": "Actually compared classifiers.",
+          "native_start_offset": 2867,
+          "native_end_offset": 3065,
+          "native_page_text_sha256": "0cbb21b4fd5996cd9921871a7c59eae187bd74039eb8a5ff3fa0fcd1a7677454"
+        },
+        {
+          "pdf_page": 2,
+          "quote": "The peak accuracy, validated using 10 × 5 cross-\nvalidation,\nwas produced by Logistic Regression at\n93.72 ± 0.04% (mean ± standard deviation).\nIt was\nproduced through a four-step algorithm, which involved\nWindow Selection (start = event GPS time - 0.06s,\nlength = 0.16s, Signal Filtering (whitening + bandpass\nat [22, 272] Hz), Common Spatial Patterns (CSP), and\none of the above classiﬁer. The shrinkage regularization\nfor estimating covariance matrix was set to 0.69. The\nLogReg classiﬁer used L1 penalty with regularization pa-\nrameter, C = 0.56, and it was iterated 708 times.",
+          "purpose": "Cross-validation and selected hyperparameters.",
+          "native_start_offset": 3079,
+          "native_end_offset": 3659,
+          "native_page_text_sha256": "0cbb21b4fd5996cd9921871a7c59eae187bd74039eb8a5ff3fa0fcd1a7677454"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "CSP/classifier comparison",
+          "experiment_type": "classification",
+          "evaluation_data": "82 event pairs and 82 nearby baseline pairs from H1/L1",
+          "metric_and_value": "93.72 ± 0.04% peak classification accuracy",
+          "denominator_or_baseline": "Correct labels in the reported cross-validation; logistic regression versus SVM/LDA alternatives",
+          "scope": "The study optimizes time windows and passbands; accuracy is not an observing-time FAR.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "logistic_regression",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+            "source_version_id": "sv:arxiv-2201.04086v1",
+            "source_url": "https://arxiv.org/pdf/2201.04086v1",
+            "pdf_pages": 5
+          },
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA)."
+            },
+            {
+              "pdf_page": 2,
+              "quote": "The peak accuracy, validated using 10 × 5 cross-\nvalidation,\nwas produced by Logistic Regression at\n93.72 ± 0.04% (mean ± standard deviation).\nIt was\nproduced through a four-step algorithm, which involved\nWindow Selection (start = event GPS time - 0.06s,\nlength = 0.16s, Signal Filtering (whitening + bandpass\nat [22, 272] Hz), Common Spatial Patterns (CSP), and\none of the above classiﬁer. The shrinkage regularization\nfor estimating covariance matrix was set to 0.69. The\nLogReg classiﬁer used L1 penalty with regularization pa-\nrameter, C = 0.56, and it was iterated 708 times."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:46.607978+00:00"
+        },
+        {
+          "model_type": "svm",
+          "usage_role": "baseline",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+            "source_version_id": "sv:arxiv-2201.04086v1",
+            "source_url": "https://arxiv.org/pdf/2201.04086v1",
+            "pdf_pages": 5
+          },
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA)."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:46.607985+00:00"
+        },
+        {
+          "model_type": "linear_discriminant_analysis",
+          "usage_role": "baseline",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+            "source_version_id": "sv:arxiv-2201.04086v1",
+            "source_url": "https://arxiv.org/pdf/2201.04086v1",
+            "pdf_pages": 5
+          },
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA)."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:46.607987+00:00"
+        }
+      ],
+      "additional_models": [
+        "logistic_regression"
+      ],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "classical_ml",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
-        "model_type": "classical_ml",
+        "model_type": "linear_discriminant_analysis",
         "usage_roles": [
-          "unreviewed"
+          "baseline"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "2022DahalApplicationCommonSpatial",
+            "source": {
+              "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+              "source_version_id": "sv:arxiv-2201.04086v1",
+              "source_url": "https://arxiv.org/pdf/2201.04086v1",
+              "pdf_pages": 5
+            },
+            "pdf_page": 2,
+            "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA).",
+            "reviewed_at": "2026-12-10T08:37:46.607987+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "logistic_regression",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022DahalApplicationCommonSpatial",
+            "source": {
+              "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+              "source_version_id": "sv:arxiv-2201.04086v1",
+              "source_url": "https://arxiv.org/pdf/2201.04086v1",
+              "pdf_pages": 5
+            },
+            "pdf_page": 2,
+            "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA).",
+            "reviewed_at": "2026-12-10T08:37:46.607978+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022DahalApplicationCommonSpatial",
+            "source": {
+              "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+              "source_version_id": "sv:arxiv-2201.04086v1",
+              "source_url": "https://arxiv.org/pdf/2201.04086v1",
+              "pdf_pages": 5
+            },
+            "pdf_page": 2,
+            "quote": "The peak accuracy, validated using 10 × 5 cross-\nvalidation,\nwas produced by Logistic Regression at\n93.72 ± 0.04% (mean ± standard deviation).\nIt was\nproduced through a four-step algorithm, which involved\nWindow Selection (start = event GPS time - 0.06s,\nlength = 0.16s, Signal Filtering (whitening + bandpass\nat [22, 272] Hz), Common Spatial Patterns (CSP), and\none of the above classiﬁer. The shrinkage regularization\nfor estimating covariance matrix was set to 0.69. The\nLogReg classiﬁer used L1 penalty with regularization pa-\nrameter, C = 0.56, and it was iterated 708 times.",
+            "reviewed_at": "2026-12-10T08:37:46.607978+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "svm",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "2022DahalApplicationCommonSpatial",
+            "source": {
+              "asset_id": "sha256:b280fe2ec2678528660fcfc2a5595df534e0c772f15d16bdf1e401afd207503a",
+              "source_version_id": "sv:arxiv-2201.04086v1",
+              "source_url": "https://arxiv.org/pdf/2201.04086v1",
+              "pdf_pages": 5
+            },
+            "pdf_page": 2,
+            "quote": "Using Monte Carlo simulations of 10,000 runs, we com-\npared pipelines with 3 diﬀerent classiﬁers: Logistic Re-\ngression (LogReg), Support Vector Machine (SVM) and\nLinear Discriminant Analysis (LDA).",
+            "reviewed_at": "2026-12-10T08:37:46.607985+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -277154,12 +278516,12 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml"
+        "xgboost"
       ],
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper applies machine learning to the coherent WaveBurst gravitational wave detection pipeline, improving sensitivity by ~20% for binary black hole mergers in LIGO-Virgo O3 data and recovering five previously missed catalog events.",
+    "summary": "An XGBoost classifier re-ranks coherent WaveBurst candidates in O3. For simulated signals distributed uniformly in a fiducial volume, the study reports about 20% higher detection efficiency than standard cWB at FAR below one per year, and recovers five catalog events missed by standard cWB.",
     "detector": [
       "ligo",
       "virgo"
@@ -277267,24 +278629,159 @@
       "task_types": [
         "detection",
         "classification"
+      ],
+      "model_types": [
+        "classical_ml"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual cWB reweighting method is XGBoost rather than unspecified classical ML.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "xgboost",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Here, we use an ensemble learning, boosted\ndecision-tree based ML algorithm called XGBoost [39].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:46.664640+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:5a4c5ba9d7b8a8e0229ad3c29b3356cac5f2375bda50b97005e65bfaf46c8223",
+        "source_version_id": "sv:arxiv-2201.01495v1",
+        "source_url": "https://arxiv.org/pdf/2201.01495v1"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M04",
+      "entry_id": "mishra2022search",
+      "title": "Search for Binary Black Hole Mergers in the Third Observing Run of Advanced LIGO-Virgo Using Coherent WaveBurst Enhanced with Machine Learning",
+      "source": {
+        "asset_id": "sha256:5a4c5ba9d7b8a8e0229ad3c29b3356cac5f2375bda50b97005e65bfaf46c8223",
+        "source_version_id": "sv:arxiv-2201.01495v1",
+        "source_url": "https://arxiv.org/pdf/2201.01495v1",
+        "pdf_pages": 11
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:46.664640+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        1,
+        3
+      ],
+      "old_public_summary": "This paper applies machine learning to the coherent WaveBurst gravitational wave detection pipeline, improving sensitivity by ~20% for binary black hole mergers in LIGO-Virgo O3 data and recovering five previously missed catalog events.",
+      "summary_source_sha256": "da138de25ef9e3098f8ce0c6c67658c909a25c1807941d3ed557b8ab594d90d0",
+      "replacement_summary": "An XGBoost classifier re-ranks coherent WaveBurst candidates in O3. For simulated signals distributed uniformly in a fiducial volume, the study reports about 20% higher detection efficiency than standard cWB at FAR below one per year, and recovers five catalog events missed by standard cWB.",
+      "claim_status": "scoped_correction",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "quote": "Here, we use an ensemble learning, boosted\ndecision-tree based ML algorithm called XGBoost [39].",
+          "purpose": "Concrete boosted-tree method.",
+          "native_start_offset": 2046,
+          "native_end_offset": 2142,
+          "native_page_text_sha256": "1d9255f476d75b8886e85d0767a74e106730739b968f9da5b7e3c44751ddf880"
+        },
+        {
+          "pdf_page": 1,
+          "quote": "For simulated events\ndistributed uniformly in a ﬁducial volume, we improve the detection eﬃciency with respect to the\nstandard cWB search by approximately 20% for both stellar-mass and intermediate mass black hole\nbinary mergers, detected with a false-alarm rate less than 1 yr−1.",
+          "purpose": "Population, comparator and FAR for the 20% result.",
+          "native_start_offset": 1472,
+          "native_end_offset": 1752,
+          "native_page_text_sha256": "d847bf68b5ef6681a974654df1c261569e766931e3ffd66de5c3ae570c0b16dc"
+        },
+        {
+          "pdf_page": 1,
+          "quote": "The ML-enhanced cWB search identiﬁes ﬁve additional GW\ncandidate events from the catalog that were previously missed by the standard cWB search.",
+          "purpose": "Separate observed catalog recovery result.",
+          "native_start_offset": 1249,
+          "native_end_offset": 1393,
+          "native_page_text_sha256": "d847bf68b5ef6681a974654df1c261569e766931e3ffd66de5c3ae570c0b16dc"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "ML-enhanced cWB",
+          "experiment_type": "search_injections",
+          "evaluation_data": "Simulated stellar-mass and intermediate-mass BBH events in O3 data",
+          "metric_and_value": "Approximately 20% increase in detection efficiency",
+          "denominator_or_baseline": "Standard cWB, uniform fiducial-volume injections, FAR < 1/year",
+          "scope": "It is a specified simulation recovery comparison, not a universal observed-event increase.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            1
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "xgboost",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:5a4c5ba9d7b8a8e0229ad3c29b3356cac5f2375bda50b97005e65bfaf46c8223",
+            "source_version_id": "sv:arxiv-2201.01495v1",
+            "source_url": "https://arxiv.org/pdf/2201.01495v1",
+            "pdf_pages": 11
+          },
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Here, we use an ensemble learning, boosted\ndecision-tree based ML algorithm called XGBoost [39]."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:46.664632+00:00"
+        }
+      ],
+      "additional_models": [
+        "xgboost"
+      ],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "classical_ml",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
-        "model_type": "classical_ml",
+        "model_type": "xgboost",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "mishra2022search",
+            "source": {
+              "asset_id": "sha256:5a4c5ba9d7b8a8e0229ad3c29b3356cac5f2375bda50b97005e65bfaf46c8223",
+              "source_version_id": "sv:arxiv-2201.01495v1",
+              "source_url": "https://arxiv.org/pdf/2201.01495v1",
+              "pdf_pages": 11
+            },
+            "pdf_page": 3,
+            "quote": "Here, we use an ensemble learning, boosted\ndecision-tree based ML algorithm called XGBoost [39].",
+            "reviewed_at": "2026-12-10T08:37:46.664632+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -291169,36 +292666,205 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Bind the used hierarchical CNN sequence and its test metric to the target, separately from retrospective O3 predictions.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "GWSkyNet-Multi is a sequence of three con-\nvolutional neural network (CNN) one-versus-all classi-\nﬁers.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:47.603574+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:ce9179e990538760300a5e78c03707e730565aaebdfad9ac30a283b3eda6ff62",
+        "source_version_id": "sv:arxiv-2111.04015v1",
+        "source_url": "https://arxiv.org/pdf/2111.04015v1"
       },
       {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "GWSkyNet-Multi is a sequence of three con-\nvolutional neural network (CNN) one-versus-all classi-\nﬁers.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-10T08:37:47.603574+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:ce9179e990538760300a5e78c03707e730565aaebdfad9ac30a283b3eda6ff62",
+        "source_version_id": "sv:arxiv-2111.04015v1",
+        "source_url": "https://arxiv.org/pdf/2111.04015v1"
       }
     ],
+    "performance_review": {
+      "schema_version": 1,
+      "review_id": "M09",
+      "entry_id": "abbott2021gwskynetmulti",
+      "title": "GWSkyNet-Multi: A Machine-learning Multiclass Classifier for LIGO--Virgo Public Alerts",
+      "source": {
+        "asset_id": "sha256:ce9179e990538760300a5e78c03707e730565aaebdfad9ac30a283b3eda6ff62",
+        "source_version_id": "sv:arxiv-2111.04015v1",
+        "source_url": "https://arxiv.org/pdf/2111.04015v1",
+        "pdf_pages": 12
+      },
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T08:37:47.603574+00:00",
+      "review_scope": "current public AI summary performance statements and named models; targeted physical pages, not a fresh entire-paper review",
+      "target_pages_read": [
+        2,
+        4
+      ],
+      "old_public_summary": "GWSkyNet-Multi combines one-versus-all classifiers to categorize low-latency alert candidates. The hierarchical scheme reports 93.4% accuracy among the held-out classification examples.",
+      "summary_source_sha256": "49a9bfde6194df990c61e0526fc0b1458aecfd0d3edba9a646e48cf8666d76c6",
+      "replacement_summary": "GWSkyNet-Multi combines one-versus-all classifiers to categorize low-latency alert candidates. The hierarchical scheme reports 93.4% accuracy among the held-out classification examples.",
+      "claim_status": "supported_as_written",
+      "evidence": [
+        {
+          "pdf_page": 2,
+          "quote": "GWSkyNet-Multi is a sequence of three con-\nvolutional neural network (CNN) one-versus-all classi-\nﬁers.",
+          "purpose": "Actually used CNN sequence.",
+          "native_start_offset": 1671,
+          "native_end_offset": 1774,
+          "native_page_text_sha256": "133f29ed219e6edad7669bc574fa90f94f63157ff9d5e3f6de6ad798c942dcbf"
+        },
+        {
+          "pdf_page": 4,
+          "quote": "We obtain an overall test set accuracy of 93.4%\nwith this hierarchical scheme.",
+          "purpose": "Test-set classification accuracy.",
+          "native_start_offset": 3811,
+          "native_end_offset": 3889,
+          "native_page_text_sha256": "b2ad7b12ecf2579d1f57e2f59df1ed0eaf54ab5c2894e9cb5320b7ce5a61b580"
+        }
+      ],
+      "experiments": [
+        {
+          "name": "Hierarchical alert classification",
+          "experiment_type": "classification",
+          "evaluation_data": "Held-out GWSkyNet-Multi test examples",
+          "metric_and_value": "93.4% test accuracy",
+          "denominator_or_baseline": "Correct hierarchical labels among test examples",
+          "scope": "Separate from O3 retrospective event classifications and from detection efficiency.",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "waveform_family": "unverified",
+            "tuning_data": "unverified"
+          },
+          "evidence_indices": [
+            1
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model_type": "cnn",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:ce9179e990538760300a5e78c03707e730565aaebdfad9ac30a283b3eda6ff62",
+            "source_version_id": "sv:arxiv-2111.04015v1",
+            "source_url": "https://arxiv.org/pdf/2111.04015v1",
+            "pdf_pages": 12
+          },
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "GWSkyNet-Multi is a sequence of three con-\nvolutional neural network (CNN) one-versus-all classi-\nﬁers."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:47.603567+00:00"
+        },
+        {
+          "model_type": "ensemble",
+          "usage_role": "actual_use",
+          "review_status": "source_reviewed",
+          "source": {
+            "asset_id": "sha256:ce9179e990538760300a5e78c03707e730565aaebdfad9ac30a283b3eda6ff62",
+            "source_version_id": "sv:arxiv-2111.04015v1",
+            "source_url": "https://arxiv.org/pdf/2111.04015v1",
+            "pdf_pages": 12
+          },
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "GWSkyNet-Multi is a sequence of three con-\nvolutional neural network (CNN) one-versus-all classi-\nﬁers."
+            }
+          ],
+          "reviewed_at": "2026-12-10T08:37:47.603572+00:00"
+        }
+      ],
+      "additional_models": [],
+      "previous_projected_model_usage": [
+        {
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        },
+        {
+          "model_type": "ensemble",
+          "usage_roles": [
+            "unreviewed"
+          ],
+          "evidence_status": "unreviewed",
+          "evidence": []
+        }
+      ],
+      "notes": [],
+      "admission_changed": false,
+      "original_analysis_and_P3_preserved": true
+    },
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "abbott2021gwskynetmulti",
+            "source": {
+              "asset_id": "sha256:ce9179e990538760300a5e78c03707e730565aaebdfad9ac30a283b3eda6ff62",
+              "source_version_id": "sv:arxiv-2111.04015v1",
+              "source_url": "https://arxiv.org/pdf/2111.04015v1",
+              "pdf_pages": 12
+            },
+            "pdf_page": 2,
+            "quote": "GWSkyNet-Multi is a sequence of three con-\nvolutional neural network (CNN) one-versus-all classi-\nﬁers.",
+            "reviewed_at": "2026-12-10T08:37:47.603567+00:00"
+          }
+        ]
       },
       {
         "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "abbott2021gwskynetmulti",
+            "source": {
+              "asset_id": "sha256:ce9179e990538760300a5e78c03707e730565aaebdfad9ac30a283b3eda6ff62",
+              "source_version_id": "sv:arxiv-2111.04015v1",
+              "source_url": "https://arxiv.org/pdf/2111.04015v1",
+              "pdf_pages": 12
+            },
+            "pdf_page": 2,
+            "quote": "GWSkyNet-Multi is a sequence of three con-\nvolutional neural network (CNN) one-versus-all classi-\nﬁers.",
+            "reviewed_at": "2026-12-10T08:37:47.603572+00:00"
+          }
+        ]
       }
     ],
     "citation": {
