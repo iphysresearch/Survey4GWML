@@ -74026,7 +74026,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "A machine learning pipeline using CNNs to detect binary black hole mergers in LIGO O1-O3 data, achieving 57/75 detections of cataloged BBH events with comparable sensitivity to traditional matched-filtering methods.",
+    "summary": "A CNN/ResNet ensemble searches LIGO O1–O3 data, recovering 57 of 75 catalogued two-detector BBH events at a threshold also yielding 57 uncatalogued candidates. Time-shift background and simulated-injection efficiency are evaluated separately; this recovery count is not a matched-sensitivity comparison.",
     "detector": [
       "ligo"
     ],
@@ -74113,14 +74113,189 @@
         "review_status": "not_individually_reverified"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "arxiv:2512.17204v2",
+      "evidence": [
+        {
+          "native_end_offset": 3112,
+          "native_page_text_sha256": "7a54c3811553dcf1708e739865c519c775ff16006b1f922fe6ec4da812cbb8e0",
+          "native_start_offset": 1711,
+          "pdf_page": 5,
+          "purpose": "Actual CNN and residual architecture.",
+          "quote": "The\n“CNN” architecture contains 4 convolutional layers with\nReLU activation, each followed by a max pooling layer,\nthen followed by 2 dense hidden layers. The number of\nfilters in each convolutional layer is 32, 64, 128, and 256,\nrespectively. For the time-series models, the kernel sizes\nin each ResNet block are 16, 8, 8, and 8, respectively,\nand for the time-frequency models, the kernel sizes are\nall 3. The max pooling layers are size 4 for time-series\nand size 2 for time-frequency. The dense hidden layers\nhave widths of 128 and 64. The final softmax output cor-\nresponds to the number of predicted classes, 2, defined\nas BBH and noise.\nMost of our models use a ResNet structure, which in-\nvolves residual connections: the output of an earlier layer\nin a block is added to the output of a later layer. These\nresidual connections are designed to make deeper neural\nnetworks easier to optimize and achieve high accuracies\n[27]. In our ResNet architecture, each of the 4 convo-\nlutional layers in our CNN architecture is replaced by\na ResNet blocks of 3 convolutional layers and a batch\nnormalization layer each, as shown in the right panel of\nFigure 3. For one model, we add a dropout layer with a\nrate of 0.5 before the dense layers. As an example, the\nschematic diagram of the architecture of the two-detector\ntime-series ResNet model is shown in Figure 3. It has\n3,862,756 parameters in total."
+        },
+        {
+          "native_end_offset": 3901,
+          "native_page_text_sha256": "126bb2a62bf78f2f376c95fb0a36e0f9074fb9edc7c3da5282500788d494cd55",
+          "native_start_offset": 3335,
+          "pdf_page": 6,
+          "purpose": "Recovery denominator and retrospective data-quality exception.",
+          "quote": "At\nour chosen thresholds we identify 57 of these events. We\nexamine the events we miss further in §IV A, but most\nhave low SNR in one detector, a low network SNR, or\na low chirp mass.\nEvents are only missed during the\ninitial low-resolution search step, which is quite selective\nto minimize the false alarm rate. We note that one of\nthe 57 detected events, GW200129 065458, was originally\nmissed in our search due to a data quality flag. However,\nit is a very significant event, and would be detected easily\nwithout that flag, so we decide to include it as detected."
+        },
+        {
+          "native_end_offset": 4800,
+          "native_page_text_sha256": "126bb2a62bf78f2f376c95fb0a36e0f9074fb9edc7c3da5282500788d494cd55",
+          "native_start_offset": 4450,
+          "pdf_page": 6,
+          "purpose": "Threshold/recovery tradeoff in searched data.",
+          "quote": "For this paper, we choose a threshold of 0.54,\nwhich gives 57 FPs and 57 TPs as a balance between de-\ntected most of the BBH events without too many FPs.\nHowever, if greater purity is desired, for example, the\nthreshold can be increased to give 0 FPs, at the cost\nof only detecting 41 TPs out of 75 total BBH events in\nO1–O3 with 2 detectors of data."
+        },
+        {
+          "native_end_offset": 1616,
+          "native_page_text_sha256": "4a93970f03b15c3c1cb45feff52d22afbf2fcbf9d9d12edac1b682ab91e41629",
+          "native_start_offset": 178,
+          "pdf_page": 7,
+          "purpose": "Time-shift background and extrapolation.",
+          "quote": "To determine the false alarm rate (FAR) of our\npipeline, and to calibrate the FAR relative to the model\nsignificance, we time-shift the LIGO data 100 times, and\nevaluate the entire model pipeline on each time-shift.\nSpecifically, we shift the H1 data stream in consecutive\nsteps of 2 s relative to the L1 data stream. Since in the\ntime-shifted data all events are false positives, we can\nempirically determine FAR as a function of model signif-\nicance.\nIn this time-shifted search, totaling about 100 years\nof data, we find 6, 273 false positives above a model sig-\nnificance of S = 0.54 (the threshold for Model 1L); the\nhighest model significance we find in the distribution is\nS = 3.43. We show a histogram of the distribution of\nmodel significance of these time-shifted false positives\ncompared to the real-data true and false positives in\nFigure 6. The cumulative distribution is shown in Fig-\nure 7. Of these 6273 false positives, 31 have one detector\nof a true event’s data present. This is a small fraction\n(< 0.5%), and these false positives are not greatly more\nsignificant than average, so they do not impact the to-\ntal significantly (The maximum significance reached is\nS = 1.78). To estimate the FAR for all true events, in-\ncluding those more significant than any of the false posi-\ntives in our time-shifted distribution, we extrapolate the\nobserved FAR distribution using a power law fit (linear\nin log-space) (Figure 7)."
+        },
+        {
+          "native_end_offset": 956,
+          "native_page_text_sha256": "9a3876b7469f04b2b9f3c739ea6420e23c8c17cea4b0971c60e829c9b2dab71e",
+          "native_start_offset": 385,
+          "pdf_page": 8,
+          "purpose": "Separate injection experiment.",
+          "quote": "In Figure 8 we also show the performance of the\nsearch pipeline evaluated on a set of 100, 000 valida-\ntion templates, generated with a uniform distribution of\nSNR = 3 −20 and a uniform distribution in mean mass\nfrom 3–95M⊙. The resulting contours mark the detected\nfraction, and show that at M ≳20 M⊙the detection\nfraction depends only on network SNR, with 50% effi-\nciency at SNR ≳8; at lower chirp masses the pipeline\nperformance degrades so that by M ≈10 M⊙the re-\nquired SNR for 50% efficiency is ≈12. The contours also\nroughly match the trend seen in the real data."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "75 eligible catalogued BBHs; GW200129 included after overriding its quality flag",
+          "evaluation_data": "Two-detector O1–O3 data; GWTC-3 BBHs",
+          "evidence_indices": [
+            1,
+            2
+          ],
+          "experiment": "Catalogued-event recovery",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "event": "known catalogue used to assess search",
+            "noise_period": "search includes O2, also used to generate training examples; unique training/validation segments do not prove held-out search time",
+            "tuning_data": "model thresholds chosen using overall search performance, p5–6",
+            "waveform_family": "training SEOBNRv4; catalogue events differ"
+          },
+          "metric_and_value": "57/75 recovered and 57 uncatalogued candidates at Model1L threshold0.54",
+          "scope": "Retrospective recovery at chosen threshold; not an equal-FAR matched-filter sensitivity test."
+        },
+        {
+          "denominator_or_baseline": "Effective background exposure; extrapolated tails are not directly observed counts",
+          "evaluation_data": "100 time shifts in two-second increments, about100years effective background",
+          "evidence_indices": [
+            3
+          ],
+          "experiment": "Background FAR calibration",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "6273 triggers above S0.54; lower FARs extrapolated by log-space power law",
+          "scope": "Separate background calibration, not zero-background proof."
+        },
+        {
+          "denominator_or_baseline": "Injected templates in each mass/SNR region",
+          "evaluation_data": "100000 validation templates, SNR3–20, mean mass3–95 solar masses",
+          "evidence_indices": [
+            4
+          ],
+          "experiment": "Injection efficiency",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "50% recovery near SNR8 at chirp masses above20 solar masses",
+          "scope": "Injection-distribution-dependent recovery, not a universal sensitivity equivalence."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "The\n“CNN” architecture contains 4 convolutional layers with\nReLU activation, each followed by a max pooling layer,\nthen followed by 2 dense hidden layers. The number of\nfilters in each convolutional layer is 32, 64, 128, and 256,\nrespectively. For the time-series models, the kernel sizes\nin each ResNet block are 16, 8, 8, and 8, respectively,\nand for the time-frequency models, the kernel sizes are\nall 3. The max pooling layers are size 4 for time-series\nand size 2 for time-frequency. The dense hidden layers\nhave widths of 128 and 64. The final softmax output cor-\nresponds to the number of predicted classes, 2, defined\nas BBH and noise.\nMost of our models use a ResNet structure, which in-\nvolves residual connections: the output of an earlier layer\nin a block is added to the output of a later layer. These\nresidual connections are designed to make deeper neural\nnetworks easier to optimize and achieve high accuracies\n[27]. In our ResNet architecture, each of the 4 convo-\nlutional layers in our CNN architecture is replaced by\na ResNet blocks of 3 convolutional layers and a batch\nnormalization layer each, as shown in the right panel of\nFigure 3. For one model, we add a dropout layer with a\nrate of 0.5 before the dense layers. As an example, the\nschematic diagram of the architecture of the two-detector\ntime-series ResNet model is shown in Figure 3. It has\n3,862,756 parameters in total."
+            }
+          ],
+          "model_type": "cnn",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:52:29.305788+00:00",
+          "source": {
+            "asset_id": "sha256:495a6e38ad1617fe949b7d2bc01f405fc02f78046d7d28d68071092c7df5beb9",
+            "pdf_pages": 16,
+            "source_url": "https://arxiv.org/pdf/2512.17204v2",
+            "source_version_id": "arxiv:2512.17204v2"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "Training/validation noise disjointness is stated on p3, but final search covers O2 as well; no blanket independence claim.",
+        "Public independence status remains unverified; dimension-specific source observations are descriptive notes and not verified upgrades."
+      ],
+      "old_public_summary": "A machine learning pipeline using CNNs to detect binary black hole mergers in LIGO O1-O3 data, achieving 57/75 detections of cataloged BBH events with comparable sensitivity to traditional matched-filtering methods.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "A CNN/ResNet ensemble searches LIGO O1–O3 data, recovering 57 of 75 catalogued two-detector BBH events at a threshold also yielding 57 uncatalogued candidates. Time-shift background and simulated-injection efficiency are evaluated separately; this recovery count is not a matched-sensitivity comparison.",
+      "review_id": "S9F11-P01",
+      "review_scope": "Fixed public quantitative claims and model architecture/role; source pages read in context, not a new full-paper assessment or reproduced experiment.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T14:52:29.305788+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:495a6e38ad1617fe949b7d2bc01f405fc02f78046d7d28d68071092c7df5beb9",
+        "pdf_pages": 16,
+        "source_url": "https://arxiv.org/pdf/2512.17204v2",
+        "source_version_id": "arxiv:2512.17204v2"
+      },
+      "summary_source_sha256": "3de1a324f6f8fcfbf4df286218b8578e5c7b4c2eaa211f0fc88776d84592e415",
+      "target_pages_read": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "title": "A Search for Binary Black Hole Mergers in LIGO O1-O3 Data with Convolutional Neural Networks"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2512.17204v2",
+            "source": {
+              "asset_id": "sha256:495a6e38ad1617fe949b7d2bc01f405fc02f78046d7d28d68071092c7df5beb9",
+              "pdf_pages": 16,
+              "source_url": "https://arxiv.org/pdf/2512.17204v2",
+              "source_version_id": "arxiv:2512.17204v2"
+            },
+            "pdf_page": 5,
+            "quote": "The\n“CNN” architecture contains 4 convolutional layers with\nReLU activation, each followed by a max pooling layer,\nthen followed by 2 dense hidden layers. The number of\nfilters in each convolutional layer is 32, 64, 128, and 256,\nrespectively. For the time-series models, the kernel sizes\nin each ResNet block are 16, 8, 8, and 8, respectively,\nand for the time-frequency models, the kernel sizes are\nall 3. The max pooling layers are size 4 for time-series\nand size 2 for time-frequency. The dense hidden layers\nhave widths of 128 and 64. The final softmax output cor-\nresponds to the number of predicted classes, 2, defined\nas BBH and noise.\nMost of our models use a ResNet structure, which in-\nvolves residual connections: the output of an earlier layer\nin a block is added to the output of a later layer. These\nresidual connections are designed to make deeper neural\nnetworks easier to optimize and achieve high accuracies\n[27]. In our ResNet architecture, each of the 4 convo-\nlutional layers in our CNN architecture is replaced by\na ResNet blocks of 3 convolutional layers and a batch\nnormalization layer each, as shown in the right panel of\nFigure 3. For one model, we add a dropout layer with a\nrate of 0.5 before the dense layers. As an example, the\nschematic diagram of the architecture of the two-detector\ntime-series ResNet model is shown in Figure 3. It has\n3,862,756 parameters in total.",
+            "reviewed_at": "2026-12-10T14:52:29.305788+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -155016,7 +155191,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper applies flow matching neural networks to rapidly estimate parameters of extreme mass-ratio inspiral (EMRI) gravitational wave signals, achieving orders of magnitude speedup over traditional MCMC methods while maintaining unbiased estimates across up to 17 parameters.",
+    "summary": "Flow-matching continuous normalizing flows estimate EMRI posteriors from simulated two-year LISA data. Tests include 1,000 injections and an SNR≈67 example compared with two Eryn initializations. Reported inference takes tens of seconds; the comparison MCMC runs take about two days under their stated settings.",
     "detector": [
       "generic",
       "lisa"
@@ -155169,14 +155344,192 @@
         "review_status": "text_supported"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "liang2024Rapid",
+      "evidence": [
+        {
+          "native_end_offset": 2937,
+          "native_page_text_sha256": "615dc306b954a4480fb5dc0ab1fb94938e5569215572f811e2686538289e1405",
+          "native_start_offset": 2063,
+          "pdf_page": 3,
+          "purpose": "Actual AAK/FEW simulation and LISA dataset.",
+          "quote": "As the first step of data preparation, we employ the AAK model implemented in FEW to generate the polarizations of\nEMRI waveforms.\nFor the second step, we adopt the generic time-domain response function FastLISAResponse [72] to project the polarizations\ninto the detector responses of LISA, and the resulting EMRI signals are output in the form of second-generation Time Delay\nInterferometry (TDI) variables [73]. Each sample in the dataset includes the TDI-{A, E} variables with a duration of 2 years,\ncalculated at a sampling frequency of 0.1 Hz. We employ the Graphics Processing Units (GPUs) to accelerate the computation\nof waveforms and LISA response functions [72], achieving the generation of each EMRI signal in less than one second [43].\nThe whole dataset consists of 500,000 samples, with the source parameters randomly drawn from the priors specified by Table I."
+        },
+        {
+          "native_end_offset": 3463,
+          "native_page_text_sha256": "04ca32773621d59c0c12a4a6e55291b18468b30c84646b8ab79d109b6ddad34b",
+          "native_start_offset": 3224,
+          "pdf_page": 4,
+          "purpose": "Actual CNF trained using FMPE, not an inferred generic flow tag.",
+          "quote": "In order to accurately estimate parameters for EMRIs, we have conducted customized training on our model. Our model is\nbased on CNF. It is optimized using FMPE technology. The model framework diagram is shown in Figure 1. The model has two"
+        },
+        {
+          "native_end_offset": 1028,
+          "native_page_text_sha256": "7f307c5e2933a2412cfc6ad717899bdeff5dc1602ffadbc11a7601fe58d69e92",
+          "native_start_offset": 2,
+          "pdf_page": 5,
+          "purpose": "1024-dimensional embedding, residual vector field, training/inference endpoint.",
+          "quote": "parts: (1) The first part is a linear compression network Nx, designed to effectively capture the intrinsic structure of the signal\nby compressing the data x into a 1024-dimensional feature space. This process not only simplifies the data processing workflow\nbut also enhances the model’s ability to capture signal features. (2) The second part of the model is a flow network composed\nof 56 residual blocks with decreasing sizes, ranging from 4096 dimensions down to 10 dimensions. It receives the embedded\ntuple (x, t, θt) and predicts the vector field vt,x(θt). We trained the model for 100 epochs, with a batch size of 1024 samples\nper epoch. The initial learning rate was set to 0.00005, and we employed a cosine annealing strategy to gradually reduce the\nlearning rate to zero as training progressed. The training was conducted on an NVIDIA A800 GPU, the entire training process\ntook approximately 1 hour. Once our model is trained, the inference process for a single EMRI signal can be completed in just\ntens of seconds."
+        },
+        {
+          "native_end_offset": 4872,
+          "native_page_text_sha256": "7f307c5e2933a2412cfc6ad717899bdeff5dc1602ffadbc11a7601fe58d69e92",
+          "native_start_offset": 3186,
+          "pdf_page": 5,
+          "purpose": "Two explicitly different MCMC initialization baselines.",
+          "quote": "We made\ntwo settings for MCMC tests, only differing in the choices of starting points [42]:\n1. MCMC (1): The starting points were selected within a very small neighborhood of the true parameter values (within a\nrange of ×10−7 times the true values);\n2. MCMC (2): The starting points were randomly sampled according to the priors.\nBy running MCMC according to the setting (1), we obtain the posterior distributions of parameters shown in Figure 3, where\nthe contours from inside to outside represent the 1 σ, 2 σ, and 3 σ confidence intervals, respectively, and the black lines indicate\nthe true parameters underlying the injected signal. Unsurprisingly, all the median values of parameters are perfectly coincident\nwith the truths, demonstrating that when the starting points are close to the true values, MCMC can efficiently and correctly\nidentify the injected signals. While, given that in practical data analysis we do not have prior access to the true parameters, we\nexplored the capability of MCMC based on the setting (2), which involves randomly sampling starting points from the prior\ndistribution. The results of the second setup are shown in Figure 4. For this case, the MCMC method failed to recover the true\nparameters, with most of the “posteriors” clustered near the boundaries set by the priors. Figure 4 also shows the convergence\nplot of the MCMC chains, indicating that the MCMC ultimately only converged to a local optimum and failed to find the global\noptimum [32, 37, 76]. Both settings of the MCMC method utilized GPU acceleration to enhance computational speed, and they\nstill required approximately two days to complete the posterior estimation of EMRI signals."
+        },
+        {
+          "native_end_offset": 1165,
+          "native_page_text_sha256": "2e1d34738d6be79fa9c06bcb6eb5ee85c23f5516e210b63c49703c8567be553d",
+          "native_start_offset": 2,
+          "pdf_page": 6,
+          "purpose": "1000 simulated injections plus individual event comparison.",
+          "quote": "To evaluate our machine learning model, we first tested it on 1,000 EMRI signals randomly generated accroding to the priors.\nBy drawing posterior samples of these signals using our model, we constructed a P-P plot shown in Figure 2. In principle, the\ncumulative distribution function (CDF) of the posterior percentile values for each parameter should approximate the diagonal\nline, and is just the case of our results, thereby validating the unbiasedness of our estimations over the whole parameter range in\nconsideration.\nFIG. 2. P-P plot for a set of 1000 injections, as analyzed by our machine learning model. We calculate the true percentile from the marginalised\nposterior and plot the CDF.\nIn comparison to the MCMC method, we also performed parameter estimation on the same EMRI signal as Sec. III. Since our\nmodel can not exploit the advantage of knowing the true parameters priorly, its application scenario is essentially identical to\nMCMC (2) (i.e. the more realistic one). As is shown in Figure 5, our model successfully reconstructed the posterior distribution\nof the signal, with all the true parameters lying within the 1 σ (or at most 2 σ) ranges."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Eryn initialized either within10^-7 of truth or randomly from priors",
+          "evaluation_data": "AAK/FEW-generated two-year LISA TDI A/E data, restricted TableI priors;1000 random test signals",
+          "evidence_indices": [
+            0,
+            3,
+            4
+          ],
+          "experiment": "Simulated posterior estimation",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "event": "1000 randomly generated simulations described; exact split identities unverified",
+            "noise_period": "simulated detector data",
+            "tuning_data": "unverified",
+            "waveform_family": "same AAK generator for training/evaluation"
+          },
+          "metric_and_value": "P–P plot across1000 injections; example SNR≈67",
+          "scope": "Simulation-specific posterior checks; general EMRI parameter count17 in abstract is not demonstrated by the10-coordinate example."
+        },
+        {
+          "denominator_or_baseline": "Settings include highly local truth-initialized vs prior-initialized MCMC; model training about1hour",
+          "evaluation_data": "Trained CNF on NVIDIAA800; two GPU-accelerated Eryn configurations",
+          "evidence_indices": [
+            2,
+            3
+          ],
+          "experiment": "Inference timing",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "Tens of seconds for ML inference; about2days for comparison MCMC",
+          "scope": "Amortized inference endpoint; not a universal total-cost speedup or proof of unbiasedness."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "In order to accurately estimate parameters for EMRIs, we have conducted customized training on our model. Our model is\nbased on CNF. It is optimized using FMPE technology. The model framework diagram is shown in Figure 1. The model has two"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "parts: (1) The first part is a linear compression network Nx, designed to effectively capture the intrinsic structure of the signal\nby compressing the data x into a 1024-dimensional feature space. This process not only simplifies the data processing workflow\nbut also enhances the model’s ability to capture signal features. (2) The second part of the model is a flow network composed\nof 56 residual blocks with decreasing sizes, ranging from 4096 dimensions down to 10 dimensions. It receives the embedded\ntuple (x, t, θt) and predicts the vector field vt,x(θt). We trained the model for 100 epochs, with a batch size of 1024 samples\nper epoch. The initial learning rate was set to 0.00005, and we employed a cosine annealing strategy to gradually reduce the\nlearning rate to zero as training progressed. The training was conducted on an NVIDIA A800 GPU, the entire training process\ntook approximately 1 hour. Once our model is trained, the inference process for a single EMRI signal can be completed in just\ntens of seconds."
+            }
+          ],
+          "model_type": "normalizing_flow",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:53:17.788746+00:00",
+          "source": {
+            "asset_id": "sha256:a2f58d02940f3ee74d3016a1ac3d6b88ae536b82a1ab2b52aa3839c0d5b89631",
+            "pdf_pages": 13,
+            "source_url": "https://arxiv.org/pdf/2409.07957v1",
+            "source_version_id": "sv:arxiv-2409.07957v1"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "The public17-parameter assertion is removed: this edition describes a10-coordinate estimated example and a10-dimensional vector-field output; no claim all physical EMRI parameters were validated.",
+        "Public independence status remains unverified; dimension-specific source observations are descriptive notes and not verified upgrades."
+      ],
+      "old_public_summary": "This paper applies flow matching neural networks to rapidly estimate parameters of extreme mass-ratio inspiral (EMRI) gravitational wave signals, achieving orders of magnitude speedup over traditional MCMC methods while maintaining unbiased estimates across up to 17 parameters.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "Flow-matching continuous normalizing flows estimate EMRI posteriors from simulated two-year LISA data. Tests include 1,000 injections and an SNR≈67 example compared with two Eryn initializations. Reported inference takes tens of seconds; the comparison MCMC runs take about two days under their stated settings.",
+      "review_id": "S9F11-P02",
+      "review_scope": "Fixed public quantitative claims and model architecture/role; source pages read in context, not a new full-paper assessment or reproduced experiment.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T14:53:17.788746+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:a2f58d02940f3ee74d3016a1ac3d6b88ae536b82a1ab2b52aa3839c0d5b89631",
+        "pdf_pages": 13,
+        "source_url": "https://arxiv.org/pdf/2409.07957v1",
+        "source_version_id": "sv:arxiv-2409.07957v1"
+      },
+      "summary_source_sha256": "ad5e1b6f6233806ee273967cdc19299af9a3333e356dfa9d482321c8b1534c1a",
+      "target_pages_read": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "title": "Rapid Parameter Estimation for Extreme Mass Ratio Inspirals Using Machine Learning"
+    },
     "model_usage": [
       {
         "model_type": "normalizing_flow",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "liang2024Rapid",
+            "source": {
+              "asset_id": "sha256:a2f58d02940f3ee74d3016a1ac3d6b88ae536b82a1ab2b52aa3839c0d5b89631",
+              "pdf_pages": 13,
+              "source_url": "https://arxiv.org/pdf/2409.07957v1",
+              "source_version_id": "sv:arxiv-2409.07957v1"
+            },
+            "pdf_page": 4,
+            "quote": "In order to accurately estimate parameters for EMRIs, we have conducted customized training on our model. Our model is\nbased on CNF. It is optimized using FMPE technology. The model framework diagram is shown in Figure 1. The model has two",
+            "reviewed_at": "2026-12-10T14:53:17.788746+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "liang2024Rapid",
+            "source": {
+              "asset_id": "sha256:a2f58d02940f3ee74d3016a1ac3d6b88ae536b82a1ab2b52aa3839c0d5b89631",
+              "pdf_pages": 13,
+              "source_url": "https://arxiv.org/pdf/2409.07957v1",
+              "source_version_id": "sv:arxiv-2409.07957v1"
+            },
+            "pdf_page": 5,
+            "quote": "parts: (1) The first part is a linear compression network Nx, designed to effectively capture the intrinsic structure of the signal\nby compressing the data x into a 1024-dimensional feature space. This process not only simplifies the data processing workflow\nbut also enhances the model’s ability to capture signal features. (2) The second part of the model is a flow network composed\nof 56 residual blocks with decreasing sizes, ranging from 4096 dimensions down to 10 dimensions. It receives the embedded\ntuple (x, t, θt) and predicts the vector field vt,x(θt). We trained the model for 100 epochs, with a batch size of 1024 samples\nper epoch. The initial learning rate was set to 0.00005, and we employed a cosine annealing strategy to gradually reduce the\nlearning rate to zero as training progressed. The training was conducted on an NVIDIA A800 GPU, the entire training process\ntook approximately 1 hour. Once our model is trained, the inference process for a single EMRI signal can be completed in just\ntens of seconds.",
+            "reviewed_at": "2026-12-10T14:53:17.788746+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -161929,7 +162282,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper applies continuous normalizing flows (CNFs) with flow matching to achieve fast, accurate 11-dimensional parameter estimation for massive black hole binary mergers in gravitational wave data, significantly reducing computational cost while maintaining accuracy comparable to traditional nested sampling methods.",
+    "summary": "Flow-matching CNFs with TResMlp infer 11-dimensional MBHB posteriors in simulated Taiji data. Calibration and confusion-noise tests are separate. The timing table reports 240 s for 14,336 GPU samples versus 3,000 s for 11,215 nested-sampling CPU samples; sample counts, hardware and initialization differ.",
     "detector": [
       "generic",
       "taiji"
@@ -162079,14 +162432,256 @@
         "review_status": "text_supported"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "liang2024Rapida",
+      "evidence": [
+        {
+          "native_end_offset": 2372,
+          "native_page_text_sha256": "29a3622503ef605308a088eb96aa001eaad473a519754d29eced14acc242c634",
+          "native_start_offset": 2301,
+          "pdf_page": 9,
+          "purpose": "Actual residual MLP architecture.",
+          "quote": "Our network architecture, referred to as TResMlp, is shown in Figure 3."
+        },
+        {
+          "native_end_offset": 3012,
+          "native_page_text_sha256": "2fbae4d0fbd42f4188725b89b402739519212cb08f7688884f830c44a7af34a3",
+          "native_start_offset": 2685,
+          "pdf_page": 12,
+          "purpose": "Actual flow method and TResMlp use.",
+          "quote": "We employ VPFMPE as the loss function for training CNFs. We utilize the\nnetwork architecture TResMlp as the gravitational wave feature extractor, labeling this\napproach as VPFMPE-TResMlp. In the training phase we only use the 1st day’s data.\nDuring the inference phase, we employ the model generalization strategy to obtain the"
+        },
+        {
+          "native_end_offset": 2940,
+          "native_page_text_sha256": "93a211409a3eb5ab10d7aedd515fe6ddca1f6c56c567b12dde0d4ebcac63aa39",
+          "native_start_offset": 1505,
+          "pdf_page": 13,
+          "purpose": "Training/validation split and850 distinct test injections.",
+          "quote": "To ensure the fairness of the training process, all models were trained under uniform\nconditions, involving 400 epochs, with each batch containing 14,336 samples. All models\nwere trained using a single NVIDIA A800 GPU. In terms of optimization strategy, we\nused a combination of cosine annealing [72] and the Adam optimiser [73] to gradually\nreduce the learning rate to zero over the course of the training process. Our model\ntraining is based on a dataset consisting of 5 million MBHB signals.\nTo prevent\noverfitting, we reserved 5% of the dataset for validation purposes. During the training\nprocess, no signs of overfitting were detected. During the testing phase of the model,\nwe performed random sampling based on the prior distributions defined in Table 1 and\ngenerated MBHB signals for testing.\nWe injected 850 waveforms drawn from the prior shown in Table 1, along with\nresidual instrumental and confusion noise. We will take the median of the recovered\nvalues as the point estimate and calculate the correlation coefficient with the true values\nof the parameters. The correlation coefficient reflects the degree of linear correlation\nbetween the true value distribution and the estimated values. A coefficient value of\n1 indicates perfect agreement between the estimated and true values. Note that the\nreference times of these testing signals are randomly distributed throughout a year,\nrather than being fixed to the 1st day."
+        },
+        {
+          "native_end_offset": 1641,
+          "native_page_text_sha256": "379552a661c8d69555d2709c4566645c479445808aa7032c30b5d06356f90fe2",
+          "native_start_offset": 1196,
+          "pdf_page": 11,
+          "purpose": "Independent calibration experiment with instrument noise.",
+          "quote": "Both plots are for a set of 4000 injections with added\ninstrument noise and reference times ranging from 1 to 365 days. Ideally, the cumulative distribution\nfunction of these percentiles for each parameter should align closely with the diagonal line, indicating\noptimal network performance. In such a case, the percentiles would be uniformly distributed between\n0 and 1. The grey regions on the plot represent the 1σ and 2σ confidence intervals."
+        },
+        {
+          "native_end_offset": 1325,
+          "native_page_text_sha256": "2b8b7ec0a6bbdde979851755e7418770f332da97dfab92b96cb5a72de41130b1",
+          "native_start_offset": 1084,
+          "pdf_page": 14,
+          "purpose": "Confusion noise is absent in training and introduced in evaluation.",
+          "quote": "Considering these practical factors, we have not included\nconfusion noise in the training set. Instead, in order to assess the model’s applicability\nunder real detection scenarios, a simulated confusion noise is incorporated in the test\nset."
+        },
+        {
+          "native_end_offset": 1825,
+          "native_page_text_sha256": "79e95eaeb8220142e20e7ac002cc9f350c589b9c51f1e22cc9e5e3c451ce4ee8",
+          "native_start_offset": 1014,
+          "pdf_page": 16,
+          "purpose": "Timing table and differing hardware/initialization.",
+          "quote": "sampling compared to the VPFMPE method. It is important to note that for nested\nsampling the search is performed near the near the true intrinsic parameter values of\nthe injected MBHB. In practice, the time consumed by nested sampling is significantly\nlonger than the times listed in the table. Even under these conditions, our VPFMPE\nmethod remains two orders of magnitude faster than the nested sampling method.\nAdditionally, the VPFMPE method employed an NVIDIA A800 GPU for sampling,\nwhile nested sampling utilized an Intel(R) Xeon(R) Platinum 8268 CPU.\nTable 5: Comparison of computational time required by different posterior sampling approaches to\ngenerate their respective samples.\nNumber of Posterior Samples\nRuntime (seconds)\nTime per Sample\nNested Sampling\n11215\n3000\n0.26750\nVPFMPE\n14336\n240\n0.01674"
+        },
+        {
+          "native_end_offset": 1411,
+          "native_page_text_sha256": "93a211409a3eb5ab10d7aedd515fe6ddca1f6c56c567b12dde0d4ebcac63aa39",
+          "native_start_offset": 1219,
+          "pdf_page": 13,
+          "purpose": "DNF/CNF comparison methods are distinguished by their experimental roles.",
+          "quote": "we\nemployed the four models mentioned above: VPFMPE-TResMlp, FMPE-TResMlp,\nFMPE-DeResNet, and NPE-DeResNet [32].\nWe applied the model generalization\nstrategy 3.2 to all four models by default."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Percentile distribution across injections; detector-frame mapping handles reference-time shift",
+          "evaluation_data": "4000 simulated instrument-noise injections at reference times1–365days",
+          "evidence_indices": [
+            2,
+            3
+          ],
+          "experiment": "Calibration and generalization",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "event": "test injections sampled from stated priors; exact seed identities unverified",
+            "noise_period": "simulated instrument noise",
+            "tuning_data": "5%validation reserved; final test-assisted design independence unverified",
+            "waveform_family": "same simulation prescription; no held-out waveform family established"
+          },
+          "metric_and_value": "P–P plots with and without coordinate generalization",
+          "scope": "A calibration experiment, distinct from median-recovery correlation on850 injections."
+        },
+        {
+          "denominator_or_baseline": "Same physical test injection; confusion noise is not in training",
+          "evaluation_data": "Test injection SNR1543 on reference day30 with instrumental plus confusion noise",
+          "evidence_indices": [
+            4
+          ],
+          "experiment": "Confusion-noise posterior comparison",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "Posterior comparison with nested sampling; β and component-spin performance decreases",
+          "scope": "Simulation stress test; do not infer universal unbiased posterior recovery."
+        },
+        {
+          "denominator_or_baseline": "Different sample counts/hardware; nested search near true intrinsic values; table ratio12.5 in total wall time",
+          "evaluation_data": "NVIDIAA800 for VPFMPE; IntelXeon8268 for nested sampling",
+          "evidence_indices": [
+            5
+          ],
+          "experiment": "Posterior-sample generation timing",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "14336samples/240s vs11215samples/3000s",
+          "scope": "Table values retained; prose two-orders claim is not supported by this table and is not repeated."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 9,
+              "quote": "Our network architecture, referred to as TResMlp, is shown in Figure 3."
+            },
+            {
+              "pdf_page": 12,
+              "quote": "We employ VPFMPE as the loss function for training CNFs. We utilize the\nnetwork architecture TResMlp as the gravitational wave feature extractor, labeling this\napproach as VPFMPE-TResMlp. In the training phase we only use the 1st day’s data.\nDuring the inference phase, we employ the model generalization strategy to obtain the"
+            }
+          ],
+          "model_type": "normalizing_flow",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:53:18.128392+00:00",
+          "source": {
+            "asset_id": "sha256:4713a172d764c865e59612ab9205e18b43b42f8638abcb6fb7dce1994d3f1370",
+            "pdf_pages": 21,
+            "source_url": "https://arxiv.org/pdf/2407.07125v3",
+            "source_version_id": "sv:arxiv-2407.07125v3"
+          },
+          "usage_role": "actual_use"
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 13,
+              "quote": "we\nemployed the four models mentioned above: VPFMPE-TResMlp, FMPE-TResMlp,\nFMPE-DeResNet, and NPE-DeResNet [32].\nWe applied the model generalization\nstrategy 3.2 to all four models by default."
+            }
+          ],
+          "model_type": "normalizing_flow",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:58:22.519097+00:00",
+          "source": {
+            "asset_id": "sha256:4713a172d764c865e59612ab9205e18b43b42f8638abcb6fb7dce1994d3f1370",
+            "pdf_pages": 21,
+            "source_url": "https://arxiv.org/pdf/2407.07125v3",
+            "source_version_id": "sv:arxiv-2407.07125v3"
+          },
+          "usage_role": "baseline"
+        }
+      ],
+      "notes": [
+        "TResMlp is the actual residual-MLP vector-field network. DeResNet/DNF are reported comparators; no blanket CNN/transformer architecture attribution.",
+        "Public independence status remains unverified; dimension-specific source observations are descriptive notes and not verified upgrades."
+      ],
+      "old_public_summary": "This paper applies continuous normalizing flows (CNFs) with flow matching to achieve fast, accurate 11-dimensional parameter estimation for massive black hole binary mergers in gravitational wave data, significantly reducing computational cost while maintaining accuracy comparable to traditional nested sampling methods.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "Flow-matching CNFs with TResMlp infer 11-dimensional MBHB posteriors in simulated Taiji data. Calibration and confusion-noise tests are separate. The timing table reports 240 s for 14,336 GPU samples versus 3,000 s for 11,215 nested-sampling CPU samples; sample counts, hardware and initialization differ.",
+      "review_id": "S9F11-P03",
+      "review_scope": "Fixed public quantitative claims and model architecture/role; source pages read in context, not a new full-paper assessment or reproduced experiment.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T14:53:18.128392+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:4713a172d764c865e59612ab9205e18b43b42f8638abcb6fb7dce1994d3f1370",
+        "pdf_pages": 21,
+        "source_url": "https://arxiv.org/pdf/2407.07125v3",
+        "source_version_id": "sv:arxiv-2407.07125v3"
+      },
+      "summary_source_sha256": "02cd1afe29791fbece35da393cb302d6bdb1688c6300c8afa0235ab8736a14e3",
+      "target_pages_read": [
+        9,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "title": "Rapid Parameter Estimation for Merging Massive Black Hole Binaries Using Continuous Normalizing Flows"
+    },
     "model_usage": [
       {
         "model_type": "normalizing_flow",
         "usage_roles": [
-          "unreviewed"
+          "actual_use",
+          "baseline"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "liang2024Rapida",
+            "source": {
+              "asset_id": "sha256:4713a172d764c865e59612ab9205e18b43b42f8638abcb6fb7dce1994d3f1370",
+              "pdf_pages": 21,
+              "source_url": "https://arxiv.org/pdf/2407.07125v3",
+              "source_version_id": "sv:arxiv-2407.07125v3"
+            },
+            "pdf_page": 9,
+            "quote": "Our network architecture, referred to as TResMlp, is shown in Figure 3.",
+            "reviewed_at": "2026-12-10T14:53:18.128392+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "liang2024Rapida",
+            "source": {
+              "asset_id": "sha256:4713a172d764c865e59612ab9205e18b43b42f8638abcb6fb7dce1994d3f1370",
+              "pdf_pages": 21,
+              "source_url": "https://arxiv.org/pdf/2407.07125v3",
+              "source_version_id": "sv:arxiv-2407.07125v3"
+            },
+            "pdf_page": 12,
+            "quote": "We employ VPFMPE as the loss function for training CNFs. We utilize the\nnetwork architecture TResMlp as the gravitational wave feature extractor, labeling this\napproach as VPFMPE-TResMlp. In the training phase we only use the 1st day’s data.\nDuring the inference phase, we employ the model generalization strategy to obtain the",
+            "reviewed_at": "2026-12-10T14:53:18.128392+00:00"
+          },
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "liang2024Rapida",
+            "source": {
+              "asset_id": "sha256:4713a172d764c865e59612ab9205e18b43b42f8638abcb6fb7dce1994d3f1370",
+              "pdf_pages": 21,
+              "source_url": "https://arxiv.org/pdf/2407.07125v3",
+              "source_version_id": "sv:arxiv-2407.07125v3"
+            },
+            "pdf_page": 13,
+            "quote": "we\nemployed the four models mentioned above: VPFMPE-TResMlp, FMPE-TResMlp,\nFMPE-DeResNet, and NPE-DeResNet [32].\nWe applied the model generalization\nstrategy 3.2 to all four models by default.",
+            "reviewed_at": "2026-12-10T14:58:22.519097+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -175869,7 +176464,7 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "Aframe is a machine learning pipeline using a modified 1D ResNet34 that detects gravitational waves from binary black hole mergers in real-time with state-of-the-art sensitivity for higher-mass systems and significantly lower latency than traditional matched filtering approaches.",
+    "summary": "Aframe uses a 1D residual CNN with group normalization for BBH searches. Held-out O3 injections yield higher sensitive volume for the tested 35–35-solar-mass population than the compared GWTC-3 configurations. A mock replay reports 3.9 s median event-reporting latency; sensitivity and latency are distinct benchmarks.",
     "detector": [
       "generic"
     ],
@@ -175953,14 +176548,175 @@
         "review_status": "registered"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "2024Marxmachinelearningpipelinerealtime",
+      "evidence": [
+        {
+          "native_end_offset": 2459,
+          "native_page_text_sha256": "93ffe53a1eaf4506eefb5f0841ec13a1f6b69f2f8c0f7b1a4b67829a322f89c7",
+          "native_start_offset": 844,
+          "pdf_page": 2,
+          "purpose": "Actual 1D residual CNN and group normalization.",
+          "quote": "Our neural-network architecture modifies a standard\nResNet34[35], which maps fixed length time-series of\ngravitational wave strain from two interferometers (here,\nthe Hanford and Livingston LIGO interferometers) to a\nscalar detection statistic indicating whether a signal is\npresent in the input.\nThe detection statistic is analo-\ngous to the SNR output of matched filtering searches; the\nlarger the value, the more likely the neural-network be-\nlieves there is a signal consistent with the training distri-\nbution present in the data. Critically, we replace 2D with\n1D convolutions to accommodate time-series input. In\naddition, we replace standard Batch Normalization lay-\ners (BN)[36], with Group Normalization (GN) layers[37].\nWhile BN layers fit parameters to statistics calculated\nalong the batch dimension, GN layers are fit to statis-\ntics calculated from groups of channels. This choice was\nmotivated by differences in the statistical properties of\nbatches during training and inference. During training,\nthere are significantly more signals in each batch than\nduring inference, where most of the batch consists of\nnoise. Thus, during training, BN layers will learn spuri-\nous statistical properties that are not present at inference\ntime. GN layers mitigate this problem by learning sta-\ntistical properties of individual channels. We found that\nusing GN layers improves the agreement between valida-\ntion and test time metrics, as well as overall testing per-\nformance. Good agreement between validation and test\nmetrics is essential for ensuring the best neural-network\nis being selected for deployment."
+        },
+        {
+          "native_end_offset": 4600,
+          "native_page_text_sha256": "aa4cb92984b6f381cc8f216e3a19a86029cd795d8402260ca32a61dc165e69af",
+          "native_start_offset": 3255,
+          "pdf_page": 3,
+          "purpose": "Disjoint strain time periods.",
+          "quote": "We train and validate our neural-network using open\ndata from the Gravitational Wave Open Science Center\n(GWOSC)[48] between times 2019-04-29T13:29:25 and\n2019-05-09T13:29:25, corresponding to a ten calendar\nday period at the beginning of the O3 observing run. The\nstrain data is resampled to 2048 Hz for better computa-\ntional efficiency. For each interferometer, we query the\nopenly available science mode flag to remove segments\nwith poor data quality.\nWe then select segments for\nwhich the science mode flag is active for both the Hanford\nand Livingston LIGO interferometers. This amounts to\napproximately 4.7 days of coincident livetime. We reserve\nthe segments that total a minimum of 15,000 seconds at\nthe end of this period for validating the neural-network\nthroughout the training process.\nFor evaluating the performance reported in Fig. 4, we\nselect data satisfying the above criteria between times\n2019-05-09T13:29:25 and 2019-06-08T13:29:25,\ncorre-\nsponding to a 30 day period immediately after the train-\ning period. This amounts to approximately 18 days of\ncoincident livetime.\nDuring evaluation, timeslides (see\nSec. IX) of this data are created such that the total\ndesired background livetime is achieved. We emphasize\nthat no data used for evaluating the performance of the\nneural-network was used during training or validation."
+        },
+        {
+          "native_end_offset": 1648,
+          "native_page_text_sha256": "1a62438ebc038bced51aecdf696cfbac9b139725d09cc70268cd024a62285ce9",
+          "native_start_offset": 1060,
+          "pdf_page": 6,
+          "purpose": "Validation selects trained configuration.",
+          "quote": "Hyperparameter Search. The hyperparameters of\nour algorithm are optimized via a random search[55]. It\nis infeasible to search over all possible hyperparameters,\nso we selected those that we a-priori expect to have the\ngreatest impact on the neural-network optimization pro-\ncess. These were the neural-network’s maximum learning\nrate (lrmax), the number of epochs over which the learn-\ning rate “ramps up” (Nramp) to lrmax , psignal, pmute,\npswap, and the number of steps over which SNR curricu-\nlum learning was performed. The priors on each of these\nparameters can be found in Table II."
+        },
+        {
+          "native_end_offset": 2733,
+          "native_page_text_sha256": "ac7f656e42758029b556445ccbba457d2155ac0575da85cb4190f6690bcc677d",
+          "native_start_offset": 1732,
+          "pdf_page": 8,
+          "purpose": "Population-conditioned sensitivity vs named production configurations.",
+          "quote": "Fig. 4 compares Aframe’s\nsensitive volume as a function of FAR with the sensitiv-\nity of the MBTA[59], PyCBC[60], GstLAL[61, 62] and\ncWB[63] searches as reported in GWTC-3[2]. We note\nthat the template banks used by MBTA, GstLAL, and\nPyCBC-Broad in the GWTC-3 analysis contain wave-\nforms outside of the 5–100 M⊙range searched by Aframe.\nIn principle, these searches could increase their sensi-\ntivities in the 5–100 M⊙range by removing these tem-\nplates. This is evident when comparing the performance\nof PyCBC-BBH and PyCBC-Broad in Fig. 4. For the fu-\nture, we encourage production level LVK CBC pipelines\nto publish BBH-specific sensitivities against which devel-\noping ML pipelines can benchmark.\nIn the 35-35 M⊙mass distribution, Aframe has a larger\nsensitive volume than the GWTC-3 configurations of all\nsearches, and is comparable in the 35-20 M⊙mass bin, for\nthe FARs considered in this analysis. As source masses\ndecrease further, so does Aframe’s performance relative\nto existing pipelines."
+        },
+        {
+          "native_end_offset": 4297,
+          "native_page_text_sha256": "610522bc86edae91d3123f590e4e515ac19382c89fb4710a8bacffc594356611",
+          "native_start_offset": 3945,
+          "pdf_page": 7,
+          "purpose": "Mock-replay latency versus matched filtering.",
+          "quote": "A recent study[58] used a\nreal-time mock data challenge replay of O3 data to bench-\nmark pipeline latencies, including GraceDB processing.\nAnalyzing this data stream, we find a median (90%) event\nreporting latency of 3.9 s (4.3 s), in good agreement with\nour latency budget. Matched filtering pipelines report a\nmedian (90%) latency of 12.3 s (41.4 s)."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "MBTA,PyCBC,GstLAL,cWB GWTC-3 configurations at matched FAR curves; template-bank ranges differ",
+          "evaluation_data": "Injected BBH waveforms in May9–June8 2019 O3 strain; about18days coincident",
+          "evidence_indices": [
+            1,
+            2,
+            3
+          ],
+          "experiment": "Population-specific search sensitivity",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "event": "injected samples; exact duplicate identities unverified",
+            "noise_period": "training Apr29–May9; testing May9–June8 explicitly disjoint",
+            "tuning_data": "best of30hyperparameter trials selected by validation score",
+            "waveform_family": "same stated injection prescription; family holdout not established"
+          },
+          "metric_and_value": "Higher sensitive volume in35–35solar-mass bin; comparable35–20 bin",
+          "scope": "Mass/population-conditioned comparison, not overall best sensitivity."
+        },
+        {
+          "denominator_or_baseline": "Event-reporting endpoint in cited mock challenge; separate3.1s internal budget excludes GraceDB",
+          "evaluation_data": "Real-time mock O3 data replay including GraceDB processing",
+          "evidence_indices": [
+            4
+          ],
+          "experiment": "Mock-replay event reporting",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "Aframe median3.9s/90th4.3s; matched-filter median12.3s/90th41.4s",
+          "scope": "Not a measurement that all detection pipelines at all facilities have this latency."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "Our neural-network architecture modifies a standard\nResNet34[35], which maps fixed length time-series of\ngravitational wave strain from two interferometers (here,\nthe Hanford and Livingston LIGO interferometers) to a\nscalar detection statistic indicating whether a signal is\npresent in the input.\nThe detection statistic is analo-\ngous to the SNR output of matched filtering searches; the\nlarger the value, the more likely the neural-network be-\nlieves there is a signal consistent with the training distri-\nbution present in the data. Critically, we replace 2D with\n1D convolutions to accommodate time-series input. In\naddition, we replace standard Batch Normalization lay-\ners (BN)[36], with Group Normalization (GN) layers[37].\nWhile BN layers fit parameters to statistics calculated\nalong the batch dimension, GN layers are fit to statis-\ntics calculated from groups of channels. This choice was\nmotivated by differences in the statistical properties of\nbatches during training and inference. During training,\nthere are significantly more signals in each batch than\nduring inference, where most of the batch consists of\nnoise. Thus, during training, BN layers will learn spuri-\nous statistical properties that are not present at inference\ntime. GN layers mitigate this problem by learning sta-\ntistical properties of individual channels. We found that\nusing GN layers improves the agreement between valida-\ntion and test time metrics, as well as overall testing per-\nformance. Good agreement between validation and test\nmetrics is essential for ensuring the best neural-network\nis being selected for deployment."
+            }
+          ],
+          "model_type": "cnn",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:55:17.961985+00:00",
+          "source": {
+            "asset_id": "sha256:6639d44492517dcd4571ee20fd3d556465fc257b2e5eb17f6dcd29ddf9f811ba",
+            "pdf_pages": 14,
+            "source_url": "https://arxiv.org/pdf/2403.18661v2",
+            "source_version_id": "sv:arxiv-2403.18661v2"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "ResNet34 is the inherited specific model name; the fresh p2 anchor binds the residual architecture and normalization modifications.",
+        "Public independence status remains unverified; dimension-specific source observations are descriptive notes and not verified upgrades."
+      ],
+      "old_public_summary": "Aframe is a machine learning pipeline using a modified 1D ResNet34 that detects gravitational waves from binary black hole mergers in real-time with state-of-the-art sensitivity for higher-mass systems and significantly lower latency than traditional matched filtering approaches.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "Aframe uses a 1D residual CNN with group normalization for BBH searches. Held-out O3 injections yield higher sensitive volume for the tested 35–35-solar-mass population than the compared GWTC-3 configurations. A mock replay reports 3.9 s median event-reporting latency; sensitivity and latency are distinct benchmarks.",
+      "review_id": "S9F11-P04",
+      "review_scope": "Fixed public quantitative claims and model architecture/role; source pages read in context, not a new full-paper assessment or reproduced experiment.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T14:55:17.961985+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:6639d44492517dcd4571ee20fd3d556465fc257b2e5eb17f6dcd29ddf9f811ba",
+        "pdf_pages": 14,
+        "source_url": "https://arxiv.org/pdf/2403.18661v2",
+        "source_version_id": "sv:arxiv-2403.18661v2"
+      },
+      "summary_source_sha256": "eae00dbeb61b6eb72f7530387b30f944c85a125c94b2c7799634c92af7ebd80b",
+      "target_pages_read": [
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "title": "Machine-Learning Pipeline for Real-Time Detection of Gravitational Waves from Compact Binary Coalescences"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2024Marxmachinelearningpipelinerealtime",
+            "source": {
+              "asset_id": "sha256:6639d44492517dcd4571ee20fd3d556465fc257b2e5eb17f6dcd29ddf9f811ba",
+              "pdf_pages": 14,
+              "source_url": "https://arxiv.org/pdf/2403.18661v2",
+              "source_version_id": "sv:arxiv-2403.18661v2"
+            },
+            "pdf_page": 2,
+            "quote": "Our neural-network architecture modifies a standard\nResNet34[35], which maps fixed length time-series of\ngravitational wave strain from two interferometers (here,\nthe Hanford and Livingston LIGO interferometers) to a\nscalar detection statistic indicating whether a signal is\npresent in the input.\nThe detection statistic is analo-\ngous to the SNR output of matched filtering searches; the\nlarger the value, the more likely the neural-network be-\nlieves there is a signal consistent with the training distri-\nbution present in the data. Critically, we replace 2D with\n1D convolutions to accommodate time-series input. In\naddition, we replace standard Batch Normalization lay-\ners (BN)[36], with Group Normalization (GN) layers[37].\nWhile BN layers fit parameters to statistics calculated\nalong the batch dimension, GN layers are fit to statis-\ntics calculated from groups of channels. This choice was\nmotivated by differences in the statistical properties of\nbatches during training and inference. During training,\nthere are significantly more signals in each batch than\nduring inference, where most of the batch consists of\nnoise. Thus, during training, BN layers will learn spuri-\nous statistical properties that are not present at inference\ntime. GN layers mitigate this problem by learning sta-\ntistical properties of individual channels. We found that\nusing GN layers improves the agreement between valida-\ntion and test time metrics, as well as overall testing per-\nformance. Good agreement between validation and test\nmetrics is essential for ensuring the best neural-network\nis being selected for deployment.",
+            "reviewed_at": "2026-12-10T14:55:17.961985+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -238805,7 +239561,7 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "This paper applies LSTM and CNN models to detect and classify core-collapse supernova gravitational wave signals in real LIGO/Virgo detector data, achieving ~99% accuracy for single-detector LIGO data and ~98% for multi-detector networks.",
+    "summary": "CNNs and bidirectional LSTMs classify WDF triggers from simulated 1-kpc CCSN signals injected into real O2 noise. The merged classifier reaches 99.3% accuracy in L1 and 99.1% in H1; the triple-coincident dataset gives about 97.8% overall TPR. These are trigger-classification results, not end-to-end detection efficiencies.",
     "detector": [
       "ligo",
       "virgo"
@@ -238906,22 +239662,230 @@
         "review_status": "registered"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "2023IessLSTMCNNapplication",
+      "evidence": [
+        {
+          "native_end_offset": 3533,
+          "native_page_text_sha256": "a33936b7e638607c0d50741814748c9a8def817d544a054d2c116836f85fc43e",
+          "native_start_offset": 3299,
+          "pdf_page": 3,
+          "purpose": "Actual 1D/2D CNN and LSTM inputs.",
+          "quote": "For this analysis we used diﬀerent types of ML algorithms for\nmulti-label classiﬁcation. Two types of inputs are provided: the\nwhitened time series for the 1D CNN and the LSTM network,\nthe whitened time-frequency image for the 2D CNN."
+        },
+        {
+          "native_end_offset": 1903,
+          "native_page_text_sha256": "2d8b355368f8a495d6edf77a33036d5154106985563713c4565da4e0bb14dd0b",
+          "native_start_offset": 1336,
+          "pdf_page": 4,
+          "purpose": "Bidirectional64/32LSTM architecture.",
+          "quote": "The recurrent model takes the whitened timeseries as inputs. It is\ncomposed of 2 bidirectional LSTM layers, of dimensions 64 and\n32 respectively. Spatial dropout is applied on 10% of the output\nnodes from the ﬁrst recurrent layer. The outputs is passed to 4\nFC layers of size 1024, 256, 64, 32 with tanh activation functions\nand ﬁnally onto a FC output layer which outputs probabilities for\neach class through a softmax activation function. The optimizer\nused is Adam, with a learning rate α = 0.001 and categorical\ncross-entropy loss function. The batch size is 256."
+        },
+        {
+          "native_end_offset": 2082,
+          "native_page_text_sha256": "2d8b355368f8a495d6edf77a33036d5154106985563713c4565da4e0bb14dd0b",
+          "native_start_offset": 2001,
+          "pdf_page": 4,
+          "purpose": "Actual60/10/30split.",
+          "quote": "The\nfull dataset was split as follows: 60% training, 10% validation,\n30% testing."
+        },
+        {
+          "native_end_offset": 4921,
+          "native_page_text_sha256": "3f972bd0e218eb14b79cac92e9e15d7d822da1396f20376087262fec5c51812c",
+          "native_start_offset": 4697,
+          "pdf_page": 5,
+          "purpose": "L1 merged-classifier result.",
+          "quote": "We merged the probabilities from the three\nmodels through averaging and obtained an overall sensitivity of\n∼99.3%, which is comparable to the best model (2D CNN). The\nincorrectly classiﬁed signals are at S/N values below 20."
+        },
+        {
+          "native_end_offset": 5820,
+          "native_page_text_sha256": "3f972bd0e218eb14b79cac92e9e15d7d822da1396f20376087262fec5c51812c",
+          "native_start_offset": 5591,
+          "pdf_page": 5,
+          "purpose": "H1 merged-classifier result.",
+          "quote": "Merging the output from the three models did\nnot improve the sensitivity compared to the best model 2D CNN,\nbut achieved similar values (TPR ∼99.1%). As for L1, lower\nS/N, below 20, contribute to most of the misclassiﬁed samples."
+        },
+        {
+          "native_end_offset": 3940,
+          "native_page_text_sha256": "1ad1c0357f51e11c6a5a59f42b187c526a14e26e7292fb6152ae95e1282da284",
+          "native_start_offset": 3692,
+          "pdf_page": 6,
+          "purpose": "Triple-coincident classification result.",
+          "quote": "The overall TPR for the merged model is ∼97.8%. The TPR\ncomputed over all classes for the individual models conﬁrms the\nsingle detector results and is, respectively, TPR ∼89.5% for\nthe 1D CNN, TPR ∼86.7% for the LSTM, and TPR ∼98.4%\nfor the 2D CNN."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "30%test split of extracted trigger samples; weighted across available classes, including noise",
+          "evaluation_data": "WDF-selected triggers from8CCSNtemplates injected at1kpc into44O2segments, plus noise triggers",
+          "evidence_indices": [
+            2,
+            3,
+            4
+          ],
+          "experiment": "Single-detector trigger classification",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "event": "samples shuffled; shared simulated event IDs across splits unverified",
+            "noise_period": "same44segments supply sample split; time holdout unverified",
+            "tuning_data": "10%validation; final epoch selection uses reported overfitting checks, final-test independence unverified",
+            "waveform_family": "same8templates repeated at sky locations; family holdout not established"
+          },
+          "metric_and_value": "Merged accuracy99.3%L1 and99.1%H1",
+          "scope": "WDF preselection and class imbalance affect denominator; not all injected signals are counted."
+        },
+        {
+          "denominator_or_baseline": "Available coincident trigger classes and sample frequencies, not total physical events or blind-search exposure",
+          "evaluation_data": "Triple-coincident L1/H1/V1trigger set, smaller than single-LIGO sets",
+          "evidence_indices": [
+            5
+          ],
+          "experiment": "Three-detector trigger classification",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "Merged overallTPR≈97.8%;2DCNN≈98.4%;noise-classTPR≈97.7%",
+          "scope": "Separate classifier experiment; FAR/search sensitivity not inferred."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "For this analysis we used diﬀerent types of ML algorithms for\nmulti-label classiﬁcation. Two types of inputs are provided: the\nwhitened time series for the 1D CNN and the LSTM network,\nthe whitened time-frequency image for the 2D CNN."
+            }
+          ],
+          "model_type": "cnn",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:55:35.132099+00:00",
+          "source": {
+            "asset_id": "sha256:f5d3f99d458db3992539ed4bcf0d5cd6dd20c2ee984c5913e1c90388ceb22c34",
+            "pdf_pages": 10,
+            "source_url": "https://arxiv.org/pdf/2301.09387v1",
+            "source_version_id": "sv:arxiv-2301.09387v1"
+          },
+          "usage_role": "actual_use"
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "The recurrent model takes the whitened timeseries as inputs. It is\ncomposed of 2 bidirectional LSTM layers, of dimensions 64 and\n32 respectively. Spatial dropout is applied on 10% of the output\nnodes from the ﬁrst recurrent layer. The outputs is passed to 4\nFC layers of size 1024, 256, 64, 32 with tanh activation functions\nand ﬁnally onto a FC output layer which outputs probabilities for\neach class through a softmax activation function. The optimizer\nused is Adam, with a learning rate α = 0.001 and categorical\ncross-entropy loss function. The batch size is 256."
+            }
+          ],
+          "model_type": "rnn_lstm",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:55:35.132099+00:00",
+          "source": {
+            "asset_id": "sha256:f5d3f99d458db3992539ed4bcf0d5cd6dd20c2ee984c5913e1c90388ceb22c34",
+            "pdf_pages": 10,
+            "source_url": "https://arxiv.org/pdf/2301.09387v1",
+            "source_version_id": "sv:arxiv-2301.09387v1"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "GAN is explicitly future augmentation on p6; not promoted to actual use.",
+        "Public independence status remains unverified; dimension-specific source observations are descriptive notes and not verified upgrades."
+      ],
+      "old_public_summary": "This paper applies LSTM and CNN models to detect and classify core-collapse supernova gravitational wave signals in real LIGO/Virgo detector data, achieving ~99% accuracy for single-detector LIGO data and ~98% for multi-detector networks.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        },
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "rnn_lstm",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "CNNs and bidirectional LSTMs classify WDF triggers from simulated 1-kpc CCSN signals injected into real O2 noise. The merged classifier reaches 99.3% accuracy in L1 and 99.1% in H1; the triple-coincident dataset gives about 97.8% overall TPR. These are trigger-classification results, not end-to-end detection efficiencies.",
+      "review_id": "S9F11-P05",
+      "review_scope": "Fixed public quantitative claims and model architecture/role; source pages read in context, not a new full-paper assessment or reproduced experiment.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T14:55:35.132099+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:f5d3f99d458db3992539ed4bcf0d5cd6dd20c2ee984c5913e1c90388ceb22c34",
+        "pdf_pages": 10,
+        "source_url": "https://arxiv.org/pdf/2301.09387v1",
+        "source_version_id": "sv:arxiv-2301.09387v1"
+      },
+      "summary_source_sha256": "a20e7bedcb4e4d522be764bbd6ff7d062645380832734f9622149b6754b6ebeb",
+      "target_pages_read": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "title": "LSTM and CNN Application for Core-Collapse Supernova Search in Gravitational Wave Real Data"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023IessLSTMCNNapplication",
+            "source": {
+              "asset_id": "sha256:f5d3f99d458db3992539ed4bcf0d5cd6dd20c2ee984c5913e1c90388ceb22c34",
+              "pdf_pages": 10,
+              "source_url": "https://arxiv.org/pdf/2301.09387v1",
+              "source_version_id": "sv:arxiv-2301.09387v1"
+            },
+            "pdf_page": 3,
+            "quote": "For this analysis we used diﬀerent types of ML algorithms for\nmulti-label classiﬁcation. Two types of inputs are provided: the\nwhitened time series for the 1D CNN and the LSTM network,\nthe whitened time-frequency image for the 2D CNN.",
+            "reviewed_at": "2026-12-10T14:55:35.132099+00:00"
+          }
+        ]
       },
       {
         "model_type": "rnn_lstm",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023IessLSTMCNNapplication",
+            "source": {
+              "asset_id": "sha256:f5d3f99d458db3992539ed4bcf0d5cd6dd20c2ee984c5913e1c90388ceb22c34",
+              "pdf_pages": 10,
+              "source_url": "https://arxiv.org/pdf/2301.09387v1",
+              "source_version_id": "sv:arxiv-2301.09387v1"
+            },
+            "pdf_page": 4,
+            "quote": "The recurrent model takes the whitened timeseries as inputs. It is\ncomposed of 2 bidirectional LSTM layers, of dimensions 64 and\n32 respectively. Spatial dropout is applied on 10% of the output\nnodes from the ﬁrst recurrent layer. The outputs is passed to 4\nFC layers of size 1024, 256, 64, 32 with tanh activation functions\nand ﬁnally onto a FC output layer which outputs probabilities for\neach class through a softmax activation function. The optimizer\nused is Adam, with a learning rate α = 0.001 and categorical\ncross-entropy loss function. The batch size is 256.",
+            "reviewed_at": "2026-12-10T14:55:35.132099+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -242796,7 +243760,7 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "This paper presents a deep learning model for gravitational wave detection that extracts waveform envelopes to estimate coalescence times, achieving a false alarm rate of 0.046 per year and 80% efficiency compared to traditional matched filtering methods.",
+    "summary": "A CNN detection stage and U-Net/Inception-inspired envelope network search BBH signals and estimate coalescence times. The quoted 0.046-per-year FAR is inferred from August-2017 triggers using an assumed shared envelope-test survival probability; it is not a directly measured multi-decade background rate.",
     "detector": [
       "kagra",
       "ligo",
@@ -242889,14 +243853,202 @@
         "review_status": "registered"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "arithmetic_crosscheck": {
+        "implied_rate_per_year_at365days": 0.09162566522743247,
+        "paper_displayed_factors": "(2/17.32days)×(1/460)",
+        "paper_quoted_rate_per_year": 0.046,
+        "source_pdf_page": 14,
+        "status": "factor-of-two discrepancy unresolved; a missing convention is not invented"
+      },
+      "claim_status": "scoped_correction",
+      "entry_id": "ma2023Artificial",
+      "evidence": [
+        {
+          "native_end_offset": 2819,
+          "native_page_text_sha256": "8a04194f6b452880dca904fa7c9464894e8800ca0cc514f0c1aaa95ee39b19e4",
+          "native_start_offset": 2497,
+          "pdf_page": 6,
+          "purpose": "Actual detection CNN branch architecture.",
+          "quote": "Inspired by the design idea of detection model in [24],\nour detection model contains two submodels that analyze\nthe data from Hanford and Livingston interferometers,\nrespectively. Since the branches of WP decomposition tree\ninclude messages of different frequency bands, each branch\nis analyzed by independent subnetworks."
+        },
+        {
+          "native_end_offset": 5108,
+          "native_page_text_sha256": "06adc67bb5bbe00a2546ad4bb1ff9ac9f9df4ce74a8ec2d8b7a88b4c1f94ce87",
+          "native_start_offset": 2730,
+          "pdf_page": 8,
+          "purpose": "Actual U-Net/Inception-inspired envelope network.",
+          "quote": "We borrow the\ndesign idea from the Unet [54] and the Inception module\n[55] to build the envelope extraction network, which is\nshown in Fig. 5. The whole network can be divided into two\nparts: feature extracting part and up sampling part. The\nlength of the output strain and the input strain are both 4 s.\nSince the task of the testing stage is to verify the detection\nresult, only the strain containing a GW signal is used to\ntrain the network.\nThe core idea of inception is to concatenate multiple\nconvolutional layers of different kernel sizes. Such oper-\nation increases the width of the network on the one hand.\nOn the other hand, since the receptive fields [55] of\ndifferent branches are different, multiscale information\ncan be extracted. We use three types of inception modules\nin the processing of feature extraction and up sampling. The\nyellow, red, blue, and green convolutional layers in Fig. 5\nrepresent different receptive fields whose kernel size is 64,\n32, 16, and 8, respectively. The padding of all convolu-\ntional layers is set to the same. Consequently the convolu-\ntional layer during the convolution operation will pad the\ninput vector to ensure the size of the output vector of\ndifferent convolutional layers can be concatenated. During\nthe process of feature contracting, the model extracts the\ngravitational wave features in the GW strain through three\ndifferent inception modules. These features will be used as\nthe input of the up sampling stage and guide the model to\nrestore the envelope of GW waveform in the up sampling\nstage. Except the last convolutional layer, the activation\nfunctions of all convolutional layers are Elu. The tanh\nactivation is added after the last convolutional layer. The\nloss function is mean squared error which is a commonly\nused loss function in deep learning regression problems. It\nreflects the average error between the predicted value and\nthe true value, which can reflect the degree of extraction of\nthe GW waveform by the model. During model training, we\nonly keep the model with the smallest validation loss.\n2. The training scheme of the envelope extraction network\nWhen training the envelope extraction network, only the\nGW strain in the original training set is used. The SNR of\nthese strain is the same as the SNR distribution of the data\nused to train the detection network. The envelope extraction\nnetwork is"
+        },
+        {
+          "native_end_offset": 1451,
+          "native_page_text_sha256": "d1ba4ed3cd97acc39a5b0ee22adecf4141001d7c272182c7555f2406ab20e8de",
+          "native_start_offset": 781,
+          "pdf_page": 3,
+          "purpose": "Training/validation/test denominators.",
+          "quote": "Every dataset\nincludes 256,000 samples, of which 96,000 contain GW\nsignals and 160,000 contain pure background noise. This\ndataset is divided into three parts: the original training set\nincludes 160,000 samples (80,000 GW and 80,000 noise),\nthe\noriginal\nvalidation\nset\nincludes 16,000 samples\n(8000 GW and 8000 noise), and the original test set\nincludes 80,000 samples (8,000 GW and 72,000 noise).\nNote that the ratio of GW samples to pure noise samples in\nthe test set is not 1 to 1, but 1 to 9. The purpose of this\ndivision is to mimic the fact that the number of gravitational\nwave samples is much lower than the number of noise\nsamples in the real detection process."
+        },
+        {
+          "native_end_offset": 528,
+          "native_page_text_sha256": "44a376eaec3129bb3f5578ade3526504de3c26cfe8440819e2991ba80d1a0a07",
+          "native_start_offset": 208,
+          "pdf_page": 11,
+          "purpose": "Timing residual conditioned on passing peak test.",
+          "quote": "More than 91% and 84%\nsamples on Hanford and Livingston pass the peak value\ntest, respectively. We analyze the samples that pass the\nvalue test. The error distribution between predicted coa-\nlescence time and true coalescence time is shown in Fig. 9,\nand we find that more than 92% samples admit an error less\nthan 5 ms."
+        },
+        {
+          "native_end_offset": 1286,
+          "native_page_text_sha256": "4ba57e7004995ed207efa6395b0a833ddcf0212767a58f3330d6f315c8846088",
+          "native_start_offset": 943,
+          "pdf_page": 14,
+          "purpose": "Cross-model conditional-survival assumption.",
+          "quote": "Based on the LIGO data of August 2017 our detection\nnetwork gets two false alarms within about 17.32 days that\ncan be used to calculate the FARD ¼\n2\n17.32. Because the\nmodels I, II, and III admit exactly the same envelope\nnetwork and testing stage operation, we suppose that the\nprobability PðxSE ¼ 1jxFT ¼ 1Þ is the same for all three\nmodels."
+        },
+        {
+          "native_end_offset": 1774,
+          "native_page_text_sha256": "4ba57e7004995ed207efa6395b0a833ddcf0212767a58f3330d6f315c8846088",
+          "native_start_offset": 1616,
+          "pdf_page": 14,
+          "purpose": "Estimated FAR rather than measured long background.",
+          "quote": "So we averagely use\n1\n460 to estimate PðxSE ¼ 1jxFT ¼ 1Þ.\nConsequently model III admits a FAR of about 0.046 per\nyear, or equivalently about once 21.83 years."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Detection-stage2/17.32days multiplied by survival≈1/460 borrowed from modelsI/II",
+          "evaluation_data": "About17.32days of August2017 LIGO data; modelIII2detection triggers and0after envelope test",
+          "evidence_indices": [
+            4,
+            5
+          ],
+          "experiment": "Estimated final search FAR",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "Estimated0.046peryear",
+          "scope": "Cross-model equality of survival probability is assumed; zero surviving triggers alone is not a measured21.83year background. The displayed factors literally imply about0.092/year, a factor-of-two discrepancy from0.046; no unprinted convention is assumed."
+        },
+        {
+          "denominator_or_baseline": "Only peak-test survivors; >91%H1/>84%L1pass peak test",
+          "evaluation_data": "Injected-signal test samples that pass envelope peak-value test",
+          "evidence_indices": [
+            2,
+            3
+          ],
+          "experiment": "Coalescence-time residual",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "Over92%of selected samples have timing error below5ms",
+          "scope": "Conditional timing accuracy, not detection efficiency over all input segments."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "Inspired by the design idea of detection model in [24],\nour detection model contains two submodels that analyze\nthe data from Hanford and Livingston interferometers,\nrespectively. Since the branches of WP decomposition tree\ninclude messages of different frequency bands, each branch\nis analyzed by independent subnetworks."
+            },
+            {
+              "pdf_page": 8,
+              "quote": "We borrow the\ndesign idea from the Unet [54] and the Inception module\n[55] to build the envelope extraction network, which is\nshown in Fig. 5. The whole network can be divided into two\nparts: feature extracting part and up sampling part. The\nlength of the output strain and the input strain are both 4 s.\nSince the task of the testing stage is to verify the detection\nresult, only the strain containing a GW signal is used to\ntrain the network.\nThe core idea of inception is to concatenate multiple\nconvolutional layers of different kernel sizes. Such oper-\nation increases the width of the network on the one hand.\nOn the other hand, since the receptive fields [55] of\ndifferent branches are different, multiscale information\ncan be extracted. We use three types of inception modules\nin the processing of feature extraction and up sampling. The\nyellow, red, blue, and green convolutional layers in Fig. 5\nrepresent different receptive fields whose kernel size is 64,\n32, 16, and 8, respectively. The padding of all convolu-\ntional layers is set to the same. Consequently the convolu-\ntional layer during the convolution operation will pad the\ninput vector to ensure the size of the output vector of\ndifferent convolutional layers can be concatenated. During\nthe process of feature contracting, the model extracts the\ngravitational wave features in the GW strain through three\ndifferent inception modules. These features will be used as\nthe input of the up sampling stage and guide the model to\nrestore the envelope of GW waveform in the up sampling\nstage. Except the last convolutional layer, the activation\nfunctions of all convolutional layers are Elu. The tanh\nactivation is added after the last convolutional layer. The\nloss function is mean squared error which is a commonly\nused loss function in deep learning regression problems. It\nreflects the average error between the predicted value and\nthe true value, which can reflect the degree of extraction of\nthe GW waveform by the model. During model training, we\nonly keep the model with the smallest validation loss.\n2. The training scheme of the envelope extraction network\nWhen training the envelope extraction network, only the\nGW strain in the original training set is used. The SNR of\nthese strain is the same as the SNR distribution of the data\nused to train the detection network. The envelope extraction\nnetwork is"
+            }
+          ],
+          "model_type": "cnn",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:57:16.990632+00:00",
+          "source": {
+            "asset_id": "sha256:047ec1b076435cbb3db174712e7474d2a44c618564370cfd2cb12ac9fadfc140",
+            "pdf_pages": 20,
+            "source_url": "https://doi.org/10.1103/physrevd.107.063029",
+            "source_version_id": "doi:10.1103/physrevd.107.063029:local-layout-sha256-047ec1b07643"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "Matched filtering is a comparison method, not an ML architecture. The prior80%-efficiency summary mixed catalogued-event and search conditions and is replaced.",
+        "Public independence status remains unverified; dimension-specific source observations are descriptive notes and not verified upgrades.",
+        "Arithmetic crosscheck is independent of source quoting; this rate is a paper-reported estimate, not a locally reproduced FAR."
+      ],
+      "old_public_summary": "This paper presents a deep learning model for gravitational wave detection that extracts waveform envelopes to estimate coalescence times, achieving a false alarm rate of 0.046 per year and 80% efficiency compared to traditional matched filtering methods.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "A CNN detection stage and U-Net/Inception-inspired envelope network search BBH signals and estimate coalescence times. The quoted 0.046-per-year FAR is inferred from August-2017 triggers using an assumed shared envelope-test survival probability; it is not a directly measured multi-decade background rate.",
+      "review_id": "S9F11-P06",
+      "review_scope": "Fixed public quantitative claims and model architecture/role; source pages read in context, not a new full-paper assessment or reproduced experiment.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T14:57:16.990632+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:047ec1b076435cbb3db174712e7474d2a44c618564370cfd2cb12ac9fadfc140",
+        "pdf_pages": 20,
+        "source_url": "https://doi.org/10.1103/physrevd.107.063029",
+        "source_version_id": "doi:10.1103/physrevd.107.063029:local-layout-sha256-047ec1b07643"
+      },
+      "summary_source_sha256": "44d1b2d0ca4a93b514cda35097fb123fb9424ce1d2f8a9cba5c78bbf58d47dec",
+      "target_pages_read": [
+        3,
+        6,
+        8,
+        11,
+        14
+      ],
+      "title": "Artificial Intelligence Model for Gravitational Wave Search Based on the Waveform Envelope"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "ma2023Artificial",
+            "source": {
+              "asset_id": "sha256:047ec1b076435cbb3db174712e7474d2a44c618564370cfd2cb12ac9fadfc140",
+              "pdf_pages": 20,
+              "source_url": "https://doi.org/10.1103/physrevd.107.063029",
+              "source_version_id": "doi:10.1103/physrevd.107.063029:local-layout-sha256-047ec1b07643"
+            },
+            "pdf_page": 6,
+            "quote": "Inspired by the design idea of detection model in [24],\nour detection model contains two submodels that analyze\nthe data from Hanford and Livingston interferometers,\nrespectively. Since the branches of WP decomposition tree\ninclude messages of different frequency bands, each branch\nis analyzed by independent subnetworks.",
+            "reviewed_at": "2026-12-10T14:57:16.990632+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "ma2023Artificial",
+            "source": {
+              "asset_id": "sha256:047ec1b076435cbb3db174712e7474d2a44c618564370cfd2cb12ac9fadfc140",
+              "pdf_pages": 20,
+              "source_url": "https://doi.org/10.1103/physrevd.107.063029",
+              "source_version_id": "doi:10.1103/physrevd.107.063029:local-layout-sha256-047ec1b07643"
+            },
+            "pdf_page": 8,
+            "quote": "We borrow the\ndesign idea from the Unet [54] and the Inception module\n[55] to build the envelope extraction network, which is\nshown in Fig. 5. The whole network can be divided into two\nparts: feature extracting part and up sampling part. The\nlength of the output strain and the input strain are both 4 s.\nSince the task of the testing stage is to verify the detection\nresult, only the strain containing a GW signal is used to\ntrain the network.\nThe core idea of inception is to concatenate multiple\nconvolutional layers of different kernel sizes. Such oper-\nation increases the width of the network on the one hand.\nOn the other hand, since the receptive fields [55] of\ndifferent branches are different, multiscale information\ncan be extracted. We use three types of inception modules\nin the processing of feature extraction and up sampling. The\nyellow, red, blue, and green convolutional layers in Fig. 5\nrepresent different receptive fields whose kernel size is 64,\n32, 16, and 8, respectively. The padding of all convolu-\ntional layers is set to the same. Consequently the convolu-\ntional layer during the convolution operation will pad the\ninput vector to ensure the size of the output vector of\ndifferent convolutional layers can be concatenated. During\nthe process of feature contracting, the model extracts the\ngravitational wave features in the GW strain through three\ndifferent inception modules. These features will be used as\nthe input of the up sampling stage and guide the model to\nrestore the envelope of GW waveform in the up sampling\nstage. Except the last convolutional layer, the activation\nfunctions of all convolutional layers are Elu. The tanh\nactivation is added after the last convolutional layer. The\nloss function is mean squared error which is a commonly\nused loss function in deep learning regression problems. It\nreflects the average error between the predicted value and\nthe true value, which can reflect the degree of extraction of\nthe GW waveform by the model. During model training, we\nonly keep the model with the smallest validation loss.\n2. The training scheme of the envelope extraction network\nWhen training the envelope extraction network, only the\nGW strain in the original training set is used. The SNR of\nthese strain is the same as the SNR distribution of the data\nused to train the detection network. The envelope extraction\nnetwork is",
+            "reviewed_at": "2026-12-10T14:57:16.990632+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -243220,7 +244372,7 @@
       "primary": "deep_learning.ann",
       "secondary": []
     },
-    "summary": "This paper develops a deep neural network to estimate the temporal evolution of high-frequency gravitational wave emission from core collapse supernovae using LIGO interferometric data, achieving ~13% relative error in slope estimation at Galactic distances up to 10 kpc.",
+    "summary": "A fully connected 64–32–16 network estimates CCSN high-frequency slope from cWB likelihood maps. Synthetic signals train the model; numerical CCSN injections use separate O3b noise. The reported 13% sample MAPE is distinct from the distance-dependent tests extending to 10 kpc.",
     "detector": [
       "generic"
     ],
@@ -243294,14 +244446,174 @@
         "review_status": "registered"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "PhysRevD.108.084027",
+      "evidence": [
+        {
+          "native_end_offset": 1287,
+          "native_page_text_sha256": "7854b8b844b80412540d42ee263eb532aa2df02189177947e55a793ae3cf6b74",
+          "native_start_offset": 0,
+          "pdf_page": 8,
+          "purpose": "Disjoint one-day/eight-day noise periods and synthetic/CCSN waveform sources.",
+          "quote": "performed in two separate stretches of strain data. The first,\ncomprising 1 day of coincident data, was used to obtain the\ntraining data, while the second stretch of data, comprising\n8 days of coincident data, was used to obtain the testing\ndata. In addition, our cWB analyses were performed\nseparately with the synthetic and with the CCSN GW\nsignals containing the characteristic HFF feature, as was\ndescribed below. The set of synthetic signals constructed as\npart of this study (see Sec. II A 1) was used in the first\nstretch of strain data, to obtain the training dataset,\nDtrain ¼ fLj; sjgNtrain\nj¼1 , where Lj and sj are the likelihood\ntime-frequency map and the HFF slope value of the jth\ndetected event, respectively, and Ntrain is the number of\ntraining instances. Furthermore, the set of GW from CCSN\nsignals (see Sec. II A 2) was used in the second stretch of\nstrain data, to obtain the test dataset of likelihood time-\nfrequency maps, Dtest ¼ fLj; sjgNtest\nj¼1, where Ntest is the\nnumber of test instances. It is important to remark at this\npoint that training and test datasets are mutually exclusive,\nwhich is a necessary condition to assess the robustness of\nthe machine learning algorithm used to perform the\nestimation of the HFF slope with unknown GW from\nCCSN signals."
+        },
+        {
+          "native_end_offset": 2179,
+          "native_page_text_sha256": "0730ebd355c43761f0b62e075635e6449d767e3bb664e9c238b3d27ae76c2f2b",
+          "native_start_offset": 1914,
+          "pdf_page": 9,
+          "purpose": "Concrete fully connected M3 topology in architecture table.",
+          "quote": "Architectural description of the deep neural network\n(DNN) regression models used to assess the estimation of the\nHFF slope from likelihood time-frequency maps.\nNo. of hidden layers\nNo. of neurons\nNo. of weights\nM1\n1\n16\n12,577\nM2\n2\n32-16\n25,665\nM3\n3\n64-32-16\n52,865"
+        },
+        {
+          "native_end_offset": 2071,
+          "native_page_text_sha256": "07425ff91c4c5787af301ac294e85939af218a460dc38efd9ce99bd47032a372",
+          "native_start_offset": 1652,
+          "pdf_page": 10,
+          "purpose": "M3selection based on repeated holdout metrics.",
+          "quote": "According to the scores presented in the table, we\nconclude that model three (M3) (see Table I) exhibits\nthe best performance in estimating the slope of the HFF,\namong the five different DNN architectures (M1 to M5),\nbecause (1) it has the higher linear correlation (0.76)\nexpressed through the r2 coefficient and (2) the lowest\nresiduals (594.64) and percentage error (21%) reported by\nthe RMSE and MAPE, respectively."
+        },
+        {
+          "native_end_offset": 263,
+          "native_page_text_sha256": "1744b5f16da6e950d5eee0b4a54e462e3cbe9722ac1a944283712d55a3d4c7dd",
+          "native_start_offset": 29,
+          "pdf_page": 14,
+          "purpose": "13% is sample MAPE, not universal at all distances.",
+          "quote": "These results reflect a mean-\nabsolute-percentage error, (MAPE), in the estimation of the\nHFF slope for this sample of 13%, which includes GW\nfrom CCSN signals for different progenitor (ZAMS)\nmasses, metallicities, and rotation rates."
+        },
+        {
+          "native_end_offset": 4243,
+          "native_page_text_sha256": "1744b5f16da6e950d5eee0b4a54e462e3cbe9722ac1a944283712d55a3d4c7dd",
+          "native_start_offset": 4134,
+          "pdf_page": 14,
+          "purpose": "Separate distance-specific experiment.",
+          "quote": "TABLE V.\nVariation of the HFF estimated slope across different Galactic distances: 1.0, 2.3, 3.1, and 4.3 kpc"
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Slope from noise-free waveform ridge as reference; cWB-selected detected maps",
+          "evaluation_data": "Numerical CCSN injections in8days O3b coincident H1/L1data; synthetic training in a separate1day",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "experiment": "CCSN slope regression",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "event": "distinct synthetic training and numericalCCSNtest source sets",
+            "noise_period": "separate1daytraining/8daytesting stretches explicitly stated",
+            "tuning_data": "M3chosen using30repeated70/30holdouts on synthetictraining dataset; finaltest-assisted design unverified",
+            "waveform_family": "synthetic oscillator vs numericalCCSNtest families distinct"
+          },
+          "metric_and_value": "Sample mean absolute percentage error≈13%",
+          "scope": "Physical-model generalization plus stated noise-time holdout; not a blind detector sensitivity test."
+        },
+        {
+          "denominator_or_baseline": "Noise-free model-specific slopes; not a shared13%bound throughout distances",
+          "evaluation_data": "Separate injected-source distances1.0–10kpc",
+          "evidence_indices": [
+            4
+          ],
+          "experiment": "Distance-dependent regression",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "TableV/VI report slope estimates/spreads by model and distance",
+          "scope": "13%summary not extended to10kpc without corresponding model/distance results."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 9,
+              "quote": "Architectural description of the deep neural network\n(DNN) regression models used to assess the estimation of the\nHFF slope from likelihood time-frequency maps.\nNo. of hidden layers\nNo. of neurons\nNo. of weights\nM1\n1\n16\n12,577\nM2\n2\n32-16\n25,665\nM3\n3\n64-32-16\n52,865"
+            }
+          ],
+          "model_type": "neural_network",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:57:17.365913+00:00",
+          "source": {
+            "asset_id": "sha256:3fcceae6230932ad03e7e623fdae7018e103cb677e6d7a196b8ef159119f47f0",
+            "pdf_pages": 17,
+            "source_url": "https://doi.org/10.1103/physrevd.108.084027",
+            "source_version_id": "doi:10.1103/physrevd.108.084027:local-layout-sha256-3fcceae62309"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "Public independence status remains unverified; dimension-specific source observations are descriptive notes and not verified upgrades."
+      ],
+      "old_public_summary": "This paper develops a deep neural network to estimate the temporal evolution of high-frequency gravitational wave emission from core collapse supernovae using LIGO interferometric data, achieving ~13% relative error in slope estimation at Galactic distances up to 10 kpc.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "A fully connected 64–32–16 network estimates CCSN high-frequency slope from cWB likelihood maps. Synthetic signals train the model; numerical CCSN injections use separate O3b noise. The reported 13% sample MAPE is distinct from the distance-dependent tests extending to 10 kpc.",
+      "review_id": "S9F11-P07",
+      "review_scope": "Fixed public quantitative claims and model architecture/role; source pages read in context, not a new full-paper assessment or reproduced experiment.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T14:57:17.365913+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:3fcceae6230932ad03e7e623fdae7018e103cb677e6d7a196b8ef159119f47f0",
+        "pdf_pages": 17,
+        "source_url": "https://doi.org/10.1103/physrevd.108.084027",
+        "source_version_id": "doi:10.1103/physrevd.108.084027:local-layout-sha256-3fcceae62309"
+      },
+      "summary_source_sha256": "001975c4cce3156d9d7a1f95652fecb64bb0fffbd03e5c20fe2bbc87a274120e",
+      "target_pages_read": [
+        8,
+        9,
+        10,
+        14
+      ],
+      "title": "Characterizing the Temporal Evolution of the High-Frequency Gravitational Wave Emission for a Core Collapse Supernova with Laser Interferometric Data: A Neural Network Approach"
+    },
     "model_usage": [
       {
         "model_type": "neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "PhysRevD.108.084027",
+            "source": {
+              "asset_id": "sha256:3fcceae6230932ad03e7e623fdae7018e103cb677e6d7a196b8ef159119f47f0",
+              "pdf_pages": 17,
+              "source_url": "https://doi.org/10.1103/physrevd.108.084027",
+              "source_version_id": "doi:10.1103/physrevd.108.084027:local-layout-sha256-3fcceae62309"
+            },
+            "pdf_page": 9,
+            "quote": "Architectural description of the deep neural network\n(DNN) regression models used to assess the estimation of the\nHFF slope from likelihood time-frequency maps.\nNo. of hidden layers\nNo. of neurons\nNo. of weights\nM1\n1\n16\n12,577\nM2\n2\n32-16\n25,665\nM3\n3\n64-32-16\n52,865",
+            "reviewed_at": "2026-12-10T14:57:17.365913+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -246509,7 +247821,7 @@
       "primary": "deep_learning.transformer",
       "secondary": []
     },
-    "summary": "WaveFormer is a billion-parameter transformer-based neural network that suppresses gravitational-wave detector noise by over 10× while recovering signal phase and amplitude with ~1% and ~7% error respectively, demonstrating improved detection confidence on 75 real LIGO black hole events.",
+    "summary": "WaveFormer combines 24 transformer encoders with convolutional embeddings for GW denoising. In the reported injection test, 94.58% of samples with optimal SNR>6 have overlap>0.9. Amplitude-spectrum recovery and demonstrations on known BBH events are separate from blind-search sensitivity or parameter-posterior accuracy.",
     "detector": [
       "ligo",
       "pta"
@@ -246608,14 +247920,198 @@
         "review_status": "registered"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "wang2024WaveFormer",
+      "evidence": [
+        {
+          "native_end_offset": 5207,
+          "native_page_text_sha256": "afbfc1e5a3f1a831a78920e699b0ea28c4e0674ca9321c7239cab243bc35a4d6",
+          "native_start_offset": 4445,
+          "pdf_page": 4,
+          "purpose": "Hybrid convolutional/residual/attention architecture.",
+          "quote": "Then dense features are further processed through residual module as described in equation (2). Input and output channel of\ntwo-dimensional (Conv2d) layer are both 1 and kernal size equals 7. As illustrated in Figure 2, the Conv2d layer is able to\nextract sparse spatial mid-level local features, which acts like atrous convolution in image feature extraction. The advantage is\nthat it can increase the receptive field and learn intermediate frequency information of signals.\nRF = Dropout(DF +GeLU(Conv2d(DF)), p = 0.1)\n(2)\nThe residual feature is then fed into encoder blocks that consist of multi-head self attention module and multilayer perception\n(MLP). The self attention module can extract global waveform features based on its global attention mechanism."
+        },
+        {
+          "native_end_offset": 908,
+          "native_page_text_sha256": "0c7e4db1250261ca23c46aac3b386ef6955c29f901d41bc97c0fbe7d7156313d",
+          "native_start_offset": 428,
+          "pdf_page": 5,
+          "purpose": "Actual32heads and24encoders.",
+          "quote": "Where h represents number of attention heads that equals 32, and hidden size of each head that equals 64. W O is the output\nprojection of self-attention, whose hidden size equals 2048.\nEncoder1 = Dense(SwiGLU(Dense(LayerNorm(MSA1))))+MSA1\n(4)\nHidden sizes of inner and outer dense layer of MLP module equals 12288 and 2048, respectively.\nOutput of former encoder is used as input of its following encoder, and there are m encoders in WaveFormer. In our\nexperiment, m is set as 24."
+        },
+        {
+          "native_end_offset": 2707,
+          "native_page_text_sha256": "0c7e4db1250261ca23c46aac3b386ef6955c29f901d41bc97c0fbe7d7156313d",
+          "native_start_offset": 2599,
+          "pdf_page": 5,
+          "purpose": "5000injection test setup.",
+          "quote": "In total, we generate a large number\nof injections (5000) using the same prior as in the injection test set."
+        },
+        {
+          "native_end_offset": 2274,
+          "native_page_text_sha256": "e6524fa7210e34858a6b0b03ed4871b7a263e9dd04ea2fbeb0ee397f3bc09acb",
+          "native_start_offset": 1928,
+          "pdf_page": 8,
+          "purpose": "Overlap-based performance and low-mass dependence.",
+          "quote": "When optimal\nSNR > 6, overlaps of almost all samples, specifically 94.58%, are higher than 90%. We also observe that the WaveFormer is\nslightly biased against the low-mass systems. Around overlaps of 13% samples are smaller than 0.90 when chirp mass < 25\nsolar masses and optimal SNR > 6. For high-mass systems, > 96% samples have overlaps > 90%."
+        },
+        {
+          "native_end_offset": 3210,
+          "native_page_text_sha256": "e6524fa7210e34858a6b0b03ed4871b7a263e9dd04ea2fbeb0ee397f3bc09acb",
+          "native_start_offset": 3052,
+          "pdf_page": 8,
+          "purpose": "Frequency-spectrum amplitude statistic, not uniform time-domain amplitude error.",
+          "quote": "The comparison of ASDs shows that the denoised waveform’s amplitude is\nreconstructed with a median error of about 7% relative to the target signal’s amplitude"
+        },
+        {
+          "native_end_offset": 4297,
+          "native_page_text_sha256": "e6524fa7210e34858a6b0b03ed4871b7a263e9dd04ea2fbeb0ee397f3bc09acb",
+          "native_start_offset": 3310,
+          "pdf_page": 8,
+          "purpose": "Separate known-event waveform/template demonstrations.",
+          "quote": "Figure 5 presents the output of our denoising model when applied to real advanced LIGO noise that contains different\nBBH events. We further compare the whitened GW template [6] with WaveFormer’s output and derive four cases from the\ncomparison findings. Figure 5a shows the first successful detection of the GW signal, GW150914. We achieved perfect\nrecovery of the inspiral and merger phases at both detectors. Compared with [29, 30], our result can not only recover the\namplitude but also the ringdown part, with an overall overlap > 99.10% at 0.25-seconds signals around the merger location.\nGW151012 has the lowest network SNR, 6.4+1.3\n−1.3 for Hanford and 5.8+1.2\n−1.2 for Livingston, among all BBH events in GWTC-1,\nhence Bacon et al. [31] poorly recovered both the phase and amplitude, while our model shows the ability to retrieve clean\ncycles. We completely recovered phase information and obtained the amplitudes reasonably well at mergers and ringdowns\nof GW151012 (Figure 5b)."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Injected whitened reference waveforms; subset optimalSNR>6; frequency-band spectrum statistic",
+          "evaluation_data": "5000simulated BBHinjections; reported HanfordO3b results; subsection2.4describes O1/O2noise",
+          "evidence_indices": [
+            2,
+            3,
+            4
+          ],
+          "experiment": "Injection waveform recovery",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "event": "known events excluded from noise sample periods; exact simulated-IDsplit unverified",
+            "noise_period": "training/evaluation noise IDs not separated in retrieved methods;O1/O2vsO3bdescription retained",
+            "tuning_data": "unverified",
+            "waveform_family": "same IMRPhenomPv2prescription; family holdout unverified"
+          },
+          "metric_and_value": "94.58%withoptimalSNR>6haveoverlap>0.9;≈7%median amplitude-spectrum difference in20–200Hz",
+          "scope": "Paper has an internal noise-run description discrepancy; no universal1%phase or7%time-domain error claim."
+        },
+        {
+          "denominator_or_baseline": "Whitened reference/template at known event time",
+          "evaluation_data": "GW150914,GW151012,GW170823,GW200208_130117andothercatalogued events",
+          "evidence_indices": [
+            5
+          ],
+          "experiment": "Known-BBH demonstrations",
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "metric_and_value": "Selected event/template overlaps; e.g.GW150914>99.10%over0.25s",
+          "scope": "These are known-event denoising demonstrations, not1%physical phase errors or blind-catalogue completeness."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "Then dense features are further processed through residual module as described in equation (2). Input and output channel of\ntwo-dimensional (Conv2d) layer are both 1 and kernal size equals 7. As illustrated in Figure 2, the Conv2d layer is able to\nextract sparse spatial mid-level local features, which acts like atrous convolution in image feature extraction. The advantage is\nthat it can increase the receptive field and learn intermediate frequency information of signals.\nRF = Dropout(DF +GeLU(Conv2d(DF)), p = 0.1)\n(2)\nThe residual feature is then fed into encoder blocks that consist of multi-head self attention module and multilayer perception\n(MLP). The self attention module can extract global waveform features based on its global attention mechanism."
+            },
+            {
+              "pdf_page": 5,
+              "quote": "Where h represents number of attention heads that equals 32, and hidden size of each head that equals 64. W O is the output\nprojection of self-attention, whose hidden size equals 2048.\nEncoder1 = Dense(SwiGLU(Dense(LayerNorm(MSA1))))+MSA1\n(4)\nHidden sizes of inner and outer dense layer of MLP module equals 12288 and 2048, respectively.\nOutput of former encoder is used as input of its following encoder, and there are m encoders in WaveFormer. In our\nexperiment, m is set as 24."
+            }
+          ],
+          "model_type": "transformer",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T14:57:17.748992+00:00",
+          "source": {
+            "asset_id": "sha256:f062f79b027c22bb151946463771706ada70489b983bf61462f972eaaf3c144a",
+            "pdf_pages": 23,
+            "source_url": "https://arxiv.org/pdf/2212.14283v2",
+            "source_version_id": "sv:arxiv-2212.14283v2"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "Billion-parameter-scale is the paper’s own description; detailed model topology is retained instead of estimating parameter count from implementation.",
+        "Public independence status remains unverified; dimension-specific source observations are descriptive notes and not verified upgrades."
+      ],
+      "old_public_summary": "WaveFormer is a billion-parameter transformer-based neural network that suppresses gravitational-wave detector noise by over 10× while recovering signal phase and amplitude with ~1% and ~7% error respectively, demonstrating improved detection confidence on 75 real LIGO black hole events.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "transformer",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "WaveFormer combines 24 transformer encoders with convolutional embeddings for GW denoising. In the reported injection test, 94.58% of samples with optimal SNR>6 have overlap>0.9. Amplitude-spectrum recovery and demonstrations on known BBH events are separate from blind-search sensitivity or parameter-posterior accuracy.",
+      "review_id": "S9F11-P08",
+      "review_scope": "Fixed public quantitative claims and model architecture/role; source pages read in context, not a new full-paper assessment or reproduced experiment.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T14:57:17.748992+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:f062f79b027c22bb151946463771706ada70489b983bf61462f972eaaf3c144a",
+        "pdf_pages": 23,
+        "source_url": "https://arxiv.org/pdf/2212.14283v2",
+        "source_version_id": "sv:arxiv-2212.14283v2"
+      },
+      "summary_source_sha256": "045b7eab3ad2908ef4d34e48190764ceb2c9fea930ea7f5614d04747ebc62842",
+      "target_pages_read": [
+        4,
+        5,
+        8
+      ],
+      "title": "WaveFormer: Transformer-Based Denoising Method for Gravitational-Wave Data"
+    },
     "model_usage": [
       {
         "model_type": "transformer",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "wang2024WaveFormer",
+            "source": {
+              "asset_id": "sha256:f062f79b027c22bb151946463771706ada70489b983bf61462f972eaaf3c144a",
+              "pdf_pages": 23,
+              "source_url": "https://arxiv.org/pdf/2212.14283v2",
+              "source_version_id": "sv:arxiv-2212.14283v2"
+            },
+            "pdf_page": 4,
+            "quote": "Then dense features are further processed through residual module as described in equation (2). Input and output channel of\ntwo-dimensional (Conv2d) layer are both 1 and kernal size equals 7. As illustrated in Figure 2, the Conv2d layer is able to\nextract sparse spatial mid-level local features, which acts like atrous convolution in image feature extraction. The advantage is\nthat it can increase the receptive field and learn intermediate frequency information of signals.\nRF = Dropout(DF +GeLU(Conv2d(DF)), p = 0.1)\n(2)\nThe residual feature is then fed into encoder blocks that consist of multi-head self attention module and multilayer perception\n(MLP). The self attention module can extract global waveform features based on its global attention mechanism.",
+            "reviewed_at": "2026-12-10T14:57:17.748992+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "wang2024WaveFormer",
+            "source": {
+              "asset_id": "sha256:f062f79b027c22bb151946463771706ada70489b983bf61462f972eaaf3c144a",
+              "pdf_pages": 23,
+              "source_url": "https://arxiv.org/pdf/2212.14283v2",
+              "source_version_id": "sv:arxiv-2212.14283v2"
+            },
+            "pdf_page": 5,
+            "quote": "Where h represents number of attention heads that equals 32, and hidden size of each head that equals 64. W O is the output\nprojection of self-attention, whose hidden size equals 2048.\nEncoder1 = Dense(SwiGLU(Dense(LayerNorm(MSA1))))+MSA1\n(4)\nHidden sizes of inner and outer dense layer of MLP module equals 12288 and 2048, respectively.\nOutput of former encoder is used as input of its following encoder, and there are m encoders in WaveFormer. In our\nexperiment, m is set as 24.",
+            "reviewed_at": "2026-12-10T14:57:17.748992+00:00"
+          }
+        ]
       }
     ],
     "citation": {
