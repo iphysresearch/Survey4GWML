@@ -193478,6 +193478,258 @@
     "bibtex": "@article{doi:10.1609/aaai.v38i14.29518,\n  title = {Solving Spectrum Unmixing as a Multi-Task Bayesian Inverse Problem with Latent Factors for Endmember Variability},\n  author = {Dong Wu and Mingmin Chi and X. Zang and Bo Peng},\n  year = {2024},\n  doi = {10.1609/aaai.v38i14.29518},\n  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  volume = {38},\n  number = {14},\n  pages = {15878-15887},\n  publisher = {Association for the Advancement of Artificial Intelligence (AAAI)},\n  url = {https://doi.org/10.1609/aaai.v38i14.29518}\n}"
   },
   {
+    "entry_id": "doi:10.1016/j.nuclphysb.2024.116537",
+    "title": "Study on electromagnetic response in cavity to relic high-frequency gravitational waves with nontensorial polarizations",
+    "authors": [
+      "Minghui Zhang",
+      "Hao Wen"
+    ],
+    "author_names": [
+      "Minghui Zhang",
+      "Hao Wen"
+    ],
+    "year": 2024,
+    "date": "",
+    "abstract": "The relic gravitational waves (RGWs) originating from the early stages of the universe represent one of the most signiﬁcant and highly focused targets for future gravitational wave (GW) detections, due to that these waves contain crucial information about the evolution of the cosmos and serve as key evidence for various cosmological models such as the big bang. RGWs cover exceptionally broad frequency bands encompassing the gigahertz (GHz) range (10⁹ Hz), and the schemes based on electromagnetic (EM) response to GWs have been long and widely studied for such GHz band. Diﬀerently to previous works, we work out analytical and numerical forms of EM signals (with acquired novel characteristics and distinctive behaviors) caused by relic high-frequency GWs (RHFGWs) in simulated resonant cavity. By joint application of constructed eﬀective and targeted deep learning neural networks, we successfully identify these EM signals amidst noise, and for the ﬁrst time distinguish the diﬀerent oscillating factors in focused model of RGW; also, we estimate typical parameters of corresponding RHFGWs and associated cosmological models, and establish a new scheme to explore the possible extra polarizations of RHFGWs in resonant cavity. In brief, we obtain new connections between the distinctive features of caused EM signals in cavity and corresponding parameters of cosmological models and RGWs; the results and methods would not only contribute to current theoretical investigation but also could provide valuable insights and preparation for potential experiments aimed at detecting such RHFGWs in the future, or may placing constraints on relevant GW parameters and theories of gravity.",
+    "arxiv_id": null,
+    "doi": "10.1016/j.nuclphysb.2024.116537",
+    "bibliographic_aliases": [],
+    "url": "https://scoap3-prod-backend.s3.cern.ch/media/files/84898/10.1016/j.nuclphysb.2024.116537.pdf",
+    "journal": "Nuclear Physics B",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": "116537",
+      "checked_at": "2026-12-10T11:59:56+00:00",
+      "date": "2024-05",
+      "dates": {
+        "published": "2024-05",
+        "published-print": "2024-05"
+      },
+      "doi": "10.1016/j.nuclphysb.2024.116537",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "Nuclear Physics B",
+      "pages": "116537",
+      "publisher": "Elsevier BV",
+      "source_url": "https://api.crossref.org/works/10.1016/j.nuclphysb.2024.116537",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "1002",
+      "year": 2024
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This study applies CNNs and a combined LSTM–GRU model to simulated electromagnetic responses induced by high-frequency gravitational waves, using them for signal recognition and spectral or polarization-parameter estimation. GW–ML analysis is a central part of the work.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "CNN classification and regression, plus a combined LSTM/GRU recurrent model, operate on simulated GW-induced EM-response spectra.",
+      "gw_connection": "Relic high-frequency GW spectral and nontensorial-polarization parameters determine the simulated resonant-cavity electromagnetic inputs.",
+      "limitations": [
+        "Classification uses the reported 7:3 synthetic sample split; regression uses an 8:2 split.",
+        "Isolation of waveform families, noise realizations and tuning decisions is unverified.",
+        "These results do not establish an astrophysical detection, real cavity deployment or an observing-time FAR."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-10T11:45:01+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:6ac8c0cfc5352e3af2287d7c9c9ceb5e3d784c9f88e0d36432b96e4c8c43a333",
+        "source_version_id": "doi:10.1016/j.nuclphysb.2024.116537:local-snapshot-sha256-6ac8c0cfc535",
+        "source_url": "https://scoap3-prod-backend.s3.cern.ch/media/files/84898/10.1016/j.nuclphysb.2024.116537.pdf",
+        "pdf_pages": 22
+      },
+      "evidence": [
+        {
+          "purpose": "Numerical resonant-cavity forward model.",
+          "pdf_page": 6,
+          "quote": "We use Pykat-based FINESSE [74,75] to construct a microwave resonant cavity model. FINESSE is an interferometer simula-\ntion tool designed to simulate the types of interferometers. Through numerical simulation, we can acquire the resonance peaks \ncorresponding to a variety of quality factors as displayed in Fig. 5."
+        },
+        {
+          "purpose": "Central CNN classification of simulated GW-induced EM responses.",
+          "pdf_page": 8,
+          "quote": "Here, we construct CNN to distinguish the pure noise data from the data containing simulated signals caused by the RHFGWs. \nThe data consists of one-dimensional sequences, making it suitable for one-dimensional CNN. To ensure appropriate performance on \nthe generated datasets without overﬁtting or underﬁtting, we have invested more eﬀort in ﬁnding a suitable network structure. The \narchitecture of the CNN model we employ is described in Table 2."
+        },
+        {
+          "purpose": "Regression input and parameter labels.",
+          "pdf_page": 12,
+          "quote": "First we can randomly (in a appropriate range) select a group of parameters and take the signals determined by \nthese parameters as training samples of neural network, and the labels are the corresponding parameters 𝛽."
+        },
+        {
+          "purpose": "Actually used LSTM/GRU model.",
+          "pdf_page": 13,
+          "quote": "We simultaneously use the LSTM and GRU models to estimate parameters; the model \nsettings are listed in Table 7."
+        },
+        {
+          "purpose": "Tensor versus nontensor-polarization simulation task.",
+          "pdf_page": 14,
+          "quote": "First, \nwe generate the resonant EM signals caused by only tensor polarizations, and then we generate resonant EM signals caused by the \ntensor polarizations plus the extra polarizations. Next, we set up CNN with structure presented in Table 2 to determine whether the \nresonant signals include contributions from the extra polarizations of RHFGWs. The 𝜆represents the proportion of the nontensorial \npolarizations to the tensor polarizations. The simulated EM signals include contributions from extra polarizations are demonstrated \nin Fig. 14."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "cosmology",
+        "detector_data",
+        "gw_signals"
+      ],
+      "task_types": [
+        "detection",
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "cnn",
+        "gru",
+        "rnn_lstm"
+      ],
+      "inference_methods": []
+    },
+    "registered_models": {},
+    "summary": "Convolutional and recurrent networks classify simulated electromagnetic cavity responses induced by relic high-frequency gravitational waves and estimate spectral and polarization parameters. Training and evaluation use numerically generated response spectra with thermal and white noise; the results describe a proposed detection scheme.",
+    "detector": [],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": null,
+    "publication_status": "published",
+    "publication_venue": "Nuclear Physics B, 1002, 116537, 116537",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.1016/j.nuclphysb.2024.116537",
+      "reviewed_at": "2026-12-10T11:45:01+00:00",
+      "source": {
+        "asset_id": "sha256:6ac8c0cfc5352e3af2287d7c9c9ceb5e3d784c9f88e0d36432b96e4c8c43a333",
+        "source_version_id": "doi:10.1016/j.nuclphysb.2024.116537:local-snapshot-sha256-6ac8c0cfc535",
+        "source_url": "https://scoap3-prod-backend.s3.cern.ch/media/files/84898/10.1016/j.nuclphysb.2024.116537.pdf",
+        "pdf_pages": 22
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2024,
+    "first_publication": {
+      "date": "2024",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2024-00-00"
+    },
+    "detector_provenance": [],
+    "original_labels": {
+      "research_objects": [
+        "gravitational_wave_signals",
+        "detector_data",
+        "cosmology"
+      ],
+      "model_types": [
+        "cnn",
+        "rnn_lstm",
+        "gru"
+      ]
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "gru",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "rnn_lstm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1016/j.nuclphysb.2024.116537",
+            "source": {
+              "asset_id": "sha256:6ac8c0cfc5352e3af2287d7c9c9ceb5e3d784c9f88e0d36432b96e4c8c43a333",
+              "source_version_id": "doi:10.1016/j.nuclphysb.2024.116537:local-snapshot-sha256-6ac8c0cfc535",
+              "source_url": "https://scoap3-prod-backend.s3.cern.ch/media/files/84898/10.1016/j.nuclphysb.2024.116537.pdf",
+              "pdf_pages": 22,
+              "version_basis": "Exact publisher PDF: title, Minghui Zhang and Hao Wen, DOI, Nuclear Physics B1002(2024)116537 imprint and received/accepted dates verified on physical p1; controlled immutable reception receipt."
+            },
+            "pdf_page": 8,
+            "quote": "Here, we construct CNN to distinguish the pure noise data from the data containing simulated signals caused by the RHFGWs. \nThe data consists of one-dimensional sequences, making it suitable for one-dimensional CNN. To ensure appropriate performance on \nthe generated datasets without overﬁtting or underﬁtting, we have invested more eﬀort in ﬁnding a suitable network structure. The \narchitecture of the CNN model we employ is described in Table 2.",
+            "reviewed_at": null
+          }
+        ]
+      },
+      {
+        "model_type": "gru",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1016/j.nuclphysb.2024.116537",
+            "source": {
+              "asset_id": "sha256:6ac8c0cfc5352e3af2287d7c9c9ceb5e3d784c9f88e0d36432b96e4c8c43a333",
+              "source_version_id": "doi:10.1016/j.nuclphysb.2024.116537:local-snapshot-sha256-6ac8c0cfc535",
+              "source_url": "https://scoap3-prod-backend.s3.cern.ch/media/files/84898/10.1016/j.nuclphysb.2024.116537.pdf",
+              "pdf_pages": 22,
+              "version_basis": "Exact publisher PDF: title, Minghui Zhang and Hao Wen, DOI, Nuclear Physics B1002(2024)116537 imprint and received/accepted dates verified on physical p1; controlled immutable reception receipt."
+            },
+            "pdf_page": 13,
+            "quote": "We simultaneously use the LSTM and GRU models to estimate parameters; the model \nsettings are listed in Table 7.",
+            "reviewed_at": null
+          }
+        ]
+      },
+      {
+        "model_type": "rnn_lstm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1016/j.nuclphysb.2024.116537",
+            "source": {
+              "asset_id": "sha256:6ac8c0cfc5352e3af2287d7c9c9ceb5e3d784c9f88e0d36432b96e4c8c43a333",
+              "source_version_id": "doi:10.1016/j.nuclphysb.2024.116537:local-snapshot-sha256-6ac8c0cfc535",
+              "source_url": "https://scoap3-prod-backend.s3.cern.ch/media/files/84898/10.1016/j.nuclphysb.2024.116537.pdf",
+              "pdf_pages": 22,
+              "version_basis": "Exact publisher PDF: title, Minghui Zhang and Hao Wen, DOI, Nuclear Physics B1002(2024)116537 imprint and received/accepted dates verified on physical p1; controlled immutable reception receipt."
+            },
+            "pdf_page": 13,
+            "quote": "We simultaneously use the LSTM and GRU models to estimate parameters; the model \nsettings are listed in Table 7.",
+            "reviewed_at": null
+          }
+        ]
+      }
+    ],
+    "bibtex": "@article{doi:10.1016/j.nuclphysb.2024.116537,\n  title = {Study on electromagnetic response in cavity to relic high-frequency gravitational waves with nontensorial polarizations},\n  author = {Minghui Zhang and Hao Wen},\n  year = {2024},\n  doi = {10.1016/j.nuclphysb.2024.116537},\n  journal = {Nuclear Physics B},\n  volume = {1002},\n  pages = {116537},\n  eid = {116537},\n  publisher = {Elsevier BV},\n  url = {https://scoap3-prod-backend.s3.cern.ch/media/files/84898/10.1016/j.nuclphysb.2024.116537.pdf}\n}"
+  },
+  {
     "entry_id": "doi:10.5334/cstp.738",
     "title": "Supporting Human and Machine Co-Learning in Citizen Science: Lessons From Gravity Spy",
     "authors": [
