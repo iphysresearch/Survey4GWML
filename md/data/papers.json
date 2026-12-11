@@ -29870,7 +29870,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper trains a hybrid CNN classifier to detect controlled beyond-GR deviations in gravitational-wave signals using real LIGO noise, finding a detection threshold at deviation strength β ≈ 0.25 and demonstrating that ML-only searches fail at the small β values typical of current GR tests.",
+    "summary": "A CNN with statistical features is tested on controlled waveform modulations in simulated and observed LIGO H1 noise. The reported threshold near β = 0.25 concerns its chosen quadratic modulation and peak-normalized signal scale.",
     "detector": [
       "ligo"
     ],
@@ -30018,6 +30018,220 @@
         "source_url": "https://arxiv.org/pdf/2609.19416v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Public summary generalizes a controlled modulation coefficient and peak-normalized amplitude to broad physical-GR or matched-filter detection thresholds.",
+      "entry_id": "arxiv:2609.19416v1",
+      "evidence": [
+        {
+          "native_end_offset": 2708,
+          "native_page_text_sha256": "90be2b715404a0f767a57a18e7319cb6ccfc681504c7c7db4cbf6d684bfb6f16",
+          "native_start_offset": 2019,
+          "pdf_page": 3,
+          "purpose": "Actual CNN/MLP feature fusion, not an ensemble of classifiers.",
+          "quote": "The hybrid architecture combines two feature representations. The CNN branch consists\nof three 1D convolutional blocks with strides 8, 2, 2, followed by global average pooling to a\n64-dimensional vector zcnn. The statistics branch computes ten hand-crafted features: mean\nabsolute amplitude, standard deviation, maximum absolute amplitude, the 95th, 99th, 99.9th\nand 99.99th percentiles of |x|, the RMS, skewness and kurtosis. These are passed through a\ntwo-layer MLP to a 32-dimensional vector zstats. The two representations are concatenated,\nz = [zcnn || zstats], and passed through a fully connected head producing a sigmoid output. The\nfull model contains 31,697 trainable parameters."
+        },
+        {
+          "native_end_offset": 231,
+          "native_page_text_sha256": "2b9d70cc69ce5c33951c0091e186165276e70fef558ab6207f6401862d3816d3",
+          "native_start_offset": 24,
+          "pdf_page": 5,
+          "purpose": "Explicit trained random-forest baseline, not the proposed method.",
+          "quote": "For comparison we train a class-balanced random forest with 300 trees on nine of the ten hand-\ncrafted features. This provides a non-neural baseline and allows us to identify the most infor-\nmative features."
+        },
+        {
+          "native_end_offset": 239,
+          "native_page_text_sha256": "90be2b715404a0f767a57a18e7319cb6ccfc681504c7c7db4cbf6d684bfb6f16",
+          "native_start_offset": 95,
+          "pdf_page": 3,
+          "purpose": "Beta is the adopted artificial waveform modulation coefficient.",
+          "quote": "Throughout this paper, β should be understood as the coefficient of this specific quadratic form,\nnot as a generic physical beyond-GR parameter."
+        },
+        {
+          "native_end_offset": 973,
+          "native_page_text_sha256": "90be2b715404a0f767a57a18e7319cb6ccfc681504c7c7db4cbf6d684bfb6f16",
+          "native_start_offset": 810,
+          "pdf_page": 3,
+          "purpose": "Stated SNR uses peak normalization rather than matched-filter SNR.",
+          "quote": "In our work we use a peak-normalized\nSNR: we set the peak value of the whitened signal to a target value ρtarget in units of the whitened\nnoise standard deviation."
+        },
+        {
+          "native_end_offset": 976,
+          "native_page_text_sha256": "358a0b2fcf234687856e5f1ffef6834c92e703a6af3e7309fd2d610d469596a7",
+          "native_start_offset": 706,
+          "pdf_page": 7,
+          "purpose": "Finite small-modulation test-unseen accuracy, not a universal GR limit.",
+          "quote": "For β ∈[0.01, 0.2], the classifier fails: training accuracy 0.586, validation accuracy 0.717, and\ntest-unseen accuracy 0.517 (chance). The loss remains at the chance level ln 2 ≈0.693 through-\nout training, indicating that the model cannot find a discriminative feature."
+        },
+        {
+          "native_end_offset": 1941,
+          "native_page_text_sha256": "3d57a4889c91c914969eb0cedef1ef782a754c7ca24ca6cab032706f201c22fa",
+          "native_start_offset": 759,
+          "pdf_page": 8,
+          "purpose": "Specific quadratic modulation threshold, ROC-AUC and explicit separation from standard physical parametrized-GR constraints.",
+          "quote": "At threshold, β ≈0.25, detection occurs\nwith probability approximately 0.75 and ROC-AUC approximately 0.87; the tail statistics differ\nbetween classes by only a few percent, approaching the intrinsic noise floor. Below threshold,\nβ ≲0.2, detection fails completely.\n5.2\nRelationship Between β and Physical Beyond-GR Parameters\nThe coefficient β in Eqs. (2)–(4) is the amplitude of a specific quadratic-in-time modulation,\nnot a standard parametrized-GR coefficient. Direct comparison of our threshold to physical\nconstraints therefore requires care.\nIn the standard parametrized-test framework [3], devia-\ntions are expressed as fractional shifts δˆαk of post-Newtonian phase coefficients, and current\ngravitational-wave observations bound these shifts to roughly |δˆαk| ≲10−3–10−2 [2]. A con-\ntrolled quadratic-in-time modulation of the type studied here does not map onto a single PN\ncoefficient, and its effective β differs from these bounds by a waveform-dependent factor of order\nunity. Our threshold βthreshold ≈0.25 should be read as a property of the quadratic modulation\nadopted here; extending the analysis to the standard parametrized-GR framework is a natural\nnext step."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Classification among the selected synthetic modulation families and its held-out-type protocol; β is the adopted quadratic coefficient, and reported SNR is peak-normalized rather than matched-filter SNR.",
+          "evaluation_data": "General-relativistic and explicitly amplitude/phase/frequency-modified waveforms, including a GW150914-strain template, combined with H1 noise in the stated setup.",
+          "evidence_indices": [
+            0,
+            2,
+            3,
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "The paper reports approximately0.75 detection probability and ROC-AUC0.87 near β≈0.25; small-β test-unseen accuracy0.517 for β∈[0.01,0.2].",
+          "name": "Controlled quadratic-modulation classification in H1 noise",
+          "scope": "A trained-model property under this prescribed construction, not a generic physical-GR bound or universal failure of ML at current GR-test precision."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper trains a hybrid CNN classifier to detect controlled beyond-GR deviations in gravitational-wave signals using real LIGO noise, finding a detection threshold at deviation strength β ≈ 0.25 and demonstrating that ML-only searches fail at the small β values typical of current GR tests.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "For comparison we train a class-balanced random forest with 300 trees on nine of the ten hand-\ncrafted features. This provides a non-neural baseline and allows us to identify the most infor-\nmative features.",
+              "reviewed_at": "2026-12-11T16:41:59.679517+00:00",
+              "source": {
+                "asset_id": "sha256:d706287260c9c977e17d265511b781eda8cb6a3d36b743e9393711b248eb7823",
+                "source_url": "https://arxiv.org/pdf/2609.19416v1",
+                "source_version_id": "arxiv:2609.19416v1"
+              },
+              "source_entry_id": "arxiv:2609.19416v1",
+              "usage_role": "baseline"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "classical_ml",
+          "usage_roles": [
+            "baseline"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "The hybrid architecture combines two feature representations. The CNN branch consists\nof three 1D convolutional blocks with strides 8, 2, 2, followed by global average pooling to a\n64-dimensional vector zcnn. The statistics branch computes ten hand-crafted features: mean\nabsolute amplitude, standard deviation, maximum absolute amplitude, the 95th, 99th, 99.9th\nand 99.99th percentiles of |x|, the RMS, skewness and kurtosis. These are passed through a\ntwo-layer MLP to a 32-dimensional vector zstats. The two representations are concatenated,\nz = [zcnn || zstats], and passed through a fully connected head producing a sigmoid output. The\nfull model contains 31,697 trainable parameters.",
+              "reviewed_at": "2026-12-11T16:41:59.679517+00:00",
+              "source": {
+                "asset_id": "sha256:d706287260c9c977e17d265511b781eda8cb6a3d36b743e9393711b248eb7823",
+                "source_url": "https://arxiv.org/pdf/2609.19416v1",
+                "source_version_id": "arxiv:2609.19416v1"
+              },
+              "source_entry_id": "arxiv:2609.19416v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "For comparison we train a class-balanced random forest with 300 trees on nine of the ten hand-\ncrafted features. This provides a non-neural baseline and allows us to identify the most infor-\nmative features.",
+              "reviewed_at": "2026-12-11T16:41:59.679517+00:00",
+              "source": {
+                "asset_id": "sha256:d706287260c9c977e17d265511b781eda8cb6a3d36b743e9393711b248eb7823",
+                "source_url": "https://arxiv.org/pdf/2609.19416v1",
+                "source_version_id": "arxiv:2609.19416v1"
+              },
+              "source_entry_id": "arxiv:2609.19416v1",
+              "usage_role": "baseline"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "ensemble",
+          "usage_roles": [
+            "baseline"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "The hybrid architecture combines two feature representations. The CNN branch consists\nof three 1D convolutional blocks with strides 8, 2, 2, followed by global average pooling to a\n64-dimensional vector zcnn. The statistics branch computes ten hand-crafted features: mean\nabsolute amplitude, standard deviation, maximum absolute amplitude, the 95th, 99th, 99.9th\nand 99.99th percentiles of |x|, the RMS, skewness and kurtosis. These are passed through a\ntwo-layer MLP to a 32-dimensional vector zstats. The two representations are concatenated,\nz = [zcnn || zstats], and passed through a fully connected head producing a sigmoid output. The\nfull model contains 31,697 trainable parameters.",
+              "reviewed_at": "2026-12-11T16:41:59.679517+00:00",
+              "source": {
+                "asset_id": "sha256:d706287260c9c977e17d265511b781eda8cb6a3d36b743e9393711b248eb7823",
+                "source_url": "https://arxiv.org/pdf/2609.19416v1",
+                "source_version_id": "arxiv:2609.19416v1"
+              },
+              "source_entry_id": "arxiv:2609.19416v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "For comparison we train a class-balanced random forest with 300 trees on nine of the ten hand-\ncrafted features. This provides a non-neural baseline and allows us to identify the most infor-\nmative features.",
+              "reviewed_at": "2026-12-11T16:41:59.679517+00:00",
+              "source": {
+                "asset_id": "sha256:d706287260c9c977e17d265511b781eda8cb6a3d36b743e9393711b248eb7823",
+                "source_url": "https://arxiv.org/pdf/2609.19416v1",
+                "source_version_id": "arxiv:2609.19416v1"
+              },
+              "source_entry_id": "arxiv:2609.19416v1",
+              "usage_role": "baseline"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "random_forest",
+          "usage_roles": [
+            "baseline"
+          ]
+        }
+      ],
+      "previous_role_card": "R05",
+      "previous_role_card_sha256": "3300ace6242c12cac594d553af31c2545dab7309840f1a572e403b62687338ca",
+      "replacement_summary": "A CNN with statistical features is tested on controlled waveform modulations in simulated and observed LIGO H1 noise. The reported threshold near β = 0.25 concerns its chosen quadratic modulation and peak-normalized signal scale.",
+      "review_id": "GEN4-T01",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T17:09:27.474499+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:d706287260c9c977e17d265511b781eda8cb6a3d36b743e9393711b248eb7823",
+        "pdf_pages": 11,
+        "source_url": "https://arxiv.org/pdf/2609.19416v1",
+        "source_version_id": "arxiv:2609.19416v1"
+      },
+      "summary_source_sha256": "1bbaa0400b79b6358e9b6bcb86e76d90d50f067de80a59cfc44d549b1da1139e",
+      "target_pages_read": [
+        3,
+        5,
+        7,
+        8
+      ],
+      "title": "Deep Learning Detection of Beyond-General-Relativity Deviations in Gravitational-Wave Signals: A Detection-Threshold Study with Real LIGO Noise"
+    },
     "model_usage": [
       {
         "model_type": "classical_ml",
@@ -85280,22 +85494,20 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "This work trains an LSTM neural network to predict residual seismic platform motion in LIGO's active isolation system from sensor measurements, achieving up to two orders of magnitude reduction in microseismic noise compared to conventional linear filtering and enabling real-time feedback control for gravitational-wave detector stability.",
+      "explanation": "Uses an LSTM trained on isolation-sensor recordings to predict residual platform motion and study nonlinear noise cancellation for gravitational-wave detectors.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
-      "ai_ml_role": "LSTM recurrent neural network trained to predict platform motion from sensor time series, learning non-linear cross-couplings that limit conventional seismic isolation performance",
-      "gw_connection": "Active seismic isolation for Advanced LIGO gravitational-wave detectors, addressing microseismic noise that degrades lock stability and contributes 8-9% of detector downtime",
+      "ai_ml_role": "Trains a three-layer LSTM with128hidden units per layer on sensor time series to predict residual GS13 platform motion. Ordinary linear regression and causal/noncausal filters provide the comparison.",
+      "gw_connection": "The inputs and targets are recorded LIGO seismic-isolation sensor motion. The study compares recorded-data residual ASDs and separately tests control-software timing feasibility.",
       "limitations": [
-        "Implementation focuses on a single HAM5 table at LIGO-Livingston during O4a",
-        "Real-time closed-loop deployment and stability validation in hardware remain future work",
-        "Long-term generalization shows fluctuations likely related to environmental non-stationarities"
+        "ASD gains relative to original motion and relative to the linear model use different baselines. Nonlinear closed-loop hardware feedback is future work. No new GW-search sensitivity or independence certification is asserted."
       ],
       "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:37:21+00:00",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-11T17:19:35+00:00",
       "direct_gw_experiment": true,
       "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
         "asset_id": "sha256:806ad1bc2c744866ef1621c497306a5e73ce366dbd71dbecceef92eea15ae909",
         "source_version_id": "arxiv:2511.19682v1",
@@ -85304,24 +85516,39 @@
       },
       "evidence": [
         {
-          "purpose": "LSTM network trained to predict residual seismic motion",
-          "pdf_page": 5,
-          "quote": "(LSTM) network to predict the next time\nstep of the table motion, using only the last 60 s of the table motion’s monitoring GS13\nsensor as inputs. LSTMs are recurrent neural networks designed to learn long-term\ndependencies in sequential data by using special memory cells and gating mechanisms.\nOur choice for LSTMs is motivated by the fact that they are well understood and simple"
+          "purpose": "Actual three-layer LSTM predictor.",
+          "pdf_page": 7,
+          "quote": "The model consists of three LSTM layers with a hidden size of 128. The trainable\nweights in the model are optimized by applying the mean squared error (squared L2\nnorm) criterion between each element in the time series of the monitored and predicted\nresidual motion."
         },
         {
-          "purpose": "Application to LIGO seismic isolation system for gravitational-wave detection",
-          "pdf_page": 1,
-          "quote": "a data-driven approach that uses machine learning to\nmodel and suppress residual seismic motion within the isolation system.\nGround\nand platform sensor data from the detectors are used to train a neural network that\npredicts platform motion driven by microseismic activity. When incorporated into the\ncontrol scheme, the network’s predictions yield up to an order-of-magnitude reduction\nin residual motion compared to conventional linear filtering methods,"
+          "purpose": "Conventional linear/filtering baseline, not a separate named ML architecture.",
+          "pdf_page": 4,
+          "quote": "Using the aforementioned HAM datasets, we fit linear models to provide a baseline\nperformance measurement. We apply three different filters: Non-causal top-hat filter,\nnon-causal filter with roll-off of f 2, and a causal filter. We use linear regression to predict\nthe six GS13 degrees of freedom with the CPS, GND, and non-target GS13 directions\nas inputs."
         },
         {
-          "purpose": "Order-of-magnitude noise reduction versus linear methods",
-          "pdf_page": 8,
-          "quote": "find the\nneural network approach outperforms the linear model by up to a factor of ten, indicating\nthat an essential part of the residual motion is caused by non-linear cross couplings,\nwhich the neural network, as a non-linear regression method, is able to capture.\nTo test how well the neural network generalizes, we evaluate the network on\ndata taken more than one year after the"
-        },
-        {
-          "purpose": "Real-time control implementation using extracted neural network",
+          "purpose": "Integration timing feasibility is distinct from future hardware-feedback testing.",
           "pdf_page": 9,
-          "quote": "it within the LIGO control\nsystem. Our initial tests with networks similar to the one used in this work demonstrate\nthat the extraction and integration are feasible, fulfilling the timing constraints of the\nsystem.\nFuture work on the prototypes will focus on actual testing this non-linear\nfeedback in hardware, particularly under a variety of settings to ensure stability to\nchanges in the environmental conditions.\n5."
+          "quote": "Our initial tests with networks similar to the one used in this work demonstrate\nthat the extraction and integration are feasible, fulfilling the timing constraints of the\nsystem.\nFuture work on the prototypes will focus on actual testing this non-linear\nfeedback in hardware, particularly under a variety of settings to ensure stability to\nchanges in the environmental conditions."
+        },
+        {
+          "purpose": "Two-orders residual reduction refers to original table motion.",
+          "pdf_page": 8,
+          "quote": "The ratio suggests improvements two order of\nmagnitudes in frequency bands in which microseism is most prevalent."
+        },
+        {
+          "purpose": "Factor-ten comparison is specifically against the linear predictor.",
+          "pdf_page": 8,
+          "quote": "We find the\nneural network approach outperforms the linear model by up to a factor of ten,"
+        },
+        {
+          "purpose": "Recorded main dataset and sequential split.",
+          "pdf_page": 7,
+          "quote": "The main dataset is taken on\nOctober 16, 2023 and consists of 3000 s that are split sequentially into a training,\nvalidation and test dataset (0.6:0.2:0.2)."
+        },
+        {
+          "purpose": "Later sensor-data ASD comparison and actual numerator/denominator.",
+          "pdf_page": 8,
+          "quote": "To test how well the neural network generalizes, we evaluate the network on\ndata taken more than one year after the training dataset. We measure the average\nimprovement factor, e.g. the ASD ratio of the GS13 sensor output to the new residual\nobtained from subtracting the neural network prediction in the frequency band between\n0.1 and 0.3 Hz, in dependence of the time shift to the training dataset. The result can\nbe found in Figure 6. While we find some fluctuations in the performance which are\nmost likely related to changes in the environmental conditions, we find the improvement\nfactor consistently to be larger than 100."
         }
       ]
     },
@@ -85340,7 +85567,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "Researchers at LIGO developed a neural network-based approach to predict and suppress microseismic noise in gravitational-wave detectors, achieving up to an order-of-magnitude reduction in residual platform motion compared to conventional linear filtering.",
+    "summary": "An LSTM predicts LIGO seismic-platform motion from isolation-sensor time series. Recorded-data subtraction gives up to tenfold improvement over the linear predictor in the studied band; separate tests assess later data and integration timing for feedback control.",
     "detector": [
       "ligo"
     ],
@@ -85362,7 +85589,7 @@
     "document_role_provenance": {
       "basis": "inclusion_rationale",
       "entry_id": "arxiv:2511.19682v1",
-      "reviewed_at": "2026-12-04T17:37:21+00:00",
+      "reviewed_at": "2026-12-11T17:19:35+00:00",
       "source": {
         "asset_id": "sha256:806ad1bc2c744866ef1621c497306a5e73ce366dbd71dbecceef92eea15ae909",
         "source_version_id": "arxiv:2511.19682v1",
@@ -85372,7 +85599,7 @@
       "evidence_status": "full_text",
       "authority": "source_review",
       "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
@@ -85441,6 +85668,206 @@
         "source_url": "https://arxiv.org/pdf/2511.19682v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Why included conflates up-to-two-orders relative to original residual motion with up-to-ten versus the linear model and overstates completed hardware feedback deployment.",
+      "entry_id": "arxiv:2511.19682v1",
+      "evidence": [
+        {
+          "native_end_offset": 546,
+          "native_page_text_sha256": "0dbe8174b455f9a6adf80d397e07d0624167e7c9dd59bbc42d97ecf316469171",
+          "native_start_offset": 280,
+          "pdf_page": 7,
+          "purpose": "Actual three-layer LSTM predictor.",
+          "quote": "The model consists of three LSTM layers with a hidden size of 128. The trainable\nweights in the model are optimized by applying the mean squared error (squared L2\nnorm) criterion between each element in the time series of the monitored and predicted\nresidual motion."
+        },
+        {
+          "native_end_offset": 2575,
+          "native_page_text_sha256": "0f68413a38ea3382c8f06f486434f17fcc96b499ddd94899315b6224c7b74279",
+          "native_start_offset": 2218,
+          "pdf_page": 4,
+          "purpose": "Conventional linear/filtering baseline, not a separate named ML architecture.",
+          "quote": "Using the aforementioned HAM datasets, we fit linear models to provide a baseline\nperformance measurement. We apply three different filters: Non-causal top-hat filter,\nnon-causal filter with roll-off of f 2, and a causal filter. We use linear regression to predict\nthe six GS13 degrees of freedom with the CPS, GND, and non-target GS13 directions\nas inputs."
+        },
+        {
+          "native_end_offset": 2214,
+          "native_page_text_sha256": "0039389eedb2118115bf1b9a967f2183f8e335fd6ac87bdf59de1cb535692248",
+          "native_start_offset": 1833,
+          "pdf_page": 9,
+          "purpose": "Integration timing feasibility is distinct from future hardware-feedback testing.",
+          "quote": "Our initial tests with networks similar to the one used in this work demonstrate\nthat the extraction and integration are feasible, fulfilling the timing constraints of the\nsystem.\nFuture work on the prototypes will focus on actual testing this non-linear\nfeedback in hardware, particularly under a variety of settings to ensure stability to\nchanges in the environmental conditions."
+        },
+        {
+          "native_end_offset": 486,
+          "native_page_text_sha256": "d4b7d08e1624043b60e9381199425ce2a75ae972ab16e28cacb373beaec9c843",
+          "native_start_offset": 373,
+          "pdf_page": 8,
+          "purpose": "Two-orders residual reduction refers to original table motion.",
+          "quote": "The ratio suggests improvements two order of\nmagnitudes in frequency bands in which microseism is most prevalent."
+        },
+        {
+          "native_end_offset": 1149,
+          "native_page_text_sha256": "d4b7d08e1624043b60e9381199425ce2a75ae972ab16e28cacb373beaec9c843",
+          "native_start_offset": 1059,
+          "pdf_page": 8,
+          "purpose": "Factor-ten comparison is specifically against the linear predictor.",
+          "quote": "We find the\nneural network approach outperforms the linear model by up to a factor of ten,"
+        },
+        {
+          "native_end_offset": 279,
+          "native_page_text_sha256": "0dbe8174b455f9a6adf80d397e07d0624167e7c9dd59bbc42d97ecf316469171",
+          "native_start_offset": 123,
+          "pdf_page": 7,
+          "purpose": "Recorded main dataset and sequential split.",
+          "quote": "The main dataset is taken on\nOctober 16, 2023 and consists of 3000 s that are split sequentially into a training,\nvalidation and test dataset (0.6:0.2:0.2)."
+        },
+        {
+          "native_end_offset": 1958,
+          "native_page_text_sha256": "d4b7d08e1624043b60e9381199425ce2a75ae972ab16e28cacb373beaec9c843",
+          "native_start_offset": 1329,
+          "pdf_page": 8,
+          "purpose": "Later sensor-data ASD comparison and actual numerator/denominator.",
+          "quote": "To test how well the neural network generalizes, we evaluate the network on\ndata taken more than one year after the training dataset. We measure the average\nimprovement factor, e.g. the ASD ratio of the GS13 sensor output to the new residual\nobtained from subtracting the neural network prediction in the frequency band between\n0.1 and 0.3 Hz, in dependence of the time shift to the training dataset. The result can\nbe found in Figure 6. While we find some fluctuations in the performance which are\nmost likely related to changes in the environmental conditions, we find the improvement\nfactor consistently to be larger than 100."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "ASD measured/original-to-subtracted-residual ratio differs from the neural-versus-linear comparison. These are platform-sensor motion metrics, not GW search sensitivity.",
+          "evaluation_data": "GS13 platform-motion recordings with CPS/GND/non-target sensor inputs; the main3000sOctober16,2023dataset is sequentially split60/20/20.",
+          "evidence_indices": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "The reported residual ASD can improve by about two orders relative to the measured platform motion, and up to tenfold relative to the linear prediction in the studied microseismic band.",
+          "name": "Recorded seismic-platform prediction and subtraction",
+          "scope": "Recorded-data subtraction/prediction, not demonstrated closed-loop nonlinear hardware suppression."
+        },
+        {
+          "denominator_or_baseline": "Original GS13 motion divided by the LSTM-subtraction residual; not100times better than the linear predictor.",
+          "evaluation_data": "Sensor recordings acquired more than one year after the training dataset.",
+          "evidence_indices": [
+            3,
+            4,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Reported band-averaged measured-to-subtracted-residual ASD ratio remains above100 in the0.1–0.3Hzband for the studied shifts.",
+          "name": "Time-shifted recorded-sensor generalization",
+          "scope": "Specific time-shifted recorded data; environmental/noise distribution robustness is not automatically certified."
+        },
+        {
+          "denominator_or_baseline": "Timing/integration feasibility is separate from the recorded-data ASD comparison and the already running linear-control prototype.",
+          "evaluation_data": "Initial extraction-to-C/control-system integration tests on networks similar to the reported LSTM.",
+          "evidence_indices": [
+            2
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "The paper reports timing constraints can be met; no completed nonlinear closed-loop hardware improvement is claimed here.",
+          "name": "Feedback-software integration feasibility",
+          "scope": "Actual nonlinear hardware feedback is designated future prototype work."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "Researchers at LIGO developed a neural network-based approach to predict and suppress microseismic noise in gravitational-wave detectors, achieving up to an order-of-magnitude reduction in residual platform motion compared to conventional linear filtering.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 7,
+              "quote": "The model consists of three LSTM layers with a hidden size of 128. The trainable\nweights in the model are optimized by applying the mean squared error (squared L2\nnorm) criterion between each element in the time series of the monitored and predicted\nresidual motion.",
+              "reviewed_at": "2026-12-11T16:49:09.752343+00:00",
+              "source": {
+                "asset_id": "sha256:806ad1bc2c744866ef1621c497306a5e73ce366dbd71dbecceef92eea15ae909",
+                "source_url": "https://arxiv.org/pdf/2511.19682v1",
+                "source_version_id": "arxiv:2511.19682v1"
+              },
+              "source_entry_id": "arxiv:2511.19682v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 7,
+              "quote": "The model consists of three LSTM layers with a hidden size of 128. The trainable\nweights in the model are optimized by applying the mean squared error (squared L2\nnorm) criterion between each element in the time series of the monitored and predicted\nresidual motion.",
+              "reviewed_at": "2026-12-11T16:49:09.752343+00:00",
+              "source": {
+                "asset_id": "sha256:806ad1bc2c744866ef1621c497306a5e73ce366dbd71dbecceef92eea15ae909",
+                "source_url": "https://arxiv.org/pdf/2511.19682v1",
+                "source_version_id": "arxiv:2511.19682v1"
+              },
+              "source_entry_id": "arxiv:2511.19682v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "rnn_lstm",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "R10",
+      "previous_role_card_sha256": "ad936602ee5757453e97779d9c0526d685ee9c663ca2193f68869066790d0691",
+      "replacement_summary": "An LSTM predicts LIGO seismic-platform motion from isolation-sensor time series. Recorded-data subtraction gives up to tenfold improvement over the linear predictor in the studied band; separate tests assess later data and integration timing for feedback control.",
+      "review_id": "GEN4-T02",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T17:10:07.775610+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:806ad1bc2c744866ef1621c497306a5e73ce366dbd71dbecceef92eea15ae909",
+        "pdf_pages": 11,
+        "source_url": "https://arxiv.org/pdf/2511.19682v1",
+        "source_version_id": "arxiv:2511.19682v1"
+      },
+      "summary_source_sha256": "464ecf0526c1bb17d46a9c56f1c701c7c25bba1e6bcb2214f63f8a71a6123924",
+      "target_pages_read": [
+        4,
+        7,
+        8,
+        9
+      ],
+      "title": "Microseismic Noise Mitigation with Machine Learning for Advanced LIGO"
+    },
     "model_usage": [
       {
         "model_type": "neural_network",
@@ -100652,7 +101079,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper applies three machine learning tools to validate GW231123, the most massive black hole merger observed (190-265 M☉), confirming it as a 'lite' intermediate-mass black hole merger while characterizing contaminating noise artifacts.",
+    "summary": "GW231123 is studied with a fine-tuned audio Transformer for segment classification, Gaussian-mixture clustering for scattered-light noise, and a convolutional U-Net autoencoder for waveform reconstruction. Known-event results are compared with conventional reconstructions and separate injection tests.",
     "detector": [
       "kagra",
       "ligo",
@@ -100882,6 +101309,317 @@
         "child": "unet"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Existing public summary overstates independent confirmation and treats model-dependent literature mass claims as a new ML measurement; actual tasks are segment classification, glitch characterization and known-event reconstruction.",
+      "entry_id": "arxiv:2509.09161v2",
+      "evidence": [
+        {
+          "native_end_offset": 4996,
+          "native_page_text_sha256": "5ce0fbb414d814b10ebb2adffb79bf8e92a7c7c348f5a5d48e685f645f277ba6",
+          "native_start_offset": 4131,
+          "pdf_page": 2,
+          "purpose": "Actual audio Transformer adaptation and fine-tuning scheme.",
+          "quote": "GW-Whisper builds on OpenAI’s Whisper audio transformer architecture\n(A. Radford et al. 2022), originally trained on 680,000 hours of audio data. Chatterjee et al. (C. Chatterjee et al.\n2024) demonstrated that it is possible to adapt Whisper – using the Whisper-tiny model with 39 million parameters\n– for GW data analysis by fine-tuning only ∼0.5% of the parameters of the pre-trained Whisper encoder on GW\ninjections and glitch data. This adaptation was achieved using a parameter-efficient fine-tuning (L. Xu et al. 2023)\ntechnique called DoRA (Weight-Decomposed Low-Rank Adaptation) (S.-Y. Liu et al. 2024), in which the original\ntransformer weight matrices of dimension (d × d) are frozen, and additional low-rank matrices of dimension (d × r)\nand (r × d)—where r is the decomposition rank—are trained during fine-tuning. In this work, we used a rank of\nr = 8."
+        },
+        {
+          "native_end_offset": 3558,
+          "native_page_text_sha256": "db589e42e80632e3f639a77e6c3556b632da121d0167c9732e764f2c2ecfbfc5",
+          "native_start_offset": 2859,
+          "pdf_page": 5,
+          "purpose": "Actual updated convolutional U-Net encoder/decoder; predecessor LSTM not transferred.",
+          "quote": "In our new model architecture, we replace\nthe simple convolutional encoder and Long Short Term Memory (LSTM) (S. Hochreiter & J. Schmidhuber 1997)\ndecoder in the original model architecture with purely convolutional U-Net (O. Ronneberger et al. 2015) encoder and\ndecoder. The encoder U-Net consists of three levels of 1D convolutional blocks (Y. Lecun et al. 1998; A. Krizhevsky\net al. 2012), with a multi-head self-attention module (A. Vaswani et al. 2017) at the narrowest “bottleneck” layer, that\nproduces a low-dimensional representation of the input. The signal is then rebuilt to its original length (with noise sub-\ntracted) using learned up-scaling convolutional layers in the decoder U-Net."
+        },
+        {
+          "native_end_offset": 393,
+          "native_page_text_sha256": "51b6e45bbba1fd00d4a3b10e61597f1b8aa5f597906878b1a6f94891bd4f2beb",
+          "native_start_offset": 2,
+          "pdf_page": 6,
+          "purpose": "Gaussian output uncertainty, not a demonstrated variational autoencoder.",
+          "quote": "the network predicts, for each time sample, the mean and spread of a Gaussian. The final reconstruction is thus a\nsum of independent Gaussian random variables, providing a best-estimate waveform with its associated reconstruction\nuncertainty. In our setup, we used three encoder–decoder levels with 64 base filters, small 1-D kernels (size 7), and a\n4-head attention block at the bottleneck."
+        },
+        {
+          "native_end_offset": 3621,
+          "native_page_text_sha256": "17a8dc5baf9cc27b1b85f800424d8b6fde15c6f346a1b59b87cae0e87c25a2fd",
+          "native_start_offset": 3448,
+          "pdf_page": 3,
+          "purpose": "Actual9-component GMM for noise characterization.",
+          "quote": "Second, we applied Gaussian Mixture Modeling (GMM) with 9 components\nto cluster time-frequency-energy points and identify statistically distinct groupings of noise activity."
+        },
+        {
+          "native_end_offset": 1885,
+          "native_page_text_sha256": "17a8dc5baf9cc27b1b85f800424d8b6fde15c6f346a1b59b87cae0e87c25a2fd",
+          "native_start_offset": 1384,
+          "pdf_page": 3,
+          "purpose": "Actual segment classification probabilities for known GW231123, not an astrophysical posterior.",
+          "quote": "We employ this trained model to identify GW231123 and surrounding glitches. The model takes as input log-mel\nspectrogram representations of single-detector, whitened, 1 s strain segments and outputs a probability distribution\nover the aforementioned set of GW+glitch classes for each segment. Fig. 1 shows the model outputs for 8 s data sur-\nrounding GW231123. In Hanford and Livingston data, GW-Whisper identifies the segment containing the signal with\na confidence of 79.32% and 72.33% respectively."
+        },
+        {
+          "native_end_offset": 4440,
+          "native_page_text_sha256": "51b6e45bbba1fd00d4a3b10e61597f1b8aa5f597906878b1a6f94891bd4f2beb",
+          "native_start_offset": 394,
+          "pdf_page": 6,
+          "purpose": "Actual training setup, known-event reconstruction comparisons and separate synthetic injection protocol.",
+          "quote": "The model is trained with AdamW optimizer (learning rate 10−4, batch size\n256) for 250 epochs on 1-s windows of whitened strain (sample rate 1024 Hz; 20 Hz high-pass, IMRPhenomXPHM (G.\nPratten et al. 2021) waveform approximant). The model was trained on 250,000 samples (injections + pure noise),\nand 50,000 was used as validation set. The total training time was around 4 hrs on a NVIDIA DGX 80 GB A100 GPU.\nThe red dashed curves in Fig. 3 (a) and (b) show the mean AWaRe reconstructions, and the variances of the Gaus-\nsians are used to obtain the reconstruction uncertainty (red bands). For comparisons, we plot the waveform-model\nagnostic cWB reconstructions (green) (S. Klimenko et al. 2016), reconstructions from NRSur7dq4 waveform-model\nparameter estimation results using the software package, Bilby (G. Ashton et al. 2019) (blue) and wavelet-based\nreconstruction algorithm BayesWave (N. J. Cornish & T. B. Littenberg 2015; N. J. Cornish et al. 2021; M. Millhouse\net al. 2018) (purple). We observe excellent amplitude and phase consistency between AWaRe reconstructions and the\nother approaches. For the Hanford (Livingston) signal, the mean AWaRe reconstruction shows overlaps of 92% (97%),\n91% (97%) and 96% (98%) with cWB (S. Klimenko et al. 2016), Bilby (G. Ashton et al. 2019) and BayesWave (N. J.\nCornish & T. B. Littenberg 2015; N. J. Cornish et al. 2021; M. Millhouse et al. 2018) reconstructions respectively,\nindicating high accuracy. The slightly stronger agreement with the template-free cWB and BayesWave methods –\ncompared with the template-based Bilby result – suggests that AWaRe captures intrinsic signal morphology that is\nrobust to waveform-model systematics.\nIn the bottom panel of Fig. 3, we plot the residuals obtained by subtracting the AWaRe mean reconstructions\nfrom the noisy strain data. For perfect reconstruction, the residuals would be normally distributed. After obtaining\nthe residuals, we inspect their normality by performing the Shapiro-Wilk test (S. S. Shapiro & M. B. Wilk 1965) on\nthe residuals of Hanford and Livingston data and computing its p-value. Lower p-values indicate a lower probability\nthat the coherent power in the residuals is due to instrumental noise alone. We obtain p-values of 0.671 for Hanford\nand 0.454 for Livingston residuals. Since both values are > 0.05, the test indicates strong evidence that the residuals\nfollow the expected normal distribution. The optimal SNRs of the residuals in Hanford and Livingston were found to\nbe 0.82 and 0.55, further supporting our findings that subtracting the reconstruction from the original strain leaves\nnegligible residual power.\nNext, we performed tests on simulated GW231123-like waveforms injected in noise background around the event.\nThese waveforms were generated using Bilby posterior samples obtained using the following waveform approximants:\nNRSur7dq4 (V. Varma et al. 2019), IMRPhenomXPHM (G. Pratten et al. 2021), IMRPhenomTPHM (H. Estell´es\net al. 2022), IMRPhenomXO4a (J. E. Thompson et al. 2024), SEOBNRv5PHM (A. Ramos-Buades et al. 2023).\nThe network SNR of these injections were fixed at the reported value, i.e., 22.6. In Fig. 4 (a), we plot the overlap\ndistributions between 500 simulated GW231123-like waveforms and their AWaRe reconstructions in Hanford and\nLivingston data. For all the models, the distributions peak at overlap values > 0.90, indicating high reconstruction\nconsistency between injected and recovered waveforms.\nWe also tested the performance for signals randomly injected in 1 s O3 data segments containing glitches. The\nmotivation of this study was to test the robustness of AWaRe reconstructions in the presence of morphologically-\nsimilar glitches.\nWe injected synthetic GW231123 signals from the NRSur7dq4 model into O3 strain segments\ncontaining seven common glitch morphologies (Blip, Koi-fish, Tomte, Low-frequency burst, Repeating blips, Whistle,\nand Scattered light). Since AWaRe is trained to isolate and reconstruct only the astrophysical waveform, the model\nyields overlap distributions"
+        },
+        {
+          "native_end_offset": 1998,
+          "native_page_text_sha256": "a4d1552c7a13cf4ddb518aaedaeb451b9f52b3ac1b513b7b6025fd7899f6303f",
+          "native_start_offset": 965,
+          "pdf_page": 8,
+          "purpose": "Synthetic fine-tuning classification metrics are distinct from known-event class scores.",
+          "quote": "Fig. 6(a) shows the receiver operating characteristic (ROC) and precision–recall (PR) curves obtained after fine-\ntuning the original GW-Whisper model – initially trained on generic BBH datasets from the first Machine Learning\nGravitational-Wave Search Mock Data Challenge (MLGWSC-1) (M. B. Sch¨afer et al. 2023) – using 200,000 simulated\ninjections with total masses between 100 and 1000 M⊙.\nThe fine-tuned model achieves an area under the ROC\ncurve (AUROC) of 0.977 and an area under the precision–recall curve (AUPRC) of 0.997, demonstrating excellent\nclassification performance. This experiment was designed to test the generalizability of GW-Whisper: despite being\noriginally optimized for generic BBH mergers, the architecture performs robustly on the more massive IMBH regime.\nThese results highlight the strong transferability of the model’s learned representations. A dedicated IMBH search\nusing a modified version of GW-Whisper, specifically optimized for the IMBH parameter space, will be presented in\na forthcoming paper."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Probability over the GW/glitch/no-glitch classes for each selected segment; not an astrophysical-source posterior, IMBH mass measurement or standalone network significance.",
+          "evaluation_data": "Eight seconds of observed Hanford/Livingston strain around GW231123, classified in1swhitenedlog-melsegments after20Hz high-pass filtering.",
+          "evidence_indices": [
+            0,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "GW-class scores79.32%forHanfordand72.33%forLivingstonfor the event-containing segment.",
+          "name": "Known-event segment classification",
+          "scope": "Application to an already identified event; fine-tuned classifier training is a separate process."
+        },
+        {
+          "denominator_or_baseline": "Selected scattered-light spectrogram features, not classification significance of the GW event.",
+          "evaluation_data": "Sixteen seconds of Livingston strain aroundGPStime1384782888, Q-transform time-frequency-energy points.",
+          "evidence_indices": [
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Nine-component GMM clustering alongside local-peak extraction; no new numeric cluster-accuracy claim added.",
+          "name": "Scattered-light clustering around the known event",
+          "scope": "Noise characterization remains separate from astrophysical mass inference."
+        },
+        {
+          "denominator_or_baseline": "Pairwise reconstruction overlap against each named reference, versus AUROC across synthetic classifier examples; these denominators are not interchangeable.",
+          "evaluation_data": "AWaRe trained on IMRPhenomXPHM BBH injections in observed noise excluding the GW231123 event time; known-event reconstructions and separate waveform/glitch-injection studies.",
+          "evidence_indices": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Known-event overlaps are92/97%withcWB,91/97%withBilbyand96/98%withBayesWave(Hanford/Livingston); separate synthetic-classification AUROC0.977is not an event probability.",
+          "name": "Known-event reconstruction and distinct injection checks",
+          "scope": "Reconstruction and injection validation do not independently establish a new mass measurement or universal waveform-family independence."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies three machine learning tools to validate GW231123, the most massive black hole merger observed (190-265 M☉), confirming it as a 'lite' intermediate-mass black hole merger while characterizing contaminating noise artifacts.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "In our new model architecture, we replace\nthe simple convolutional encoder and Long Short Term Memory (LSTM) (S. Hochreiter & J. Schmidhuber 1997)\ndecoder in the original model architecture with purely convolutional U-Net (O. Ronneberger et al. 2015) encoder and\ndecoder. The encoder U-Net consists of three levels of 1D convolutional blocks (Y. Lecun et al. 1998; A. Krizhevsky\net al. 2012), with a multi-head self-attention module (A. Vaswani et al. 2017) at the narrowest “bottleneck” layer, that\nproduces a low-dimensional representation of the input. The signal is then rebuilt to its original length (with noise sub-\ntracted) using learned up-scaling convolutional layers in the decoder U-Net.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "the network predicts, for each time sample, the mean and spread of a Gaussian. The final reconstruction is thus a\nsum of independent Gaussian random variables, providing a best-estimate waveform with its associated reconstruction\nuncertainty. In our setup, we used three encoder–decoder levels with 64 base filters, small 1-D kernels (size 7), and a\n4-head attention block at the bottleneck.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "In our new model architecture, we replace\nthe simple convolutional encoder and Long Short Term Memory (LSTM) (S. Hochreiter & J. Schmidhuber 1997)\ndecoder in the original model architecture with purely convolutional U-Net (O. Ronneberger et al. 2015) encoder and\ndecoder. The encoder U-Net consists of three levels of 1D convolutional blocks (Y. Lecun et al. 1998; A. Krizhevsky\net al. 2012), with a multi-head self-attention module (A. Vaswani et al. 2017) at the narrowest “bottleneck” layer, that\nproduces a low-dimensional representation of the input. The signal is then rebuilt to its original length (with noise sub-\ntracted) using learned up-scaling convolutional layers in the decoder U-Net.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "the network predicts, for each time sample, the mean and spread of a Gaussian. The final reconstruction is thus a\nsum of independent Gaussian random variables, providing a best-estimate waveform with its associated reconstruction\nuncertainty. In our setup, we used three encoder–decoder levels with 64 base filters, small 1-D kernels (size 7), and a\n4-head attention block at the bottleneck.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Second, we applied Gaussian Mixture Modeling (GMM) with 9 components\nto cluster time-frequency-energy points and identify statistically distinct groupings of noise activity.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "gaussian_mixture",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "GW-Whisper builds on OpenAI’s Whisper audio transformer architecture\n(A. Radford et al. 2022), originally trained on 680,000 hours of audio data. Chatterjee et al. (C. Chatterjee et al.\n2024) demonstrated that it is possible to adapt Whisper – using the Whisper-tiny model with 39 million parameters\n– for GW data analysis by fine-tuning only ∼0.5% of the parameters of the pre-trained Whisper encoder on GW\ninjections and glitch data. This adaptation was achieved using a parameter-efficient fine-tuning (L. Xu et al. 2023)\ntechnique called DoRA (Weight-Decomposed Low-Rank Adaptation) (S.-Y. Liu et al. 2024), in which the original\ntransformer weight matrices of dimension (d × d) are frozen, and additional low-rank matrices of dimension (d × r)\nand (r × d)—where r is the decomposition rank—are trained during fine-tuning. In this work, we used a rank of\nr = 8.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "We employ this trained model to identify GW231123 and surrounding glitches. The model takes as input log-mel\nspectrogram representations of single-detector, whitened, 1 s strain segments and outputs a probability distribution\nover the aforementioned set of GW+glitch classes for each segment. Fig. 1 shows the model outputs for 8 s data sur-\nrounding GW231123. In Hanford and Livingston data, GW-Whisper identifies the segment containing the signal with\na confidence of 79.32% and 72.33% respectively.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "transformer",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "In our new model architecture, we replace\nthe simple convolutional encoder and Long Short Term Memory (LSTM) (S. Hochreiter & J. Schmidhuber 1997)\ndecoder in the original model architecture with purely convolutional U-Net (O. Ronneberger et al. 2015) encoder and\ndecoder. The encoder U-Net consists of three levels of 1D convolutional blocks (Y. Lecun et al. 1998; A. Krizhevsky\net al. 2012), with a multi-head self-attention module (A. Vaswani et al. 2017) at the narrowest “bottleneck” layer, that\nproduces a low-dimensional representation of the input. The signal is then rebuilt to its original length (with noise sub-\ntracted) using learned up-scaling convolutional layers in the decoder U-Net.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "the network predicts, for each time sample, the mean and spread of a Gaussian. The final reconstruction is thus a\nsum of independent Gaussian random variables, providing a best-estimate waveform with its associated reconstruction\nuncertainty. In our setup, we used three encoder–decoder levels with 64 base filters, small 1-D kernels (size 7), and a\n4-head attention block at the bottleneck.",
+              "reviewed_at": "2026-12-11T16:52:24.696665+00:00",
+              "source": {
+                "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+                "source_url": "https://arxiv.org/pdf/2509.09161v2",
+                "source_version_id": "arxiv:2509.09161v2"
+              },
+              "source_entry_id": "arxiv:2509.09161v2",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "unet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "R15",
+      "previous_role_card_sha256": "a267bb29dc89d5491e0e23e8445de581cccef052561118a6f65360ecaf0fee1a",
+      "replacement_summary": "GW231123 is studied with a fine-tuned audio Transformer for segment classification, Gaussian-mixture clustering for scattered-light noise, and a convolutional U-Net autoencoder for waveform reconstruction. Known-event results are compared with conventional reconstructions and separate injection tests.",
+      "review_id": "GEN4-T03",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T17:10:07.888760+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:ddc7759b2a07f8a840fa59b3fb932f1024e62d152d962ad03ac61d3d6bc5ca69",
+        "pdf_pages": 14,
+        "source_url": "https://arxiv.org/pdf/2509.09161v2",
+        "source_version_id": "arxiv:2509.09161v2"
+      },
+      "summary_source_sha256": "b9d33d8e11661a0ebcaa2ec68f108339ef1f9706d86716be6139581e9b2405a6",
+      "target_pages_read": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "title": "Machine Learning Confirms GW231123 is a \"Lite\" Intermediate Mass Black Hole Merger"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
@@ -106632,7 +107370,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper presents a machine learning classifier that distinguishes astrophysical gravitational wave events from terrestrial noise by combining information from multiple low-latency search pipelines, achieving 0.96 AUC on training data and 0.93 AUC on O3 observing run data.",
+    "summary": "Two-stage KNN, random-forest and neural classifiers combine CBC-pipeline and BAYESTAR outputs to rank candidate origin. The random forest reaches ROC-AUC 0.96 in tenfold MDC cross-validation; a separate catalog/retraction-labeled O3 sample is compared with pipeline p_astro.",
     "detector": [
       "ligo",
       "virgo"
@@ -106754,6 +107492,216 @@
         "source_url": "https://arxiv.org/pdf/2508.14242v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Public summary should distinguish ten-fold MDC cross-validation from an in-sample training result and scope observed-O3 evaluation to its catalog/noise-label sample.",
+      "entry_id": "arxiv:2508.14242v1",
+      "evidence": [
+        {
+          "native_end_offset": 3374,
+          "native_page_text_sha256": "ec3ae1c58153eb5607e59695def606e7f5d4ff6bda5bb13dad1f20e535dd4e16",
+          "native_start_offset": 3234,
+          "pdf_page": 4,
+          "purpose": "Actual KNN classifier implementation.",
+          "quote": "We use the open-source\nPython implementation of KNN from scikit-learn for\nour classifier. More detail is provided in the appendix,\nSec. A.1."
+        },
+        {
+          "native_end_offset": 4088,
+          "native_page_text_sha256": "ec3ae1c58153eb5607e59695def606e7f5d4ff6bda5bb13dad1f20e535dd4e16",
+          "native_start_offset": 3941,
+          "pdf_page": 4,
+          "purpose": "Actual random-forest classifier implementation.",
+          "quote": "We\nuse the open-source Python implementation of RF from\nscikit-learn for our classifier. Additional details are\nprovided in the appendix, Sec. A.2."
+        },
+        {
+          "native_end_offset": 4761,
+          "native_page_text_sha256": "ec3ae1c58153eb5607e59695def606e7f5d4ff6bda5bb13dad1f20e535dd4e16",
+          "native_start_offset": 4421,
+          "pdf_page": 4,
+          "purpose": "Actual trained MLP and cross-validated hidden widths/depths.",
+          "quote": "We used the open-source\nPython implementation of NN’s from PyTorch for our\nclassifier. The hyperparameters were tuned through a\ncross-validated grid search resulting in 10 hidden layers\nwith 59 neurons each for the first stage and 2 hidden\nlayers with 52 neurons each for the second stage. More\ndetail is provided in the appendix, Sec. A.3."
+        },
+        {
+          "native_end_offset": 2803,
+          "native_page_text_sha256": "ec3ae1c58153eb5607e59695def606e7f5d4ff6bda5bb13dad1f20e535dd4e16",
+          "native_start_offset": 2366,
+          "pdf_page": 4,
+          "purpose": "Two-stage pipeline-score stacking; three model families remain alternative classifiers.",
+          "quote": "In the first stage, we classify using each\nCBC search pipeline’s preferred event and BAYESTAR’s\ndata products in order to assign scores between 0 and 1\nfor each pipeline. If a pipeline does not recover an event,\na value of −1 is assigned to indicate the lack of detection.\nIn the second stage, the individual scores were used to\nassign a final score for the superevent using the same\nmodel architecture for both stages of classification."
+        },
+        {
+          "native_end_offset": 2816,
+          "native_page_text_sha256": "b6d816ef116aa05ad5f40f2dd871d55795fedffa1d9182be82bee9fb8df80340",
+          "native_start_offset": 2599,
+          "pdf_page": 6,
+          "purpose": "MDC ROC values are ten-fold cross-validation results, not simply training-set fit.",
+          "quote": "Fig. 2 shows the Receiver Operating Characteristic\n(ROC) curves for the all classifiers using ten fold cross\nvalidation. RF and NN had an AUC of 0.96 and 0.95,\nrespectively, outperforming KNN which had an AUC of\n0.94."
+        },
+        {
+          "native_end_offset": 3995,
+          "native_page_text_sha256": "07e461864063e8dfa230ea381bf994fa53ccdbe2e713ef346a628cf4c0542187",
+          "native_start_offset": 2665,
+          "pdf_page": 3,
+          "purpose": "Observed-sample labels and selection.",
+          "quote": "We also evaluate the performance of the classifier on\nreal GW events from a past observing run, to ensure\nthe model can still make reliable predictions for these\nreal events. In order to assess our accuracy, however,\nwe must assume true labels for our dataset, and pro-\nvide events with true labels of both astrophysical and\nterrestrial. We assign all pipeline events corresponding\nto a confirmed significant O3 event in the Gravitational-\nWave Transient Catalog (GWTC) catalog (Abbott et al.\n2023) a true label of astrophysical, and take the re-\ntracted significant events as our terrestrial class. This\nis a reasonable assumption, as all events in the GWTC\ncatalog have undergone significant human-vetting, while\nretracted events can be assumed to be terrestrial due to\ntheir data quality issues, glitches present in the strain,\nand lack of significant GW signal.\nAs a note for O3\nevents, since a superevent is a grouping of individual\npipeline events, there are some individual pipeline events\nwhich correspond to a significant superevent that do not\npass the significant FAR threshold on their own. We still\nassign these events a true label of astrophysical and eval-\nuate our model on them. In the future, once candidate\nevents from O4 have been added to the GWTC catalog,\nwe can also release the performance on those events."
+        },
+        {
+          "native_end_offset": 3456,
+          "native_page_text_sha256": "b6d816ef116aa05ad5f40f2dd871d55795fedffa1d9182be82bee9fb8df80340",
+          "native_start_offset": 2599,
+          "pdf_page": 6,
+          "purpose": "Tenfold MDC ROC/threshold results.",
+          "quote": "Fig. 2 shows the Receiver Operating Characteristic\n(ROC) curves for the all classifiers using ten fold cross\nvalidation. RF and NN had an AUC of 0.96 and 0.95,\nrespectively, outperforming KNN which had an AUC of\n0.94. Each of our classifiers outperform pastro. The cor-\nresponding confusion matrices in Fig. 3 show each clas-\nsifiers’ performance compared to pastro using a thresh-\nold of 0.10, 0.52, 0.37, and 0.50 for KNN, RF, NN, and\npastro respectively. The thresholds of the three classi-\nfiers trained here were decided by finding the threshold\nin the ROC that minimized the distance to the top left\ncorner. Since pastro had large overclassification in oppo-\nsite classes between MDC and O3, so the threshold was\nkept at 0.50. The RF and NN slightly outperform the\nKNN for astrophysical events, with RF outperforming\nthe others for terrestrial events."
+        },
+        {
+          "native_end_offset": 973,
+          "native_page_text_sha256": "4e4a992873baa6a7d0a704f4b2f428a77216dec56466edbdd70a178a2fc06318",
+          "native_start_offset": 798,
+          "pdf_page": 7,
+          "purpose": "Separate selected O3 ROC-AUC values.",
+          "quote": "Fig. 6 shows the ROC curves for the all classifiers on\nthe O3 data. The RF and NN have matching perfor-\nmance with an AUC of 0.93 outperforming KNN with a\nperformance of 0.92."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Pipeline p_astro provides a comparison, and different thresholds are stated for the three classifiers; ROC-AUC is not a training-fit score or observing-time FAR.",
+          "evaluation_data": "CBC injections and noise triggers from the40-dayO3mock-data challenge, labeled by injection association;5726astrophysicaland1834terrestrialevents before imbalance treatment.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "ROC-AUC0.96RF,0.95NN,0.94KNNin tenfold cross-validation; reported classifier thresholds are chosen from the ROC.",
+          "name": "MDC tenfold cross-validation",
+          "scope": "Cross-validation within the stated MDC construction; no newly certified tuning-data isolation."
+        },
+        {
+          "denominator_or_baseline": "Catalog/retraction labels, p_astro comparison and the same classifier thresholds as the MDC comparison; not a full blind O3 search completeness estimate.",
+          "evaluation_data": "Significant O3 GWTC events are labeled astrophysical and retracted significant alerts terrestrial; associated individual pipeline triggers are included as described.",
+          "evidence_indices": [
+            5,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "ROC-AUC0.93forRFandNN,0.92forKNNin the selected O3 sample.",
+          "name": "Separate selected O3 event evaluation",
+          "scope": "This is a selected catalog/noise-label evaluation, not proof that all O3 noise times or waveform families are independent of training."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents a machine learning classifier that distinguishes astrophysical gravitational wave events from terrestrial noise by combining information from multiple low-latency search pipelines, achieving 0.96 AUC on training data and 0.93 AUC on O3 observing run data.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "We use the open-source\nPython implementation of KNN from scikit-learn for\nour classifier. More detail is provided in the appendix,\nSec. A.1.",
+              "reviewed_at": "2026-12-11T16:53:21.589336+00:00",
+              "source": {
+                "asset_id": "sha256:df79b41093ffba4333c4acfc3d10e335088200a107cb2442203ad12956bf171e",
+                "source_url": "https://arxiv.org/pdf/2508.14242v1",
+                "source_version_id": "arxiv:2508.14242v1"
+              },
+              "source_entry_id": "arxiv:2508.14242v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "nearest_neighbors",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "We used the open-source\nPython implementation of NN’s from PyTorch for our\nclassifier. The hyperparameters were tuned through a\ncross-validated grid search resulting in 10 hidden layers\nwith 59 neurons each for the first stage and 2 hidden\nlayers with 52 neurons each for the second stage. More\ndetail is provided in the appendix, Sec. A.3.",
+              "reviewed_at": "2026-12-11T16:53:21.589336+00:00",
+              "source": {
+                "asset_id": "sha256:df79b41093ffba4333c4acfc3d10e335088200a107cb2442203ad12956bf171e",
+                "source_url": "https://arxiv.org/pdf/2508.14242v1",
+                "source_version_id": "arxiv:2508.14242v1"
+              },
+              "source_entry_id": "arxiv:2508.14242v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "We\nuse the open-source Python implementation of RF from\nscikit-learn for our classifier. Additional details are\nprovided in the appendix, Sec. A.2.",
+              "reviewed_at": "2026-12-11T16:53:21.589336+00:00",
+              "source": {
+                "asset_id": "sha256:df79b41093ffba4333c4acfc3d10e335088200a107cb2442203ad12956bf171e",
+                "source_url": "https://arxiv.org/pdf/2508.14242v1",
+                "source_version_id": "arxiv:2508.14242v1"
+              },
+              "source_entry_id": "arxiv:2508.14242v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "random_forest",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "R16",
+      "previous_role_card_sha256": "01542575eb0f94dfd8d568478df37415ab322ac1a61037c2f5edcde897e91356",
+      "replacement_summary": "Two-stage KNN, random-forest and neural classifiers combine CBC-pipeline and BAYESTAR outputs to rank candidate origin. The random forest reaches ROC-AUC 0.96 in tenfold MDC cross-validation; a separate catalog/retraction-labeled O3 sample is compared with pipeline p_astro.",
+      "review_id": "GEN4-T04",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T17:10:08.006338+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:df79b41093ffba4333c4acfc3d10e335088200a107cb2442203ad12956bf171e",
+        "pdf_pages": 17,
+        "source_url": "https://arxiv.org/pdf/2508.14242v1",
+        "source_version_id": "arxiv:2508.14242v1"
+      },
+      "summary_source_sha256": "cd11da1c06ac0663c13e09361a9e099fd9e402cb28455ecad1266ac7f8f2deed",
+      "target_pages_read": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "title": "Astrophysical or Terrestrial: Machine learning classification of gravitational-wave candidates using multiple-search information"
+    },
     "model_usage": [
       {
         "model_type": "nearest_neighbors",
