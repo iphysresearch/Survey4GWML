@@ -242560,7 +242560,7 @@
   },
   {
     "entry_id": "2023Maousecalibrationtechniques",
-    "title": "The Use of Calibration Techniques in Gravitational Wave Astronomy",
+    "title": "Calibrating approximate Bayesian credible intervals of gravitational-wave parameters",
     "authors": [
       "Mao, Ruiting",
       "Lee, Jeong Eun",
@@ -242581,13 +242581,43 @@
     "date": "",
     "abstract": "Approximations are commonly employed in realistic applications of scientific Bayesian inference, often due to convenience if not necessity. In the field of gravitational wave (GW) data analysis, fast-to-evaluate but approximate waveform models of astrophysical GW signals are sometimes used in lieu of more accurate models to infer properties of a true GW signal buried within detector noise. In addition, a Fisher-information-based normal approximation to the posterior distribution can also be used to conduct inference in bulk, without the need for extensive numerical calculations such as Markov chain Monte Carlo (MCMC) simulations. Such approximations can generally lead to an inaccurate posterior distribution with poor statistical coverage of the true posterior. In this article, we present a novel calibration procedure that calibrates the credible sets for a family of approximate posterior distributions, to ensure coverage of the true posterior at a level specified by the analyst. Tools such as autoencoders and artificial neural networks are used within our calibration model to compress the data (for efficiency) and to perform tasks such as logistic regression. As a proof of principle, we demonstrate our formalism on the GW signal from a high-mass binary black hole merger, a promising source for the near-future space-based GW observatory LISA.",
     "arxiv_id": "2310.06321",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/physrevd.109.083002",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2310.06321v2",
+        "asset_id": "sha256:77aeb8ec979ca99a91db3d8f64dc4157abf142c71460ff1e72c37cd837bf270c",
+        "doi": "10.1103/PhysRevD.109.083002",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_verified": true,
+        "reviewed_at": "2026-12-11T23:23:37.013323+00:00",
+        "source_version_id": "sv:arxiv-2310.06321v2",
+        "title": "Calibrating approximate Bayesian credible intervals of gravitational-wave parameters"
+      }
+    ],
     "url": "http://arxiv.org/abs/2310.06321",
-    "journal": "ArXiv",
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "083002",
+      "checked_at": "2026-12-11T23:24:52.283307+00:00",
+      "date": "2024-04-01",
+      "dates": {
+        "published": "2024-04-01",
+        "published-online": "2024-04-01"
+      },
+      "doi": "10.1103/physrevd.109.083002",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.109.083002",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "109",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -242697,10 +242727,51 @@
       }
     ],
     "bibliographic_metadata": null,
+    "bibliographic_title_provenance": {
+      "original_imported_title": "The Use of Calibration Techniques in Gravitational Wave Astronomy",
+      "verified_title": "Calibrating approximate Bayesian credible intervals of gravitational-wave parameters",
+      "correction_sha256": "0304ebe7753e5d4154d4cd996ccdba35a05d7d557c0297748d0638e7f6079e22",
+      "reviewed_at": "2026-12-11T23:23:37.013323+00:00",
+      "review_method": "manual_registered_pdf_bibliographic_identity_review",
+      "source": {
+        "asset_id": "sha256:77aeb8ec979ca99a91db3d8f64dc4157abf142c71460ff1e72c37cd837bf270c",
+        "pdf_pages": 25,
+        "source_url": "https://arxiv.org/pdf/2310.06321v2",
+        "source_version_id": "sv:arxiv-2310.06321v2"
+      },
+      "evidence": [
+        {
+          "kind": "title",
+          "native_end_offset": 84,
+          "native_page_text_sha256": "14c208aaeef72b1f56a6fd4c529990214c8b9f1048142b7a26f62826ac84a8fb",
+          "native_start_offset": 0,
+          "pdf_page": 1,
+          "quote": "Calibrating approximate Bayesian credible intervals of gravitational-wave\nparameters"
+        },
+        {
+          "kind": "authors",
+          "native_end_offset": 2584,
+          "native_page_text_sha256": "14c208aaeef72b1f56a6fd4c529990214c8b9f1048142b7a26f62826ac84a8fb",
+          "native_start_offset": 84,
+          "pdf_page": 1,
+          "quote": "\nRuiting Mao,1 Jeong Eun Lee,1 Ollie Burke,2 Alvin J. K.\nChua,3, 4, ∗Matthew C. Edwards,1 and Renate Meyer1\n1Department of Statistics, University of Auckland, Auckland 1010, New Zealand\n2Laboratoire des 2 Infinis - Toulouse (L2IT-IN2P3),\nUniversit´e de Toulouse, CNRS, UPS, F-31062 Toulouse Cedex 9, France\n3Department of Physics, National University of Singapore, Singapore 117551\n4Department of Mathematics, National University of Singapore, Singapore 119076\nApproximations are commonly employed in realistic applications of scientific Bayesian inference,\noften due to convenience if not necessity. In the field of gravitational-wave (GW) data analysis,\nfast-to-evaluate but approximate waveform models of astrophysical GW signals are sometimes used\nin lieu of more accurate models to infer properties of a true GW signal buried within detector noise.\nIn addition, a Fisher-information-based normal approximation to the posterior distribution can also\nbe used to conduct inference in bulk, without the need for extensive numerical calculations such\nas Markov chain Monte Carlo (MCMC) simulations. Such approximations can generally lead to an\ninaccurate posterior distribution with poor statistical coverage of the true posterior. In this article,\nwe present a novel calibration procedure that calibrates the credible sets for a family of approximate\nposterior distributions, to ensure coverage of the true posterior at a level specified by the analyst.\nTools such as autoencoders and artificial neural networks are used within our calibration model\nto compress the data (for efficiency) and to perform tasks such as logistic regression. As a proof\nof principle, we demonstrate our formalism on the GW signal from a high-mass binary black hole\nmerger, a promising source for the near-future space-based GW observatory LISA.\nKeywords: Laser Interferometer Space Antenna, massive black hole binaries, calibration, waveform system-\natics, operational coverage, neural networks.\nI.\nINTRODUCTION\nThe\nground-breaking\nobservation\nof\na\ngravitational-wave\n(GW)\nsignal\nspectacularly\nopened the field of gravitational-wave astronomy\non the 14th of September, 2015.\nThe ground-\nbased gravitational-wave observatories, the Laser\nInterferometer\nGravitational-Wave\nObservatory\n(LIGO) in Livingston and Hanford, observed a\nGW signal emanating from the coalescence of two\nstellar-mass black holes (BHs)\n[1]. This feat was\nachieved through the use of sophisticated statistical\nsignal processing algorithms and accurat"
+        },
+        {
+          "kind": "internal_version",
+          "native_end_offset": 4093,
+          "native_page_text_sha256": "14c208aaeef72b1f56a6fd4c529990214c8b9f1048142b7a26f62826ac84a8fb",
+          "native_start_offset": 4075,
+          "pdf_page": 1,
+          "quote": "arXiv:2310.06321v2"
+        }
+      ],
+      "official_metadata_sha256": "90b90593f93f4ae13f0e7eb91b96336feafa6296f455a302d6e6ed14b1544a6b",
+      "legacy_title_is_a_historical_publication_title": "unverified"
+    },
     "arxiv_first_published": "2023-10-10",
     "arxiv_date_source": "https://arxiv.org/abs/2310.06321v2",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 109, 083002 (2024)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 109, 8, 083002",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -242719,7 +242790,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2023,
+    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2023-10-10",
       "precision": "day",
@@ -242810,13 +242881,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-05T12:23:28+00:00"
-    },
-    "bibtex": "@article{2023Maousecalibrationtechniques,\n  title = {The Use of Calibration Techniques in Gravitational Wave Astronomy},\n  author = {Ruiting Mao and Jeong Eun Lee and Ollie Burke and Alvin J. K. Chua and Matthew C. Edwards and Renate Meyer},\n  year = {2023},\n  eprint = {2310.06321},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2310.06321}\n}"
+    "bibtex": "@article{2023Maousecalibrationtechniques,\n  title = {Calibrating approximate Bayesian credible intervals of gravitational-wave parameters},\n  author = {Ruiting Mao and Jeong Eun Lee and Ollie Burke and Alvin J. K. Chua and Matthew C. Edwards and Renate Meyer},\n  year = {2024},\n  eprint = {2310.06321},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.109.083002},\n  journal = {Physical Review D},\n  volume = {109},\n  number = {8},\n  eid = {083002},\n  publisher = {American Physical Society (APS)},\n  url = {http://arxiv.org/abs/2310.06321}\n}"
   },
   {
     "entry_id": "2023LaguartaDetectionanomaliesamongst",
@@ -274790,7 +274855,7 @@
   },
   {
     "entry_id": "2023RileyProbingcosmichistory",
-    "title": "Probing Cosmic History with Merging Compact Binaries",
+    "title": "Surrogate forward models for population inference on compact binary mergers",
     "authors": [
       "Riley, Jeff",
       "Mandel, Ilya"
@@ -274803,13 +274868,44 @@
     "date": "",
     "abstract": "Rapidly growing catalogs of compact binary mergers from advanced gravitational-wave detectors allow us to explore the astrophysics of massive stellar binaries. Merger observations can constrain the uncertain parameters that describe the underlying processes in the evolution of stars and binary systems in population models. In this paper, we demonstrate that binary black hole populations - namely, detection rates, chirp masses, and redshifts - can be used to measure cosmological parameters describing the redshift-dependent star formation rate and metallicity distribution. We present a method that uses artificial neural networks to emulate binary population synthesis computer models, and construct a fast, flexible, parallelisable surrogate model that we use for inference.",
     "arxiv_id": "2303.00508",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.3847/1538-4357/accf90",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2303.00508v2",
+        "asset_id": "sha256:d48138ce1e5f55a2e41d17f610589f7137ce0ccc09d8346f6904a0ce78316fc5",
+        "doi": "10.3847/1538-4357/accf90",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_verified": true,
+        "reviewed_at": "2026-12-11T23:23:35.604120+00:00",
+        "source_version_id": "sv:arxiv-2303.00508v2",
+        "title": "Surrogate forward models for population inference on compact binary mergers"
+      }
+    ],
     "url": "http://arxiv.org/abs/2303.00508",
-    "journal": "ArXiv",
+    "journal": "The Astrophysical Journal",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-11T23:23:36.993333+00:00",
+      "date": "2023-06-01",
+      "dates": {
+        "published": "2023-06-01",
+        "published-online": "2023-06-13",
+        "published-print": "2023-06-01"
+      },
+      "doi": "10.3847/1538-4357/accf90",
+      "identity_basis": "doi_title_author",
+      "issue": "2",
+      "journal": "The Astrophysical Journal",
+      "pages": "80",
+      "publisher": "American Astronomical Society",
+      "source_url": "https://api.crossref.org/works/10.3847/1538-4357/accf90",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "950",
+      "year": 2023
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -274901,9 +274997,51 @@
       }
     ],
     "bibliographic_metadata": null,
+    "bibliographic_title_provenance": {
+      "original_imported_title": "Probing Cosmic History with Merging Compact Binaries",
+      "verified_title": "Surrogate forward models for population inference on compact binary mergers",
+      "correction_sha256": "8f499a1c3cd2e30dd7dcc63bb1dbb088e696ea06d9319d254cb8520098778b14",
+      "reviewed_at": "2026-12-11T23:23:35.604120+00:00",
+      "review_method": "manual_registered_pdf_bibliographic_identity_review",
+      "source": {
+        "asset_id": "sha256:d48138ce1e5f55a2e41d17f610589f7137ce0ccc09d8346f6904a0ce78316fc5",
+        "pdf_pages": 19,
+        "source_url": "https://arxiv.org/pdf/2303.00508v2",
+        "source_version_id": "sv:arxiv-2303.00508v2"
+      },
+      "evidence": [
+        {
+          "kind": "title",
+          "native_end_offset": 153,
+          "native_page_text_sha256": "b911503e569afffbc6cfd9b5d724876b4712768b1b38dd4c6a99516ad9263d47",
+          "native_start_offset": 78,
+          "pdf_page": 1,
+          "quote": "Surrogate forward models for population inference on compact binary mergers"
+        },
+        {
+          "kind": "authors",
+          "native_end_offset": 2653,
+          "native_page_text_sha256": "b911503e569afffbc6cfd9b5d724876b4712768b1b38dd4c6a99516ad9263d47",
+          "native_start_offset": 153,
+          "pdf_page": 1,
+          "quote": "\nJeff Riley1, 2 and Ilya Mandel1, 2\n1School of Physics and Astronomy, Monash University, Clayton, Victoria 3800, Australia\n2ARC Centre of Excellence for Gravitational Wave Discovery – OzGrav, Australia\nABSTRACT\nRapidly growing catalogs of compact binary mergers from advanced gravitational-wave detectors\nallow us to explore the astrophysics of massive stellar binaries. Merger observations can constrain\nthe uncertain parameters that describe the underlying processes in the evolution of stars and binary\nsystems in population models. In this paper, we demonstrate that binary black hole populations –\nnamely, detection rates, chirp masses, and redshifts – can be used to measure cosmological parameters\ndescribing the redshift-dependent star formation rate and metallicity distribution. We present a method\nthat uses artiﬁcial neural networks to emulate binary population synthesis computer models, and\nconstruct a fast, ﬂexible, parallelisable surrogate model that we use for inference.\nKeywords: surrogate model – inference – binaries – stars: evolution – gravitational waves – machine\nlearning – artiﬁcial neural networks\n1. INTRODUCTION\nRapid binary population synthesis software packages\n(e.g., BSE (Hurley et al. 2002), StarTrack (Belczynski\net al. 2008), binary c (Izzard et al. 2018), SEVN (Iorio\net al. 2022), COMPAS (Team COMPAS: Riley, J. et al.\n2022a), cosmic (Breivik et al. 2020)) have a number of\nfree parameters that allow modellers to:\n• set the initial conditions of the simulation (e.g.\ninitial stellar mass, metallicity, separation (for bi-\nnary stars), etc.), and\n• determine the nature of some of the (simu-\nlated) physical processes that a star, single or bi-\nnary, undergoes during its evolution through time\n(e.g.\nwind mass loss rate, supernova remnant\nmasses and kicks, mass transfer and common en-\nvelope eﬃciency for binary stars).\nMany of these free parameters and the physical states\nand processes they represent are so far not well con-\nstrained by observation.\nOur ultimate goal is to develop a method to deter-\nmine constraints for (some of) the physical states and\nprocesses modelled by various modelling and simulation\nCorresponding author: JeﬀRiley\njeﬀ.riley@monash.edu\nsoftware packages, thus not only learning more about\nthe physical nature of these states and processes, but\nalso improving our ability to model them.\nA na¨ıve,\nbrute-force, method to determine such constraints is\nto generate a synthetic state space by integrating over\nall possible values of "
+        },
+        {
+          "kind": "internal_version",
+          "native_end_offset": 3892,
+          "native_page_text_sha256": "b911503e569afffbc6cfd9b5d724876b4712768b1b38dd4c6a99516ad9263d47",
+          "native_start_offset": 3874,
+          "pdf_page": 1,
+          "quote": "arXiv:2303.00508v2"
+        }
+      ],
+      "official_metadata_sha256": "4c399e941615dc0e0ea62b9d11c4d5a1c99b9617be336cda8856211ddf866b32",
+      "legacy_title_is_a_historical_publication_title": "unverified"
+    },
     "arxiv_first_published": "2023-02-28",
     "arxiv_date_source": "https://arxiv.org/abs/2303.00508v2",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "The Astrophysical Journal, 950, 2, 80",
     "p3_evidence": [
       {
         "kind": "method",
@@ -275030,13 +275168,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-05T12:23:28+00:00"
-    },
-    "bibtex": "@article{2023RileyProbingcosmichistory,\n  title = {Probing Cosmic History with Merging Compact Binaries},\n  author = {Jeff Riley and Ilya Mandel},\n  year = {2023},\n  eprint = {2303.00508},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2303.00508}\n}"
+    "bibtex": "@article{2023RileyProbingcosmichistory,\n  title = {Surrogate forward models for population inference on compact binary mergers},\n  author = {Jeff Riley and Ilya Mandel},\n  year = {2023},\n  eprint = {2303.00508},\n  archivePrefix = {arXiv},\n  doi = {10.3847/1538-4357/accf90},\n  journal = {The Astrophysical Journal},\n  volume = {950},\n  number = {2},\n  pages = {80},\n  publisher = {American Astronomical Society},\n  url = {http://arxiv.org/abs/2303.00508}\n}"
   },
   {
     "entry_id": "doi:10.3847/1538-4357/acbfb4",
