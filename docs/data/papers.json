@@ -235732,25 +235732,101 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual search decodes a wandering-frequency HMM with F-statistic emission probabilities and a prescribed nearest-bin transition matrix.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "catalogue_primary",
-        "registered_id": "traditional_ml.hmm",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The next step in our analysis is to find the optimal\nfrequency path for each grid template (α, δ, ˙f) by means\nof HMM tracking [60, 61]. HMMs are statistical mod-\nels for inferring the behaviour of an unobserved (“hid-\nden”) state variable, q(t), based on an observed state\nvariable, o(t), under the assumption that the observed\nstate is influenced by the hidden state. Both states take\non a sequence of values at NT discrete epochs, tn ∈\n{t1, . . . , tNT }. The hidden state is modeled as a stochas-\ntic Markov process, jumping between NQ discrete values\nq(t) ∈{q1, . . . , qNQ} with some transition probability ma-\ntrix Aqjqi = P(q(tn) = qj|q(tn−1) = qi). At each epoch\ntn, the observed state o(tn) is related to q(tn) through\nthe emission probability, Lo(tn)qi = P(o(tn)|q(tn) = qi).\nApplied to CW analyses, q(t) represents the hereto-\nfore unknown frequency of a CW signal, f(t), which oc-\ncupies one frequency bin qi at any given epoch.\nThe\nobserved states, o(t), represent the strain data collected\nin each of the NT coherent intervals of a semi-coherent\nsearch, where the interval duration is fixed by the coher-\nence time, Tcoh = 1 d, of the matched filter. We use the\nF-statistic, conditional on a (α, δ, ˙f) template, to map\no(t) onto q(t), i.e. it is the emission probability for the\nHMM. The spin-wandering model is specified through\nthe transition probability matrix, Aqjqi. As in previous\nHMM CW searches [34–38, 60], we define the transition\nmatrix as\nAqjqi = 1\n3(δqjqi−1 + δqjqi + δqjqi+1) ,\n(1)\nwhich restricts q(t) to jump by 0 or ±1 frequency bins",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:43:25.130731+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+        "source_version_id": "sv:arxiv-2311.12138v2",
+        "source_url": "https://arxiv.org/pdf/2311.12138v2"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The objective of the HMM is to determine the optimal\nfrequency path, Q = Q∗, that maximizes P(Q|O). This\nis accomplished using the Viterbi algorithm—a dynamic\nprogramming algorithm which efficiently solves the HMM\nby strategically discarding sub-optimal paths [81].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:43:25.130731+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+        "source_version_id": "sv:arxiv-2311.12138v2",
+        "source_url": "https://arxiv.org/pdf/2311.12138v2"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "FIG. 2.\nRecovery of a simulated signal from a long-period binary system injected into three months of Advanced LIGO data\nfrom O3, using the search algorithm employed in this work to follow-up the ASAF candidates. The pixel colours indicate the\nvalue of the F-statistic (i.e. emission probabilities) in each Tcoh = 1 d interval (horizontal axis) and ∆f = 10−5 Hz frequency bin\n(vertical axis) after demodulating by the template ˙f and sky position.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:43:25.130731+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+        "source_version_id": "sv:arxiv-2311.12138v2",
+        "source_url": "https://arxiv.org/pdf/2311.12138v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023KneeSearchcontinuousgravitational",
+            "source": {
+              "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+              "source_version_id": "sv:arxiv-2311.12138v2",
+              "source_url": "https://arxiv.org/pdf/2311.12138v2"
+            },
+            "pdf_page": 3,
+            "quote": "The next step in our analysis is to find the optimal\nfrequency path for each grid template (α, δ, ˙f) by means\nof HMM tracking [60, 61]. HMMs are statistical mod-\nels for inferring the behaviour of an unobserved (“hid-\nden”) state variable, q(t), based on an observed state\nvariable, o(t), under the assumption that the observed\nstate is influenced by the hidden state. Both states take\non a sequence of values at NT discrete epochs, tn ∈\n{t1, . . . , tNT }. The hidden state is modeled as a stochas-\ntic Markov process, jumping between NQ discrete values\nq(t) ∈{q1, . . . , qNQ} with some transition probability ma-\ntrix Aqjqi = P(q(tn) = qj|q(tn−1) = qi). At each epoch\ntn, the observed state o(tn) is related to q(tn) through\nthe emission probability, Lo(tn)qi = P(o(tn)|q(tn) = qi).\nApplied to CW analyses, q(t) represents the hereto-\nfore unknown frequency of a CW signal, f(t), which oc-\ncupies one frequency bin qi at any given epoch.\nThe\nobserved states, o(t), represent the strain data collected\nin each of the NT coherent intervals of a semi-coherent\nsearch, where the interval duration is fixed by the coher-\nence time, Tcoh = 1 d, of the matched filter. We use the\nF-statistic, conditional on a (α, δ, ˙f) template, to map\no(t) onto q(t), i.e. it is the emission probability for the\nHMM. The spin-wandering model is specified through\nthe transition probability matrix, Aqjqi. As in previous\nHMM CW searches [34–38, 60], we define the transition\nmatrix as\nAqjqi = 1\n3(δqjqi−1 + δqjqi + δqjqi+1) ,\n(1)\nwhich restricts q(t) to jump by 0 or ±1 frequency bins",
+            "reviewed_at": "2026-12-11T21:43:25.130731+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023KneeSearchcontinuousgravitational",
+            "source": {
+              "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+              "source_version_id": "sv:arxiv-2311.12138v2",
+              "source_url": "https://arxiv.org/pdf/2311.12138v2"
+            },
+            "pdf_page": 3,
+            "quote": "The objective of the HMM is to determine the optimal\nfrequency path, Q = Q∗, that maximizes P(Q|O). This\nis accomplished using the Viterbi algorithm—a dynamic\nprogramming algorithm which efficiently solves the HMM\nby strategically discarding sub-optimal paths [81].",
+            "reviewed_at": "2026-12-11T21:43:25.130731+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023KneeSearchcontinuousgravitational",
+            "source": {
+              "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+              "source_version_id": "sv:arxiv-2311.12138v2",
+              "source_url": "https://arxiv.org/pdf/2311.12138v2"
+            },
+            "pdf_page": 4,
+            "quote": "FIG. 2.\nRecovery of a simulated signal from a long-period binary system injected into three months of Advanced LIGO data\nfrom O3, using the search algorithm employed in this work to follow-up the ASAF candidates. The pixel colours indicate the\nvalue of the F-statistic (i.e. emission probabilities) in each Tcoh = 1 d interval (horizontal axis) and ∆f = 10−5 Hz frequency bin\n(vertical axis) after demodulating by the template ˙f and sky position.",
+            "reviewed_at": "2026-12-11T21:43:25.130731+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -294909,22 +294985,74 @@
       "sort_key": "2022-10-18"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually decodes a stochastic-frequency HMM using an F-statistic emission model and specified equal-probability nearest-bin transitions.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The search presented here is carried out in two steps.\nFirst, the F statistic implementation in LALSuite [88]\nis used to coherently combine detector data and com-\npute a log-likelihood score for each 7.5 h time block.\nSecond, HMM tracking is used to ﬁnd the optimal fre-\nquency path through the data over the total observing\nrun. To be precise, the optimal path is recovered using\nthe Viterbi algorithm, a dynamic programming imple-\nmentation of a HMM. This is similar to the approach\nused in Refs. [41, 50, 80, 81]. The signal model is brieﬂy\nreviewed in Sec. III A, while the F statistic and HMM\nare outlined in Secs. III B and III C, respectively. The\nprocedure used for setting an appropriate threshold is\ndescribed in Sec. III D. Finally, the details of interfero-\nmetric data used here are outlined in Sec. III E.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:44:31.798803+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:846e1abc8b365229a5a672296d1dba1068b1eb432fafcee07d6cd6d95ac6b762",
+        "source_version_id": "arxiv:2210.09592v2",
+        "source_url": "https://arxiv.org/pdf/2210.09592v2"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Here, the CW signal frequency f0(t) is the hidden state\nvariable, which moves by at most one bin up or down\nduring a timescale Tcoh. This is identical to the approach\nused in Refs. [15, 41, 50] and represented by the following\ntransition matrix:\nAqi−1qi = Aqiqi = Aqi+1qi = 1\n3,\n(19)\nwith all other Aqjqi entries being zero.\nThis choice of\nmatrix is appropriate because timing noise is especially\npronounced in young pulsars with τc ≲10 kyr [39, 48].\nThe observable is the F statistic with an emission prob-\nability given by [50, 80]\nLojqi ∝exp [F(f0)],\n(20)\nwhere F(f0) is computed for each segment of length Tcoh\nat a frequency resolution of ∆fcoh = 1/(2Tcoh).\nThe\nmethod for setting Tcoh is discussed in Sec. II C. We\nchoose a uniform prior Πqi = N −1\nQ\nfor this study, as the\nfrequency of the signal at t0 is unknown.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:44:31.798803+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:846e1abc8b365229a5a672296d1dba1068b1eb432fafcee07d6cd6d95ac6b762",
+        "source_version_id": "arxiv:2210.09592v2",
+        "source_url": "https://arxiv.org/pdf/2210.09592v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2210.09592",
+            "source": {
+              "asset_id": "sha256:846e1abc8b365229a5a672296d1dba1068b1eb432fafcee07d6cd6d95ac6b762",
+              "source_version_id": "arxiv:2210.09592v2",
+              "source_url": "https://arxiv.org/pdf/2210.09592v2"
+            },
+            "pdf_page": 4,
+            "quote": "The search presented here is carried out in two steps.\nFirst, the F statistic implementation in LALSuite [88]\nis used to coherently combine detector data and com-\npute a log-likelihood score for each 7.5 h time block.\nSecond, HMM tracking is used to ﬁnd the optimal fre-\nquency path through the data over the total observing\nrun. To be precise, the optimal path is recovered using\nthe Viterbi algorithm, a dynamic programming imple-\nmentation of a HMM. This is similar to the approach\nused in Refs. [41, 50, 80, 81]. The signal model is brieﬂy\nreviewed in Sec. III A, while the F statistic and HMM\nare outlined in Secs. III B and III C, respectively. The\nprocedure used for setting an appropriate threshold is\ndescribed in Sec. III D. Finally, the details of interfero-\nmetric data used here are outlined in Sec. III E.",
+            "reviewed_at": "2026-12-11T21:44:31.798803+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2210.09592",
+            "source": {
+              "asset_id": "sha256:846e1abc8b365229a5a672296d1dba1068b1eb432fafcee07d6cd6d95ac6b762",
+              "source_version_id": "arxiv:2210.09592v2",
+              "source_url": "https://arxiv.org/pdf/2210.09592v2"
+            },
+            "pdf_page": 5,
+            "quote": "Here, the CW signal frequency f0(t) is the hidden state\nvariable, which moves by at most one bin up or down\nduring a timescale Tcoh. This is identical to the approach\nused in Refs. [15, 41, 50] and represented by the following\ntransition matrix:\nAqi−1qi = Aqiqi = Aqi+1qi = 1\n3,\n(19)\nwith all other Aqjqi entries being zero.\nThis choice of\nmatrix is appropriate because timing noise is especially\npronounced in young pulsars with τc ≲10 kyr [39, 48].\nThe observable is the F statistic with an emission prob-\nability given by [50, 80]\nLojqi ∝exp [F(f0)],\n(20)\nwhere F(f0) is computed for each segment of length Tcoh\nat a frequency resolution of ∆fcoh = 1/(2Tcoh).\nThe\nmethod for setting Tcoh is discussed in Sec. II C. We\nchoose a uniform prior Πqi = N −1\nQ\nfor this study, as the\nfrequency of the signal at t0 is unknown.",
+            "reviewed_at": "2026-12-11T21:44:31.798803+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -302983,23 +303111,74 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual PSRJ0437-4715search decodes an HMM whose emission is the binary-orbit-aware J-statistic.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "catalogue_primary",
-        "registered_id": "traditional_ml.hmm",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The HMM jumps between discrete hidden state values\n{q1, ..., qNQ} at discrete epochs {t0, ..., tNT }. The proba-\nbility to jump from qi at tn to qj at tn+1 is given by the\ntransition matrix Aqjqi, which takes the form\nAqjqi = 1\n3\n\u0000δqjqi−1 + δqjqi + δqjqi+1\n\u0001\n,\n(1)\nwhere δij is the Kronecker delta.\nEq. (1) describes a\npiece-wise constant signal model, where f(t) jumps by\n0, or ±1 frequency bins with equal probability at each\nepoch. Other signal models are viable too, of course, but\ntests on synthetic data verify that the performance of the\nHMM depends weakly on the exact form of Aqjqi [33, 47].\nThe Fourier transform of the time-domain data col-\nlected by the detectors is used as the observable state\nvariable. The complete data stream, with duration Tobs,\nis divided into NT segments of duration Tdrift, follow-\ning NT = ﬂoor(Tobs/Tdrift). The coherence time Tdrift is\nchosen judiciously to avoid f(t) wandering more than one\nfrequency bin per time-step. In general HMM searches\n[34–37] use the observed X-ray ﬂux variability of systems\nlike Scorpius X-1 to infer the stochastic variation in f(t)\n[42, 48] and make an informed choice of Tdrift. Section IV\nexpands on the choice of Tdrift for this search. The like-\nlihood of observing oj if the hidden state variable is qi is\nencoded in the emission probability matrix Lojqi. We use\nthe J -statistic, a frequency domain estimator reviewed\nin Section II A, to calculate Lojqi [35].\nThe probability the hidden state variable follows a\npath Q = {q(t1), ..., q(tNT )}, given the observations O =\n{o(t0), ..., o(tNT )}, is the product of the transition and\nemission probabilities per time-step, namely\nPr(Q|O) =\nLo(tNT )q(tNT )Aq(tNT )q(tNT −1) × ...\n× Lo(t1)q(t1)Aq(t1)q(t0)Πq(t0),\n(2)\nwhere Πq(t0) is the prior probability of starting at q(t0)\nand is taken to be uniform across all initial states, with\nΠq(t0) = 1/NQ.\nThe Viterbi algorithm searches eﬃciently for the path\nQ∗that maximizes Eq. (2) [49].\nA thorough explana-\ntion of the algorithm, in the context of GW searches,\nis included in Appendix A of Ref. [34]. As a detection\nstatistic we use the log likelihood of the most likely path\ngiven the data, i.e. L = ln Pr(Q∗|O).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:46:20.164661+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:63bd5cfda10b33ad5a2fc1764bd8fc6bf846d3661b11f5d01e98ac8b750d6b97",
+        "source_version_id": "sv:arxiv-2208.03932v1",
+        "source_url": "https://arxiv.org/pdf/2208.03932v1"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The emission probability Lo(tn)q(tn) relates the ob-\nserved data between two consecutive epochs, {o(t′)|tn ≤\nt′ ≤tn +Tdrift}, to the hidden states occupied at the ﬁrst\nepoch, q(tn). Lo(tn)q(tn) is expressed in terms of the J -\nstatistic [35, 36]. The J -statistic extends the traditional\nF-statistic [50], a matched ﬁlter for a biaxial rotor [51],\nby tracking the movement of the NS in its binary system\nand accommodating the orbital Doppler shift of the GW\ncarrier frequency. To track the NS, the J -statistic as-\nsumes a circular Keplerian orbit (PSR J0437−4715 has\norbital eccentricity e = 1.9180 × 10−5 [52]). It is a func-\ntion of three binary orbital parameters: the orbital pe-\nriod P, the orbital phase at a reference time φa, and the\nprojected semi-major axis a0.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:46:20.164661+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:63bd5cfda10b33ad5a2fc1764bd8fc6bf846d3661b11f5d01e98ac8b750d6b97",
+        "source_version_id": "sv:arxiv-2208.03932v1",
+        "source_url": "https://arxiv.org/pdf/2208.03932v1"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022VargasSearchcontinuousgravitational",
+            "source": {
+              "asset_id": "sha256:63bd5cfda10b33ad5a2fc1764bd8fc6bf846d3661b11f5d01e98ac8b750d6b97",
+              "source_version_id": "sv:arxiv-2208.03932v1",
+              "source_url": "https://arxiv.org/pdf/2208.03932v1"
+            },
+            "pdf_page": 2,
+            "quote": "The HMM jumps between discrete hidden state values\n{q1, ..., qNQ} at discrete epochs {t0, ..., tNT }. The proba-\nbility to jump from qi at tn to qj at tn+1 is given by the\ntransition matrix Aqjqi, which takes the form\nAqjqi = 1\n3\n\u0000δqjqi−1 + δqjqi + δqjqi+1\n\u0001\n,\n(1)\nwhere δij is the Kronecker delta.\nEq. (1) describes a\npiece-wise constant signal model, where f(t) jumps by\n0, or ±1 frequency bins with equal probability at each\nepoch. Other signal models are viable too, of course, but\ntests on synthetic data verify that the performance of the\nHMM depends weakly on the exact form of Aqjqi [33, 47].\nThe Fourier transform of the time-domain data col-\nlected by the detectors is used as the observable state\nvariable. The complete data stream, with duration Tobs,\nis divided into NT segments of duration Tdrift, follow-\ning NT = ﬂoor(Tobs/Tdrift). The coherence time Tdrift is\nchosen judiciously to avoid f(t) wandering more than one\nfrequency bin per time-step. In general HMM searches\n[34–37] use the observed X-ray ﬂux variability of systems\nlike Scorpius X-1 to infer the stochastic variation in f(t)\n[42, 48] and make an informed choice of Tdrift. Section IV\nexpands on the choice of Tdrift for this search. The like-\nlihood of observing oj if the hidden state variable is qi is\nencoded in the emission probability matrix Lojqi. We use\nthe J -statistic, a frequency domain estimator reviewed\nin Section II A, to calculate Lojqi [35].\nThe probability the hidden state variable follows a\npath Q = {q(t1), ..., q(tNT )}, given the observations O =\n{o(t0), ..., o(tNT )}, is the product of the transition and\nemission probabilities per time-step, namely\nPr(Q|O) =\nLo(tNT )q(tNT )Aq(tNT )q(tNT −1) × ...\n× Lo(t1)q(t1)Aq(t1)q(t0)Πq(t0),\n(2)\nwhere Πq(t0) is the prior probability of starting at q(t0)\nand is taken to be uniform across all initial states, with\nΠq(t0) = 1/NQ.\nThe Viterbi algorithm searches eﬃciently for the path\nQ∗that maximizes Eq. (2) [49].\nA thorough explana-\ntion of the algorithm, in the context of GW searches,\nis included in Appendix A of Ref. [34]. As a detection\nstatistic we use the log likelihood of the most likely path\ngiven the data, i.e. L = ln Pr(Q∗|O).",
+            "reviewed_at": "2026-12-11T21:46:20.164661+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022VargasSearchcontinuousgravitational",
+            "source": {
+              "asset_id": "sha256:63bd5cfda10b33ad5a2fc1764bd8fc6bf846d3661b11f5d01e98ac8b750d6b97",
+              "source_version_id": "sv:arxiv-2208.03932v1",
+              "source_url": "https://arxiv.org/pdf/2208.03932v1"
+            },
+            "pdf_page": 2,
+            "quote": "The emission probability Lo(tn)q(tn) relates the ob-\nserved data between two consecutive epochs, {o(t′)|tn ≤\nt′ ≤tn +Tdrift}, to the hidden states occupied at the ﬁrst\nepoch, q(tn). Lo(tn)q(tn) is expressed in terms of the J -\nstatistic [35, 36]. The J -statistic extends the traditional\nF-statistic [50], a matched ﬁlter for a biaxial rotor [51],\nby tracking the movement of the NS in its binary system\nand accommodating the orbital Doppler shift of the GW\ncarrier frequency. To track the NS, the J -statistic as-\nsumes a circular Keplerian orbit (PSR J0437−4715 has\norbital eccentricity e = 1.9180 × 10−5 [52]). It is a func-\ntion of three binary orbital parameters: the orbital pe-\nriod P, the orbital phase at a reference time φa, and the\nprojected semi-major axis a0.",
+            "reviewed_at": "2026-12-11T21:46:20.164661+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -325129,22 +325308,74 @@
         "title": "Search for gravitational waves from Scorpius X-1 with a hidden Markov model in O3 LIGO data"
       }
     ],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually searches O3ScoX1data with HMM frequency tracking,J-statistic emissions and a Viterbi most-likely-path statistic.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To complete the model two matrices are deﬁned. First,\nthe transition probability matrix, Aq(tn+1)q(tn), which re-\nlates the probability of a state q(tn) to jump to q(tn+1),\ntakes the form\nAq(tn+1)q(tn) = 1\n3\nh\nδq(tn+1)q(tn)−∆q+\nδq(tn+1)q(tn) + δq(tn+1)q(tn)+∆q\ni\n,\n(1)\nwhere δij is the Kronecker delta. Eq. (1) deﬁnes the sig-\nnal model as a piece-wise constant function that jumps\nby −1, 0, or 1 frequency bin ∆q at each discrete tran-\nsition time.\nSee Section III A for the details on the\nsearch frequency bin size. The other matrix is the emis-\nsion probability matrix Lo(tn)q(tn) that relates the like-\nlihood of observing o(tn) if the hidden state variable is\nq(tn). Lo(tn)q(tn) is constructed from the matched-ﬁlter\nJ -statistic, which we review in Section II B. In our GW\napplication, f⋆(t) maps onto q(t), noting that f⋆(t) is hid-\nden because it cannot be measured electromagnetically\nfor Sco X-1.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:48:20.087955+00:00",
+        "pdf_page": 12,
+        "asset_id": "sha256:ee87c2ab7ffa3024e275ae2ebe0ff06b184f1a5f1941ef264953cc9c68f00ea3",
+        "source_version_id": "arxiv:2201.10104v1",
+        "source_url": "https://arxiv.org/pdf/2201.10104v1"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We seek the path Q∗that maximizes P(Q|O) in\nEq. (2). But it is computationally ineﬃcient to consider\nall the N NT +1\nQ\npossible paths. A robust and computa-\ntionally eﬃcient way to ﬁnd Q∗is the Viterbi algorithm\n[48]. This recursive algorithm exploits the principle of\noptimality to ﬁnd Q∗given O. A comprehensive descrip-\ntion of the algorithm can be found in Appendix A of\nRef. [29].\nIn this paper we use as detection statistic the log-\nlikelihood of the most likely path L = ln P(Q∗|O).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:48:20.087955+00:00",
+        "pdf_page": 12,
+        "asset_id": "sha256:ee87c2ab7ffa3024e275ae2ebe0ff06b184f1a5f1941ef264953cc9c68f00ea3",
+        "source_version_id": "arxiv:2201.10104v1",
+        "source_url": "https://arxiv.org/pdf/2201.10104v1"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2201.10104",
+            "source": {
+              "asset_id": "sha256:ee87c2ab7ffa3024e275ae2ebe0ff06b184f1a5f1941ef264953cc9c68f00ea3",
+              "source_version_id": "arxiv:2201.10104v1",
+              "source_url": "https://arxiv.org/pdf/2201.10104v1"
+            },
+            "pdf_page": 12,
+            "quote": "To complete the model two matrices are deﬁned. First,\nthe transition probability matrix, Aq(tn+1)q(tn), which re-\nlates the probability of a state q(tn) to jump to q(tn+1),\ntakes the form\nAq(tn+1)q(tn) = 1\n3\nh\nδq(tn+1)q(tn)−∆q+\nδq(tn+1)q(tn) + δq(tn+1)q(tn)+∆q\ni\n,\n(1)\nwhere δij is the Kronecker delta. Eq. (1) deﬁnes the sig-\nnal model as a piece-wise constant function that jumps\nby −1, 0, or 1 frequency bin ∆q at each discrete tran-\nsition time.\nSee Section III A for the details on the\nsearch frequency bin size. The other matrix is the emis-\nsion probability matrix Lo(tn)q(tn) that relates the like-\nlihood of observing o(tn) if the hidden state variable is\nq(tn). Lo(tn)q(tn) is constructed from the matched-ﬁlter\nJ -statistic, which we review in Section II B. In our GW\napplication, f⋆(t) maps onto q(t), noting that f⋆(t) is hid-\nden because it cannot be measured electromagnetically\nfor Sco X-1.",
+            "reviewed_at": "2026-12-11T21:48:20.087955+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2201.10104",
+            "source": {
+              "asset_id": "sha256:ee87c2ab7ffa3024e275ae2ebe0ff06b184f1a5f1941ef264953cc9c68f00ea3",
+              "source_version_id": "arxiv:2201.10104v1",
+              "source_url": "https://arxiv.org/pdf/2201.10104v1"
+            },
+            "pdf_page": 12,
+            "quote": "We seek the path Q∗that maximizes P(Q|O) in\nEq. (2). But it is computationally ineﬃcient to consider\nall the N NT +1\nQ\npossible paths. A robust and computa-\ntionally eﬃcient way to ﬁnd Q∗is the Viterbi algorithm\n[48]. This recursive algorithm exploits the principle of\noptimality to ﬁnd Q∗given O. A comprehensive descrip-\ntion of the algorithm can be found in Appendix A of\nRef. [29].\nIn this paper we use as detection statistic the log-\nlikelihood of the most likely path L = ln P(Q∗|O).",
+            "reviewed_at": "2026-12-11T21:48:20.087955+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -374372,23 +374603,74 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual ten-source O2search uses an HMM with F-statistic emissions and a specified spin-down-biased transition model.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "catalogue_primary",
-        "registered_id": "traditional_ml.hmm",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "However, the drift timescales given in Table III are con-\nservative estimates, they are only estimates and signiﬁ-\ncant modelling uncertainties remain, particularly because\nthe precise mechanism of GW emission is not yet estab-\nlished. With such a precise prescription as in Eq. (19),\nany spin−wandering leads to a substantial loss of sensi-\ntivity [22]. Therefore, it is appropriate to model the sys-\ntem as a biased random walk, with the bias in this case\naccounting for the secular spin−down. A looser prescrip-\ntion also ensures that the HMM can continue to track\nthe signal even if ˙f∗is mis-measured or if the emission\nfrequency shifts randomly (e.g.\ndue to internal stellar\nprocesses [27]) with respect to f∗. The resulting transi-\ntion matrix is\nAqi−2qi = Aqi−1qi = Aqiqi = 1\n3,\n(20)\nwith all other terms being zero.\nFor simplicity, we\nchoose equal weighting for the three allowed transitions,\nwhich does not have a signiﬁcant eﬀect on sensitivity of\nsuch searches [89].\nThe emission probability takes the following form [89,\n91]\nLojqi ∝exp [F(f0)],\n(21)\nwhere the F(f0) is computed for each segment of length\nTdrift at a frequency resolution of △fdrift = 1/(2Tdrift).\nSection V B outlines the criteria used for setting Tdrift.\nWe choose a uniform prior over the sub−band expected\nto contain the GW signal (see Section V A):\nΠqi = NQ\n−1,\n(22)\nwhere NQ is the total number of frequency bins.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:51:01.536210+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:51ff940faa52643cf845f8d088079fdb504ee1471041e181cb010cc9ff5429ee",
+        "source_version_id": "sv:arxiv-2102.06334v3",
+        "source_url": "https://arxiv.org/pdf/2102.06334v3"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The path which maximises Pr(Q|O) is known as the\nmost probable path Q∗and is deﬁned as\nQ∗(O) = argmax Pr(Q|O).\n(17)\nThe Viterbi algorithm, as outlined in Refs [23, 91]\nprovides a recursive,\ncomputationally eﬃcient route\nto computing Q∗(O) from Eqs. (13) to (17).\nIt relies\non the Principle of Optimality, which states that all\nsub−paths of an optimal path are themselves optimal\n[92]. To speed up the computation process, we evaluate\nL = log [Pr(Q|O)], whereby Eq. (16) becomes a sum of\nlog−likelihoods.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:51:01.536210+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:51ff940faa52643cf845f8d088079fdb504ee1471041e181cb010cc9ff5429ee",
+        "source_version_id": "sv:arxiv-2102.06334v3",
+        "source_url": "https://arxiv.org/pdf/2102.06334v3"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021BeniwalSearchContinuousGravitational",
+            "source": {
+              "asset_id": "sha256:51ff940faa52643cf845f8d088079fdb504ee1471041e181cb010cc9ff5429ee",
+              "source_version_id": "sv:arxiv-2102.06334v3",
+              "source_url": "https://arxiv.org/pdf/2102.06334v3"
+            },
+            "pdf_page": 7,
+            "quote": "However, the drift timescales given in Table III are con-\nservative estimates, they are only estimates and signiﬁ-\ncant modelling uncertainties remain, particularly because\nthe precise mechanism of GW emission is not yet estab-\nlished. With such a precise prescription as in Eq. (19),\nany spin−wandering leads to a substantial loss of sensi-\ntivity [22]. Therefore, it is appropriate to model the sys-\ntem as a biased random walk, with the bias in this case\naccounting for the secular spin−down. A looser prescrip-\ntion also ensures that the HMM can continue to track\nthe signal even if ˙f∗is mis-measured or if the emission\nfrequency shifts randomly (e.g.\ndue to internal stellar\nprocesses [27]) with respect to f∗. The resulting transi-\ntion matrix is\nAqi−2qi = Aqi−1qi = Aqiqi = 1\n3,\n(20)\nwith all other terms being zero.\nFor simplicity, we\nchoose equal weighting for the three allowed transitions,\nwhich does not have a signiﬁcant eﬀect on sensitivity of\nsuch searches [89].\nThe emission probability takes the following form [89,\n91]\nLojqi ∝exp [F(f0)],\n(21)\nwhere the F(f0) is computed for each segment of length\nTdrift at a frequency resolution of △fdrift = 1/(2Tdrift).\nSection V B outlines the criteria used for setting Tdrift.\nWe choose a uniform prior over the sub−band expected\nto contain the GW signal (see Section V A):\nΠqi = NQ\n−1,\n(22)\nwhere NQ is the total number of frequency bins.",
+            "reviewed_at": "2026-12-11T21:51:01.536210+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021BeniwalSearchContinuousGravitational",
+            "source": {
+              "asset_id": "sha256:51ff940faa52643cf845f8d088079fdb504ee1471041e181cb010cc9ff5429ee",
+              "source_version_id": "sv:arxiv-2102.06334v3",
+              "source_url": "https://arxiv.org/pdf/2102.06334v3"
+            },
+            "pdf_page": 7,
+            "quote": "The path which maximises Pr(Q|O) is known as the\nmost probable path Q∗and is deﬁned as\nQ∗(O) = argmax Pr(Q|O).\n(17)\nThe Viterbi algorithm, as outlined in Refs [23, 91]\nprovides a recursive,\ncomputationally eﬃcient route\nto computing Q∗(O) from Eqs. (13) to (17).\nIt relies\non the Principle of Optimality, which states that all\nsub−paths of an optimal path are themselves optimal\n[92]. To speed up the computation process, we evaluate\nL = log [Pr(Q|O)], whereby Eq. (16) becomes a sum of\nlog−likelihoods.",
+            "reviewed_at": "2026-12-11T21:51:01.536210+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -383683,23 +383965,99 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The notice specifically corrects interpretation of the named HMM application;its model role is discussion of that search,not a new HMM execution.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "catalogue_primary",
-        "registered_id": "traditional_ml.hmm",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "Erratum: Search for gravitational waves from Scorpius X-1 in the second\nAdvanced LIGO observing run with an improved hidden Markov model\n[Phys. Rev. D 100, 122002 (2019)]",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:54:26.855196+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:c15e0f3665139c242d4c6e5af15877df386667f291d23824eac10c67a1a1418b",
+        "source_version_id": "doi:10.1103/physrevd.104.109903:local-layout-sha256-c15e0f366513",
+        "source_url": "https://doi.org/10.1103/physrevd.104.109903"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "Equation (15) of the original article is in error; it should read [1]\nheq\n0 ¼ 5.5 × 10−27\n\u0001\nFX\n10−8 erg cm−2 s−1\n\u00031=2\u0001 rm\n10 km\n\u00031=4\u0001 R⋆\n10 km\n\u00031=2\u00011.4 M⊙\nM⋆\n\u00031=4\u0001300 Hz\nf⋆\n\u00031=2\n;\nð15Þ\nwhere rm, the accretion-torque lever arm, is evaluated at either the stellar radius R⋆or the Alfv´en radius RA. The upper\nlimits h95%\n0\npresented in the original article are unaffected by this error.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:54:26.855196+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:c15e0f3665139c242d4c6e5af15877df386667f291d23824eac10c67a1a1418b",
+        "source_version_id": "doi:10.1103/physrevd.104.109903:local-layout-sha256-c15e0f366513",
+        "source_url": "https://doi.org/10.1103/physrevd.104.109903"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "should instead read\nAt the most sensitive sub-band, starting at f0 ¼ 194.6 Hz, the electromagnetically constrained upper limit is a factor of\nabout 2.3 above (3.1 above) the torque balance for R ¼ RA (R ¼ R⋆). The upper limits do not beat the torque balance\nupper limit, either at R ¼ RA or at R ¼ R⋆.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:54:26.855196+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:c15e0f3665139c242d4c6e5af15877df386667f291d23824eac10c67a1a1418b",
+        "source_version_id": "doi:10.1103/physrevd.104.109903:local-layout-sha256-c15e0f366513",
+        "source_url": "https://doi.org/10.1103/physrevd.104.109903"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "discussion"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "PhysRevD.104.109903",
+            "source": {
+              "asset_id": "sha256:c15e0f3665139c242d4c6e5af15877df386667f291d23824eac10c67a1a1418b",
+              "source_version_id": "doi:10.1103/physrevd.104.109903:local-layout-sha256-c15e0f366513",
+              "source_url": "https://doi.org/10.1103/physrevd.104.109903"
+            },
+            "pdf_page": 1,
+            "quote": "Erratum: Search for gravitational waves from Scorpius X-1 in the second\nAdvanced LIGO observing run with an improved hidden Markov model\n[Phys. Rev. D 100, 122002 (2019)]",
+            "reviewed_at": "2026-12-11T21:54:26.855196+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "PhysRevD.104.109903",
+            "source": {
+              "asset_id": "sha256:c15e0f3665139c242d4c6e5af15877df386667f291d23824eac10c67a1a1418b",
+              "source_version_id": "doi:10.1103/physrevd.104.109903:local-layout-sha256-c15e0f366513",
+              "source_url": "https://doi.org/10.1103/physrevd.104.109903"
+            },
+            "pdf_page": 3,
+            "quote": "Equation (15) of the original article is in error; it should read [1]\nheq\n0 ¼ 5.5 × 10−27\n\u0001\nFX\n10−8 erg cm−2 s−1\n\u00031=2\u0001 rm\n10 km\n\u00031=4\u0001 R⋆\n10 km\n\u00031=2\u00011.4 M⊙\nM⋆\n\u00031=4\u0001300 Hz\nf⋆\n\u00031=2\n;\nð15Þ\nwhere rm, the accretion-torque lever arm, is evaluated at either the stellar radius R⋆or the Alfv´en radius RA. The upper\nlimits h95%\n0\npresented in the original article are unaffected by this error.",
+            "reviewed_at": "2026-12-11T21:54:26.855196+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "PhysRevD.104.109903",
+            "source": {
+              "asset_id": "sha256:c15e0f3665139c242d4c6e5af15877df386667f291d23824eac10c67a1a1418b",
+              "source_version_id": "doi:10.1103/physrevd.104.109903:local-layout-sha256-c15e0f366513",
+              "source_url": "https://doi.org/10.1103/physrevd.104.109903"
+            },
+            "pdf_page": 3,
+            "quote": "should instead read\nAt the most sensitive sub-band, starting at f0 ¼ 194.6 Hz, the electromagnetically constrained upper limit is a factor of\nabout 2.3 above (3.1 above) the torque balance for R ¼ RA (R ¼ R⋆). The upper limits do not beat the torque balance\nupper limit, either at R ¼ RA or at R ¼ R⋆.",
+            "reviewed_at": "2026-12-11T21:54:26.855196+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -409249,23 +409607,74 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The Fomalhautbsearch actually uses Viterbi-decoded HMM frequency tracking with F-statistic emissions and a specified negatively biased transition model.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "catalogue_primary",
-        "registered_id": "traditional_ml.hmm",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Assuming that the frequency evolution caused by timing\nnoise is much slower than that due to the star’s secular\nspin down, and | ˙f0(t)| lies in the range between zero\nand the maximum estimated spin-down rate | ˙f0|max, the\nsignal frequency evolution can be approximated by a\nnegatively biased random walk with | ˙f0(t)| ∈[0, | ˙f0|max].\nBy substituting | ˙f0|max into (17), we can simplify (12) to\nbecome\nAqi−1qi = Aqiqi = 1\n2,\n(18)\nwith all other Aqjqi entries vanishing. Then, using the\ndeﬁnition of F-statistic, the emission probability is deﬁned\nas\nLo(t)qi = Pr[o(t)|fi ≤f0(t) ≤fi + ∆f]\n(19)\n∝exp[F(fi)],\n(20)\nfrom t to t+Tcoh, where fi represents the central frequency\nin the ith bin. A uniform prior of Πqi = N −1\nQ\nis selected\nbecause there is no independent knowledge of f0 [25].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:55:39.250588+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:cb6909bc3fe77c4a14901ddf43b4e9a4fd32362d612ec55e7dbcb5ac71f6c480",
+        "source_version_id": "sv:arxiv-2007.08732v3",
+        "source_url": "https://arxiv.org/pdf/2007.08732v3"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "This semicoherent search, based on the HMM scheme,\nemploys the Viterbi algorithm to identify the most likely\nfrequency evolution path of the signal.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:55:39.250588+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:cb6909bc3fe77c4a14901ddf43b4e9a4fd32362d612ec55e7dbcb5ac71f6c480",
+        "source_version_id": "sv:arxiv-2007.08732v3",
+        "source_url": "https://arxiv.org/pdf/2007.08732v3"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "jones2020search",
+            "source": {
+              "asset_id": "sha256:cb6909bc3fe77c4a14901ddf43b4e9a4fd32362d612ec55e7dbcb5ac71f6c480",
+              "source_version_id": "sv:arxiv-2007.08732v3",
+              "source_url": "https://arxiv.org/pdf/2007.08732v3"
+            },
+            "pdf_page": 3,
+            "quote": "Assuming that the frequency evolution caused by timing\nnoise is much slower than that due to the star’s secular\nspin down, and | ˙f0(t)| lies in the range between zero\nand the maximum estimated spin-down rate | ˙f0|max, the\nsignal frequency evolution can be approximated by a\nnegatively biased random walk with | ˙f0(t)| ∈[0, | ˙f0|max].\nBy substituting | ˙f0|max into (17), we can simplify (12) to\nbecome\nAqi−1qi = Aqiqi = 1\n2,\n(18)\nwith all other Aqjqi entries vanishing. Then, using the\ndeﬁnition of F-statistic, the emission probability is deﬁned\nas\nLo(t)qi = Pr[o(t)|fi ≤f0(t) ≤fi + ∆f]\n(19)\n∝exp[F(fi)],\n(20)\nfrom t to t+Tcoh, where fi represents the central frequency\nin the ith bin. A uniform prior of Πqi = N −1\nQ\nis selected\nbecause there is no independent knowledge of f0 [25].",
+            "reviewed_at": "2026-12-11T21:55:39.250588+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "jones2020search",
+            "source": {
+              "asset_id": "sha256:cb6909bc3fe77c4a14901ddf43b4e9a4fd32362d612ec55e7dbcb5ac71f6c480",
+              "source_version_id": "sv:arxiv-2007.08732v3",
+              "source_url": "https://arxiv.org/pdf/2007.08732v3"
+            },
+            "pdf_page": 2,
+            "quote": "This semicoherent search, based on the HMM scheme,\nemploys the Viterbi algorithm to identify the most likely\nfrequency evolution path of the signal.",
+            "reviewed_at": "2026-12-11T21:55:39.250588+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -423391,23 +423800,99 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual twelve-remnant O2search uses a symmetric nearest-bin HMM with F-statistic emissions and an unnormalized optimal-path log-likelihood.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "catalogue_primary",
-        "registered_id": "traditional_ml.hmm",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The set of hidden variables constitutes a Markov\nchain.\nA Markov chain describes a state q(t) that\nwanders among a set of discrete states, {q0, q1, ...qNQ},\nwith state transitions happening at discrete time steps\n{t0, t1, ...tNt}. In this search, q(t) = f∗(t), the true GW\nfrequency. A Markov chain is memoryless, so the state\nat time ti depends only on the state at the previous time\nstep, ti−1. The probability of a transition from one state\nto another is given by the transition probability\nAqjqi = P (qj|qi) ,\n(15)\nwith q(tn+1) = qj for some j, and q(tn) = qi for some\ni. In this search, we assume that from time step tn to\ntime step tn+1, the frequency either stays in its current\nstate (qj = qi), moves up one frequency bin (qj = qi+1),\nor moves down one frequency bin with equal probability\n(qj = qi−1), viz.\nAqiqi = Aqiqi+1 = Aqiqi−1 = 1\n3.\n(16)\nAll other probabilities are zero2.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:56:39.940546+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+        "source_version_id": "sv:arxiv-2003.08588v2",
+        "source_url": "https://arxiv.org/pdf/2003.08588v2"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The observable o(t) occupies one of the discrete states\n{o0, o1, ...oNO}.\nThe observable state is related to the\nhidden state by an emission probability deﬁned by\nLoiqj = P (oi|qj) ,\n(17)\nwith o(tn) = oi for some i, and q(tn) = qj for some j. The\nobservable in this search is the F-statistic. We calculate\nF(f0) for each segment of length Tdrift (the recipe for\nsetting Tdrift is described in Section III), at a frequency\nresolution of ∆f0 = 1/(2Tdrift). The emission probability\nis given by [29]\nLo(t)qi = P [o(t)|f0i ≤f0(t) ≤f0i + ∆f0]\n(18)\n∝exp [F(f0)] ,\n(19)\nwhere f0i is the value of f0 in the ith frequency bin,\nand the proportionality to the exponential follows from\nEq. 13.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:56:39.940546+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+        "source_version_id": "sv:arxiv-2003.08588v2",
+        "source_url": "https://arxiv.org/pdf/2003.08588v2"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For this reason in\nthis work we use the log-likelihood of the optimal path\nending in each frequency bin as our detection statistic,\nunnormalized by the log-likelihoods of the neighboring\npaths. We denote the log-likelihood as L.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T21:56:39.940546+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+        "source_version_id": "sv:arxiv-2003.08588v2",
+        "source_url": "https://arxiv.org/pdf/2003.08588v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MillhouseSearchGravitationalWaves",
+            "source": {
+              "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+              "source_version_id": "sv:arxiv-2003.08588v2",
+              "source_url": "https://arxiv.org/pdf/2003.08588v2"
+            },
+            "pdf_page": 3,
+            "quote": "The set of hidden variables constitutes a Markov\nchain.\nA Markov chain describes a state q(t) that\nwanders among a set of discrete states, {q0, q1, ...qNQ},\nwith state transitions happening at discrete time steps\n{t0, t1, ...tNt}. In this search, q(t) = f∗(t), the true GW\nfrequency. A Markov chain is memoryless, so the state\nat time ti depends only on the state at the previous time\nstep, ti−1. The probability of a transition from one state\nto another is given by the transition probability\nAqjqi = P (qj|qi) ,\n(15)\nwith q(tn+1) = qj for some j, and q(tn) = qi for some\ni. In this search, we assume that from time step tn to\ntime step tn+1, the frequency either stays in its current\nstate (qj = qi), moves up one frequency bin (qj = qi+1),\nor moves down one frequency bin with equal probability\n(qj = qi−1), viz.\nAqiqi = Aqiqi+1 = Aqiqi−1 = 1\n3.\n(16)\nAll other probabilities are zero2.",
+            "reviewed_at": "2026-12-11T21:56:39.940546+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MillhouseSearchGravitationalWaves",
+            "source": {
+              "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+              "source_version_id": "sv:arxiv-2003.08588v2",
+              "source_url": "https://arxiv.org/pdf/2003.08588v2"
+            },
+            "pdf_page": 3,
+            "quote": "The observable o(t) occupies one of the discrete states\n{o0, o1, ...oNO}.\nThe observable state is related to the\nhidden state by an emission probability deﬁned by\nLoiqj = P (oi|qj) ,\n(17)\nwith o(tn) = oi for some i, and q(tn) = qj for some j. The\nobservable in this search is the F-statistic. We calculate\nF(f0) for each segment of length Tdrift (the recipe for\nsetting Tdrift is described in Section III), at a frequency\nresolution of ∆f0 = 1/(2Tdrift). The emission probability\nis given by [29]\nLo(t)qi = P [o(t)|f0i ≤f0(t) ≤f0i + ∆f0]\n(18)\n∝exp [F(f0)] ,\n(19)\nwhere f0i is the value of f0 in the ith frequency bin,\nand the proportionality to the exponential follows from\nEq. 13.",
+            "reviewed_at": "2026-12-11T21:56:39.940546+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MillhouseSearchGravitationalWaves",
+            "source": {
+              "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+              "source_version_id": "sv:arxiv-2003.08588v2",
+              "source_url": "https://arxiv.org/pdf/2003.08588v2"
+            },
+            "pdf_page": 5,
+            "quote": "For this reason in\nthis work we use the log-likelihood of the optimal path\nending in each frequency bin as our detection statistic,\nunnormalized by the log-likelihoods of the neighboring\npaths. We denote the log-likelihood as L.",
+            "reviewed_at": "2026-12-11T21:56:39.940546+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -475961,23 +476446,99 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The implemented search combines a one-dimensional frequency-state HMM on fixed orbital-parameter grids with the new coherent-sideband J-statistic and recursive Viterbi tracking.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "catalogue_primary",
-        "registered_id": "traditional_ml.hmm",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this paper, we report on an improved version of the\nabove HMM scheme, which achieves better sensitivity\nwhile remaining competitive in terms of computational\ncost. In Ref. [34], the detection statistic at each HMM\nstep is calculated by summing the F-statistic values at\norbital sidebands weighted by positive coeﬃcients pro-\nportional to the squares of Bessel functions. Physically\nthis corresponds to summing the sideband powers inco-\nherently, i.e. neglecting the relative phases of the side-\nband spectral components. In this paper, we replace the\nabove detection statistic with a variant, called the J -\nstatistic, that preserves the orbital phase information.\nThe rest of the analysis pipeline remains unchanged, i.e.\nwe solve the HMM recursively using the Viterbi algo-\nrithm as in previous work. The J -statistic takes as an\ninput the initial orbital phase (or equivalently the time of\npassage through the orbit’s ascending node or the epoch\nof inferior conjunction) [16].\nThis information is typi-\ncally measured for LMXBs to an accuracy of ≲10−2 rad\nfrom contemporary and historical optical spectroscopic\ndata [40, 41]. A reﬁned measurement is returned by the\nalgorithm itself in the event of a detection.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T22:01:58.685316+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:bc77780653a915ee1eba57df45c4da68b64ebbec2dc9097826c7fc08c0991664",
+        "source_version_id": "sv:arxiv-1710.07092v1",
+        "source_url": "https://arxiv.org/pdf/1710.07092v1"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Under normal\nastrophysical conditions, a0 and φa are constant during\nthe full search (Tobs ≲1 yr), and the three-dimensional\nHMM reduces to its one-dimensional counterpart [with\nq(t) = f⋆(t)] computed on a grid of Na0Nφa pairs (a0, φa).\nWe adopt the latter approach, which is readily parallelis-\nable, in this paper.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T22:01:58.685316+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:bc77780653a915ee1eba57df45c4da68b64ebbec2dc9097826c7fc08c0991664",
+        "source_version_id": "sv:arxiv-1710.07092v1",
+        "source_url": "https://arxiv.org/pdf/1710.07092v1"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "As in Ref. [34], we approximate spin wan-\ndering as an unbiased random walk or Weiner process:\nat every time step, f⋆(t) jumps by 0 or ±1 frequency\nbins with equal probability in the absence of discontinu-\nous glitches [27]. As noted above, for observations with\nTobs ≲1 yr, much shorter than the mass transfer time-\nscale (Tacc ∼107 yr), the orbital elements are constant\nup to negligible corrections of order Tobs/Tacc, and the\nHMM is eﬀectively one-dimensional, with q(t) = f⋆(t)\nand NQ = Nf⋆. Hence the transition probabilities take\nthe simple form\nAqjqi = 1\n3\n\u0000δqj,qi+1 + δqj,qi + δqj,qi−1\n\u0001\n,\n(3)\nwhere δij symbolises the Kronecker delta. Other choices\nof the weights, e.g 1\n4, 1\n2, 1\n4 are possible, but testing shows\nthere is little diﬀerence in performance. Machine learning\ntechniques for determining the weights from the data are\nalso possible but are beyond the scope of this paper [42].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T22:01:58.685316+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:bc77780653a915ee1eba57df45c4da68b64ebbec2dc9097826c7fc08c0991664",
+        "source_version_id": "sv:arxiv-1710.07092v1",
+        "source_url": "https://arxiv.org/pdf/1710.07092v1"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "suvorova2017hidden",
+            "source": {
+              "asset_id": "sha256:bc77780653a915ee1eba57df45c4da68b64ebbec2dc9097826c7fc08c0991664",
+              "source_version_id": "sv:arxiv-1710.07092v1",
+              "source_url": "https://arxiv.org/pdf/1710.07092v1"
+            },
+            "pdf_page": 2,
+            "quote": "In this paper, we report on an improved version of the\nabove HMM scheme, which achieves better sensitivity\nwhile remaining competitive in terms of computational\ncost. In Ref. [34], the detection statistic at each HMM\nstep is calculated by summing the F-statistic values at\norbital sidebands weighted by positive coeﬃcients pro-\nportional to the squares of Bessel functions. Physically\nthis corresponds to summing the sideband powers inco-\nherently, i.e. neglecting the relative phases of the side-\nband spectral components. In this paper, we replace the\nabove detection statistic with a variant, called the J -\nstatistic, that preserves the orbital phase information.\nThe rest of the analysis pipeline remains unchanged, i.e.\nwe solve the HMM recursively using the Viterbi algo-\nrithm as in previous work. The J -statistic takes as an\ninput the initial orbital phase (or equivalently the time of\npassage through the orbit’s ascending node or the epoch\nof inferior conjunction) [16].\nThis information is typi-\ncally measured for LMXBs to an accuracy of ≲10−2 rad\nfrom contemporary and historical optical spectroscopic\ndata [40, 41]. A reﬁned measurement is returned by the\nalgorithm itself in the event of a detection.",
+            "reviewed_at": "2026-12-11T22:01:58.685316+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "suvorova2017hidden",
+            "source": {
+              "asset_id": "sha256:bc77780653a915ee1eba57df45c4da68b64ebbec2dc9097826c7fc08c0991664",
+              "source_version_id": "sv:arxiv-1710.07092v1",
+              "source_url": "https://arxiv.org/pdf/1710.07092v1"
+            },
+            "pdf_page": 3,
+            "quote": "Under normal\nastrophysical conditions, a0 and φa are constant during\nthe full search (Tobs ≲1 yr), and the three-dimensional\nHMM reduces to its one-dimensional counterpart [with\nq(t) = f⋆(t)] computed on a grid of Na0Nφa pairs (a0, φa).\nWe adopt the latter approach, which is readily parallelis-\nable, in this paper.",
+            "reviewed_at": "2026-12-11T22:01:58.685316+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "suvorova2017hidden",
+            "source": {
+              "asset_id": "sha256:bc77780653a915ee1eba57df45c4da68b64ebbec2dc9097826c7fc08c0991664",
+              "source_version_id": "sv:arxiv-1710.07092v1",
+              "source_url": "https://arxiv.org/pdf/1710.07092v1"
+            },
+            "pdf_page": 3,
+            "quote": "As in Ref. [34], we approximate spin wan-\ndering as an unbiased random walk or Weiner process:\nat every time step, f⋆(t) jumps by 0 or ±1 frequency\nbins with equal probability in the absence of discontinu-\nous glitches [27]. As noted above, for observations with\nTobs ≲1 yr, much shorter than the mass transfer time-\nscale (Tacc ∼107 yr), the orbital elements are constant\nup to negligible corrections of order Tobs/Tacc, and the\nHMM is eﬀectively one-dimensional, with q(t) = f⋆(t)\nand NQ = Nf⋆. Hence the transition probabilities take\nthe simple form\nAqjqi = 1\n3\n\u0000δqj,qi+1 + δqj,qi + δqj,qi−1\n\u0001\n,\n(3)\nwhere δij symbolises the Kronecker delta. Other choices\nof the weights, e.g 1\n4, 1\n2, 1\n4 are possible, but testing shows\nthere is little diﬀerence in performance. Machine learning\ntechniques for determining the weights from the data are\nalso possible but are beyond the scope of this paper [42].",
+            "reviewed_at": "2026-12-11T22:01:58.685316+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -476319,23 +476880,99 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The paper implements both frequency-only and joint frequency/first-derivative HMM trackers,using prescribed transition probabilities,F-statistic emissions and Viterbi decoding for simulated young-remnant signals.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "hidden_markov_model",
-        "basis": "catalogue_primary",
-        "registered_id": "traditional_ml.hmm",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We consider the one-dimensional hidden state variable\nq(t) = f0(t). The discrete hidden states are mapped one-\nto-one to the frequency bins in the output of a frequency-\ndomain estimator F(f0) computed over an interval of\nlength Tdrift, with bin size ∆f0 selected using the metric\ndescribed in Appendix B. For simplicity here, we take\n∆f0 = 1/(2Tdrift), with mismatch m ≤0.2. The mis-\nmatch m is deﬁned as the fractional reduction of F-\nstatistic power caused by discrete parameter sampling\n(see Appendix B). We choose Tdrift as described in Sec-\ntion III C to satisfy\n\f\f\f\f\f\nZ t+Tdrift\nt\ndt′ ˙f0(t′)\n\f\f\f\f\f < ∆f0\n(21)\nfor 0 < t < Tobs.\nIn this section, we ﬁrstly consider the situation where\nthe time-scale of timing noise, which causes f0 to walk\nrandomly, is much longer than the spin-down time-scale.\nHence the impact of timing noise is negligible compared\nto secular spin down.\nModiﬁcations needed to tackle\nstronger timing noise are discussed in Section III D. If\nwe substitute the maximum | ˙f0| from (14), denoted by\n| ˙f0|max, into (21) and assume that ˙f0 is uniformly dis-\ntributed in the range from zero to | ˙f0|max,4 equation (16)\nsimpliﬁes to\nAqi−1qi = Aqiqi = 1\n2,\n(22)\nwith all other entries being zero. By the deﬁnition of the\nfrequency domain estimator, the emission probability is\ngiven by [45, 48, 49]\nLo(t)qi = P[o(t)|f0i ≤f0(t) ≤f0i + ∆f0]\n(23)\n∝exp[F(f0i)],\n(24)\nduring the interval [t, t + Tdrift], where f0i is the value\nof f0 in the i-th f0 bin. Since we have no independent\nknowledge of f0, we choose a uniform prior, viz.\nΠqi = N −1\nQ .",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T22:01:59.326648+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:97ed4e1c751a142281f99b860e60cd2ae7986a01a2e61b2156dbc5d931e01b90",
+        "source_version_id": "sv:arxiv-1710.00460v3",
+        "source_url": "https://arxiv.org/pdf/1710.00460v3"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In the absence of a measured ephemeris, a HMM can\ntrack the evolution of f0(t) caused by both secular spin\ndown and stochastic timing noise [48]. We approximate\nthe timing noise by an unbiased random walk, in which\nf0(t) moves by at most one bin up or down during the\ntiming-noise time-scale T ′\ndrift. The transition probability\nmatrix for timing noise only is\nA′\nqi−1qi = A′\nqiqi = A′\nqi+1qi = 1\n3.\n(28)",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T22:01:59.326648+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:97ed4e1c751a142281f99b860e60cd2ae7986a01a2e61b2156dbc5d931e01b90",
+        "source_version_id": "sv:arxiv-1710.00460v3",
+        "source_url": "https://arxiv.org/pdf/1710.00460v3"
+      },
+      {
+        "model_type": "hidden_markov_model",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In Sections III and IV, we show that one-dimensional\nHMM tracking can be applied to search for any young\nobjects, but the sensitivity degrades when the spin-down\nrate is too high, e.g., | ˙f0| ≳10−8 Hz s−1 and Tdrift ≲\na few hours. In this section, we describe a more costly\nalternative to f0 tracking, which allows relatively longer\nTdrift when the spin-down rate is high.\nWe formulate\nthe tracker as a two-dimensional HMM with hidden state\n(f0, ˙f0) in Section V A and present simulation examples\nin Section V B.\nA.\nTransition and emission probabilities\nIn this implementation, we deﬁne a two-dimensional\nhidden state variable q(t) = [f0(t), ˙f0(t)] and track f0\nand ˙f0 jointly. The state variable can take NQ = Nf0N ˙f0\npossible discrete values",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T22:01:59.326648+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:97ed4e1c751a142281f99b860e60cd2ae7986a01a2e61b2156dbc5d931e01b90",
+        "source_version_id": "sv:arxiv-1710.00460v3",
+        "source_url": "https://arxiv.org/pdf/1710.00460v3"
       }
     ],
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "sun2018hidden",
+            "source": {
+              "asset_id": "sha256:97ed4e1c751a142281f99b860e60cd2ae7986a01a2e61b2156dbc5d931e01b90",
+              "source_version_id": "sv:arxiv-1710.00460v3",
+              "source_url": "https://arxiv.org/pdf/1710.00460v3"
+            },
+            "pdf_page": 4,
+            "quote": "We consider the one-dimensional hidden state variable\nq(t) = f0(t). The discrete hidden states are mapped one-\nto-one to the frequency bins in the output of a frequency-\ndomain estimator F(f0) computed over an interval of\nlength Tdrift, with bin size ∆f0 selected using the metric\ndescribed in Appendix B. For simplicity here, we take\n∆f0 = 1/(2Tdrift), with mismatch m ≤0.2. The mis-\nmatch m is deﬁned as the fractional reduction of F-\nstatistic power caused by discrete parameter sampling\n(see Appendix B). We choose Tdrift as described in Sec-\ntion III C to satisfy\n\f\f\f\f\f\nZ t+Tdrift\nt\ndt′ ˙f0(t′)\n\f\f\f\f\f < ∆f0\n(21)\nfor 0 < t < Tobs.\nIn this section, we ﬁrstly consider the situation where\nthe time-scale of timing noise, which causes f0 to walk\nrandomly, is much longer than the spin-down time-scale.\nHence the impact of timing noise is negligible compared\nto secular spin down.\nModiﬁcations needed to tackle\nstronger timing noise are discussed in Section III D. If\nwe substitute the maximum | ˙f0| from (14), denoted by\n| ˙f0|max, into (21) and assume that ˙f0 is uniformly dis-\ntributed in the range from zero to | ˙f0|max,4 equation (16)\nsimpliﬁes to\nAqi−1qi = Aqiqi = 1\n2,\n(22)\nwith all other entries being zero. By the deﬁnition of the\nfrequency domain estimator, the emission probability is\ngiven by [45, 48, 49]\nLo(t)qi = P[o(t)|f0i ≤f0(t) ≤f0i + ∆f0]\n(23)\n∝exp[F(f0i)],\n(24)\nduring the interval [t, t + Tdrift], where f0i is the value\nof f0 in the i-th f0 bin. Since we have no independent\nknowledge of f0, we choose a uniform prior, viz.\nΠqi = N −1\nQ .",
+            "reviewed_at": "2026-12-11T22:01:59.326648+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "sun2018hidden",
+            "source": {
+              "asset_id": "sha256:97ed4e1c751a142281f99b860e60cd2ae7986a01a2e61b2156dbc5d931e01b90",
+              "source_version_id": "sv:arxiv-1710.00460v3",
+              "source_url": "https://arxiv.org/pdf/1710.00460v3"
+            },
+            "pdf_page": 4,
+            "quote": "In the absence of a measured ephemeris, a HMM can\ntrack the evolution of f0(t) caused by both secular spin\ndown and stochastic timing noise [48]. We approximate\nthe timing noise by an unbiased random walk, in which\nf0(t) moves by at most one bin up or down during the\ntiming-noise time-scale T ′\ndrift. The transition probability\nmatrix for timing noise only is\nA′\nqi−1qi = A′\nqiqi = A′\nqi+1qi = 1\n3.\n(28)",
+            "reviewed_at": "2026-12-11T22:01:59.326648+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "sun2018hidden",
+            "source": {
+              "asset_id": "sha256:97ed4e1c751a142281f99b860e60cd2ae7986a01a2e61b2156dbc5d931e01b90",
+              "source_version_id": "sv:arxiv-1710.00460v3",
+              "source_url": "https://arxiv.org/pdf/1710.00460v3"
+            },
+            "pdf_page": 9,
+            "quote": "In Sections III and IV, we show that one-dimensional\nHMM tracking can be applied to search for any young\nobjects, but the sensitivity degrades when the spin-down\nrate is too high, e.g., | ˙f0| ≳10−8 Hz s−1 and Tdrift ≲\na few hours. In this section, we describe a more costly\nalternative to f0 tracking, which allows relatively longer\nTdrift when the spin-down rate is high.\nWe formulate\nthe tracker as a two-dimensional HMM with hidden state\n(f0, ˙f0) in Section V A and present simulation examples\nin Section V B.\nA.\nTransition and emission probabilities\nIn this implementation, we deﬁne a two-dimensional\nhidden state variable q(t) = [f0(t), ˙f0(t)] and track f0\nand ˙f0 jointly. The state variable can take NQ = Nf0N ˙f0\npossible discrete values",
+            "reviewed_at": "2026-12-11T22:01:59.326648+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
