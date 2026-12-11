@@ -318649,22 +318649,21 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "This work uses a conditional variational autoencoder (CVAE), a deep learning method, to construct surrogate models for gravitational wave postmerger signals from binary neutron star mergers based on numerical relativity simulations.",
+      "explanation": "Uses conditional variational autoencoders to explore probabilistic models of BNS postmerger waveforms, using NR-derived fits and synthetic training data.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
-      "ai_ml_role": "The CVAE learns a probabilistic waveform model p(h|z,θ) where latent variables z encode uncertainties in the equation of state and numerical simulations, enabling interpolation across parameter space and extraction of physical information from the latent representation.",
-      "gw_connection": "The model targets gravitational wave postmerger oscillations from binary neutron stars, aiming to enable detection and parameter estimation of these high-frequency signals that contain information about the neutron star equation of state and remnant properties.",
+      "ai_ml_role": "Fits a CVAE to NR-derived postmerger parameters and studies a larger synthetic stochastic-model training experiment to represent waveform variation with latent variables.",
+      "gw_connection": "The target models gravitational waves emitted by BNS postmerger remnants and their dependence on compactness,mean mass and other uncertain source physics.",
       "limitations": [
-        "Training uses synthetic waveforms generated from a fiducial model rather than a full set of numerical relativity simulations",
-        "Estimates approximately 10,000 numerical simulations would be needed for successful training, far exceeding currently available data",
-        "Proof-of-principle demonstration shows the approach is viable but does not provide a deployable model for actual gravitational wave analysis"
+        "The small NR-derived training experiment overfits;the larger successful distributional example uses synthetic fiducial-model draws.",
+        "No observed postmerger GW or event-level EOS likelihood inference is reported."
       ],
       "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:36:30+00:00",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-11T20:27:50+00:00",
       "direct_gw_experiment": true,
       "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
         "asset_id": "sha256:10d0c0b10f3496ea9a09ba91718439e07de6730275616d6266a64d1876910f7f",
         "source_version_id": "sv:arxiv-2201.06461v1",
@@ -318673,14 +318672,24 @@
       },
       "evidence": [
         {
-          "purpose": "AI/ML method description",
-          "pdf_page": 2,
-          "quote": "work, we address these challenges using a deep-\nlearning technique called a conditional variational autoen-\ncoder (CVAE) [34] to build a distributional latent-variable\nmodel for postmerger signals h. The basic idea is to par-\ntition the parameters characterizing the signal into two\nsets. The ﬁrst set consists of those parameters θ that\nwe have direct access to from simulations and that we\nknow a priori"
+          "purpose": "Actual variational objective with reconstruction and KL terms",
+          "pdf_page": 3,
+          "quote": "To obtain a tractable loss, we use the variational au-\ntoencoder framework [34].\nIntuitively, the integral in\nEq. (1) could be made tractable if we knew which z con-\ntributes most for given h and θ, i.e., if we had access to\np(z|h, θ). However, this density is also intractable. As\nan approximation, one therefore introduces an encoder\ndistribution q(z|h, θ). Then\nlog p(h|θ) = Eq(z|h,θ) log p(h|θ)\n= Eq(z|h,θ) log p(h|z, θ) −DKL (q(z|h, θ)∥p(z))\n+ DKL (q(z|h, θ)∥p(z|h, θ)) .\n(3)\nThis expression involves the Kullback-Leibler (KL) diver-\ngence,\nDKL(q(x)∥p(x)) ≡Eq(x) log q(x)\np(x),\n(4)\noutput\nencoder\ndecoder\ninput\nµ\nµ\nµ\nµ\nσ\nσ\nσ\nσ\nh\nθ\nz\nθ\n⃗µp\nFigure 1. Diagram of a CVAE. The white circles of the im-\nage represent the neurons of the neural network, which are\nnonlinear functions, while the connection between the neurons\nare represented by the black arrows. The CVAE in the dia-\ngram is broken up into four pieces: the input, the encoder,\nthe decoder, and the output. The information ﬂows through\nthe CVAE from left to right and is compressed in the latent\nspace. At the intersection of the encoder and decoder, we have\nthe latent space, which consists of the latent variables z and\nthe conditional variables θ where dim(z) < dim(h). The last\nlayer of the encoder outputs ⃗µq,⃗σq which are used to deﬁne a\nnormal distribution N(⃗µq,⃗σq). The latent layer then samples\nfrom this distribution, z ∼q(z|h, θ) = N(⃗µq(h, θ),⃗σq(h, θ)).\nThe last layer of the encoder consists the ⃗µq(h, θ) and ⃗σq(h, θ)\nvariables which are, respectively, used as the mean and stan-\ndard deviation of the normal distribution sampled from the\nlatent variables. These variables facilitate interpolation by\nforcing the latent variables to be normally distributed.\nwhich is nonnegative and vanishes if q = p. We therefore\ntake the loss function to be\nL ≡Epdata(h,θ)\n\u0002\n−Eq(z|h,θ) log p(h|z, θ)\n+DKL (q(z|h, θ)∥p(z))]\n(5)\n= LMLL + Epdata(h,θ)DKL (q(z|h, θ)∥p(z|h, θ)) .\n(6)\nThe expression in Eq. (5) is now tractable since we avoid\nevaluating the integral in Eq. (1). By Eq. (6), if q(z|h, θ)\nis identical to the posterior p(z|h, θ) then the CVAE loss\nfunction is equal to the maximum-log-likelihood loss.\nThe loss (5) consists of two terms. By minimizing the\nﬁrst term (the reconstruction loss) the CVAE attempts to\nreconstruct h as well as possible after ﬁrst being encoded\nby q(z|h, θ) into a latent representation, and then decoded\nby p(h|z, θ) into a new waveform.\nIn this sense, the\nCVAE is similar to a vanilla autoencoder (see, e.g., [53]).\nThe second term (the KL loss) pushes q(z|h, θ) to match\nthe prior p(z).\nIn this way, it regularizes the model,\ndiscouraging q(z|h, θ) from memorizing the training data."
         },
         {
-          "purpose": "Specific GW application and task",
-          "pdf_page": 1,
-          "quote": "only cover a small fraction of\nthe parameter space with limited numerical accuracy, and (iii) it is unclear how to parametrize the\ntheoretical uncertainties and interpolate across parameter space. In this work, we describe the use\nof a machine-learning method called a conditional variational autoencoder (CVAE) to construct\npostmerger models for hyper/massive neutron star remnant signals based on numerical-relativity\nsimulations. The CVAE provides a probabilistic"
+          "purpose": "Actual123waveforms,NR-derived parameters and unsuccessful held-out generalization",
+          "pdf_page": 5,
+          "quote": "To summarize, our training data consist of 123 (M, h)\npairs, where h is a 9-component vector describing a post-\nmerger signal. This discards labels for the mass ratio,\nspins, EOS, and numerical resolutions, but keeps that of\nthe total mass. This omitted information, however, gives\nrise to diﬀerences between the waveforms, so it (along\nwith any other diﬀerences between simulations) should\nbe understood as latent variables. In the following sub-\nsection, we construct a CVAE to model these waveforms\nand characterize the latent information.\nB.\nExperiments\nWe model p(h|M) with a CVAE with latent dimension\nl = 4. The encoder and decoder are fully-connected net-\nworks with rectiﬁed linear unit nonlinearities. Exploring\nvarious hyperparameter choices, we ﬁnd best performance\nwith a 2-hidden-layer encoder with (100, 50) units, a de-\ncoder with inverted structure, and β = 0.003.\nWe split our dataset into training (60%) and validation\n(40%) sets, and train for 4000 epochs. The training history\nis plotted in Fig. 4. Since the validation loss is much\nhigher than the training loss, we conclude that the CVAE\nis overﬁtting, and that the training set is too small for the\nnetwork to successfully generalize to previously unseen\nwaveforms. We have also tried methods for mitigating\noverﬁtting such as adding dropout layers. There was no\nsigniﬁcant improvements using that method."
+        },
+        {
+          "purpose": "Actual stochastic-fiducial training sizes and reconstruction diagnostics",
+          "pdf_page": 8,
+          "quote": "B.\nExperiments\nWith the ﬁducial model, we are now able to generate\nartiﬁcial postmerger signals, which we take as training\ndata for the CVAE. We ﬁrst generate a dataset with\n1,010,000 samples h ∼pﬁd(h| ¯\nM, C) by randomly choosing\nthe remnant mass, 1.2 M⊙<\n¯\nM < 1.7 M⊙and C ∈\n(0.1, 0.16) from uniform distributions. The dataset is then\nwhitened and normalized. We then train CVAEs (with\nl = 4) using 500, 1000, 5000, 8000, 9000, 104, 1.5 × 104,\n105, and 106 elements. We set aside 104 elements for the\nvalidation set. We train the CVAE with a batch size of\n150 and use early stopping to terminate the training when\nthe loss function becomes stagnant [53]. Details of the\nCVAE architecture are provided in Appendix E.\nWe ﬁnd that training the CVAE with a dataset with\nmore than 10, 000 elements shows close to no signs of\noverﬁtting.\nThe match from the input and recreated\nwaveforms is low, with M ∼0.27 for the training set,\nand M ∼0.24 for the validation set. Despite the low\nmatches, we ﬁnd that the CVAE is still able to recreate\nthe distribution of the parameters, see Fig. 8, indicating\nthat the CVAE is functional."
+        },
+        {
+          "purpose": "Explicit distinction between small NR fitting and synthetic proof of principle",
+          "pdf_page": 12,
+          "quote": "Instead of\ntraining directly on the time series from the numerical\nwaveforms, we ﬁt a nine parameter function [Eq. (10)] to\nwaveforms, and used these parameters as the training\ndata.\nWe combined this with some preprocessing to\nimprove the learning outcome, but still found that we were\noverﬁtting. Given that we could not avoid overﬁtting with\nthe data we had, we turned our attention to estimating\nhow much data would be required for the CVAE to work.\nTo perform the estimate, we built a stochastic ﬁducial\nmodel of the parameters to generate data to train on.\nWe generated data using the ﬁducial model, trained a\nCVAE with four latent variables, and found that we\ncould recreate the distribution of the parameters with\n∼10, 000 waveforms. The particular choice of ﬁtting\nfunction we used was chosen mainly for illustration, and\nother choices, for example, using a greater number of\nfree parameters, should also work with these methods,\nthough would presumably increase the required size of\nthe training set."
         }
       ]
     },
@@ -318704,7 +318713,7 @@
       "primary": "generative_model.vae",
       "secondary": []
     },
-    "summary": "This paper applies conditional variational autoencoders (CVAEs) to model gravitational wave signals from binary neutron star postmerger remnants, encoding equation-of-state uncertainties in latent parameters to enable future inference despite limited numerical simulations.",
+    "summary": "Explores conditional variational autoencoders for probabilistic BNS postmerger waveform modeling. NR-derived fits and a larger synthetic-data proof of principle study how latent variables can represent waveform variation and guide future model development.",
     "detector": [
       "generic"
     ],
@@ -318754,7 +318763,7 @@
     "document_role_provenance": {
       "basis": "inclusion_rationale",
       "entry_id": "2022WhittakerUsingmachinelearning",
-      "reviewed_at": "2026-12-04T17:36:30+00:00",
+      "reviewed_at": "2026-12-11T20:27:50+00:00",
       "source": {
         "asset_id": "sha256:10d0c0b10f3496ea9a09ba91718439e07de6730275616d6266a64d1876910f7f",
         "source_version_id": "sv:arxiv-2201.06461v1",
@@ -318764,7 +318773,7 @@
       "evidence_status": "full_text",
       "authority": "source_review",
       "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
@@ -318840,6 +318849,197 @@
         "source_url": "https://arxiv.org/pdf/2201.06461v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Clarify smallNR-overfitting experiment versus larger fiducial-synthetic training in the short summary andWhy;do not imply validated production NR surrogate.",
+      "entry_id": "2022WhittakerUsingmachinelearning",
+      "evidence": [
+        {
+          "native_end_offset": 4565,
+          "native_page_text_sha256": "0ae38da5fcd70653b7f6bb57dc4f3d14aa2ee52d42ee15576d82927127eaacb2",
+          "native_start_offset": 1875,
+          "pdf_page": 3,
+          "purpose": "Actual variational objective with reconstruction and KL terms",
+          "quote": "To obtain a tractable loss, we use the variational au-\ntoencoder framework [34].\nIntuitively, the integral in\nEq. (1) could be made tractable if we knew which z con-\ntributes most for given h and θ, i.e., if we had access to\np(z|h, θ). However, this density is also intractable. As\nan approximation, one therefore introduces an encoder\ndistribution q(z|h, θ). Then\nlog p(h|θ) = Eq(z|h,θ) log p(h|θ)\n= Eq(z|h,θ) log p(h|z, θ) −DKL (q(z|h, θ)∥p(z))\n+ DKL (q(z|h, θ)∥p(z|h, θ)) .\n(3)\nThis expression involves the Kullback-Leibler (KL) diver-\ngence,\nDKL(q(x)∥p(x)) ≡Eq(x) log q(x)\np(x),\n(4)\noutput\nencoder\ndecoder\ninput\nµ\nµ\nµ\nµ\nσ\nσ\nσ\nσ\nh\nθ\nz\nθ\n⃗µp\nFigure 1. Diagram of a CVAE. The white circles of the im-\nage represent the neurons of the neural network, which are\nnonlinear functions, while the connection between the neurons\nare represented by the black arrows. The CVAE in the dia-\ngram is broken up into four pieces: the input, the encoder,\nthe decoder, and the output. The information ﬂows through\nthe CVAE from left to right and is compressed in the latent\nspace. At the intersection of the encoder and decoder, we have\nthe latent space, which consists of the latent variables z and\nthe conditional variables θ where dim(z) < dim(h). The last\nlayer of the encoder outputs ⃗µq,⃗σq which are used to deﬁne a\nnormal distribution N(⃗µq,⃗σq). The latent layer then samples\nfrom this distribution, z ∼q(z|h, θ) = N(⃗µq(h, θ),⃗σq(h, θ)).\nThe last layer of the encoder consists the ⃗µq(h, θ) and ⃗σq(h, θ)\nvariables which are, respectively, used as the mean and stan-\ndard deviation of the normal distribution sampled from the\nlatent variables. These variables facilitate interpolation by\nforcing the latent variables to be normally distributed.\nwhich is nonnegative and vanishes if q = p. We therefore\ntake the loss function to be\nL ≡Epdata(h,θ)\n\u0002\n−Eq(z|h,θ) log p(h|z, θ)\n+DKL (q(z|h, θ)∥p(z))]\n(5)\n= LMLL + Epdata(h,θ)DKL (q(z|h, θ)∥p(z|h, θ)) .\n(6)\nThe expression in Eq. (5) is now tractable since we avoid\nevaluating the integral in Eq. (1). By Eq. (6), if q(z|h, θ)\nis identical to the posterior p(z|h, θ) then the CVAE loss\nfunction is equal to the maximum-log-likelihood loss.\nThe loss (5) consists of two terms. By minimizing the\nﬁrst term (the reconstruction loss) the CVAE attempts to\nreconstruct h as well as possible after ﬁrst being encoded\nby q(z|h, θ) into a latent representation, and then decoded\nby p(h|z, θ) into a new waveform.\nIn this sense, the\nCVAE is similar to a vanilla autoencoder (see, e.g., [53]).\nThe second term (the KL loss) pushes q(z|h, θ) to match\nthe prior p(z).\nIn this way, it regularizes the model,\ndiscouraging q(z|h, θ) from memorizing the training data."
+        },
+        {
+          "native_end_offset": 4877,
+          "native_page_text_sha256": "7195d24eda44f89fd39aaabcc7297cbebf76c1a4331c5097822cb33707ee70fa",
+          "native_start_offset": 4041,
+          "pdf_page": 5,
+          "purpose": "Actual dense architecture,NR training and reported overfitting",
+          "quote": "B.\nExperiments\nWe model p(h|M) with a CVAE with latent dimension\nl = 4. The encoder and decoder are fully-connected net-\nworks with rectiﬁed linear unit nonlinearities. Exploring\nvarious hyperparameter choices, we ﬁnd best performance\nwith a 2-hidden-layer encoder with (100, 50) units, a de-\ncoder with inverted structure, and β = 0.003.\nWe split our dataset into training (60%) and validation\n(40%) sets, and train for 4000 epochs. The training history\nis plotted in Fig. 4. Since the validation loss is much\nhigher than the training loss, we conclude that the CVAE\nis overﬁtting, and that the training set is too small for the\nnetwork to successfully generalize to previously unseen\nwaveforms. We have also tried methods for mitigating\noverﬁtting such as adding dropout layers. There was no\nsigniﬁcant improvements using that method."
+        },
+        {
+          "native_end_offset": 2327,
+          "native_page_text_sha256": "a7feedbf17faefadaab719cb1459bc7ea58a110c1c952266e2b76a7ec456e531",
+          "native_start_offset": 1551,
+          "pdf_page": 6,
+          "purpose": "Separate synthetic extended-training experiment",
+          "quote": "IV.\nEXTENDED TRAINING SET\nThe number of available numerical simulations is at\npresent too small to properly train a CVAE to model\npostmerger waveforms. Nevertheless, we can assess the\nviability of the approach for the future by training on syn-\nthetic data. In this section, we ﬁrst construct a “ﬁducial”\nwaveform model pﬁd(h| ¯\nM, C) based on the CoRe wave-\nforms. The ﬁducial model depends on the average mass\n¯\nM = (M1 + M2)/2 and the compactness C = GM/(Rc2)\nof the remnant neutron star. We then generate a much\nlarger training set by sampling from this model, and we\nshow that with this we can train the CVAE to have similar\nstatistical properties as the ﬁducial model. This exercise\nalso provides an estimate for the number of numerical\nwaveforms needed to train a CVAE."
+        },
+        {
+          "native_end_offset": 4877,
+          "native_page_text_sha256": "7195d24eda44f89fd39aaabcc7297cbebf76c1a4331c5097822cb33707ee70fa",
+          "native_start_offset": 3498,
+          "pdf_page": 5,
+          "purpose": "Actual123waveforms,NR-derived parameters and unsuccessful held-out generalization",
+          "quote": "To summarize, our training data consist of 123 (M, h)\npairs, where h is a 9-component vector describing a post-\nmerger signal. This discards labels for the mass ratio,\nspins, EOS, and numerical resolutions, but keeps that of\nthe total mass. This omitted information, however, gives\nrise to diﬀerences between the waveforms, so it (along\nwith any other diﬀerences between simulations) should\nbe understood as latent variables. In the following sub-\nsection, we construct a CVAE to model these waveforms\nand characterize the latent information.\nB.\nExperiments\nWe model p(h|M) with a CVAE with latent dimension\nl = 4. The encoder and decoder are fully-connected net-\nworks with rectiﬁed linear unit nonlinearities. Exploring\nvarious hyperparameter choices, we ﬁnd best performance\nwith a 2-hidden-layer encoder with (100, 50) units, a de-\ncoder with inverted structure, and β = 0.003.\nWe split our dataset into training (60%) and validation\n(40%) sets, and train for 4000 epochs. The training history\nis plotted in Fig. 4. Since the validation loss is much\nhigher than the training loss, we conclude that the CVAE\nis overﬁtting, and that the training set is too small for the\nnetwork to successfully generalize to previously unseen\nwaveforms. We have also tried methods for mitigating\noverﬁtting such as adding dropout layers. There was no\nsigniﬁcant improvements using that method."
+        },
+        {
+          "native_end_offset": 3181,
+          "native_page_text_sha256": "f28aa927a6d650592504b7357e3371895de384d2d398c1ec305f9f052fe6ae61",
+          "native_start_offset": 2060,
+          "pdf_page": 8,
+          "purpose": "Actual stochastic-fiducial training sizes and reconstruction diagnostics",
+          "quote": "B.\nExperiments\nWith the ﬁducial model, we are now able to generate\nartiﬁcial postmerger signals, which we take as training\ndata for the CVAE. We ﬁrst generate a dataset with\n1,010,000 samples h ∼pﬁd(h| ¯\nM, C) by randomly choosing\nthe remnant mass, 1.2 M⊙<\n¯\nM < 1.7 M⊙and C ∈\n(0.1, 0.16) from uniform distributions. The dataset is then\nwhitened and normalized. We then train CVAEs (with\nl = 4) using 500, 1000, 5000, 8000, 9000, 104, 1.5 × 104,\n105, and 106 elements. We set aside 104 elements for the\nvalidation set. We train the CVAE with a batch size of\n150 and use early stopping to terminate the training when\nthe loss function becomes stagnant [53]. Details of the\nCVAE architecture are provided in Appendix E.\nWe ﬁnd that training the CVAE with a dataset with\nmore than 10, 000 elements shows close to no signs of\noverﬁtting.\nThe match from the input and recreated\nwaveforms is low, with M ∼0.27 for the training set,\nand M ∼0.24 for the validation set. Despite the low\nmatches, we ﬁnd that the CVAE is still able to recreate\nthe distribution of the parameters, see Fig. 8, indicating\nthat the CVAE is functional."
+        },
+        {
+          "native_end_offset": 1726,
+          "native_page_text_sha256": "3ce49749dd33e385b3549d3514c14a799167f35c21b8dbe93e277079f2c417cd",
+          "native_start_offset": 717,
+          "pdf_page": 12,
+          "purpose": "Explicit distinction between small NR fitting and synthetic proof of principle",
+          "quote": "Instead of\ntraining directly on the time series from the numerical\nwaveforms, we ﬁt a nine parameter function [Eq. (10)] to\nwaveforms, and used these parameters as the training\ndata.\nWe combined this with some preprocessing to\nimprove the learning outcome, but still found that we were\noverﬁtting. Given that we could not avoid overﬁtting with\nthe data we had, we turned our attention to estimating\nhow much data would be required for the CVAE to work.\nTo perform the estimate, we built a stochastic ﬁducial\nmodel of the parameters to generate data to train on.\nWe generated data using the ﬁducial model, trained a\nCVAE with four latent variables, and found that we\ncould recreate the distribution of the parameters with\n∼10, 000 waveforms. The particular choice of ﬁtting\nfunction we used was chosen mainly for illustration, and\nother choices, for example, using a greater number of\nfree parameters, should also work with these methods,\nthough would presumably increase the required size of\nthe training set."
+        },
+        {
+          "native_end_offset": 3347,
+          "native_page_text_sha256": "f28aa927a6d650592504b7357e3371895de384d2d398c1ec305f9f052fe6ae61",
+          "native_start_offset": 2894,
+          "pdf_page": 8,
+          "purpose": "Explicit reconstruction matches and stochastic-model self-match baseline",
+          "quote": "The match from the input and recreated\nwaveforms is low, with M ∼0.27 for the training set,\nand M ∼0.24 for the validation set. Despite the low\nmatches, we ﬁnd that the CVAE is still able to recreate\nthe distribution of the parameters, see Fig. 8, indicating\nthat the CVAE is functional. As noted above, given the\nstochastic nature of the ﬁducial model, which itself has\nM ∼0.38, the match is not the best metric to evaluate\nthe performance of the CVAE."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "The small NR-derived sample and its held-out validation subset;not a validated production surrogate.",
+          "evaluation_data": "123 selected NR postmerger waveforms reduced to nine fitted parameters;60percent training and40percent validation.",
+          "evidence_indices": [
+            1,
+            3,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Higher validation than training loss and reported overfitting after4000epochs.",
+          "name": "CVAE fitting on the small NR-derived dataset",
+          "scope": "Actual small-data experiment,not reliable generalization over the physical EOS/waveform family."
+        },
+        {
+          "denominator_or_baseline": "Synthetic fiducial parameter/waveform model,not10,000 independent NR simulations or observed postmerger GWs.",
+          "evaluation_data": "1,010,000 available fiducial-model draws,training sizes500through1,000,000 and10,000 validation samples.",
+          "evidence_indices": [
+            4,
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Recreated parameter distributions with training sizes around10,000;input/reconstruction matches around0.27training and0.24validation against a stochastic-model self-match around0.38.",
+          "name": "Synthetic stochastic-fiducial-model proof of principle",
+          "scope": "Distributional modeling proof of principle and a data-requirement estimate;not an observational EOS inference."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies conditional variational autoencoders (CVAEs) to model gravitational wave signals from binary neutron star postmerger remnants, encoding equation-of-state uncertainties in latent parameters to enable future inference despite limited numerical simulations.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "B.\nExperiments\nWe model p(h|M) with a CVAE with latent dimension\nl = 4. The encoder and decoder are fully-connected net-\nworks with rectiﬁed linear unit nonlinearities. Exploring\nvarious hyperparameter choices, we ﬁnd best performance\nwith a 2-hidden-layer encoder with (100, 50) units, a de-\ncoder with inverted structure, and β = 0.003.\nWe split our dataset into training (60%) and validation\n(40%) sets, and train for 4000 epochs. The training history\nis plotted in Fig. 4. Since the validation loss is much\nhigher than the training loss, we conclude that the CVAE\nis overﬁtting, and that the training set is too small for the\nnetwork to successfully generalize to previously unseen\nwaveforms. We have also tried methods for mitigating\noverﬁtting such as adding dropout layers. There was no\nsigniﬁcant improvements using that method.",
+              "reviewed_at": "2026-12-11T19:35:06.993923+00:00",
+              "source": {
+                "asset_id": "sha256:10d0c0b10f3496ea9a09ba91718439e07de6730275616d6266a64d1876910f7f",
+                "source_url": "https://arxiv.org/pdf/2201.06461v1",
+                "source_version_id": "sv:arxiv-2201.06461v1"
+              },
+              "source_entry_id": "2022WhittakerUsingmachinelearning",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "mlp",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "To obtain a tractable loss, we use the variational au-\ntoencoder framework [34].\nIntuitively, the integral in\nEq. (1) could be made tractable if we knew which z con-\ntributes most for given h and θ, i.e., if we had access to\np(z|h, θ). However, this density is also intractable. As\nan approximation, one therefore introduces an encoder\ndistribution q(z|h, θ). Then\nlog p(h|θ) = Eq(z|h,θ) log p(h|θ)\n= Eq(z|h,θ) log p(h|z, θ) −DKL (q(z|h, θ)∥p(z))\n+ DKL (q(z|h, θ)∥p(z|h, θ)) .\n(3)\nThis expression involves the Kullback-Leibler (KL) diver-\ngence,\nDKL(q(x)∥p(x)) ≡Eq(x) log q(x)\np(x),\n(4)\noutput\nencoder\ndecoder\ninput\nµ\nµ\nµ\nµ\nσ\nσ\nσ\nσ\nh\nθ\nz\nθ\n⃗µp\nFigure 1. Diagram of a CVAE. The white circles of the im-\nage represent the neurons of the neural network, which are\nnonlinear functions, while the connection between the neurons\nare represented by the black arrows. The CVAE in the dia-\ngram is broken up into four pieces: the input, the encoder,\nthe decoder, and the output. The information ﬂows through\nthe CVAE from left to right and is compressed in the latent\nspace. At the intersection of the encoder and decoder, we have\nthe latent space, which consists of the latent variables z and\nthe conditional variables θ where dim(z) < dim(h). The last\nlayer of the encoder outputs ⃗µq,⃗σq which are used to deﬁne a\nnormal distribution N(⃗µq,⃗σq). The latent layer then samples\nfrom this distribution, z ∼q(z|h, θ) = N(⃗µq(h, θ),⃗σq(h, θ)).\nThe last layer of the encoder consists the ⃗µq(h, θ) and ⃗σq(h, θ)\nvariables which are, respectively, used as the mean and stan-\ndard deviation of the normal distribution sampled from the\nlatent variables. These variables facilitate interpolation by\nforcing the latent variables to be normally distributed.\nwhich is nonnegative and vanishes if q = p. We therefore\ntake the loss function to be\nL ≡Epdata(h,θ)\n\u0002\n−Eq(z|h,θ) log p(h|z, θ)\n+DKL (q(z|h, θ)∥p(z))]\n(5)\n= LMLL + Epdata(h,θ)DKL (q(z|h, θ)∥p(z|h, θ)) .\n(6)\nThe expression in Eq. (5) is now tractable since we avoid\nevaluating the integral in Eq. (1). By Eq. (6), if q(z|h, θ)\nis identical to the posterior p(z|h, θ) then the CVAE loss\nfunction is equal to the maximum-log-likelihood loss.\nThe loss (5) consists of two terms. By minimizing the\nﬁrst term (the reconstruction loss) the CVAE attempts to\nreconstruct h as well as possible after ﬁrst being encoded\nby q(z|h, θ) into a latent representation, and then decoded\nby p(h|z, θ) into a new waveform.\nIn this sense, the\nCVAE is similar to a vanilla autoencoder (see, e.g., [53]).\nThe second term (the KL loss) pushes q(z|h, θ) to match\nthe prior p(z).\nIn this way, it regularizes the model,\ndiscouraging q(z|h, θ) from memorizing the training data.",
+              "reviewed_at": "2026-12-11T19:35:06.993923+00:00",
+              "source": {
+                "asset_id": "sha256:10d0c0b10f3496ea9a09ba91718439e07de6730275616d6266a64d1876910f7f",
+                "source_url": "https://arxiv.org/pdf/2201.06461v1",
+                "source_version_id": "sv:arxiv-2201.06461v1"
+              },
+              "source_entry_id": "2022WhittakerUsingmachinelearning",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "B.\nExperiments\nWe model p(h|M) with a CVAE with latent dimension\nl = 4. The encoder and decoder are fully-connected net-\nworks with rectiﬁed linear unit nonlinearities. Exploring\nvarious hyperparameter choices, we ﬁnd best performance\nwith a 2-hidden-layer encoder with (100, 50) units, a de-\ncoder with inverted structure, and β = 0.003.\nWe split our dataset into training (60%) and validation\n(40%) sets, and train for 4000 epochs. The training history\nis plotted in Fig. 4. Since the validation loss is much\nhigher than the training loss, we conclude that the CVAE\nis overﬁtting, and that the training set is too small for the\nnetwork to successfully generalize to previously unseen\nwaveforms. We have also tried methods for mitigating\noverﬁtting such as adding dropout layers. There was no\nsigniﬁcant improvements using that method.",
+              "reviewed_at": "2026-12-11T19:35:06.993923+00:00",
+              "source": {
+                "asset_id": "sha256:10d0c0b10f3496ea9a09ba91718439e07de6730275616d6266a64d1876910f7f",
+                "source_url": "https://arxiv.org/pdf/2201.06461v1",
+                "source_version_id": "sv:arxiv-2201.06461v1"
+              },
+              "source_entry_id": "2022WhittakerUsingmachinelearning",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "vae",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "G12",
+      "previous_role_card_sha256": "6fb53fdba14ebf161e4b1eb1d43f0d3fe263ef3bd8a77d1ceb6d7a9932839eea",
+      "replacement_summary": "Explores conditional variational autoencoders for probabilistic BNS postmerger waveform modeling. NR-derived fits and a larger synthetic-data proof of principle study how latent variables can represent waveform variation and guide future model development.",
+      "review_id": "GENS3-S01E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T20:09:48.145828+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:10d0c0b10f3496ea9a09ba91718439e07de6730275616d6266a64d1876910f7f",
+        "pdf_pages": 18,
+        "source_url": "https://arxiv.org/pdf/2201.06461v1",
+        "source_version_id": "sv:arxiv-2201.06461v1"
+      },
+      "summary_source_sha256": "d7dce7d90399357ea63bf7989288175507f0bb2cd76b343345686d99731c7f63",
+      "target_pages_read": [
+        3,
+        5,
+        6,
+        8,
+        12
+      ],
+      "title": "Using Machine Learning to Parametrize Postmerger Signals from Binary Neutron Stars"
+    },
     "model_usage": [
       {
         "model_type": "mlp",
@@ -326843,7 +327043,7 @@
       "primary": "generative_model.vae",
       "secondary": []
     },
-    "summary": "Gabbard et al. developed VItamin, a machine learning system using conditional variational autoencoders that extracts properties of merging black holes from gravitational wave signals up to a million times faster than conventional methods.",
+    "summary": "A News & Views discussion of VItamin, a conditional variational autoencoder for inferring binary-black-hole properties from gravitational-wave signals. It explains Gabbard and colleagues’ approach and its potential for rapid Bayesian analysis.",
     "detector": [
       "generic"
     ],
@@ -326948,6 +327148,133 @@
         "source_url": "https://doi.org/10.1038/s41567-021-01436-4"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Keep the NewsandViews discussion role and attributeVItamin results to the separate primary study;the standalone million-times phrase needs a bounded primary benchmark or removal from the short display summary.",
+      "discussion_source": {
+        "evidence_indices": [
+          0,
+          1,
+          2
+        ],
+        "performed_by_target_paper": false,
+        "primary_work_identifiers": {
+          "doi": "10.1038/s41567-021-01425-7"
+        },
+        "scope": "The target is a commentary describing Gabbard and colleagues' primary VItamin study;it supplies no new training,256-injection experiment or timing benchmark of its own. The revised public summary removes the unbounded million-fold number rather than treating the commentary as an independently timed experiment.",
+        "source_role": "attributed_primary_work"
+      },
+      "entry_id": "2022SmithOKComputer",
+      "evidence": [
+        {
+          "native_end_offset": 3790,
+          "native_page_text_sha256": "b8dfeb4e74274cf6e163804c4b77c2fc461e1ce55e9754da1bcb4086fd5397ed",
+          "native_start_offset": 3010,
+          "pdf_page": 1,
+          "purpose": "Concrete attributed discussion of CVAE and convolutional GW inference",
+          "quote": "This is where the work of Gabbard and \ncolleagues, illustrated in Fig. 1, comes \nin. They propose a method2 to infer the \nproperties of gravitational waves from \nmerging black holes using conditional \nvariational autoencoders (CVAEs), a \nfamily of machine learning methods that \nare widely used, for example, in image \nanalysis. The power of their method lies \nin training a convolutional neural network \nto form a highly computationally efficient \nrepresentation of the probability distribution \nof merging black hole source properties, \ngiven a certain dataset. Once trained, their \nCVAE — named VItamin — can sample the \nsource probability distribution in around a \ntenth of a second, which is a million times \nfaster than traditional methods currently \nused by LIGO and Virgo."
+        },
+        {
+          "native_end_offset": 1211,
+          "native_page_text_sha256": "36abf84b31c79a235ae6ef881e580d9422653e66dd6c4c64daae4f4f3705b7d8",
+          "native_start_offset": 687,
+          "pdf_page": 2,
+          "purpose": "Attributed synthetic evaluation,not an experiment performed by this commentary",
+          "quote": "Gabbard and colleagues demonstrated \nthe accuracy of VItamin by using it to \nsample the probability distributions of \nthe properties of a set of 256 synthetic \ngravitational wave signals from merging \nblack holes in mock LIGO/Virgo data. By \ncomparing their sampled distributions to \nthose obtained from computing the exact \nprobabilities from simulated signals, they \nshowed that their results are statistically \nindistinguishable from those obtained using \nexact calculations — and can be generated \nspectacularly quickly."
+        },
+        {
+          "native_end_offset": 3590,
+          "native_page_text_sha256": "36abf84b31c79a235ae6ef881e580d9422653e66dd6c4c64daae4f4f3705b7d8",
+          "native_start_offset": 3453,
+          "pdf_page": 2,
+          "purpose": "Exact primary-study attribution in the commentary reference list",
+          "quote": "Gabbard, H., Messenger, C., Heng, I. S., Tonolini, F. & \nMurray-Smith, R. Nat. Phys. https://doi.org/10.1038/s41567-021- \n01425-7 (2021)."
+        }
+      ],
+      "evidence_kind": "discussion_source",
+      "experiments": [],
+      "model_usage": [],
+      "old_public_summary": "Gabbard et al. developed VItamin, a machine learning system using conditional variational autoencoders that extracts properties of merging black holes from gravitational wave signals up to a million times faster than conventional methods.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 1,
+              "quote": "This is where the work of Gabbard and \ncolleagues, illustrated in Fig. 1, comes \nin. They propose a method2 to infer the \nproperties of gravitational waves from \nmerging black holes using conditional \nvariational autoencoders (CVAEs), a \nfamily of machine learning methods that \nare widely used, for example, in image \nanalysis. The power of their method lies \nin training a convolutional neural network \nto form a highly computationally efficient \nrepresentation of the probability distribution \nof merging black hole source properties, \ngiven a certain dataset. Once trained, their \nCVAE — named VItamin — can sample the \nsource probability distribution in around a \ntenth of a second, which is a million times \nfaster than traditional methods currently \nused by LIGO and Virgo.",
+              "reviewed_at": "2026-12-11T19:35:07.313602+00:00",
+              "source": {
+                "asset_id": "sha256:cc12b803b944afbb2de5efa61fa90755c71074ae7be77667c85f9a170e70ac0a",
+                "source_url": "https://doi.org/10.1038/s41567-021-01436-4",
+                "source_version_id": "doi:10.1038/s41567-021-01436-4:local-layout-sha256-cc12b803b944"
+              },
+              "source_entry_id": "2022SmithOKComputer",
+              "usage_role": "discussion"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "discussion"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 1,
+              "quote": "This is where the work of Gabbard and \ncolleagues, illustrated in Fig. 1, comes \nin. They propose a method2 to infer the \nproperties of gravitational waves from \nmerging black holes using conditional \nvariational autoencoders (CVAEs), a \nfamily of machine learning methods that \nare widely used, for example, in image \nanalysis. The power of their method lies \nin training a convolutional neural network \nto form a highly computationally efficient \nrepresentation of the probability distribution \nof merging black hole source properties, \ngiven a certain dataset. Once trained, their \nCVAE — named VItamin — can sample the \nsource probability distribution in around a \ntenth of a second, which is a million times \nfaster than traditional methods currently \nused by LIGO and Virgo.",
+              "reviewed_at": "2026-12-11T19:35:07.313602+00:00",
+              "source": {
+                "asset_id": "sha256:cc12b803b944afbb2de5efa61fa90755c71074ae7be77667c85f9a170e70ac0a",
+                "source_url": "https://doi.org/10.1038/s41567-021-01436-4",
+                "source_version_id": "doi:10.1038/s41567-021-01436-4:local-layout-sha256-cc12b803b944"
+              },
+              "source_entry_id": "2022SmithOKComputer",
+              "usage_role": "discussion"
+            },
+            {
+              "pdf_page": 2,
+              "quote": "Gabbard and colleagues demonstrated \nthe accuracy of VItamin by using it to \nsample the probability distributions of \nthe properties of a set of 256 synthetic \ngravitational wave signals from merging \nblack holes in mock LIGO/Virgo data. By \ncomparing their sampled distributions to \nthose obtained from computing the exact \nprobabilities from simulated signals, they \nshowed that their results are statistically \nindistinguishable from those obtained using \nexact calculations — and can be generated \nspectacularly quickly.",
+              "reviewed_at": "2026-12-11T19:35:07.313602+00:00",
+              "source": {
+                "asset_id": "sha256:cc12b803b944afbb2de5efa61fa90755c71074ae7be77667c85f9a170e70ac0a",
+                "source_url": "https://doi.org/10.1038/s41567-021-01436-4",
+                "source_version_id": "doi:10.1038/s41567-021-01436-4:local-layout-sha256-cc12b803b944"
+              },
+              "source_entry_id": "2022SmithOKComputer",
+              "usage_role": "discussion"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "vae",
+          "usage_roles": [
+            "discussion"
+          ]
+        }
+      ],
+      "previous_role_card": "G13",
+      "previous_role_card_sha256": "7c0217ee02e7b3878cc118fb5a0ae4af435661cd5abe8c6ac3f00288d2b85fee",
+      "replacement_summary": "A News & Views discussion of VItamin, a conditional variational autoencoder for inferring binary-black-hole properties from gravitational-wave signals. It explains Gabbard and colleagues’ approach and its potential for rapid Bayesian analysis.",
+      "review_id": "GENS3-S02",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T20:08:41.426776+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:cc12b803b944afbb2de5efa61fa90755c71074ae7be77667c85f9a170e70ac0a",
+        "pdf_pages": 2,
+        "source_url": "https://doi.org/10.1038/s41567-021-01436-4",
+        "source_version_id": "doi:10.1038/s41567-021-01436-4:local-layout-sha256-cc12b803b944"
+      },
+      "summary_source_sha256": "884513453282586a9ac85cb713483ddf2a67c92182c54f23ecd889f4090114db",
+      "target_pages_read": [
+        1,
+        2
+      ],
+      "title": "OK Computer"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
@@ -475814,7 +476141,7 @@
       "primary": "traditional_ml.hmm",
       "secondary": []
     },
-    "summary": "This paper demonstrates that Hidden Markov Model (HMM) tracking combined with the F-statistic can detect continuous gravitational waves from neutron stars whose spin frequency wanders randomly, achieving detection sensitivities of h₀ > 2×10⁻²⁶ for isolated stars and h₀ > 8×10⁻²⁶ for binary systems using Advanced LIGO.",
+    "summary": "Develops an HMM–Viterbi tracker for wandering continuous-wave frequencies using coherent matched-filter statistics. Tests cover simulated isolated and binary neutron stars in design-like detector noise and a separate Sco X-1 mock-data challenge.",
     "detector": [
       "ligo"
     ],
@@ -475929,6 +476256,214 @@
         "source_url": "https://arxiv.org/pdf/1606.02412v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "State simulated Advanced-LIGO-like noise, isolate the two waveform populations and ScoX1MDC recovery count;do not imply observed detections at these strain thresholds.",
+      "entry_id": "suvorova2016hidden",
+      "evidence": [
+        {
+          "native_end_offset": 4995,
+          "native_page_text_sha256": "174283c396bbf2c4e2bf63a71418c96a3f63589f9f166f4d5b056c80de1e34b1",
+          "native_start_offset": 4097,
+          "pdf_page": 2,
+          "purpose": "Explicit actual hidden-state, transition, emission and prior model",
+          "quote": "A.\nHMM formulation\nAn HMM is a probabilistic ﬁnite state automaton\ndeﬁned by a hidden (unobservable) state variable q(t),\nwhich takes one of a ﬁnite set of values {q1, · · · , qNQ} at\ntime t, and an observable state variable o(t), which takes\none of the values {o1, · · · , oNo}. The automaton jumps\nbetween states at discrete times {t0, · · · , tNT }. The jump\nprobability from time tn to time tn+1 depends only on\nthe hidden state q(tn) at time tn — the Markovian as-\nsumption — and is described by the transition probabil-\nity matrix\nAqjqi = Pr[q(tn+1) = qj|q(tn) = qi].\n(1)\nThe likelihood that the system is observed in state o(tn)\nat time tn is described by the emission probability matrix\nLojqi = Pr[o(tn) = oj|q(tn) = qi].\n(2)\nThe model is completed by specifying the probability\nthat the system occupies each hidden state initially, de-\nscribed by the prior vector\nΠqi = Pr[q(t0) = qi].\n(3)"
+        },
+        {
+          "native_end_offset": 2444,
+          "native_page_text_sha256": "2c253e8c67aaad9bb0d289ea28f9857774d5003a42132602c3198501128ec91d",
+          "native_start_offset": 1663,
+          "pdf_page": 3,
+          "purpose": "Actual prescribed nearest-bin random-walk transition",
+          "quote": "guarantees that the transition probability matrix takes a\nsimple tridiagonal form, with\nAqi+1qi = Aqiqi = Aqi−1qi = 1\n3\n(7)\nand all other entries zero. In other words, at each time\nstep, f⋆(t) jumps at most one frequency bin up or down or\nstays in the same bin with equal probability 1/3. Studies\n2 If we track amplitude h(t) and frequency f⋆(t) jointly (outside\nthe scope of this paper), then the state space enlarges appropri-\nately, with q(t) = [f⋆(t), h(t)].\nshow that the performance of a HMM tracking scheme is\ninsensitive to the exact form of the probabilities Aqjqi, as\nlong as they capture broadly the behaviour of the under-\nlying jump process [45]. Equation (7) can be generalized\nto accommodate discontinuous glitches, but doing so lies\noutside the scope of this paper."
+        },
+        {
+          "native_end_offset": 1832,
+          "native_page_text_sha256": "8ca958cb6b754c7bd693825693bc018cd78aec66d26f02501e975761e8f97cf4",
+          "native_start_offset": 162,
+          "pdf_page": 4,
+          "purpose": "Actual recursive hidden-state inference and backtracking",
+          "quote": "D.\nViterbi algorithm\nLet Q∗(k) = [q∗(t0), · · · , q∗(tk)] be the ﬁrst k + 1 steps\nin the most probable path maximizing (4) for the obser-\nvation sequence O(k) = [o(t0), · · · , o(tk)]. For a Markov\nprocess, Q∗(k) satisﬁes the nesting property Q∗(k−1) ⊂\nQ∗(k), i.e. Q∗(k−1) makes up the ﬁrst k steps of Q∗(k).\nThis is a special case of the Principle of Optimality\n[60]: if Q∗(k) is optimal, then all subpaths within Q∗(k)\nmust be optimal too. In other words, given the optimal\npath Q∗(k) = [q∗(t0), · · · , q∗(ti), · · · , q∗(tj), · · · , q∗(tk)],\none must have Pr{[q′(ti), · · · , q′(tj)]|[o(ti), · · · , o(tj)]} ≤\nPr{[q∗(ti), · · · , q∗(tj)]|[o(ti), · · · , o(tj)]} for all possible\nchoices of [q′(ti), · · · , q′(tj)].\nWhen applied to equation (4), the Principle of Opti-\nmality naturally deﬁnes a recursive algorithm, proposed\nby Viterbi [53], to ﬁnd Q∗by backtracking. At every for-\nward step k > 0 in the recursion, the Viterbi algorithm\neliminates all but NQ possible state sequences. The re-\ntained sequences end in diﬀerent states by construction;\nif more than one sequence ends in a given state, the se-\nquence with maximum P[Q(k)|O(k)] is retained.\nAt time tk, we save each of the NQ maximum proba-\nbilities in the vector δ(tk) with components\nδqi(tk) = max\nqj\nPr[q(tk) = qi|q(tk−1) = qj; O(k)]\n(11)\nand we save the state at tk−1 leading to each retained\nsequence in the vector Φ(tk) with components\nΦqi(tk) = arg max\nqj\nPr[q(tk) = qi|q(tk−1) = qj; O(k)],\n(12)\nwith\nPr[q(tk) = qi|q(tk−1) = qj; O(k)] = Lo(tk)qiAqiqjδqj(tk−1)\n(13)\nin both (11) and (12). After stepping k forward through\n1 ≤k ≤NT , we backtrack through the Φ(tk) vectors to\nﬁnd the optimal path."
+        },
+        {
+          "native_end_offset": 3250,
+          "native_page_text_sha256": "5661ebddee0846812b3da434e407accbfb86797ead232e594fa79789ced9cc4a",
+          "native_start_offset": 1954,
+          "pdf_page": 5,
+          "purpose": "Actual isolated-star synthetic population and noncalibrated threshold scope",
+          "quote": "B.\nDetectability versus h0\nWe begin by illustrating the performance of the Viterbi\nalgorithm with some representative examples. Seven sets\nof synthetic data are created for Tobs = 370 d at two de-\ntectors (H1 and L1) with 1 ≤h0/(10−26) ≤20 super-\nposed on noise at a level typical of Advanced LIGO’s\ndesign sensitivity, viz. Sn(2f⋆)1/2 = 4 × 10−24 Hz−1/2,\nnear the instrument’s most sensitive frequency [54, 62].\nSky position and source orientation are speciﬁed in Ta-\nble I. The synthetic SFTs are generated using Makefake-\ndata version 4 from the LIGO data analysis software suite\nLALApps5. For each test, we take Tdrift = 10 d, divide\none year of data into NT +1 = 37 segments, and create a\n1-Hz band of F-statistic output containing the injected\nf⋆(t) for each segment. We take Πqi = N −1\nQ\n= ∆fdrift as\nthe prior and ln Lo(t),qi = F from the F-statistic output\nfor each 10-day segment. We also use the transition prob-\nability matrix given by equation (7). For each data set,\nwe calculate the root-mean-square deviation ε (in Hz)\nbetween the optimal Viterbi path and the injected f⋆(t).\nTracking is deemed successful, if ε is smaller than one\nF-statistic frequency bin (width ∆fdrift). A systematic\nMonte-Carlo calculation of the threshold for detection\nlies outside the scope of this paper."
+        },
+        {
+          "native_end_offset": 3993,
+          "native_page_text_sha256": "5661ebddee0846812b3da434e407accbfb86797ead232e594fa79789ced9cc4a",
+          "native_start_offset": 3251,
+          "pdf_page": 5,
+          "purpose": "Direct isolated-star amplitude and path-error outcomes",
+          "quote": "The outcomes of the tests above are presented in Ta-\nble II and Figure 1.\nIn Figures 1(a)–1(f), we see ex-\namples where the injected f⋆(t) agrees closely with the\noptimal path reconstructed by the Viterbi algorithm. For\nh0/10−26 = 20, 10, 8, 6, 4, 2, the maximum root-mean-\nsquare error is 0.47∆fdrift. It arises mostly because the\nHMM takes one frequency bin as the smallest step, while\nthe injected f⋆(t) jumps to any value within ±1 bin. For\nh0 = 1 × 10−26, the optimal Viterbi path is not a good\nmatch; the maximum error is ε = 2 × 105∆fdrift.\nIn-\ndeed the closest match to the injected signal is the 700-th\nViterbi path [see Figure 1(g)], and even then the match\nis worse than that for all the tests with h0 ≥2 × 10−26\n(ε = 2.15∆fdrift)."
+        },
+        {
+          "native_end_offset": 3530,
+          "native_page_text_sha256": "ddd119346e5ae203b248f3aea5a247c09083ddc738d8f64cdb029dd80f4f5448",
+          "native_start_offset": 2650,
+          "pdf_page": 10,
+          "purpose": "Actual binary tracking metric and representative injected amplitudes",
+          "quote": "The test outcomes are presented in Table IV and Fig-\nure 6.\nFigures 6(a)–6(d) show the tracking results for\nh0/10−26 = 20, 10, 8, 6. Tracking is deemed success-\nful, if the root-mean-square discrepancy ε between the\noptimal Viterbi path and injected f⋆(t) is less than one\nG(f) frequency bin (width ∆fdrift) or the width of the\norbital sideband pattern (M/P), whichever is larger. In\nFigure 6(a)–6(c), the injected f⋆(t) agrees well with the\noptimal Viterbi path.\nFor h0/10−26 = 20, 10, 8, the\nmaximum root-mean-square error is 0.814 ∆fdrift. For\nh0 = 6 × 10−26, the optimal Viterbi path is a poor\nmatch with ε = 7 × 105∆fdrift.\nThe closest match to\nthe injected signal is the seventh Viterbi path with ε =\n7.677×10−7 Hz = 1.327∆fdrift [see Figure 6(d)]. In other\nwords, the sensitivity drops four-fold from h0 ≈2×10−26\nfor an isolated source to h0 ≈8 × 10−26 for a binary\nsource."
+        },
+        {
+          "native_end_offset": 4530,
+          "native_page_text_sha256": "fd6f580fd3312461227a44b352b9f439918fa2a47c57b8b3c64d2a6413632b0f",
+          "native_start_offset": 4168,
+          "pdf_page": 13,
+          "purpose": "Actual50-injection MDC recovery count,not observed detections",
+          "quote": "When applied to Stage I of the Scorpius X-1 Mock\nData Challenge, the Viterbi tracker successfully detects\n41 out of 50 synthetic signals with εf⋆(0) < 4.26×10−3 Hz.\nIn comparison, the CrossCorr, TwoSpect, Radiometer,\nSideband and Polynomial algorithms detected 50, 34, 28,\n16 and 7 out of 50 signals respectively. Performance met-\nrics are summarized in Table V."
+        },
+        {
+          "native_end_offset": 2187,
+          "native_page_text_sha256": "fd6f580fd3312461227a44b352b9f439918fa2a47c57b8b3c64d2a6413632b0f",
+          "native_start_offset": 550,
+          "pdf_page": 13,
+          "purpose": "Direct MDC exposure,detector count and staged recovery denominators",
+          "quote": "A.\nTobs = 10 d, two interferometers\nIn the ﬁrst stage, we pick the same 10-day segment of\nMDC data analysed in Ref. [54] by the sideband pipeline\nfrom two interferometers (H1 and L1), starting at GPS\ntime 1245000000. We search a 1-Hz frequency band con-\ntaining the signal for each injection, setting P = 68023.7 s\nand tracking a 0.72-s band of a0 centred on the electro-\nmagnetic observation value 1.44 s. A uniform prior is set\nfor both f⋆and a0. The ﬁrst stage successfully detects\ninjections 1, 3, 15, 20, 32, 35, 59, 62, 65, 66, 75 and\n84. We detect 12 signals rather than the 16 found by\nthe Sideband pipeline in Ref. [54], which used data from\nthree interferometers.\nAs a cross-check, we perform a\nsupplementary search for the four missing signals with\nthree interferometers and Tobs = 10 d and detect them\nall.\nB.\nTobs = 1 yr, two interferometers\nFor the 38 out of 50 signals that are not detected\nin a single 10-day segment, we do Viterbi tracking for\nTobs = 1 yr using data from two interferometers (H1 and\nL1). The search space and prior are the same as those\nin Section V A. In this stage 23 extra injections are suc-\ncessfully detected: 2, 5, 11, 14, 17, 19, 23, 26, 29, 36, 44,\n47, 51, 60, 61, 67, 68, 76, 79, 83, 85, 95, and 98.\nC.\nTobs = 1 yr, three interferometers\nFor the remaining 15 signals that are not detected in\nthe ﬁrst two stages, we do Viterbi tracking for Tobs =\n1 yr using data from three interferometers (H1, L1 and\nV1). The search space and prior are the same as those\nin Sections V A and V B. In this last stage six out of the\nremaining 15 injections are successfully detected: 21, 50,\n52, 54, 58, and 71."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Representative injected cases;the source explicitly leaves a systematic MonteCarlo detection threshold outside scope.",
+          "evaluation_data": "Seven synthetic amplitude cases in H1/L1 at Advanced-LIGO design-like noise over370days,with10day coherent segments.",
+          "evidence_indices": [
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Successful representative frequency-path tracking at h0at least2e-26;failure at1e-26 under the stated frequency-bin error criterion.",
+          "name": "Isolated-neutron-star wandering-frequency simulations",
+          "scope": "Synthetic tracking examples,not calibrated detection probability/FAR or observed CW detection."
+        },
+        {
+          "denominator_or_baseline": "Injected paths and the stated frequency-bin/orbital-sideband error criterion;different population from isolated stars.",
+          "evaluation_data": "Synthetic ScoX1-like binary signals in Gaussian noise with initially known projected semimajor axis.",
+          "evidence_indices": [
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Successful representative tracking at h0around8e-26 and failure at6e-26;uses a Bessel-weighted Fstatistic.",
+          "name": "Binary-neutron-star wandering-frequency simulations",
+          "scope": "Binary simulation examples,not a universal strain-sensitivity threshold."
+        },
+        {
+          "denominator_or_baseline": "Finite50injection MDC population and staged analysis with different detector/exposure configurations.",
+          "evaluation_data": "50synthetic CW injections without spin wandering;search stages use10days/two detectors,one year/two detectors,and one year/three detectors.",
+          "evidence_indices": [
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "41of50injections recovered;successful frequency-estimate error below4.26e-3Hz.",
+          "name": "ScoX1 Mock Data Challenge StageI",
+          "scope": "Mock-data challenge recovery,not a live-data detection count or measured astrophysical event rate."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper demonstrates that Hidden Markov Model (HMM) tracking combined with the F-statistic can detect continuous gravitational waves from neutron stars whose spin frequency wanders randomly, achieving detection sensitivities of h₀ > 2×10⁻²⁶ for isolated stars and h₀ > 8×10⁻²⁶ for binary systems using Advanced LIGO.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "A.\nHMM formulation\nAn HMM is a probabilistic ﬁnite state automaton\ndeﬁned by a hidden (unobservable) state variable q(t),\nwhich takes one of a ﬁnite set of values {q1, · · · , qNQ} at\ntime t, and an observable state variable o(t), which takes\none of the values {o1, · · · , oNo}. The automaton jumps\nbetween states at discrete times {t0, · · · , tNT }. The jump\nprobability from time tn to time tn+1 depends only on\nthe hidden state q(tn) at time tn — the Markovian as-\nsumption — and is described by the transition probabil-\nity matrix\nAqjqi = Pr[q(tn+1) = qj|q(tn) = qi].\n(1)\nThe likelihood that the system is observed in state o(tn)\nat time tn is described by the emission probability matrix\nLojqi = Pr[o(tn) = oj|q(tn) = qi].\n(2)\nThe model is completed by specifying the probability\nthat the system occupies each hidden state initially, de-\nscribed by the prior vector\nΠqi = Pr[q(t0) = qi].\n(3)",
+              "reviewed_at": "2026-12-11T19:45:40.407676+00:00",
+              "source": {
+                "asset_id": "sha256:0036e9d3d153652dddb0f49a35fe720513f9b8ea6a7ee49ca55f925f0f3ccb62",
+                "source_url": "https://arxiv.org/pdf/1606.02412v1",
+                "source_version_id": "sv:arxiv-1606.02412v1"
+              },
+              "source_entry_id": "suvorova2016hidden",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "guarantees that the transition probability matrix takes a\nsimple tridiagonal form, with\nAqi+1qi = Aqiqi = Aqi−1qi = 1\n3\n(7)\nand all other entries zero. In other words, at each time\nstep, f⋆(t) jumps at most one frequency bin up or down or\nstays in the same bin with equal probability 1/3. Studies\n2 If we track amplitude h(t) and frequency f⋆(t) jointly (outside\nthe scope of this paper), then the state space enlarges appropri-\nately, with q(t) = [f⋆(t), h(t)].\nshow that the performance of a HMM tracking scheme is\ninsensitive to the exact form of the probabilities Aqjqi, as\nlong as they capture broadly the behaviour of the under-\nlying jump process [45]. Equation (7) can be generalized\nto accommodate discontinuous glitches, but doing so lies\noutside the scope of this paper.",
+              "reviewed_at": "2026-12-11T19:45:40.407676+00:00",
+              "source": {
+                "asset_id": "sha256:0036e9d3d153652dddb0f49a35fe720513f9b8ea6a7ee49ca55f925f0f3ccb62",
+                "source_url": "https://arxiv.org/pdf/1606.02412v1",
+                "source_version_id": "sv:arxiv-1606.02412v1"
+              },
+              "source_entry_id": "suvorova2016hidden",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 4,
+              "quote": "D.\nViterbi algorithm\nLet Q∗(k) = [q∗(t0), · · · , q∗(tk)] be the ﬁrst k + 1 steps\nin the most probable path maximizing (4) for the obser-\nvation sequence O(k) = [o(t0), · · · , o(tk)]. For a Markov\nprocess, Q∗(k) satisﬁes the nesting property Q∗(k−1) ⊂\nQ∗(k), i.e. Q∗(k−1) makes up the ﬁrst k steps of Q∗(k).\nThis is a special case of the Principle of Optimality\n[60]: if Q∗(k) is optimal, then all subpaths within Q∗(k)\nmust be optimal too. In other words, given the optimal\npath Q∗(k) = [q∗(t0), · · · , q∗(ti), · · · , q∗(tj), · · · , q∗(tk)],\none must have Pr{[q′(ti), · · · , q′(tj)]|[o(ti), · · · , o(tj)]} ≤\nPr{[q∗(ti), · · · , q∗(tj)]|[o(ti), · · · , o(tj)]} for all possible\nchoices of [q′(ti), · · · , q′(tj)].\nWhen applied to equation (4), the Principle of Opti-\nmality naturally deﬁnes a recursive algorithm, proposed\nby Viterbi [53], to ﬁnd Q∗by backtracking. At every for-\nward step k > 0 in the recursion, the Viterbi algorithm\neliminates all but NQ possible state sequences. The re-\ntained sequences end in diﬀerent states by construction;\nif more than one sequence ends in a given state, the se-\nquence with maximum P[Q(k)|O(k)] is retained.\nAt time tk, we save each of the NQ maximum proba-\nbilities in the vector δ(tk) with components\nδqi(tk) = max\nqj\nPr[q(tk) = qi|q(tk−1) = qj; O(k)]\n(11)\nand we save the state at tk−1 leading to each retained\nsequence in the vector Φ(tk) with components\nΦqi(tk) = arg max\nqj\nPr[q(tk) = qi|q(tk−1) = qj; O(k)],\n(12)\nwith\nPr[q(tk) = qi|q(tk−1) = qj; O(k)] = Lo(tk)qiAqiqjδqj(tk−1)\n(13)\nin both (11) and (12). After stepping k forward through\n1 ≤k ≤NT , we backtrack through the Φ(tk) vectors to\nﬁnd the optimal path.",
+              "reviewed_at": "2026-12-11T19:45:40.407676+00:00",
+              "source": {
+                "asset_id": "sha256:0036e9d3d153652dddb0f49a35fe720513f9b8ea6a7ee49ca55f925f0f3ccb62",
+                "source_url": "https://arxiv.org/pdf/1606.02412v1",
+                "source_version_id": "sv:arxiv-1606.02412v1"
+              },
+              "source_entry_id": "suvorova2016hidden",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "hidden_markov_model",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "G20",
+      "previous_role_card_sha256": "1e3bda0fd93c3d190170f96fd710cdffbeaad4612d1a081204ae3dfca5b26704",
+      "replacement_summary": "Develops an HMM–Viterbi tracker for wandering continuous-wave frequencies using coherent matched-filter statistics. Tests cover simulated isolated and binary neutron stars in design-like detector noise and a separate Sco X-1 mock-data challenge.",
+      "review_id": "GENS3-S03E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T20:09:48.316039+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:0036e9d3d153652dddb0f49a35fe720513f9b8ea6a7ee49ca55f925f0f3ccb62",
+        "pdf_pages": 17,
+        "source_url": "https://arxiv.org/pdf/1606.02412v1",
+        "source_version_id": "sv:arxiv-1606.02412v1"
+      },
+      "summary_source_sha256": "e7a9af70a84fd4dadfbf223f227b28fa908f4461147f3ff30df7253f43e3f7fd",
+      "target_pages_read": [
+        2,
+        3,
+        4,
+        5,
+        10,
+        13
+      ],
+      "title": "Hidden Markov Model Tracking of Continuous Gravitational Waves from a Neutron Star with Wandering Spin"
+    },
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
