@@ -38780,7 +38780,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper demonstrates that a deep learning autoencoder combined with Bayesian inference can detect and separate astrophysical (compact binary coalescence) and cosmological gravitational-wave backgrounds in LIGO data more effectively than standard cross-correlation methods.",
+    "summary": "DeepGWB combines a multi-scale autoencoder with MCMC inference to study CBC and flat cosmological backgrounds in 108-day O4a-like mock datasets. It compares recovered parameters with pygwb on blind injections; the analytic sensitivity comparison uses an assumed correspondence between different detection thresholds.",
     "detector": [
       "kagra",
       "ligo",
@@ -38905,6 +38905,196 @@
         "source_url": "https://arxiv.org/pdf/2608.00281v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Bound simulated108-day O4a PSD data, not observed LIGO-data separation; comparison uses an assumed relation between Bayes factor and cross-correlation SNR thresholds.",
+      "entry_id": "arxiv:2608.00281v1",
+      "evidence": [
+        {
+          "native_end_offset": 4232,
+          "native_page_text_sha256": "444a5a15ed6d38cf65cf7160c5103f8df651633f419f0add072778b0853dbe02",
+          "native_start_offset": 3181,
+          "pdf_page": 2,
+          "purpose": "Actual trained autoencoder and distinct downstream Bayesian/MCMC inference.",
+          "quote": "To separate the GWB from the detector noise we use\nthe MSMHAutoencoder deep learning architecture devel-\noped in [17]. This architecture is made to separate all sig-\nnal components from the detector noise. It also includes\nelements to cope with spectral lines and non stationary\nfeatures of the noise. The performance of MSMHAutoen-\ncoder to cope with spectral lines is tested by comparing\nthe results with the two mock datasets. We perform in-\ndependent training runs for each mock dataset using the\nMSMHAutoencoder architecture, following the methodol-\nogy described in [17]. To ensure a controlled comparison\nand prevent overfitting to specific noise conditions, we\nemploy identical hyperparameters and data preprocess-\ning across both dataset training instances. Following the\nseparation of the GWB signal from the detector noise by\nthe MSMHAutoencoder, we characterize the recovered sig-\nnal components via Markov chain Monte Carlo (MCMC)\nsampling and compute the Bayes factor B = ZS/ZN to\nquantify the evidence for a signal-plus-noise hypothesis"
+        },
+        {
+          "native_end_offset": 1629,
+          "native_page_text_sha256": "b1ecdfef54db4ef4a8135964fa9cbac459875c8ecd61d89ad168461dab0f80f8",
+          "native_start_offset": 1333,
+          "pdf_page": 3,
+          "purpose": "Actual convolutional Inception components, not a demonstrated variational model.",
+          "quote": "It is worth noting that the MSMHAutoen-\ncoder architecture has several deep convolutional neural\nnetworks (Inception blocks) that aim at suppressing the\nnarrow spectral features. The suppression is not perfect\nand further improvements are required especially in the\ncontext of real data searches."
+        },
+        {
+          "native_end_offset": 1985,
+          "native_page_text_sha256": "ed82bc5a21ecd7a19736fb234706509816e00cc5413a296fc2e3ed3c74b4702d",
+          "native_start_offset": 771,
+          "pdf_page": 1,
+          "purpose": "Mock-data setup and source-reported blind comparison",
+          "quote": "We employ a custom deep learning multi-\nscale multi-headed autoencoder architecture to isolate gravitational-wave background from detector\nnoise, followed by a Markov chain Monte Carlo inference stage to separate the astrophysical and\ncosmological components. Analyzing 108-day mock datasets representative of the first period of the\nfourth LIGO-Virgo-KAGRA observing run, we show that we can detect with high confidence — log10\nnoise Bayes factor larger than 3 — a compact binary coalescence gravitational-wave background with\nan amplitude of 4.3+0.5\n−0.4 × 10−9 at fref = 25 Hz, which is a factor ∼5 higher than the amplitude\nexpected from compact binary sources. We also show that we can isolate a cosmological – assumed\nflat spectrum – gravitational-wave background as weak as 9.7+2.5\n−2.4×10−10 from the expected compact\nbinary coalescence gravitational-wave background within simulated Gaussian noise mimicking the\nLIGO detectors sensitivity achieved in the fourth observing run. In blind-test comparisons with\nthe standard pygwb pipeline, we show that our method achieves more accurate amplitude and\nspectral-index recovery and enables the separation of astrophysical and cosmological background\ncomponents."
+        },
+        {
+          "native_end_offset": 2320,
+          "native_page_text_sha256": "209be945ccd4afb95fac7138a912c999e012f936f1aabce3b7486642cd69ec34",
+          "native_start_offset": 978,
+          "pdf_page": 4,
+          "purpose": "Different inference quantities and explicit threshold-equivalence assumption",
+          "quote": "No signal has been found, and a 95% credibility upper\nlimit of Ωα < 2.0 × 10−9 is obtained using a log-uniform\nprior on Ωα and a uniform prior on α, similar to those\nadopted in our analysis. Note, however, that this value\ncannot be compared directly with our detection thresh-\nold as the LVK collaboration upper limit is the ampli-\ntude excluded at 95% credibility in the absence of a sig-\nnal, whereas our result is the smallest amplitude yield-\ning decisive evidence for a detection with log10(B) > 3.\nIn the case of a weak signal-to-noise ratio (SNR) signal,\nGaussian noise, and equal priors for noise plus signal and\nnoise-only hypotheses, Bayes factor and SNR are related\nthrough log(B) ≈SNR2/2 [23].\nWe could then com-\npare our results, obtained for the minimal value of Ωα\nat 25 Hz detectable with a SNR of 3, with the cross-\ncorrelation method [24]. For 108 days of O4a-like data,\nwe obtain Ωα = 1.0 × 10−8. If we then assume that de-\ntecting a GWB with a SNR of 3 can be compared to\nour high confidence detection threshold log10(B) > 3,\nthen our MSMHAutoencoder result is a factor 2 better\nthan what the cross-correlation method would achieve\nwithin the O4a data. This is equivalent to a reduction\nby a factor ∼5 of the observing time required by the\ncross-correlation method to achieve the same result as\nour MSMHAutoencoder method."
+        },
+        {
+          "native_end_offset": 213,
+          "native_page_text_sha256": "0069023cf7d426a33cdf8cb1741ff952f990b758a8787773d3de2133241fd620",
+          "native_start_offset": 88,
+          "pdf_page": 5,
+          "purpose": "Recorded detector data is explicitly future work",
+          "quote": "Applying our algorithm on real LVK data is our next\ngoal and is mandatory to fully validate this new machine\nlearning method."
+        },
+        {
+          "native_end_offset": 803,
+          "native_page_text_sha256": "7d7e31a55d6cb1a344eb23a684c44362cad5c91a703f69ba3bdfc5eefb4e3a90",
+          "native_start_offset": 2,
+          "pdf_page": 6,
+          "purpose": "Actual blind injection setup and compared pipeline outputs",
+          "quote": "The\ndatasets\nconsist\nof\nGaussian\ndetector\nnoise\nmimicking O4a LIGO Hanford and LIGO Livingston\nnoise [22] together with injected GWB modeled as power\nlaws.\nThe injected signals include a CBC component\nwith spectral index α = 2/3, a cosmological component\nwith α = 0, or a combination of both. For each dataset,\nDeepGWB and pygwb were used to estimate the models’\nparameters as well as a detection significance as measured\nby the Bayes factors. The Bayesian priors are identical\nfor both pipelines and are given in the main part of the ar-\nticle. We first consider the recovery of a single GWB com-\nponent either assuming the index spectral is fixed to 2/3,\neither inferring its value. The recovered amplitude and\nspectral index values are given in Table I together with\nthe parameters of the datasets."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Injected background parameters and the stated noise/model hypotheses; posterior credibility is not an observed search false-alarm rate.",
+          "evaluation_data": "Simulated H1/L1 O4a-like Gaussian noise with and without spectral lines, plus CBC and flat cosmological background injections.",
+          "evidence_indices": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Bayes factors and recovered amplitude posteriors are reported for these specified mock data.",
+          "name": "108-day mock background recovery",
+          "scope": "Autoencoder background/noise separation followed by MCMC component inference; recorded LVK data is future work."
+        },
+        {
+          "denominator_or_baseline": "Cross-correlation SNR threshold versus Bayesian evidence threshold under stated weak-signal/Gaussian assumptions.",
+          "evaluation_data": "108 days of O4a-like mock data and an analytic cross-correlation calculation.",
+          "evidence_indices": [
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Reported sensitivity and observing-time gains assume equivalence of SNR3 and decisive log10Bayes-factor3 thresholds.",
+          "name": "Analytic cross-correlation threshold comparison",
+          "scope": "Assumed threshold conversion, not an empirical search comparison at a common calibrated false-alarm rate."
+        },
+        {
+          "denominator_or_baseline": "DeepGWB versus pygwb with stated identical Bayesian priors; single-component fits and two-component inference are distinguished.",
+          "evaluation_data": "Synthetic O4a-like H1/L1 noise with single or combined power-law backgrounds in TablesI/II.",
+          "evidence_indices": [
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Recovered background amplitudes, spectral indices and Bayes factors on the considered configurations.",
+          "name": "Reported blind injection pipeline comparison",
+          "scope": "Blind is the reported protocol; tuning, waveform and noise independence are not newly certified."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper demonstrates that a deep learning autoencoder combined with Bayesian inference can detect and separate astrophysical (compact binary coalescence) and cosmological gravitational-wave backgrounds in LIGO data more effectively than standard cross-correlation methods.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "To separate the GWB from the detector noise we use\nthe MSMHAutoencoder deep learning architecture devel-\noped in [17]. This architecture is made to separate all sig-\nnal components from the detector noise. It also includes\nelements to cope with spectral lines and non stationary\nfeatures of the noise. The performance of MSMHAutoen-\ncoder to cope with spectral lines is tested by comparing\nthe results with the two mock datasets. We perform in-\ndependent training runs for each mock dataset using the\nMSMHAutoencoder architecture, following the methodol-\nogy described in [17]. To ensure a controlled comparison\nand prevent overfitting to specific noise conditions, we\nemploy identical hyperparameters and data preprocess-\ning across both dataset training instances. Following the\nseparation of the GWB signal from the detector noise by\nthe MSMHAutoencoder, we characterize the recovered sig-\nnal components via Markov chain Monte Carlo (MCMC)\nsampling and compute the Bayes factor B = ZS/ZN to\nquantify the evidence for a signal-plus-noise hypothesis",
+              "reviewed_at": "2026-12-11T17:32:50.221707+00:00",
+              "source": {
+                "asset_id": "sha256:663d2f177c8d645c45b58b5fa6db69ce3b9e423ce5dafeb73ff42b8c539b9bc6",
+                "source_url": "https://arxiv.org/pdf/2608.00281v1",
+                "source_version_id": "arxiv:2608.00281v1"
+              },
+              "source_entry_id": "arxiv:2608.00281v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "It is worth noting that the MSMHAutoen-\ncoder architecture has several deep convolutional neural\nnetworks (Inception blocks) that aim at suppressing the\nnarrow spectral features. The suppression is not perfect\nand further improvements are required especially in the\ncontext of real data searches.",
+              "reviewed_at": "2026-12-11T17:32:50.221707+00:00",
+              "source": {
+                "asset_id": "sha256:663d2f177c8d645c45b58b5fa6db69ce3b9e423ce5dafeb73ff42b8c539b9bc6",
+                "source_url": "https://arxiv.org/pdf/2608.00281v1",
+                "source_version_id": "arxiv:2608.00281v1"
+              },
+              "source_entry_id": "arxiv:2608.00281v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "V01",
+      "previous_role_card_sha256": "aef128fb2ba6259a56d8b10e7be91ef29db0908a81ceac8a70c2885f8c1898e9",
+      "replacement_summary": "DeepGWB combines a multi-scale autoencoder with MCMC inference to study CBC and flat cosmological backgrounds in 108-day O4a-like mock datasets. It compares recovered parameters with pygwb on blind injections; the analytic sensitivity comparison uses an assumed correspondence between different detection thresholds.",
+      "review_id": "VAES7-S01",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T18:35:09.010450+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:663d2f177c8d645c45b58b5fa6db69ce3b9e423ce5dafeb73ff42b8c539b9bc6",
+        "pdf_pages": 7,
+        "source_url": "https://arxiv.org/pdf/2608.00281v1",
+        "source_version_id": "arxiv:2608.00281v1"
+      },
+      "summary_source_sha256": "aa56605866e7f1d7458fb84d9680e1483ce4cd2661cbbd79268539e7963570f6",
+      "target_pages_read": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "title": "Can machine learning improve the detectability and disentanglement of the gravitational-wave background?"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
@@ -71419,7 +71609,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "The paper introduces AESur3dq8, an autoencoder-based machine learning surrogate model that rapidly generates accurate gravitational waveforms from quasi-circular binary black hole mergers, achieving mismatches of ~10⁻⁴ compared to numerical relativity while producing millions of waveforms in under a second.",
+    "summary": "AESur3dq8 uses deterministic autoencoders and neural parameter-to-latent maps to generate dominant-mode waveforms from quasi-circular, aligned-spin BBH mergers. Tests measure numerical-relativity mismatch and GPU batch generation time; a separate CPU parameter-inference comparison uses the known event GW200311_115853.",
     "detector": [
       "kagra",
       "ligo",
@@ -71570,6 +71760,228 @@
         "source_url": "https://arxiv.org/pdf/2602.00203v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Bind sub-second million-waveform timing to actual GPU batch, (2,2) mode, fixed output grid and compared implementations; mismatch needs evaluation dataset.",
+      "entry_id": "arxiv:2602.00203v2",
+      "evidence": [
+        {
+          "native_end_offset": 3566,
+          "native_page_text_sha256": "c9f5430d56eff1d5f186b88365d2964bd4745ad13ea411b35d0f1e9a01553a4e",
+          "native_start_offset": 3118,
+          "pdf_page": 4,
+          "purpose": "Actual deterministic64-dimensional bottleneck and L2 regularizer.",
+          "quote": "In this work, we\nadopted a 64-dimensional latent space, corresponding to\na compression factor of 128.\nOur tests indicated that\nthis choice provides the best trade-off between high re-\nconstruction accuracy while avoiding overfitting to the\nwaveform approximant dataset. We also employed an L2-\nnorm\nactivity regulariser in the latent space layer\nwhich improved our overall results and helped the map-\nping network converge to more accurate results."
+        },
+        {
+          "native_end_offset": 3174,
+          "native_page_text_sha256": "8264dc0ae4b04a9221b37231c18e88821f75c033f65bf8347c84f770d63c94e4",
+          "native_start_offset": 2443,
+          "pdf_page": 5,
+          "purpose": "Amplitude/phase AE, parameter-to-latent mapping and SXS fine-tuning stages.",
+          "quote": "The three stages of the training\nprocedure are as follows:\n1. We\ntrain\nboth\nautoencoders\nwith\nthe\nNRHybSur3dq8 dataset;\nthe first one with the\namplitudes\nA\nand\nthe\nsecond\none\nwith\nthe\nphases ϕ.\nIn this way we obtain the reduced\nrepresentations we need for the next stages.\n2. Keeping only the decoder part of the resulting au-\ntoencoders, we add a fully-connected network to\nmap the physical parameters to the reduced rep-\nresentations. The ensuing models can predict the\namplitude and phase of a waveform given the initial\nparameters of the system.\n3. The last stage entails the fine tuning of the full\nmodels, which is performed by retraining them with\nthe Numerical Relativity dataset using a smaller\ninitial Learning Rate (LR)."
+        },
+        {
+          "native_end_offset": 1932,
+          "native_page_text_sha256": "f216686084a86d9dbc891198e300bba25e2dd9e55bf317fd76b49646d59c3781",
+          "native_start_offset": 1640,
+          "pdf_page": 6,
+          "purpose": "Cross-validation/weight averaging was tested without improvement, not inferred as the deployed method.",
+          "quote": "It is\nworth noting that, during the fine-tuning stage, we ex-\nperimented with k-fold cross-validation and weight aver-\naging across the models trained on each fold, following\nthe approach used in our previous work [19]. However,\nthis strategy did not lead to any improvement in per-\nformance."
+        },
+        {
+          "native_end_offset": 2649,
+          "native_page_text_sha256": "e32a140e01b703035f8912b21e72fc1e6c0662bd48f9fe615e45bd78a74b1580",
+          "native_start_offset": 782,
+          "pdf_page": 7,
+          "purpose": "Actual mismatch test sets and effect of fine tuning",
+          "quote": "For every waveform in the approximant test set we\ngenerate a waveform using our model and its initial pa-\nrameters. Then, using Eq. (4), we calculate the similarity\nbetween them. We repeat the same process for our test\nsplit of the SXS dataset before and after we fine-tune our\nmodel. The results of these tests are summarised in Ta-\nble III,for completeness the PCA-model results are also\nincluded [19], and are displayed in the histograms shown\nin Fig. 4 and in the scatter plot of Fig. 5.\nThe mean mismatch obtained for the approximant\ndataset is of the order of 10−5 while for the SXS dataset\nthe accuracy degrades by about a factor of 2. The max-\nimum mismatch values attained are associated with the\nnon-negligible tails seen in the histograms on the left of\nFig. 4. This is also illustrated in Fig. 5 which shows the\ncorrelation of the physical parameters of the binary with\nthe mismatch between the true and predicted waveforms\nfrom the NRHybSur3dq8 test dataset, highlighting regions\nof significant mismatch in the parameter space. There\nseems to be an area with higher mismatches, correlated\nwith the tails in the left histograms, for higher effective\nspin. This high mismatch area does not persist after the\ntraining of the full model and does not correspond to the\none present in our PCA-based model (see Fig. 7 in [19]).\nThis can be attributed to difference of sampling distribu-\ntion and the higher expressivity and nonlinearity of our\nautoencoder model compared to PCA. The fine-tuning\nstage appears to change marginally the accuracy of the\nmodel, since it reduces the impact of the high mismatch\ntail by 3.2% while, at the same time, slightly increases\nthe mean mismatch by 1.3%. We find the impact on the\nhigher mismatches to be more important than the minor\ndecrease of the mean and, thus, we keep the fine tuned\nmodel as the one to be used further."
+        },
+        {
+          "native_end_offset": 3618,
+          "native_page_text_sha256": "78409083fd2396bb020676ff4352a447c86c75b00891415ea0b6ca77ac8bdfb8",
+          "native_start_offset": 929,
+          "pdf_page": 8,
+          "purpose": "GPU/CPU implementation, dominant-mode output grid and TableIV batch timings",
+          "quote": "size of min(10000, Number of samples) we make sure that\nthe models run correctly with our available GPU memory\n(NVIDIA RTX 4090). Having higher usable GPU mem-\nory would allow running larger batches and thus speed-\ning up the total waveform generation time, as the forward\npass itself is a very rapid and parallelisable task on GPUs.\nOur results are summarised in Table IV. We bench-\nmarked our model using its serialised just-in-time (JIT)\nversion, comparing it with a rerun of the JIT version of\nDANSur3dq8 on the same hardware and NRHybSur3dq8\nrun via the gwsurrogate package. It is important to\nnote that our models’ raw timings correspond to a sin-\ngle sequential time-domain forward pass of the two net-\nworks, which output the (2, 2) amplitude and phase, re-\nspectively, on a fixed time grid in natural units (sam-\npling rate 2M −1\n⊙, window 4096M⊙) as well as the con-\nstruction of the waveform using Eq.3. For a fair compar-\nison, we time NRHybSur3dq8 generating only the (2,2)\nmode on a 8192 time grid like our autoencoders output\n(mode list=[(2,2)], dt = 0.5 in geometric units). We also\nnote that NRHybSur3dq8 is run sequentially, as parallel\nexecution on 32 CPU cores resulted in slower perfor-\nmance. The other two models seem to leverage better\nthe higher number of cores of our AMD Ryzen Thread-\nripper PRO 5975WX CPU, so these times are reported\nin Table IV.\nWe find that even the CPU implementation of our model\nremains significantly faster than NRHybSur3dq8, making\nit suitable for low-latency parameter estimation. GPU\nacceleration provides additional gains as the number of\nsamples increases managing to generate 1 million wave-\nforms in under a second. Finally, it is worth pointing out\nthat our PCA-based surrogate [19] substantially outper-\nforms AESur3dq8, generating 1 million waveforms 5 times\nfaster (in 172 ms), primarily due to the simplicity of the\ninverse PCA transform compared to the more complex\ndecoder network. Another factor adding to that, is the\nhigher output size of the autoencoder, 8192 compared to\nthe 2048 of DANSur3dq8 , as it substantially increases the\nnumber of parameters in the model.\nTABLE IV: Mean waveform generation time (ms) for\nAESur3dq8 and DANSur3dq8 on CPU and GPU across\ndifferent sample sizes, compared with NRHybSur3dq8 run\nvia the gwsurrogate package. The values with an as-\nterisk are extrapolated using the sample/s values from\nthe previous computation as it does not vary with time.\nAESur3dq8\nDANSur3dq8 NRHybSur3dq8\nSamples CPU GPU CPU GPU\nCPU\n102\n6.38\n0.46\n1.0\n0.18\n881\n103\n38.0\n1.01\n3.0\n0.21\n8,830\n104\n349\n9.05\n125\n1.8\n88,200\n105\n3,682 86.6\n1,222\n17\n882, 000∗\n106\n37387\n868\n12,217\n172\n8.8 × 106∗\nC.\nParameter estimation"
+        },
+        {
+          "native_end_offset": 736,
+          "native_page_text_sha256": "1aa39e3ad711f19dbacba6d4baf8051857bf3f3663f11896be2cc2803d191b8b",
+          "native_start_offset": 2,
+          "pdf_page": 9,
+          "purpose": "TableV explicitly separates total sampling, cumulative likelihood and per-call timing",
+          "quote": "TABLE V: Computational cost of parameter estimation\nusing AESur3dq8 and NRHybSur3dq8 . Values correspond\nto the mean and standard deviation over ten independent\nruns. The speed-up is defined as the ratio between the\nNRHybSur3dq8 and AESur3dq8 mean timings, such that\nvalues larger than unity indicate an acceleration obtained\nwith AESur3dq8. Here, tsamp denotes the total sampling\ntime, tL the cumulative time spent evaluating the likeli-\nhood, and NL the total number of likelihood evaluations.\nQuantity\nAESur3dq8\nNRHybSur3dq8\nSpeed-up\ntsamp (h)\n0.557 ± 0.107\n1.116 ± 0.204\n2.00×\ntL (h)\n0.285 ± 0.069\n1.053 ± 0.200\n3.69×\ntL/NL (ms)\n1.378 ± 0.307\n19.08 ± 2.17\n13.8×\nNL (105)\n7.44 ± 0.65\n1.98 ± 0.20\n—\nturn now to test its capabilities"
+        },
+        {
+          "native_end_offset": 2850,
+          "native_page_text_sha256": "1aa39e3ad711f19dbacba6d4baf8051857bf3f3663f11896be2cc2803d191b8b",
+          "native_start_offset": 1726,
+          "pdf_page": 9,
+          "purpose": "Actual CPU inference setup and selected GW200311 event",
+          "quote": "We conduct this test by performing two parameter es-\ntimation runs with the bilby (v2.7.1) Bayesian infer-\nence package [23] and the nessai (v0.15) sampler [43],\none using the NRHybSur3dq8 surrogate model and the\nother using our method.\nFor computational efficiency,\nwe stopped the sampler once the increase in the log-\nevidence fell below a threshold of one. Since bilby is\nbuilt on CPUs we cannot leverage the speedup provided\nby parallel computing for assessing the benefits of using\nour model. Hence, all tests presented in this section were\nperformed on CPUs, specifically on an Intel Xeon Plat-\ninum 8160 processor running at 2.10 GHz with 24 cores.\nFor its usage in bilby, our fine-tuned neural network was\ncompiled using JIT compilation and wrapped using gw-\nsurrogate (v1.1.8) for projecting the waveform in the\nsky and rescaling it in SI units. Then, we ran the sampler\non the real strain data containing the GW200311 115853\nevent from both of LIGO’s interferometers data along\nwith Virgo data. This event was selected to allow a di-\nrect comparison with the results presented in [19] using\nour PCA-based approach."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "The matched target waveform for each evaluated parameter point; approximant-trained, fine-tuned and PCA-surrogate results remain distinct.",
+          "evaluation_data": "NRHybSur3dq8 approximant and SXS numerical-relativity waveform test splits, before and after fine tuning.",
+          "evidence_indices": [
+            1,
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "TableIII gives mean and maximum mismatch separately; fine-tuned SXS mean1.56e-4 and maximum7.64e-4.",
+          "name": "Waveform reconstruction comparison",
+          "scope": "Aligned-spin quasi-circular dominant-mode waveform agreement, not all-mode or independent-waveform-family qualification."
+        },
+        {
+          "denominator_or_baseline": "Two amplitude/phase forward passes and dominant(2,2) waveform assembly; comparisons use stated implementation/hardware and extrapolations marked by source.",
+          "evaluation_data": "Compiled warmed-up generation on RTX4090 GPU or reported CPU hardware, with fixed8192-sample output grid and batch at most10000.",
+          "evidence_indices": [
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "TableIV reports868ms for one million AESur3dq8 waveforms on GPU; corresponding PCA-surrogate172ms is a different model.",
+          "name": "Batched waveform generation timing",
+          "scope": "A batched generation benchmark, not single-waveform latency, training-inclusive speed or complete Bayesian inference time."
+        },
+        {
+          "denominator_or_baseline": "AESur3dq8 versus NRHybSur3dq8 under stated bilby/nessai setup and stopping threshold; the prose calls3.69x total, but the explicit table labels distinguish the quantities.",
+          "evaluation_data": "Selected known event GW200311_115853 in H1/L1/Virgo strain; ten repeated CPU inference runs for each waveform implementation.",
+          "evidence_indices": [
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "TableV separately reports total sampling2.00x, cumulative likelihood3.69x and per-call13.8x ratios.",
+          "name": "GW200311 parameter inference and timing",
+          "scope": "One known-event application and its reported repeated timing comparison, not population calibration or GPU end-to-end inference speed."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "The paper introduces AESur3dq8, an autoencoder-based machine learning surrogate model that rapidly generates accurate gravitational waveforms from quasi-circular binary black hole mergers, achieving mismatches of ~10⁻⁴ compared to numerical relativity while producing millions of waveforms in under a second.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "In this work, we\nadopted a 64-dimensional latent space, corresponding to\na compression factor of 128.\nOur tests indicated that\nthis choice provides the best trade-off between high re-\nconstruction accuracy while avoiding overfitting to the\nwaveform approximant dataset. We also employed an L2-\nnorm\nactivity regulariser in the latent space layer\nwhich improved our overall results and helped the map-\nping network converge to more accurate results.",
+              "reviewed_at": "2026-12-11T17:32:50.349256+00:00",
+              "source": {
+                "asset_id": "sha256:fac0c47da335c4de2941791689f118c67510eea939ea6ff542d8d704f6349450",
+                "source_url": "https://arxiv.org/pdf/2602.00203v2",
+                "source_version_id": "arxiv:2602.00203v2"
+              },
+              "source_entry_id": "arxiv:2602.00203v2",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "The three stages of the training\nprocedure are as follows:\n1. We\ntrain\nboth\nautoencoders\nwith\nthe\nNRHybSur3dq8 dataset;\nthe first one with the\namplitudes\nA\nand\nthe\nsecond\none\nwith\nthe\nphases ϕ.\nIn this way we obtain the reduced\nrepresentations we need for the next stages.\n2. Keeping only the decoder part of the resulting au-\ntoencoders, we add a fully-connected network to\nmap the physical parameters to the reduced rep-\nresentations. The ensuing models can predict the\namplitude and phase of a waveform given the initial\nparameters of the system.\n3. The last stage entails the fine tuning of the full\nmodels, which is performed by retraining them with\nthe Numerical Relativity dataset using a smaller\ninitial Learning Rate (LR).",
+              "reviewed_at": "2026-12-11T17:32:50.349256+00:00",
+              "source": {
+                "asset_id": "sha256:fac0c47da335c4de2941791689f118c67510eea939ea6ff542d8d704f6349450",
+                "source_url": "https://arxiv.org/pdf/2602.00203v2",
+                "source_version_id": "arxiv:2602.00203v2"
+              },
+              "source_entry_id": "arxiv:2602.00203v2",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "In this work, we\nadopted a 64-dimensional latent space, corresponding to\na compression factor of 128.\nOur tests indicated that\nthis choice provides the best trade-off between high re-\nconstruction accuracy while avoiding overfitting to the\nwaveform approximant dataset. We also employed an L2-\nnorm\nactivity regulariser in the latent space layer\nwhich improved our overall results and helped the map-\nping network converge to more accurate results.",
+              "reviewed_at": "2026-12-11T17:32:50.349256+00:00",
+              "source": {
+                "asset_id": "sha256:fac0c47da335c4de2941791689f118c67510eea939ea6ff542d8d704f6349450",
+                "source_url": "https://arxiv.org/pdf/2602.00203v2",
+                "source_version_id": "arxiv:2602.00203v2"
+              },
+              "source_entry_id": "arxiv:2602.00203v2",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "The three stages of the training\nprocedure are as follows:\n1. We\ntrain\nboth\nautoencoders\nwith\nthe\nNRHybSur3dq8 dataset;\nthe first one with the\namplitudes\nA\nand\nthe\nsecond\none\nwith\nthe\nphases ϕ.\nIn this way we obtain the reduced\nrepresentations we need for the next stages.\n2. Keeping only the decoder part of the resulting au-\ntoencoders, we add a fully-connected network to\nmap the physical parameters to the reduced rep-\nresentations. The ensuing models can predict the\namplitude and phase of a waveform given the initial\nparameters of the system.\n3. The last stage entails the fine tuning of the full\nmodels, which is performed by retraining them with\nthe Numerical Relativity dataset using a smaller\ninitial Learning Rate (LR).",
+              "reviewed_at": "2026-12-11T17:32:50.349256+00:00",
+              "source": {
+                "asset_id": "sha256:fac0c47da335c4de2941791689f118c67510eea939ea6ff542d8d704f6349450",
+                "source_url": "https://arxiv.org/pdf/2602.00203v2",
+                "source_version_id": "arxiv:2602.00203v2"
+              },
+              "source_entry_id": "arxiv:2602.00203v2",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "V02",
+      "previous_role_card_sha256": "df36084e7039a34c6e9cc35f9cfc66b8f16bea3f993e6cd5e45177b3131dac27",
+      "replacement_summary": "AESur3dq8 uses deterministic autoencoders and neural parameter-to-latent maps to generate dominant-mode waveforms from quasi-circular, aligned-spin BBH mergers. Tests measure numerical-relativity mismatch and GPU batch generation time; a separate CPU parameter-inference comparison uses the known event GW200311_115853.",
+      "review_id": "VAES7-S02",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T18:36:17.721888+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:fac0c47da335c4de2941791689f118c67510eea939ea6ff542d8d704f6349450",
+        "pdf_pages": 13,
+        "source_url": "https://arxiv.org/pdf/2602.00203v2",
+        "source_version_id": "arxiv:2602.00203v2"
+      },
+      "summary_source_sha256": "80fc25fddffc9f74eecb0d957a07a758ac403ed527f66cad3ec33c60f7300a88",
+      "target_pages_read": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "title": "An autoencoder-based surrogate waveform model for quasi-circular binary-black-hole mergers"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
@@ -72136,22 +72548,20 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "This work uses a structured variational autoencoder to learn and generate neutron star equations of state, enabling Bayesian inference incorporating gravitational wave observations from LIGO/Virgo alongside other multimessenger data.",
+      "explanation": "Learns compact variational representations of neutron-star equations of state and describes their use in future GW-informed multimessenger inference.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
-      "ai_ml_role": "Structured variational autoencoder with encoder and decoder networks to compress high-dimensional EOS data into a lower-dimensional latent space, then reconstruct and generate physically valid neutron star equations of state",
-      "gw_connection": "Generated EOS enable Bayesian inference incorporating gravitational wave data from LIGO/Virgo detections, used to constrain neutron star observables including tidal deformabilities relevant to GW observations",
+      "ai_ml_role": "Trains a structured variational autoencoder on Skyrme EOS data, with maximum mass and canonical radius as supervised latent observables.",
+      "gw_connection": "The decoder supplies an EOS representation for future multimessenger Bayesian inference, explicitly including LIGO/Virgo constraints; the completed experiments reconstruct EOS and derived neutron-star observables.",
       "limitations": [
-        "Training limited to Skyrme nuclear model dataset; broader theoretical model coverage proposed for future work",
-        "Does not explicitly address phase transitions or discontinuities in EOS",
-        "Direct GW data inference demonstration not included; framework enables future Bayesian analysis"
+        "No GW-likelihood or LIGO/Virgo-data inference experiment is performed in this source; decoder-based observational inference and speed comparison are proposed future work."
       ],
       "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:37:23+00:00",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-11T19:04:34+00:00",
       "direct_gw_experiment": false,
       "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
         "asset_id": "sha256:6c571e753dd21557a557a4e4647506e1d09351acceea6aae1f590f6d24981756",
         "source_version_id": "arxiv:2601.21231v1",
@@ -72160,24 +72570,24 @@
       },
       "evidence": [
         {
-          "purpose": "AI/ML method: variational autoencoder framework",
+          "purpose": "Structured VAE and proposed GW-informed multimessenger use",
           "pdf_page": 1,
-          "quote": "neutron star (NS) equations of state (EOS). The VAE consists of an encoder network that maps\nhigh-dimensional EOS data into a lower-dimensional latent space and a decoder network that reconstructs the full EOS\nfrom the latent representation. The latent space includes supervised NS observables derived from the training EOS\ndata, as well as latent random variables corresponding to additional unspecified EOS features learned automatically.\nSampling"
+          "quote": "We develop a machine learning model based on a structured variational autoencoder (VAE) framework to recon-\nstruct and generate neutron star (NS) equations of state (EOS). The VAE consists of an encoder network that maps\nhigh-dimensional EOS data into a lower-dimensional latent space and a decoder network that reconstructs the full EOS\nfrom the latent representation. The latent space includes supervised NS observables derived from the training EOS\ndata, as well as latent random variables corresponding to additional unspecified EOS features learned automatically.\nSampling the latent space enables the generation of new, causal, and stable EOS models that satisfy astronomical\nconstraints on the supervised NS observables, while allowing Bayesian inference of the EOS incorporating additional\nmultimessenger data, including gravitational waves from LIGO/Virgo and mass and radius measurements of pulsars."
         },
         {
-          "purpose": "GW connection: LIGO/Virgo data for Bayesian EOS inference",
-          "pdf_page": 1,
-          "quote": "variables corresponding to additional unspecified EOS features learned automatically.\nSampling the latent space enables the generation of new, causal, and stable EOS models that satisfy astronomical\nconstraints on the supervised NS observables, while allowing Bayesian inference of the EOS incorporating additional\nmultimessenger data, including gravitational waves from LIGO/Virgo and mass and radius measurements of pulsars.\nBased on a VAE trained on a Skyrme EOS dataset,"
+          "purpose": "Actual EOS reconstruction and supervised-observable/KL training objective",
+          "pdf_page": 6,
+          "quote": "Throughout training, a total loss function is con-\nstructed to jointly optimize the reconstruction accuracy\nof the EOS, the supervised agreement between the pre-\ndicted and true supervised latent observable values, and\nthe Kullback-Leibler divergence that regularizes the la-\ntent space toward a standard normal prior, thereby\nbalancing physical fidelity, predictive performance, and\nlatent-space smoothness. The loss function used is given\nby\nL = Lrec + κ Lsup + η LKL."
         },
         {
-          "purpose": "ML architecture and training details",
-          "pdf_page": 4,
-          "quote": "|\nz)p(z) = p(z | x)p(x). To make the problem tractable, we\nintroduce a neural network to approximate these proba-\nbility distributions. Given an EOS dataset X = {xn}N\nn=1\nand a chosen prior p(z), our modeling goal is to learn the\nparameters of the likelihood p(x | z) ≈p(x | z; θx) and\nthereby characterize the posterior p(z | x) ≈q(z | x; θz)"
-        },
-        {
-          "purpose": "Future work: decoder for MCMC sampling with NS observations",
+          "purpose": "Bayesian observational inference and speed comparison explicitly proposed as future work",
           "pdf_page": 9,
-          "quote": "alternative, if not improved, method for NS EOS\nstudies. One of the primary advantages of using a decoder\nnetwork to perform Markov chain Monte Carlo sampling\nof latent space parameters for Bayesian analysis involv-\ning NS observations is the decoder can generate large\nnumbers of candidate EOS realizations essentially “on\ndemand”. This potentially enables faster exploration of\nEOS uncertainty while maintaining physically motivated\nconstraints embedded"
+          "quote": "5\nFuture Work\nFuture work should include a comparison of the speed in-\ncreases of this VAE approach as compared to traditional\nmethods of creating new EOS, to cement its robustness\nas an alternative, if not improved, method for NS EOS\nstudies. One of the primary advantages of using a decoder\nnetwork to perform Markov chain Monte Carlo sampling\nof latent space parameters for Bayesian analysis involv-\ning NS observations is the decoder can generate large\nnumbers of candidate EOS realizations essentially “on\ndemand”. This potentially enables faster exploration of\nEOS uncertainty while maintaining physically motivated\nconstraints embedded in the training data and EOS con-"
+        },
+        {
+          "purpose": "Continuation of future-work statement on physical next page",
+          "pdf_page": 10,
+          "quote": "struction procedure, which needs to be explored in future\nworks."
         }
       ]
     },
@@ -72218,7 +72628,7 @@
     "document_role_provenance": {
       "basis": "inclusion_rationale",
       "entry_id": "arxiv:2601.21231v1",
-      "reviewed_at": "2026-12-04T17:37:23+00:00",
+      "reviewed_at": "2026-12-11T19:04:34+00:00",
       "source": {
         "asset_id": "sha256:6c571e753dd21557a557a4e4647506e1d09351acceea6aae1f590f6d24981756",
         "source_version_id": "arxiv:2601.21231v1",
@@ -72228,7 +72638,7 @@
       "evidence_status": "full_text",
       "authority": "source_review",
       "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
@@ -101451,7 +101861,7 @@
       ]
     },
     "registered_models": {},
-    "summary": "Model beyond-GR PN phase morphology using VAE and apply to inference. Apply to GWTC-3 and a few O4 events and check detector noise.",
+    "summary": "Applies neural post-Einsteinian waveform deformations, built with a pretrained VAE and a separately fitted scale network, to selected GWTC-3 and two O4 BBH events. Individual-event analyses and a GWTC-3-only hierarchical test assess deviations from general relativity.",
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
@@ -101582,6 +101992,180 @@
         "operation": "translation_only",
         "source_sha256": "c1ef6d34834e96fe26b738ffa5b5caa98743eafb93f8f1a5b20f72e9dab82c5b"
       }
+    },
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Verify the few O4-event clause and GWTC sample selection against actual target event list; do not borrow later applications.",
+      "entry_id": "arxiv:2510.02515",
+      "evidence": [
+        {
+          "native_end_offset": 4145,
+          "native_page_text_sha256": "5e5c715b99205dcd529fa1086d1b7162837ddc8eccf18bf8f3c3e9113a19c17a",
+          "native_start_offset": 3060,
+          "pdf_page": 2,
+          "purpose": "Actual adopted pretrained VAE-learned npE function.",
+          "quote": "To implement Eq. (2), we adopt the angular function\nψ(φ) developed in [57], which is learned by a variational\nautoencoder using a training set of leading PN-order de-\nphasings, ranging from −4PN to 2PN order. This results\nin an ordered, almost equally spaced distribution of PN\nlines in a continuous angular region (and its sign-flipped\nimage) in the ⃗ζ space. We refer to the above region as\n“the PN region,” and its complement in the ⃗ζ space as\n“the non-PN region.”\nThis nomenclature is supported\nby the detailed parameter estimation results of [57] us-\ning simulated non-GR signals, where indeed the PN re-\ngion captures dephasings that arise from a convergent\nPN series, and the non-PN region captures dephasings\nthat cannot be represented as a simpler PN expansion\n(including nonsmooth GR deviations). The latter also\nallows the npE test to examine theories that have been\noverlooked by previous tests, such as sGB theory with\na massive scalar field. Following [57], we set φ = 0 at\na place where ψ varies most rapidly with respect to φ,\ni.e., in the middle of the non-PN region."
+        },
+        {
+          "native_end_offset": 1725,
+          "native_page_text_sha256": "ed5b2c9ea1a7d4640c24fc8ed8bbde2a8cf2c279263405ed38a75f37d1f7f9d2",
+          "native_start_offset": 990,
+          "pdf_page": 3,
+          "purpose": "Actual observed-event Bayesian likelihood/inference use, separate from VAE pretraining.",
+          "quote": "For each event, we perform Bayesian parameter estima-\ntion with the waveform model of Eq. (1) and a Gaussian\nnoise model. The ˜hGR function in Eq. (1) is taken to be\nIMRPhenomPv2 [77–79] by default, which well models the\n(2, 2) GW mode as the dominant signal from a symmet-\nric BBH. This leaves GW190412 [80] as a special case in\nour selection, given its observational evidence for signifi-\ncant higher-multipole modes [80]. For this event, we use\nIMRPhenomXPHM [81–83] with an additional (3, 3) mode\nthat reasonably recovers the remaining SNR beyond the\n(2, 2) mode.\nExploiting the Bilby inference library [84] with the\ndynesty nested sampler [85], we estimate the posterior\ndistribution for ⃗Ξ and ⃗ζ and marginalize over the former."
+        },
+        {
+          "native_end_offset": 5100,
+          "native_page_text_sha256": "5e5c715b99205dcd529fa1086d1b7162837ddc8eccf18bf8f3c3e9113a19c17a",
+          "native_start_offset": 4913,
+          "pdf_page": 2,
+          "purpose": "Actual target learned scaling network, not a new VAE architecture.",
+          "quote": "In this work, κ(φ) is learned by another neural network\nto approximate and interpolate the following npE prior\nboundary at fixed PN angles [defined by the already-\nlearned ψ(φ) function]:"
+        },
+        {
+          "native_end_offset": 2878,
+          "native_page_text_sha256": "ed5b2c9ea1a7d4640c24fc8ed8bbde2a8cf2c279263405ed38a75f37d1f7f9d2",
+          "native_start_offset": 359,
+          "pdf_page": 3,
+          "purpose": "Actual selection, two named O4 events, likelihood and removal of three detector-inconsistent events",
+          "quote": "We use\nLVK open data [75, 76] and focus on events selected for\nthe LVK parametrized inspiral tests of GR [36, 37], each\nof which is (i) detected by at least two detectors, (ii) has\na false-alarm rate (FAR) less than 10−3 yr−1, and (iii)\naccumulates an SNR greater than 6 during the inspiral.\nWe further filter the list by requiring that the sources\nhave been confirmed as BBHs. We additionally consider\nGW241011_233834 and GW250114_082203, featured as\nmultidetector, low-FAR, and inspiral-loud BBH events\nfrom the O4 discovery papers [16, 49, 59–61]. This leaves\nus with 27 events (see Supplemental Material [74] for a\nfull list).\nFor each event, we perform Bayesian parameter estima-\ntion with the waveform model of Eq. (1) and a Gaussian\nnoise model. The ˜hGR function in Eq. (1) is taken to be\nIMRPhenomPv2 [77–79] by default, which well models the\n(2, 2) GW mode as the dominant signal from a symmet-\nric BBH. This leaves GW190412 [80] as a special case in\nour selection, given its observational evidence for signifi-\ncant higher-multipole modes [80]. For this event, we use\nIMRPhenomXPHM [81–83] with an additional (3, 3) mode\nthat reasonably recovers the remaining SNR beyond the\n(2, 2) mode.\nExploiting the Bilby inference library [84] with the\ndynesty nested sampler [85], we estimate the posterior\ndistribution for ⃗Ξ and ⃗ζ and marginalize over the former.\nThe prior choice for ⃗Ξ is adapted from the LVK standard\nanalysis assuming GR [12–15, 86]. In the npE sector, we\nconsider both (ζ1, ζ2) and (ζb, φ) for parametrizing the\nmodel and, in each case, we choose a uniform prior over\nthe two parameters within the unit circle.\nFor each event, we repeat the above parameter estima-\ntion for the strain data from each individual detector. We\nfind three events for which the individual-detector poste-\nriors appear to be incompatible with each other, implying\nthat the npE tests on these events are likely impacted by\ndetector-specific noise artifacts. One of the three events\naffected is GW200129_065458, which is known to have\na glitch-removal artifact in the LVK open data that can\nimpact the inference of spin precession [87–90], eccen-\ntricity [91–93], and GR deviations [94, 95] (see [89, 96]\nfor more on the glitch mitigation of this event).\nThe\nmethod of cross-checking posteriors obtained with dif-\nferent networks for the same event has been useful in\nidentifying anomalies associated with noise features (see,\ne.g., [88, 97, 98]).\nWe exclude the above three events\nfrom the results presented hereafter."
+        },
+        {
+          "native_end_offset": 3756,
+          "native_page_text_sha256": "ed5b2c9ea1a7d4640c24fc8ed8bbde2a8cf2c279263405ed38a75f37d1f7f9d2",
+          "native_start_offset": 2879,
+          "pdf_page": 3,
+          "purpose": "Hierarchical inference uses GWTC-3 without O4 and states its selection-effect treatment",
+          "quote": "To make full use of the remaining events, we introduce\na hierarchical model to combine the marginalized ⃗ζ pos-\nteriors from individual-event npE tests. Similar to the\nhierarchical model [99–101] employed in the LVK anal-\nysis [36, 37], we assume that the bilateral deviation ζb\nfollows a Gaussian distribution with a mean µ and a stan-\ndard deviation σ. On the other hand, the polar angle φ\nrepresents the type of theory deviation, and thus, it can\nbe kept constant, as it must be shared across all events\n(i.e., we assume that any modification to GR impacts all\nBBH events detected and not only a subset).\nWe ap-\nply our model to GWTC-3, excluding the two O4 events,\nso that we can compare with LVK’s test results from the\nsame catalog. We neglect the selection effect in our model\nas its impact on theory-agnostic inspiral tests of GR is\nsmall given current data [102, 103]."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Event-specific GR waveform and npE phase correction, selected inspiral significance cuts and stated Gaussian-noise likelihood.",
+          "evaluation_data": "Twenty-seven initially selected BBH events from GWTC-3 and two named O4 discoveries; three detector-inconsistent cases removed from subsequent results.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Individual npE deviation and theory-angle posteriors, plus detector-by-detector consistency checks.",
+          "name": "Individual-event neural post-Einsteinian tests",
+          "scope": "Actual known-event parameter inference, distinct from training the original VAE or a blind GW detection campaign."
+        },
+        {
+          "denominator_or_baseline": "Hierarchical model for npE magnitude with shared theory angle; LVK ppE constraints from the same catalog, with selection effects neglected in the source.",
+          "evaluation_data": "Retained GWTC-3 event posteriors only; the two O4 events are excluded from this population comparison.",
+          "evidence_indices": [
+            1,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Combined npE constraints and posterior quantile for GR; the paper reports no significant departure in the examined model.",
+          "name": "GWTC-3 hierarchical deviation test",
+          "scope": "Constraint within a stated waveform/deviation family, not proof of agreement for every possible modified-gravity theory."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "Model beyond-GR PN phase morphology using VAE and apply to inference. Apply to GWTC-3 and a few O4 events and check detector noise.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "In this work, κ(φ) is learned by another neural network\nto approximate and interpolate the following npE prior\nboundary at fixed PN angles [defined by the already-\nlearned ψ(φ) function]:",
+              "reviewed_at": "2026-12-11T17:35:56.042432+00:00",
+              "source": {
+                "asset_id": "sha256:cd321657e6704249c39373ffb8ead20c075120da5d1bd6882df8c865b6ed8c50",
+                "source_url": "https://arxiv.org/pdf/2510.02515v2",
+                "source_version_id": "arxiv:2510.02515v2"
+              },
+              "source_entry_id": "arxiv:2510.02515",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "To implement Eq. (2), we adopt the angular function\nψ(φ) developed in [57], which is learned by a variational\nautoencoder using a training set of leading PN-order de-\nphasings, ranging from −4PN to 2PN order. This results\nin an ordered, almost equally spaced distribution of PN\nlines in a continuous angular region (and its sign-flipped\nimage) in the ⃗ζ space. We refer to the above region as\n“the PN region,” and its complement in the ⃗ζ space as\n“the non-PN region.”\nThis nomenclature is supported\nby the detailed parameter estimation results of [57] us-\ning simulated non-GR signals, where indeed the PN re-\ngion captures dephasings that arise from a convergent\nPN series, and the non-PN region captures dephasings\nthat cannot be represented as a simpler PN expansion\n(including nonsmooth GR deviations). The latter also\nallows the npE test to examine theories that have been\noverlooked by previous tests, such as sGB theory with\na massive scalar field. Following [57], we set φ = 0 at\na place where ψ varies most rapidly with respect to φ,\ni.e., in the middle of the non-PN region.",
+              "reviewed_at": "2026-12-11T17:35:56.042432+00:00",
+              "source": {
+                "asset_id": "sha256:cd321657e6704249c39373ffb8ead20c075120da5d1bd6882df8c865b6ed8c50",
+                "source_url": "https://arxiv.org/pdf/2510.02515v2",
+                "source_version_id": "arxiv:2510.02515v2"
+              },
+              "source_entry_id": "arxiv:2510.02515",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "For each event, we perform Bayesian parameter estima-\ntion with the waveform model of Eq. (1) and a Gaussian\nnoise model. The ˜hGR function in Eq. (1) is taken to be\nIMRPhenomPv2 [77–79] by default, which well models the\n(2, 2) GW mode as the dominant signal from a symmet-\nric BBH. This leaves GW190412 [80] as a special case in\nour selection, given its observational evidence for signifi-\ncant higher-multipole modes [80]. For this event, we use\nIMRPhenomXPHM [81–83] with an additional (3, 3) mode\nthat reasonably recovers the remaining SNR beyond the\n(2, 2) mode.\nExploiting the Bilby inference library [84] with the\ndynesty nested sampler [85], we estimate the posterior\ndistribution for ⃗Ξ and ⃗ζ and marginalize over the former.",
+              "reviewed_at": "2026-12-11T17:35:56.042432+00:00",
+              "source": {
+                "asset_id": "sha256:cd321657e6704249c39373ffb8ead20c075120da5d1bd6882df8c865b6ed8c50",
+                "source_url": "https://arxiv.org/pdf/2510.02515v2",
+                "source_version_id": "arxiv:2510.02515v2"
+              },
+              "source_entry_id": "arxiv:2510.02515",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "vae",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "V05",
+      "previous_role_card_sha256": "428596087a4e7963f88556ea7c403acb4ce0eb4256a690b534b2c2fe69ac4b14",
+      "replacement_summary": "Applies neural post-Einsteinian waveform deformations, built with a pretrained VAE and a separately fitted scale network, to selected GWTC-3 and two O4 BBH events. Individual-event analyses and a GWTC-3-only hierarchical test assess deviations from general relativity.",
+      "review_id": "VAES7-S03",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T18:46:13.664535+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:cd321657e6704249c39373ffb8ead20c075120da5d1bd6882df8c865b6ed8c50",
+        "pdf_pages": 15,
+        "source_url": "https://arxiv.org/pdf/2510.02515v2",
+        "source_version_id": "arxiv:2510.02515v2"
+      },
+      "summary_source_sha256": "5c639f4dd55cc974d20a757251979cf6a0feaa5c8157056f686b7d3375cae190",
+      "target_pages_read": [
+        2,
+        3
+      ],
+      "title": "Neural Post-Einsteinian Test of General Relativity with the Third Gravitational Wave Transient Catalog."
     },
     "model_usage": [
       {
@@ -119207,7 +119791,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper presents a hybrid machine learning and Bayesian inference method using a custom multi-scale multi-headed autoencoder to detect and disentangle astrophysical and cosmological components of the gravitational-wave background from detector noise, achieving faster results than traditional cross-correlation methods.",
+    "summary": "Pairs a multi-scale, multi-headed autoencoder with Bayesian inference to separate stochastic-background signals from synthetic LIGO-like detector noise and estimate BBH and flat-spectrum cosmological components. Tests compare reconstructed spectra and recovered parameters with known injections.",
     "detector": [
       "kagra",
       "ligo",
@@ -119351,6 +119935,227 @@
         "source_url": "https://arxiv.org/pdf/2506.14764v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Restrict separation to simulated backgrounds; distinguish computational comparison from a measured observational sensitivity gain.",
+      "entry_id": "arxiv:2506.14764v1",
+      "evidence": [
+        {
+          "native_end_offset": 4336,
+          "native_page_text_sha256": "3cb713841b65c3084542afb163d50844087d13d88f817467d4360b7676b33b8e",
+          "native_start_offset": 3594,
+          "pdf_page": 3,
+          "purpose": "Actual multiscale multiheaded autoencoder and spectrum inputs.",
+          "quote": "Our deep learning algorithm, based on a custom-\ndesigned multi-scale multi-headed autoencoder architec-\nture (hereafter called MSMHAutoencoder), is designed to\nseparate GWB from detector noise. Structurally, an au-\ntoencoder features two neural network sections connected\nby a bottleneck layer. The first section, the encoder, re-\nduces the dimensionality of the input data. The data at\nthe bottleneck contains the essential information needed\nfor reconstruction. The second section, the decoder, de-\ncompresses the data in a sequence of layers aiming to\nreconstruct the output. We represent schematically the\nMSMHAutoencoder architecture in Figure 1. The input\ndata x ∈RM×N consist of M consecutive spectra, each\ncomprising N frequency bins."
+        },
+        {
+          "native_end_offset": 488,
+          "native_page_text_sha256": "0bce2963c894521a18008a6bf8ec473aabec06dabecd1f8b6c3999fa16e1ed08",
+          "native_start_offset": 2,
+          "pdf_page": 5,
+          "purpose": "Explicit reconstruction/latent/consistency training objective, not a variational KL term.",
+          "quote": "The total loss function Ltotal is tailored to include ac-\ncurately several components\nLtotal = λsLspectral + λl Llatent + λc Lconsist ,\n(12)\nwhere Lspectral enforces reconstruction accuracy and\nspectral smoothness, Llatent promotes consistent inter-\nnal representation of noise, and Lconsist ensures self-\nconsistency between input and reconstructed compo-\nnents. The positive or null weights λs, λl, λc are hyperpa-\nrameters that balance the contribution of these different\ncomponents."
+        },
+        {
+          "native_end_offset": 945,
+          "native_page_text_sha256": "e30af8e7b364903a736932a2d98e1e48c6b85396425c3398d6947f46e4419f97",
+          "native_start_offset": 714,
+          "pdf_page": 13,
+          "purpose": "Actual convolutional multiscale feature extractor.",
+          "quote": "The operator Inc() is an Inception block [65] designed\nto extract features at different spectral resolutions us-\ning parallel 1D convolutional branches, with kernel sizes\n(3, 5, 7). Each branch applies a 1D convolution of length\nk."
+        },
+        {
+          "native_end_offset": 4232,
+          "native_page_text_sha256": "bcaf68cdd08d0ca6c7458b5e116b802d5e98acc581fa5b2a52191a3e55e77e8b",
+          "native_start_offset": 3319,
+          "pdf_page": 6,
+          "purpose": "Actual modeled detector sensitivity and synthetic-noise setup",
+          "quote": "IV.\nSIMULATED DATA\nWe model data of a network composed of the two\nadvanced LIGO detectors located in Hanford and Liv-\ningston, along with Virgo in Cascina, all operating at\ntheir designed sensitivity.\nWe consider the A+ design\nsensitivity curve given in [49] for the two LIGO detec-\ntors.\nThe simulated data, for both analysis and training, are\ngenerated using a simulation code developed for Einstein\nTelescope 3. The resulting output includes time series\nof the detector’s measurements, which comprise both in-\nstrumental noise and gravitational-wave signals from a\npopulation of compact binary coalescences as well as a\nstochastic GWB from the early Universe.\nIn the next\nsections we briefly explain the different methods used to\nsimulate noise and signals datasets.\nA.\nSimulation of the Detector Noise\nThe noise is modeled as Gaussian and uncorrelated be-\ntween detectors. For each detector, independent Gaus-"
+        },
+        {
+          "native_end_offset": 870,
+          "native_page_text_sha256": "ed5e84826a962f0cabab401be08586570e698fbe3fce2f595ed72c39f3a6c57c",
+          "native_start_offset": 2,
+          "pdf_page": 8,
+          "purpose": "Actual training,validation,test-day counts and empirical selection",
+          "quote": "large number of tunable parameters. Instead, hyperpa-\nrameters are selected empirically through iterative exper-\nimentation, with manual adjustments guided by observed\ntraining behavior, such as convergence speed, generaliza-\ntion performance and signal reconstruction quality. For\nthe development and evaluation of the model, we used\nthe following data split: a total of 47.4 days of data was\ninitially set aside. From this, 80% (37.9 days) was used\nas the training set, which is the data the model directly\nlearns from to adjust its internal parameters.\nThe re-\nmaining 20% (9.5 days) was designated as the validation\nset. The performance results are generated using a sep-\narate testing dataset of 23.7 days. This dataset is held\nout during all model development and hyperparameter\ntuning to ensure an unbiased estimation of the model’s\ngeneralization capabilities."
+        },
+        {
+          "native_end_offset": 2575,
+          "native_page_text_sha256": "0ad203fbf8b9c979c3a1a101722bd65e250f8154b852e2f87bfc32e765789ae2",
+          "native_start_offset": 2326,
+          "pdf_page": 9,
+          "purpose": "Actual injection-study data",
+          "quote": "To rigorously assess the method’s sensitivity, we do in-\njection studies that involve generating datasets contain-\ning known GWB signals, comprising both BBH and cos-\nmological components, into simulated LIGO Hanford and\nLivingston detectors’ noise."
+        },
+        {
+          "native_end_offset": 2266,
+          "native_page_text_sha256": "0ad203fbf8b9c979c3a1a101722bd65e250f8154b852e2f87bfc32e765789ae2",
+          "native_start_offset": 1476,
+          "pdf_page": 9,
+          "purpose": "Distinct Bayesian hypotheses and threshold definition",
+          "quote": "To quantify statistical evidence for detecting signal com-\nponents against noise, we employ a Bayesian model com-\nparison. This involves computing the Bayesian evidence,\nZ, for competing hypotheses, using nested sampling algo-\nrithms such as those implemented in dynesty [59]. The\npreference for the signal model over the noise model is\nquantified by the Bayes factor, BF = Z1/Z0, where Z1\nrepresents the evidence calculated for the signal model for\na given dataset and Z0 corresponds to the noise model.\nFor interpretation aligned with common practice (e.g.,\nthe Jeffreys scale [60]) we consider log10(BF). It allows us\nto establish detection thresholds by identifying the min-\nimum signal amplitude required to achieve a log10(BF)\nvalue corresponding to desired levels of evidence such as"
+        },
+        {
+          "native_end_offset": 4210,
+          "native_page_text_sha256": "00077612b86037ca19c14ab8a18203addf02ea9551980ece5a716526e98caf4f",
+          "native_start_offset": 2718,
+          "pdf_page": 10,
+          "purpose": "Reconstruction MSE training-exposure criterion versus cross-correlation SNR criterion",
+          "quote": "To quantitatively assess the amount of training data\nnecessary to reach a given detection sensitivity, we study\nhow the model’s sensitivity at fref = 25 Hz trend evolves\nas it is trained with larger volumes of simulated data. At\neach epoch of training, the MSMHAutoencoder is tested\non new spectra of simulated data. Each segment corre-\nsponds to 2048 s of data, such that the total cumulative\nexposure grows with training.\nAt regular checkpoints\nduring training, we freeze the MSMHAutoencoder and\nevaluate its performance on the validation set at vary-\ning amplitudes. For this analysis, we define a sensitivity\nmetric based on reconstruction fidelity. We determine the\nminimum log amplitude of an injected BBH GWB signal\nfor which the Mean Squared Error (MSE) between the\nmodel’s predicted spectrum and the true injected spec-\ntrum falls below a threshold of 0.01\nMSEˆs = 1\nN\nN\nX\nj=1\n[ˆs(fj|Ωα) −s(fj|Ωα)]2 < 0.01 .\n(32)\nThis MSE threshold is arbitrarily chosen and represents\na difference of ∼3% between the target and the pre-\ndicted signal.\nEach sensitivity estimate is associated\nwith the total cumulative volume of distinct training\ndata the model uses up to that checkpoint. The result-\ning MSMHAutoencoder sensitivity evolution as a func-\ntion of training time T is depicted (solid blue curve) in\nFigure 6 and is compared to the evolution of the cross-\ncorrelation sensitivity as function of observing time for a\nsignal detected with SNR = 1 (red dashed curve), which\nis proportional"
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Known simulated component spectra; empirical architecture and training choices, not observed LVK strain.",
+          "evaluation_data": "Design-sensitivity LIGO-like Gaussian noise with simulated BBH and flat cosmological backgrounds; 37.9 days training,9.5 validation and23.7 stated test days.",
+          "evidence_indices": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Reconstructed noise and background spectra with training and validation losses.",
+          "name": "Synthetic spectrum reconstruction",
+          "scope": "Simulation-based spectrum separation by a deterministic multi-scale multi-headed autoencoder."
+        },
+        {
+          "denominator_or_baseline": "Stated Gaussian log-spectrum likelihood, parameter priors and competing spectral hypotheses; log10 Bayes factor3 is not a measured search FAR.",
+          "evaluation_data": "23.7-day simulated Hanford/Livingston datasets with variable BBH or cosmological amplitudes.",
+          "evidence_indices": [
+            5,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "MCMC medians and68% intervals, plus distinct signal-versus-noise and BBH-plus-cosmology-versus-BBH Bayes factors.",
+          "name": "Bayesian component inference on synthetic injections",
+          "scope": "Separate single-background and two-component injection analyses; no universal conversion from Bayes factor to detection sigma."
+        },
+        {
+          "denominator_or_baseline": "Reconstruction-error criterion versus analytic cross-correlation threshold, with different statistical definitions and training exposure rather than measured compute time.",
+          "evaluation_data": "Frozen training checkpoints evaluated on validation spectra as cumulative unique training exposure increases.",
+          "evidence_indices": [
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Minimum BBH amplitude satisfying spectrum MSE below0.01, compared with a cross-correlation SNR1 curve.",
+          "name": "Training-exposure reconstruction comparison",
+          "scope": "This curve does not establish a matched-FAR search speedup or a runtime reduction."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents a hybrid machine learning and Bayesian inference method using a custom multi-scale multi-headed autoencoder to detect and disentangle astrophysical and cosmological components of the gravitational-wave background from detector noise, achieving faster results than traditional cross-correlation methods.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Our deep learning algorithm, based on a custom-\ndesigned multi-scale multi-headed autoencoder architec-\nture (hereafter called MSMHAutoencoder), is designed to\nseparate GWB from detector noise. Structurally, an au-\ntoencoder features two neural network sections connected\nby a bottleneck layer. The first section, the encoder, re-\nduces the dimensionality of the input data. The data at\nthe bottleneck contains the essential information needed\nfor reconstruction. The second section, the decoder, de-\ncompresses the data in a sequence of layers aiming to\nreconstruct the output. We represent schematically the\nMSMHAutoencoder architecture in Figure 1. The input\ndata x ∈RM×N consist of M consecutive spectra, each\ncomprising N frequency bins.",
+              "reviewed_at": "2026-12-11T17:39:46.694734+00:00",
+              "source": {
+                "asset_id": "sha256:7dae17131fc4d9f3330a58edb91052fb1af2db9b3c25af089dd0f8a55eff3868",
+                "source_url": "https://arxiv.org/pdf/2506.14764v1",
+                "source_version_id": "arxiv:2506.14764v1"
+              },
+              "source_entry_id": "arxiv:2506.14764v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "The total loss function Ltotal is tailored to include ac-\ncurately several components\nLtotal = λsLspectral + λl Llatent + λc Lconsist ,\n(12)\nwhere Lspectral enforces reconstruction accuracy and\nspectral smoothness, Llatent promotes consistent inter-\nnal representation of noise, and Lconsist ensures self-\nconsistency between input and reconstructed compo-\nnents. The positive or null weights λs, λl, λc are hyperpa-\nrameters that balance the contribution of these different\ncomponents.",
+              "reviewed_at": "2026-12-11T17:39:46.694734+00:00",
+              "source": {
+                "asset_id": "sha256:7dae17131fc4d9f3330a58edb91052fb1af2db9b3c25af089dd0f8a55eff3868",
+                "source_url": "https://arxiv.org/pdf/2506.14764v1",
+                "source_version_id": "arxiv:2506.14764v1"
+              },
+              "source_entry_id": "arxiv:2506.14764v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 13,
+              "quote": "The operator Inc() is an Inception block [65] designed\nto extract features at different spectral resolutions us-\ning parallel 1D convolutional branches, with kernel sizes\n(3, 5, 7). Each branch applies a 1D convolution of length\nk.",
+              "reviewed_at": "2026-12-11T17:39:46.694734+00:00",
+              "source": {
+                "asset_id": "sha256:7dae17131fc4d9f3330a58edb91052fb1af2db9b3c25af089dd0f8a55eff3868",
+                "source_url": "https://arxiv.org/pdf/2506.14764v1",
+                "source_version_id": "arxiv:2506.14764v1"
+              },
+              "source_entry_id": "arxiv:2506.14764v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "V08",
+      "previous_role_card_sha256": "a710f0d691d0a61a926492d5c38ab172e6a2c501d7b3a176d804435019ee8284",
+      "replacement_summary": "Pairs a multi-scale, multi-headed autoencoder with Bayesian inference to separate stochastic-background signals from synthetic LIGO-like detector noise and estimate BBH and flat-spectrum cosmological components. Tests compare reconstructed spectra and recovered parameters with known injections.",
+      "review_id": "VAES7-S04",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T18:54:22.740568+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:7dae17131fc4d9f3330a58edb91052fb1af2db9b3c25af089dd0f8a55eff3868",
+        "pdf_pages": 17,
+        "source_url": "https://arxiv.org/pdf/2506.14764v1",
+        "source_version_id": "arxiv:2506.14764v1"
+      },
+      "summary_source_sha256": "c8599e0b7c62208365be3329cad07c3dce545792d0dd8ef0db5a088b6584df2b",
+      "target_pages_read": [
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        13
+      ],
+      "title": "Gravitational-wave background detection using machine learning"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
@@ -156484,7 +157289,7 @@
       "primary": "generative_model.vae",
       "secondary": []
     },
-    "summary": "This paper applies Conditional Variational Autoencoders (CVAE) to estimate parameters of microlensed gravitational wave signals, achieving up to five orders of magnitude faster inference than traditional Bayesian methods while maintaining accuracy.",
+    "summary": "Uses a conditional variational autoencoder to infer two point-mass microlensing parameters from simulated BBH signals in Gaussian noise. Tests assess posterior calibration, compare inference time with a two-parameter Bilby setup, and evaluate a hybrid workflow using CVAE-informed prior intervals.",
     "detector": [
       "generic"
     ],
@@ -156606,6 +157411,241 @@
         "source_url": "https://arxiv.org/pdf/2412.00566v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Five-orders inference-speed clause needs runtime baseline and inference-only versus amortized-training accounting.",
+      "entry_id": "nerin2024Parameter",
+      "evidence": [
+        {
+          "native_end_offset": 4579,
+          "native_page_text_sha256": "12babf186e8b0e7086fe90275bdfbea36b734f45ed47850d540ebef844f4b117",
+          "native_start_offset": 3610,
+          "pdf_page": 4,
+          "purpose": "Actual specialized conditional VAE for two microlens parameters.",
+          "quote": "In this work, we construct a CVAE following the\nlines drawn in [82], specializing it for the estimation of\nthe two parameters determining the lensing effect of a\nPML, ΛL = {tM, y}.\nThis CVAE consists on a pair\nencoder-decoder, rθ1 and rθ2, together with a recogni-\ntion encoder, qϕ(z|Λ, h), where θ1, θ2 and ϕ represent\nthe set of trainable parameters of each network and\nΛ = {dL, m1, m2, tM, y} are the parameters fed to the\nrecognition encoder.\nThe other GW parameters were\nnot fed to the model in an effort to reduce the number\nof trainable parameters of the CVAE. The small changes\ndone to the network with respect to the one in [82] are\ndetailed in Appendix A, as well as the details concern-\ning the training process. A scheme of the network used\nfor the training phase can be seen in Fig. 1. Correspond-\ningly, a scheme of the test phase is shown in Fig. 2. Notice\nthat the conditioning information given to the CVAE is\nprecisely the time series of the GW, h(t)."
+        },
+        {
+          "native_end_offset": 4065,
+          "native_page_text_sha256": "7a7fe7772368f7047fa9b5afe8603376496d23b36728998cfc3afd89bef04f9c",
+          "native_start_offset": 2500,
+          "pdf_page": 9,
+          "purpose": "Shared convolutional block, latent sampling and explicit reconstruction/KL training.",
+          "quote": "The training process starts when the time series is\npassed through the shared convolutional block.\nThe\nresult is, on the one hand, passed through the encon-\nder network, obtaining a multivariate Gaussian distribu-\ntion with 32 modes.\nWe call it µr1 following the no-\ntation of [82].\nOn the other hand, the result is con-\ncatenated with five of the source and lens parameters\nΛ = {dL, m1, m2, tM, y} and passed through the recog-\nnition network, obtaining another multivariate Gaussian\ndistribution. This is called µq. From the latter we sample\na vector z, which is concatenated with the output of the\nshared convolutional block and passed through the de-\ncoder network, obtaining a third multivariate Gaussian\ndistribution, µr2. With these four elements, µq, µr1, µr2\nand z, we compute the loss function, which is the sum of\ntwo terms:\n1. The reconstruction term (r2): Computed as the\nnegative log likelihood of the lens parameters ΛL =\n{tm, y} being a sample of the distribution described\nby the parameters µr2.\nThis term is minimized\nwhen there is a high probability of sampling ΛL\nfrom µr2:\nRL [µ2; ΛL] = −log(r2(ΛL))\n(A2)\n2. The KL-divergence: Computed between the dis-\ntributions defined by the parameters µq and µr1,\nq(z|h, Λ) and r1(z|Λ).\nWe can approximate the\nKL-divergence as\nKL [q(z|h, ΛL)||r1(z|h)] ≈log\n\u0012q(z|h, Λ)\nr1(z|h)\n\u0013\n.\n(A3)\nSince this is equal to log(q(z|h, Λ)) −log(r1(z|h)),\nwe just have to compute the log probabilities of z\nbeing a sample of both distributions.\nThis term\nattains its minimum value when the distributions q\nand r1 look alike."
+        },
+        {
+          "native_end_offset": 2067,
+          "native_page_text_sha256": "64f127ba1b02e2ab92725b01a1c3ab0a36c8357b29a3167ac628eb9a3eeba5f5",
+          "native_start_offset": 1859,
+          "pdf_page": 5,
+          "purpose": "Separate simulated training/validation/testing sets, not an observed-event validation.",
+          "quote": "The sizes of the training,\nvalidation and testing\ndatasets are, respectively, 106, 2 × 104 and 1000. These\ndatasets do not intersect to ensure that we can monitor-\nize the generalization ability of the model."
+        },
+        {
+          "native_end_offset": 2154,
+          "native_page_text_sha256": "64f127ba1b02e2ab92725b01a1c3ab0a36c8357b29a3167ac628eb9a3eeba5f5",
+          "native_start_offset": 1859,
+          "pdf_page": 5,
+          "purpose": "Actual nonintersecting simulated datasets",
+          "quote": "The sizes of the training,\nvalidation and testing\ndatasets are, respectively, 106, 2 × 104 and 1000. These\ndatasets do not intersect to ensure that we can monitor-\nize the generalization ability of the model. An example\nof a whitened, lensed waveform from one of the datasets\nis shown in Fig. 3."
+        },
+        {
+          "native_end_offset": 1241,
+          "native_page_text_sha256": "5091fe5a312c7df44afe5f8f6552aca97050d1c426682e37fdea57055b07f654",
+          "native_start_offset": 622,
+          "pdf_page": 6,
+          "purpose": "Checkpoint selection and posterior sample-count evaluation",
+          "quote": "At the end of training, we save the model from the\nepoch with the best performance—specifically, the epoch\nwith the lowest validation loss, which occurred at epoch\n1078—and use it for testing. Using the trained CVAE,\nwe generate 8000 samples for each of the 1000 test wave-\nforms, produced following the guidelines defined in Sec-\ntion IV. These samples define the posterior distributions\nfor the two parameters estimated by the CVAE, y and\ntM. A probability-probability (p-p) plot comparing the\ndistribution of parameters of the test set with the dis-\ntribution of the generated posterior samples is shown in\nFigure 5."
+        },
+        {
+          "native_end_offset": 1574,
+          "native_page_text_sha256": "9cbc6065dc53c6fca278ed48b20384dd364dbeec36a8d455dc44485dbe8e7a08",
+          "native_start_offset": 270,
+          "pdf_page": 7,
+          "purpose": "Timing benchmark, fixed nuisance parameters and CVAE-informed intervals",
+          "quote": "form the inference of the lens parameters, comparing our\ntiming estimates to those of Bilby. In order to do so\nwe perform parameter estimation on 17 different BBH\nwaveforms and measure the inference (wall-clock) time3.\nThese estimations were performed using the Bilby pack-\nage, employing the same waveform generator used to sim-\nulate our data. The results are presented in Table I. The\nvalues reported in this table are obtained from those of\nTable III in Appendix A which shows all timing estimates\nfor the entire set of waveforms.\nWe observe that the\nCVAE is significantly more efficient than Bilby, achiev-\ning speeds about 4 orders of magnitude faster (occasion-\nally even 5 orders of magnitude; see Table III). To ac-\ncelerate Bilby’s convergence, we use the true values as\npriors for all parameters except y and tM. For y and tM,\nwe set uniform priors ranging from 0 to 3 and from 0\nto 0.2 seconds, respectively. When the CVAE is used to\nprovide priors for Bilby, the priors for these two lensing\nparameters are uniform distributions defined by the 95%\nconfidence intervals of the CVAE’s posterior estimates,\ni.e. µ ± 2σ, where µ and σ represent the posterior mean\nand standard deviation respectively. In this setup, the\naverage runtime is reduced by 47.9% compared to the\nprevious configuration."
+        },
+        {
+          "native_end_offset": 2682,
+          "native_page_text_sha256": "9cbc6065dc53c6fca278ed48b20384dd364dbeec36a8d455dc44485dbe8e7a08",
+          "native_start_offset": 1930,
+          "pdf_page": 7,
+          "purpose": "Repeated-run posterior comparison and excluded failed cases",
+          "quote": "In addition to significantly speeding up the inference,\nthe use of the CVAE combined with Bilby does not de-\ngrade the accuracy of the parameter estimation obtained\nby Bilby when used in standalone mode.\nTo demon-\nstrate this, we performed 10 parameter estimation runs\nfor both prior configurations on 20 randomly selected\nwaveforms (indexed 1 to 20). Four of these waveforms\n(4, 16, 18, and 19) failed to converge in the uninformed\nruns and were excluded from the analysis; however, we\nnote that the corresponding CVAE-informed runs did\nconverge. For each remaining waveform, we computed\nthe KS statistic between posteriors from different unin-\nformed runs (excluding diagonal elements) and compared\nit to the KS statistic between uninformed and CVAE-"
+        },
+        {
+          "native_end_offset": 136,
+          "native_page_text_sha256": "ff6329f25c412c686a61d53fd78149b1e0657673a715d5b483b0cf5855f3d304",
+          "native_start_offset": 2,
+          "pdf_page": 8,
+          "purpose": "Actual runtime table",
+          "quote": "CVAE Bilby Bilby+CVAE Saving\n(s)\n(s)\n(s)\n(%)\nAverage\n4\n54045\n28159\n47.9\nMaximum\n4\n145063\n81271\n79.7\nMinimum\n4\n27197\n15932\n9.7\nTable I."
+        },
+        {
+          "native_end_offset": 2609,
+          "native_page_text_sha256": "26b00df80c6d45385113dbbb437efd9bfd9fdf509b97cdf22b1e78aa17c118f7",
+          "native_start_offset": 1681,
+          "pdf_page": 10,
+          "purpose": "Actual sampling runtime and GPU",
+          "quote": "Once the CVAE is trained we can test it on a test set.\nWe use a set of 1000 waveforms that have never been seen\nby the model before to test its generalization capability.\nDuring the testing process, the recognition encoder is\nnot used. Instead, the time series is passed through the\nconvolutional block and then through the encoder.\nA\nsample is taken from the latent space, concatenated with\nthe output of the convolutional block and passed through\nthe decoder, obtaining the parameters of two truncated\nGaussian distributions. By passing the same time series\nN times through the model, one gets N different pairs\nof truncated gaussians. We take a sample from each of\nthese distributions, obtaining a set of N samples that\ndefine a posterior probability that can be represented in\na corner plot. When N = 8000 this process takes, on\naverage, around 4 seconds per waveform. The GPU used\nfor training and testing is an NVIDIA A40."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Known simulated lens parameters; source states nonintersecting training/validation/test sets and selects checkpoint by validation loss.",
+          "evaluation_data": "1000 held-out IMRPhenomXPHM point-mass-lensed BBH injections into Gaussian H1/L1 noise shaped by O3a PSDs; target SNR8–40.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            8
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "8000 posterior samples for the characteristic lensing time and relative source position, assessed by p–p plots and95% intervals.",
+          "name": "Microlensing posterior calibration on simulated signals",
+          "scope": "Simulation-based lens-parameter inference, not a detection search or recorded microlensing discovery."
+        },
+        {
+          "denominator_or_baseline": "CVAE8000samples on NVIDIA A40; Bilby timing on dual AMD EPYC7763 CPUs; training7–8h is separate. Not equal hardware or a full physical-parameter posterior comparison.",
+          "evaluation_data": "17 simulated BBH waveforms; Bilby fixes other parameters to truth and samples only the two lensing parameters.",
+          "evidence_indices": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Mean wall-clock4s CVAE versus54045s Bilby;28159s for Bilby with CVAE-informed lens intervals, a47.9% mean saving in the stated comparison.",
+          "name": "Standalone and hybrid inference wall-clock comparison",
+          "scope": "Finite simulation benchmark distinguishes direct neural posterior runtime from accelerated traditional inference."
+        },
+        {
+          "denominator_or_baseline": "Same two-parameter Bilby setup; source reports one tail truncation and noise-induced degeneracy, not exact equivalence for all cases.",
+          "evaluation_data": "20 initially selected waveforms with ten repeated inference runs for each prior setup; four uninformed nonconvergences excluded.",
+          "evidence_indices": [
+            5,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "KS distributions comparing CVAE-informed versus uninformed and repeated uninformed posteriors on the16retained cases.",
+          "name": "Hybrid-prior posterior comparison",
+          "scope": "Accuracy evidence for this selected hybrid experiment, not unconditional preservation of standalone CVAE accuracy."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies Conditional Variational Autoencoders (CVAE) to estimate parameters of microlensed gravitational wave signals, achieving up to five orders of magnitude faster inference than traditional Bayesian methods while maintaining accuracy.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 9,
+              "quote": "The training process starts when the time series is\npassed through the shared convolutional block.\nThe\nresult is, on the one hand, passed through the encon-\nder network, obtaining a multivariate Gaussian distribu-\ntion with 32 modes.\nWe call it µr1 following the no-\ntation of [82].\nOn the other hand, the result is con-\ncatenated with five of the source and lens parameters\nΛ = {dL, m1, m2, tM, y} and passed through the recog-\nnition network, obtaining another multivariate Gaussian\ndistribution. This is called µq. From the latter we sample\na vector z, which is concatenated with the output of the\nshared convolutional block and passed through the de-\ncoder network, obtaining a third multivariate Gaussian\ndistribution, µr2. With these four elements, µq, µr1, µr2\nand z, we compute the loss function, which is the sum of\ntwo terms:\n1. The reconstruction term (r2): Computed as the\nnegative log likelihood of the lens parameters ΛL =\n{tm, y} being a sample of the distribution described\nby the parameters µr2.\nThis term is minimized\nwhen there is a high probability of sampling ΛL\nfrom µr2:\nRL [µ2; ΛL] = −log(r2(ΛL))\n(A2)\n2. The KL-divergence: Computed between the dis-\ntributions defined by the parameters µq and µr1,\nq(z|h, Λ) and r1(z|Λ).\nWe can approximate the\nKL-divergence as\nKL [q(z|h, ΛL)||r1(z|h)] ≈log\n\u0012q(z|h, Λ)\nr1(z|h)\n\u0013\n.\n(A3)\nSince this is equal to log(q(z|h, Λ)) −log(r1(z|h)),\nwe just have to compute the log probabilities of z\nbeing a sample of both distributions.\nThis term\nattains its minimum value when the distributions q\nand r1 look alike.",
+              "reviewed_at": "2026-12-11T17:41:30.426996+00:00",
+              "source": {
+                "asset_id": "sha256:1dbb610b12608d7a71c9af7bb4a91ec9d24e318b9325730122b23ec32d748c3b",
+                "source_url": "https://arxiv.org/pdf/2412.00566v2",
+                "source_version_id": "sv:arxiv-2412.00566v2"
+              },
+              "source_entry_id": "nerin2024Parameter",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "In this work, we construct a CVAE following the\nlines drawn in [82], specializing it for the estimation of\nthe two parameters determining the lensing effect of a\nPML, ΛL = {tM, y}.\nThis CVAE consists on a pair\nencoder-decoder, rθ1 and rθ2, together with a recogni-\ntion encoder, qϕ(z|Λ, h), where θ1, θ2 and ϕ represent\nthe set of trainable parameters of each network and\nΛ = {dL, m1, m2, tM, y} are the parameters fed to the\nrecognition encoder.\nThe other GW parameters were\nnot fed to the model in an effort to reduce the number\nof trainable parameters of the CVAE. The small changes\ndone to the network with respect to the one in [82] are\ndetailed in Appendix A, as well as the details concern-\ning the training process. A scheme of the network used\nfor the training phase can be seen in Fig. 1. Correspond-\ningly, a scheme of the test phase is shown in Fig. 2. Notice\nthat the conditioning information given to the CVAE is\nprecisely the time series of the GW, h(t).",
+              "reviewed_at": "2026-12-11T17:41:30.426996+00:00",
+              "source": {
+                "asset_id": "sha256:1dbb610b12608d7a71c9af7bb4a91ec9d24e318b9325730122b23ec32d748c3b",
+                "source_url": "https://arxiv.org/pdf/2412.00566v2",
+                "source_version_id": "sv:arxiv-2412.00566v2"
+              },
+              "source_entry_id": "nerin2024Parameter",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 9,
+              "quote": "The training process starts when the time series is\npassed through the shared convolutional block.\nThe\nresult is, on the one hand, passed through the encon-\nder network, obtaining a multivariate Gaussian distribu-\ntion with 32 modes.\nWe call it µr1 following the no-\ntation of [82].\nOn the other hand, the result is con-\ncatenated with five of the source and lens parameters\nΛ = {dL, m1, m2, tM, y} and passed through the recog-\nnition network, obtaining another multivariate Gaussian\ndistribution. This is called µq. From the latter we sample\na vector z, which is concatenated with the output of the\nshared convolutional block and passed through the de-\ncoder network, obtaining a third multivariate Gaussian\ndistribution, µr2. With these four elements, µq, µr1, µr2\nand z, we compute the loss function, which is the sum of\ntwo terms:\n1. The reconstruction term (r2): Computed as the\nnegative log likelihood of the lens parameters ΛL =\n{tm, y} being a sample of the distribution described\nby the parameters µr2.\nThis term is minimized\nwhen there is a high probability of sampling ΛL\nfrom µr2:\nRL [µ2; ΛL] = −log(r2(ΛL))\n(A2)\n2. The KL-divergence: Computed between the dis-\ntributions defined by the parameters µq and µr1,\nq(z|h, Λ) and r1(z|Λ).\nWe can approximate the\nKL-divergence as\nKL [q(z|h, ΛL)||r1(z|h)] ≈log\n\u0012q(z|h, Λ)\nr1(z|h)\n\u0013\n.\n(A3)\nSince this is equal to log(q(z|h, Λ)) −log(r1(z|h)),\nwe just have to compute the log probabilities of z\nbeing a sample of both distributions.\nThis term\nattains its minimum value when the distributions q\nand r1 look alike.",
+              "reviewed_at": "2026-12-11T17:41:30.426996+00:00",
+              "source": {
+                "asset_id": "sha256:1dbb610b12608d7a71c9af7bb4a91ec9d24e318b9325730122b23ec32d748c3b",
+                "source_url": "https://arxiv.org/pdf/2412.00566v2",
+                "source_version_id": "sv:arxiv-2412.00566v2"
+              },
+              "source_entry_id": "nerin2024Parameter",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "vae",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "V10",
+      "previous_role_card_sha256": "9cf4245730e2ce9ade6aeb31988d47ffda98f34f6f3b4480aa262db1831747a4",
+      "replacement_summary": "Uses a conditional variational autoencoder to infer two point-mass microlensing parameters from simulated BBH signals in Gaussian noise. Tests assess posterior calibration, compare inference time with a two-parameter Bilby setup, and evaluate a hybrid workflow using CVAE-informed prior intervals.",
+      "review_id": "VAES7-S05",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T18:55:04.317942+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:1dbb610b12608d7a71c9af7bb4a91ec9d24e318b9325730122b23ec32d748c3b",
+        "pdf_pages": 15,
+        "source_url": "https://arxiv.org/pdf/2412.00566v2",
+        "source_version_id": "sv:arxiv-2412.00566v2"
+      },
+      "summary_source_sha256": "39cf8ad7bb6ab659fa3936e815040fe47cc9ec36852f936743459e5b8ee481a9",
+      "target_pages_read": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title": "Parameter Estimation of Microlensed Gravitational Waves with Conditional Variational Autoencoders"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
@@ -192010,7 +193050,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "CTSAE is the first unsupervised deep learning method for clustering gravitational wave glitches in LIGO data, using a four-branch autoencoder combining CNNs and Vision Transformers to process multi-duration spectrograms without requiring labeled data.",
+    "summary": "CTSAE combines convolutional and vision-transformer autoencoder branches across four glitch-spectrogram durations. Tests on Gravity Spy O3 data assess latent-space clustering and reconstruction against DIRECT, partially labeled VAT models, and architecture ablations.",
     "detector": [
       "ligo"
     ],
@@ -192182,6 +193222,275 @@
         "child": "resnet"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Remove unsupported first-unsupervised-method priority claim while preserving four-branch deterministic CNN/ViT architecture and actual clustering data.",
+      "entry_id": "arxiv:2404.15552v1",
+      "evidence": [
+        {
+          "native_end_offset": 1421,
+          "native_page_text_sha256": "fcc6bdf5346198064c5c2a5557d89d367f740dd57df692e3ada5787dd6c6197a",
+          "native_start_offset": 1030,
+          "pdf_page": 4,
+          "purpose": "Actual complete reconstruction-MSE objective and inference latent usage.",
+          "quote": "The reconstructed spectrograms ˆIi, along with the orig-\ninal inputs Ii are used to compute the reconstruction loss,\nwhich is defined as follows:\n  \nL\n = \\sum _{i=0.5,1\n.0,2.0,4 .0}L_{mse}(I_i, \\hat {I_i}) \\label {eq:5} \n(5)\nwhere Lmse represents the mean square error loss. The de-\ncoders are discarded during inference and glitches are clus-\ntered using the low-dimensional latent code ˆz."
+        },
+        {
+          "native_end_offset": 2338,
+          "native_page_text_sha256": "fcc6bdf5346198064c5c2a5557d89d367f740dd57df692e3ada5787dd6c6197a",
+          "native_start_offset": 1616,
+          "pdf_page": 4,
+          "purpose": "Actual hybrid CNN-ViTblocks and ResNet bottlenecks.",
+          "quote": "To this end,\nwe employ an encoder and decoder architecture based on\nCNN and ViT to construct our multi-branch AE. Specifi-\ncally, our encoders and decoders utilize CNN-ViT blocks,\neach comprised of two ResNet bottleneck layers, a self-\nattention module, along with downsampling and upsam-\npling modules, as depicted in Fig. 3. The CNN compo-\nnent adheres to a standard encoder-decoder configuration.\nThroughout the encoding phase, the resolution of feature\nmaps is progressively halved, while their channel dimen-\nsion is expanded at each subsequent layer. Conversely, the\ndecoding phase mirrors the encoding process, employing\ntransposed convolution to upsample the feature maps, thus\nrestoring their original image size."
+        },
+        {
+          "native_end_offset": 3278,
+          "native_page_text_sha256": "d0c1b8c7c4b0c8aa6abeeee713b4021cafb444d0cb482c6fecffd667af97a3f9",
+          "native_start_offset": 1862,
+          "pdf_page": 6,
+          "purpose": "Actual trained architecture and KMeanslatentclustering protocol.",
+          "quote": "Our CTSAE architecture incorporates 13\nCNN-ViT blocks to construct both encoders and decoders\ncomponents. The encoder is organized into four parts. First,\na single CNN-ViT block converts the input spectrogram into\nfeature maps and patch tokens. The rest three parts each\ncontain three blocks, where the second and third parts re-\nduce the feature maps from 224x224 to 112x112, and then\nfurther down to 56x56, respectively. The last part downsam-\nples the feature maps twice, resulting in an output in 14x14.\nThese feature maps are finally pooled to 4x4, which are then\nflattened to form the latent codes zi, as mentioned in Sec. 3.\nThe decoder mirrors the encoder’s structure but inverts the\ndownsampling process with upsampling transposed convo-\nlutions, ensuring a symmetrical architecture. In the encod-\ning phase, an embedding size of 384 is used for the self-\nattention components. Following [17], the decoder is de-\nsigned to be more compact, with a reduced embedding size\nof 192 to optimize computational efficiency. Our model’s\ntraining was executed on 8 Tesla V100 GPUs, requiring ap-\nproximately 4 days to complete 200 epochs. All experi-\nments are conducted on our validation and testing dataset.\nThe selection of the optimal model was based on its perfor-\nmance on the validation set. K-Means algorithm is utilized\nto cluster the extracted latent codes and the random seed is\nfixed for a fair comparison."
+        },
+        {
+          "native_end_offset": 3310,
+          "native_page_text_sha256": "29585b309483e3d321f530ea896421abcbc4f15f69a8cf1d05180c6281eb6ef7",
+          "native_start_offset": 2591,
+          "pdf_page": 5,
+          "purpose": "Actual O3 dataset, split and label use",
+          "quote": "Dataset Our study focuses on the GravitySpy O3 dataset on\nthe main channel [29]. We sample 41745 glitches catego-\nrized into 23 different classes from the full dataset, collect-\ning data from both Hanford and Livingston detectors. The\ndetailed distribution of each class is shown in Tab. 1. As\nyou can see, this dataset has a complicated distribution with\nhigher intra-class and inter-class variance, which poses a\ngreater challenge for the clustering task. For the purpose of\ntraining and evaluation, we pick 70% of the data for training\nand 10% for validation and the remaining 20% of data for\ntesting. Notably, the class labels here are not used for model\ntraining but only for evaluating the clustering performance."
+        },
+        {
+          "native_end_offset": 1845,
+          "native_page_text_sha256": "d0c1b8c7c4b0c8aa6abeeee713b4021cafb444d0cb482c6fecffd667af97a3f9",
+          "native_start_offset": 1591,
+          "pdf_page": 6,
+          "purpose": "Reported clustering comparison table",
+          "quote": "Method\nARI\nNMI\nDIRECT [6]\n0.2137\n0.4281\nVAT-1% [7]\n0.4054\n0.5963\nVAT-5% [7]\n0.5938\n0.5938\n0.7011\n0.7011\nCTSAE\n0.4091\n0.6362\nTable 2. Results comparison between our CTSAE approach and\nDIRECT, VAT with 1% of labeled data, and VAT with 5% of la-\nbeled data."
+        },
+        {
+          "native_end_offset": 3278,
+          "native_page_text_sha256": "d0c1b8c7c4b0c8aa6abeeee713b4021cafb444d0cb482c6fecffd667af97a3f9",
+          "native_start_offset": 2898,
+          "pdf_page": 6,
+          "purpose": "Model selection and fixed-seed K-Means",
+          "quote": "training was executed on 8 Tesla V100 GPUs, requiring ap-\nproximately 4 days to complete 200 epochs. All experi-\nments are conducted on our validation and testing dataset.\nThe selection of the optimal model was based on its perfor-\nmance on the validation set. K-Means algorithm is utilized\nto cluster the extracted latent codes and the random seed is\nfixed for a fair comparison."
+        },
+        {
+          "native_end_offset": 531,
+          "native_page_text_sha256": "91e269ca72b1b840c08201b65cbec35ba57ab4501cb6d936010105f788ef1171",
+          "native_start_offset": 0,
+          "pdf_page": 7,
+          "purpose": "Ablation and reconstruction table",
+          "quote": "Model\nBranches #\nRecon-MSE\nARI\nNMI\nCNN\n1\n0.0782\n0.2792\n0.5464\nViT\n1\n0.0175\n0.1243\n0.3139\nCNN-ViT\n1\n0.0167\n0.3118\n0.5647\nNo Fusion\n4\n0.0325\n0.3186\n0.5691\nAll-attention\n4\n0.0141\n0.3518\n0.6170\nCLS Fusion(CTSAE)\n4\n0.0137\n0.0137\n0.4091\n0.4091\n0.6362\n0.6362\nTable 3. Results of the ablation study conducted on both single-branch and multi-branch models. We compare CNN-only, ViT-only, and\nCNN-ViT AEs within a single branch. For multi-branch AEs, we compare different fusing strategies, including no fusion, All-attention\nand CLS Fusion."
+        },
+        {
+          "native_end_offset": 2265,
+          "native_page_text_sha256": "b26f419088f561e478a56bdb4c51731937bdc9c523019f3fec03fc28a8ae7661",
+          "native_start_offset": 1425,
+          "pdf_page": 8,
+          "purpose": "Actual reconstruction images and future generation plan",
+          "quote": "4.5. Reconstruction Results\nWe also present the reconstruction results of our CTSAE\nmodel.\nAs shown in Tab. 3, our CTSAE also achieves\nthe lowest reconstruction error among the compared mod-\nels, suggesting its superior capability in capturing and accu-\nrately encoding the spectral information of glitches. Fig. 5\nillustrates that the reconstructed spectrograms effectively\nretain the integral structure of the glitches, significantly re-\nducing background noise in the process. This fidelity in\nreconstruction not only demonstrates the effectiveness of\nCTSAE in encoding relevant information but also opens av-\nenues for future research. We aim to explore the potential of\nCTSAE to generate glitch spectrograms that preserve their\nphysical semantics without compromise, effectively solving\nthe issue of imbalanced classes shown in Tab. 1."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Same stated test set and fixed-seed K-Means on latent codes; CTSAE exceeds DIRECT and VAT1%but not VAT5%in the reported table.",
+          "evaluation_data": "Gravity Spy O3 Hanford/Livingston main-channel spectrograms with23classes and stated70/10/20split; Table1lists29146/4169/8340samples, summing41655rather than41745in setup prose.",
+          "evidence_indices": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Table2CTSAE ARI0.4091 and NMI0.6362; compared with DIRECT and VAT using1%or5%labels.",
+          "name": "Glitch latent-space clustering comparison",
+          "scope": "Unsupervised representation learning with class labels used for evaluation; no priority claim, search sensitivity or automatically verified event-group separation."
+        },
+        {
+          "denominator_or_baseline": "Corresponding trained ablation models and original glitch spectrograms; checkpoint chosen by validation performance.",
+          "evaluation_data": "Single4sbranches versus four0.5/1/2/4sbranches, CNN-only,ViT-only,CNN–ViT and alternative fusion strategies.",
+          "evidence_indices": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Table3reconstruction MSE,ARI and NMI; CTSAE MSE0.0137 with selected test-image reconstructions.",
+          "name": "Encoder, duration-fusion and reconstruction ablations",
+          "scope": "Representation and reconstruction comparisons, not measured end-to-end astrophysical detection performance."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "CTSAE is the first unsupervised deep learning method for clustering gravitational wave glitches in LIGO data, using a four-branch autoencoder combining CNNs and Vision Transformers to process multi-duration spectrograms without requiring labeled data.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "The reconstructed spectrograms ˆIi, along with the orig-\ninal inputs Ii are used to compute the reconstruction loss,\nwhich is defined as follows:\n  \nL\n = \\sum _{i=0.5,1\n.0,2.0,4 .0}L_{mse}(I_i, \\hat {I_i}) \\label {eq:5} \n(5)\nwhere Lmse represents the mean square error loss. The de-\ncoders are discarded during inference and glitches are clus-\ntered using the low-dimensional latent code ˆz.",
+              "reviewed_at": "2026-12-11T17:42:33.482921+00:00",
+              "source": {
+                "asset_id": "sha256:8685f7a05abc8b74f073665a7697cbb546aa1b4814267f5f4aca4c0ea51ad81b",
+                "source_url": "https://arxiv.org/pdf/2404.15552v1",
+                "source_version_id": "arxiv:2404.15552v1"
+              },
+              "source_entry_id": "arxiv:2404.15552v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 4,
+              "quote": "To this end,\nwe employ an encoder and decoder architecture based on\nCNN and ViT to construct our multi-branch AE. Specifi-\ncally, our encoders and decoders utilize CNN-ViT blocks,\neach comprised of two ResNet bottleneck layers, a self-\nattention module, along with downsampling and upsam-\npling modules, as depicted in Fig. 3. The CNN compo-\nnent adheres to a standard encoder-decoder configuration.\nThroughout the encoding phase, the resolution of feature\nmaps is progressively halved, while their channel dimen-\nsion is expanded at each subsequent layer. Conversely, the\ndecoding phase mirrors the encoding process, employing\ntransposed convolution to upsample the feature maps, thus\nrestoring their original image size.",
+              "reviewed_at": "2026-12-11T17:42:33.482921+00:00",
+              "source": {
+                "asset_id": "sha256:8685f7a05abc8b74f073665a7697cbb546aa1b4814267f5f4aca4c0ea51ad81b",
+                "source_url": "https://arxiv.org/pdf/2404.15552v1",
+                "source_version_id": "arxiv:2404.15552v1"
+              },
+              "source_entry_id": "arxiv:2404.15552v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "To this end,\nwe employ an encoder and decoder architecture based on\nCNN and ViT to construct our multi-branch AE. Specifi-\ncally, our encoders and decoders utilize CNN-ViT blocks,\neach comprised of two ResNet bottleneck layers, a self-\nattention module, along with downsampling and upsam-\npling modules, as depicted in Fig. 3. The CNN compo-\nnent adheres to a standard encoder-decoder configuration.\nThroughout the encoding phase, the resolution of feature\nmaps is progressively halved, while their channel dimen-\nsion is expanded at each subsequent layer. Conversely, the\ndecoding phase mirrors the encoding process, employing\ntransposed convolution to upsample the feature maps, thus\nrestoring their original image size.",
+              "reviewed_at": "2026-12-11T17:42:33.482921+00:00",
+              "source": {
+                "asset_id": "sha256:8685f7a05abc8b74f073665a7697cbb546aa1b4814267f5f4aca4c0ea51ad81b",
+                "source_url": "https://arxiv.org/pdf/2404.15552v1",
+                "source_version_id": "arxiv:2404.15552v1"
+              },
+              "source_entry_id": "arxiv:2404.15552v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "Our CTSAE architecture incorporates 13\nCNN-ViT blocks to construct both encoders and decoders\ncomponents. The encoder is organized into four parts. First,\na single CNN-ViT block converts the input spectrogram into\nfeature maps and patch tokens. The rest three parts each\ncontain three blocks, where the second and third parts re-\nduce the feature maps from 224x224 to 112x112, and then\nfurther down to 56x56, respectively. The last part downsam-\nples the feature maps twice, resulting in an output in 14x14.\nThese feature maps are finally pooled to 4x4, which are then\nflattened to form the latent codes zi, as mentioned in Sec. 3.\nThe decoder mirrors the encoder’s structure but inverts the\ndownsampling process with upsampling transposed convo-\nlutions, ensuring a symmetrical architecture. In the encod-\ning phase, an embedding size of 384 is used for the self-\nattention components. Following [17], the decoder is de-\nsigned to be more compact, with a reduced embedding size\nof 192 to optimize computational efficiency. Our model’s\ntraining was executed on 8 Tesla V100 GPUs, requiring ap-\nproximately 4 days to complete 200 epochs. All experi-\nments are conducted on our validation and testing dataset.\nThe selection of the optimal model was based on its perfor-\nmance on the validation set. K-Means algorithm is utilized\nto cluster the extracted latent codes and the random seed is\nfixed for a fair comparison.",
+              "reviewed_at": "2026-12-11T17:42:33.482921+00:00",
+              "source": {
+                "asset_id": "sha256:8685f7a05abc8b74f073665a7697cbb546aa1b4814267f5f4aca4c0ea51ad81b",
+                "source_url": "https://arxiv.org/pdf/2404.15552v1",
+                "source_version_id": "arxiv:2404.15552v1"
+              },
+              "source_entry_id": "arxiv:2404.15552v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "To this end,\nwe employ an encoder and decoder architecture based on\nCNN and ViT to construct our multi-branch AE. Specifi-\ncally, our encoders and decoders utilize CNN-ViT blocks,\neach comprised of two ResNet bottleneck layers, a self-\nattention module, along with downsampling and upsam-\npling modules, as depicted in Fig. 3. The CNN compo-\nnent adheres to a standard encoder-decoder configuration.\nThroughout the encoding phase, the resolution of feature\nmaps is progressively halved, while their channel dimen-\nsion is expanded at each subsequent layer. Conversely, the\ndecoding phase mirrors the encoding process, employing\ntransposed convolution to upsample the feature maps, thus\nrestoring their original image size.",
+              "reviewed_at": "2026-12-11T17:42:33.482921+00:00",
+              "source": {
+                "asset_id": "sha256:8685f7a05abc8b74f073665a7697cbb546aa1b4814267f5f4aca4c0ea51ad81b",
+                "source_url": "https://arxiv.org/pdf/2404.15552v1",
+                "source_version_id": "arxiv:2404.15552v1"
+              },
+              "source_entry_id": "arxiv:2404.15552v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "resnet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "To this end,\nwe employ an encoder and decoder architecture based on\nCNN and ViT to construct our multi-branch AE. Specifi-\ncally, our encoders and decoders utilize CNN-ViT blocks,\neach comprised of two ResNet bottleneck layers, a self-\nattention module, along with downsampling and upsam-\npling modules, as depicted in Fig. 3. The CNN compo-\nnent adheres to a standard encoder-decoder configuration.\nThroughout the encoding phase, the resolution of feature\nmaps is progressively halved, while their channel dimen-\nsion is expanded at each subsequent layer. Conversely, the\ndecoding phase mirrors the encoding process, employing\ntransposed convolution to upsample the feature maps, thus\nrestoring their original image size.",
+              "reviewed_at": "2026-12-11T17:42:33.482921+00:00",
+              "source": {
+                "asset_id": "sha256:8685f7a05abc8b74f073665a7697cbb546aa1b4814267f5f4aca4c0ea51ad81b",
+                "source_url": "https://arxiv.org/pdf/2404.15552v1",
+                "source_version_id": "arxiv:2404.15552v1"
+              },
+              "source_entry_id": "arxiv:2404.15552v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "Our CTSAE architecture incorporates 13\nCNN-ViT blocks to construct both encoders and decoders\ncomponents. The encoder is organized into four parts. First,\na single CNN-ViT block converts the input spectrogram into\nfeature maps and patch tokens. The rest three parts each\ncontain three blocks, where the second and third parts re-\nduce the feature maps from 224x224 to 112x112, and then\nfurther down to 56x56, respectively. The last part downsam-\nples the feature maps twice, resulting in an output in 14x14.\nThese feature maps are finally pooled to 4x4, which are then\nflattened to form the latent codes zi, as mentioned in Sec. 3.\nThe decoder mirrors the encoder’s structure but inverts the\ndownsampling process with upsampling transposed convo-\nlutions, ensuring a symmetrical architecture. In the encod-\ning phase, an embedding size of 384 is used for the self-\nattention components. Following [17], the decoder is de-\nsigned to be more compact, with a reduced embedding size\nof 192 to optimize computational efficiency. Our model’s\ntraining was executed on 8 Tesla V100 GPUs, requiring ap-\nproximately 4 days to complete 200 epochs. All experi-\nments are conducted on our validation and testing dataset.\nThe selection of the optimal model was based on its perfor-\nmance on the validation set. K-Means algorithm is utilized\nto cluster the extracted latent codes and the random seed is\nfixed for a fair comparison.",
+              "reviewed_at": "2026-12-11T17:42:33.482921+00:00",
+              "source": {
+                "asset_id": "sha256:8685f7a05abc8b74f073665a7697cbb546aa1b4814267f5f4aca4c0ea51ad81b",
+                "source_url": "https://arxiv.org/pdf/2404.15552v1",
+                "source_version_id": "arxiv:2404.15552v1"
+              },
+              "source_entry_id": "arxiv:2404.15552v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "transformer",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "V12",
+      "previous_role_card_sha256": "b278f645aa870719b00efc5781ed788e6bf07a9f6455979274ba4633e15bef4d",
+      "replacement_summary": "CTSAE combines convolutional and vision-transformer autoencoder branches across four glitch-spectrogram durations. Tests on Gravity Spy O3 data assess latent-space clustering and reconstruction against DIRECT, partially labeled VAT models, and architecture ablations.",
+      "review_id": "VAES7-S06",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T18:55:38.781900+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:8685f7a05abc8b74f073665a7697cbb546aa1b4814267f5f4aca4c0ea51ad81b",
+        "pdf_pages": 10,
+        "source_url": "https://arxiv.org/pdf/2404.15552v1",
+        "source_version_id": "arxiv:2404.15552v1"
+      },
+      "summary_source_sha256": "b16c42755dedbf997d44f45e70bbab4ebef387ad8fafed990bad30e523ee9f9f",
+      "target_pages_read": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "title": "Cross-Temporal Spectrogram Autoencoder (CTSAE): Unsupervised Dimensionality Reduction for Clustering Gravitational Wave Glitches"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
@@ -287418,7 +288727,7 @@
       "primary": "generative_model.vae",
       "secondary": []
     },
-    "summary": "This paper extends the SOAP all-sky continuous gravitational wave search by using a conditional variational auto-encoder (CVAE) to rapidly estimate Bayesian posteriors on Doppler parameters from signal tracks, reducing follow-up parameter space by factors of O(10^-7) for SNR 100 signals.",
+    "summary": "A conditional variational autoencoder infers four continuous-wave Doppler parameters from simulated noisy tracks and SOAP Viterbi outputs. Tests compare posteriors with nested sampling and measure a 95%posterior-volume fraction relative to the SOAP search region.",
     "detector": [
       "generic"
     ],
@@ -287535,6 +288844,199 @@
         "source_url": "https://arxiv.org/pdf/2209.02031v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Express10^-7 as the retained95%-posterior-volume fraction relative to SOAP four-Doppler search box at SNR100, rather than ambiguous acceleration or reduction factor.",
+      "entry_id": "2022BayleyRapidparameterestimation",
+      "evidence": [
+        {
+          "native_end_offset": 3205,
+          "native_page_text_sha256": "fade37b874e55c619fb6556a507341161429785667888f568709cbc2eb889b5b",
+          "native_start_offset": 2693,
+          "pdf_page": 4,
+          "purpose": "Actual probabilistic networks and KL/reconstruction training objective.",
+          "quote": "The three neural networks model these distributions by\noutputting parameters describing a distribution, i.e. the\nmean and variance of a Gaussian distribution. The cost\nfunction then approximates Eq. 6 by taking the average\nover a batch or draws from the prior and likelihood such\nthat\n⟨H⟩≲1\nNb\nNb\nX\nn=1\n[−log rθ2(xn|zn, yn)\n+KL [qφ(zn|xn, yn)||rθ1(zn|yn)]]\n(7)\nwhere Nb is the number of instances of x and y used per\ntraining step (the batch size).\nThe right hand side of\nEq. 7 is then used to train the network."
+        },
+        {
+          "native_end_offset": 4260,
+          "native_page_text_sha256": "d348fcac18c7cd60f02c0cf89d9378b85422350d0cf46b661224174ca9be8e80",
+          "native_start_offset": 3551,
+          "pdf_page": 7,
+          "purpose": "Actual convolutional/FCconditionalVAEdesigns.",
+          "quote": "The models used for the analysis\ncontain the two encoders which approximate the distri-\nbutions rθ1(z|y) and qφ(z|x, y) and the decoder which\napproximates rθ2(x|z, y). Each of which are composed\nof convolutional and fully connected layers and output\nsome parameters which describe a probability distribu-\ntion. They each share a set of convolutional layers which\naims to extract information that the three networks will\nshare, this is then fed into separate fully connected lay-\ners. The weights and bias of the convolutional layers are\nshared between the networks as shown in Tab. II. The\nidea being that the representation of the y data output\nfrom the convolutional layers should be common to all\nnetworks."
+        },
+        {
+          "native_end_offset": 2348,
+          "native_page_text_sha256": "41d61280a65332eccefe073af6cb6ef0642f89cd5d9b6f73e24dbb79b460c3b0",
+          "native_start_offset": 1589,
+          "pdf_page": 9,
+          "purpose": "Actual400-case Gaussian-track experiment and Dynesty baseline",
+          "quote": "To test the CVAE 400 pieces of data are generated us-\ning the same methods as outlined in Sec. IV 1, this data-\nset is not used during the training procedure. Each of the\npieces of test data are input to the CVAE which then gen-\nerates 10000 samples from the respective posterior distri-\nbutions on the four Doppler parameters (γ, β, f0, ˙f0). We\nthen run the nested sampling algorithm Dynesty [34] on\nthe same pieces of test data, generating samples from\nthe posterior on the same Doppler parameters. Dynesty\nis run using a Gaussian likelihood function with a ﬁxed\nnoise variance of 0.01Hz and 1000 live points. To demon-\nstrate the accuracy of the CVAE we show the comparison\nof the posterior samples from the CVAE and dynesty for\neach of the test examples."
+        },
+        {
+          "native_end_offset": 3597,
+          "native_page_text_sha256": "41d61280a65332eccefe073af6cb6ef0642f89cd5d9b6f73e24dbb79b460c3b0",
+          "native_start_offset": 3214,
+          "pdf_page": 9,
+          "purpose": "Actual500-case Viterbi test and output definition",
+          "quote": "To test how the\nCVAE described in Sec. V performs on this task, a set\nof 500 Viterbi tracks are generated in the same way as\nSec. IV 2 and are not used in the training procedure.\nEach of the 500 Viterbi tracks are input to the CVAE\nwhich then outputs 5000 samples from the posterior\ndistribution on the four Doppler parameters and the\n362 track conditions as described in Sec. III B."
+        },
+        {
+          "native_end_offset": 1516,
+          "native_page_text_sha256": "b9ae3cd009b4122e4cbb2a356c3b58f35c6a5ef862656b89af54d9e24bf85e7e",
+          "native_start_offset": 700,
+          "pdf_page": 11,
+          "purpose": "Exact95%-volume numerator and SOAP search-box denominator",
+          "quote": "ranges in which we search. After the SOAP search has\nrun these parameters are limited to\nγ ∈[0, 2π] rad\nβ ∈[−π/2, π/2] rad\nf0 ∈0.1 Hz\n˙f0 ∈[−1 × 10−11, 0] Hz s−1,\n(14)\nwhere f0 is limited to the 0.1 Hz wide sub-band width\nsearched over by SOAP. For each of the test examples\nwhich cross the SOAP detection threshold, we can make\nan estimate of the parameter space volume which is con-\ntained within a 95% conﬁdence region, then compare this\nto the total search volume. Figure 10 shows the reduc-\ntion in parameter space as a function of the SNR of a\nsignal, this is the ratio of the volume contained in the\n95% region of the Doppler posterior compared to the to-\ntal volume deﬁned by the ranges in Eq. 14. Figure 10\nshows that at an SNR of 100 the median that the pa-\nrameter space is reduced is by a factor of 10−7."
+        },
+        {
+          "native_end_offset": 570,
+          "native_page_text_sha256": "dc1f07bd61ba32dabe6fe5dbddd4854a4e88a1291f231443cb657ab4d42463c7",
+          "native_start_offset": 173,
+          "pdf_page": 12,
+          "purpose": "Viterbi p–p evaluation sample count and combined value",
+          "quote": "FIG. 9: The p-p plot for the posteriors estimated by the\nCVAE from a set of 500 Viterbi tracks. This is the\nfraction of events which lie in the given conﬁdence\ninterval of each of the 1D marginalised posterior\ndistributions. The grey regions refer the the one, two\nand three σ conﬁdence bounds expected from a uniform\ndistribution with 500 events. The combined p-value\nover all parameters is 0.36."
+        },
+        {
+          "native_end_offset": 1531,
+          "native_page_text_sha256": "f513f30b5ec906f69f387052390e070d5d99033d75df6a8d2e2dc072b4397e06",
+          "native_start_offset": 1160,
+          "pdf_page": 13,
+          "purpose": "Two simulated test settings; not observed candidate inference",
+          "quote": "We test the method in two diﬀerent simulated data-\nsets, a CW frequency evolution with Gaussian noise\nadded to the frequency bin locations and Viterbi tracks\ngenerated from CW signals injected into Gaussian noise\ntime series. This allows us to compare the CVAE ap-\nproach to traditional sampling methods as well as demon-\nstrate its performance in a realistic simulation."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Dynesty Gaussian-likelihood inference on the same test inputs with1000live points; reference model is this simplified track setup.",
+          "evaluation_data": "400 held-out CW frequency tracks with additive Gaussian frequency-bin noise, simulated separately from training.",
+          "evidence_indices": [
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "10000posterior samples per case on four Doppler parameters; posterior plots and p–p curves against Dynesty.",
+          "name": "Gaussian-perturbed frequency-track posterior comparison",
+          "scope": "Posterior agreement in synthetic Gaussian-perturbed tracks, not a comparison with nested sampling on actual Viterbi outputs."
+        },
+        {
+          "denominator_or_baseline": "Four-dimensional SOAP search region with full sky,0.1Hzfrequency sub-band and stated spindown range; fraction is posterior volume divided by that region, not runtime acceleration.",
+          "evaluation_data": "500 simulated Viterbi tracks from CW injections into Gaussian time series; volume comparison selects cases crossing SOAP detection threshold.",
+          "evidence_indices": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "5000posterior samples per track; four-parameter p–p combined p-value0.36;95%posterior-volume fraction around10^-7at SNR100.",
+          "name": "SOAP Viterbi posterior and search-region reduction",
+          "scope": "Simulation posterior calibration and candidate follow-up localization. A possible more sensitive matched-filter follow-up is a downstream use, not performed detection-efficiency validation."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper extends the SOAP all-sky continuous gravitational wave search by using a conditional variational auto-encoder (CVAE) to rapidly estimate Bayesian posteriors on Doppler parameters from signal tracks, reducing follow-up parameter space by factors of O(10^-7) for SNR 100 signals.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 7,
+              "quote": "The models used for the analysis\ncontain the two encoders which approximate the distri-\nbutions rθ1(z|y) and qφ(z|x, y) and the decoder which\napproximates rθ2(x|z, y). Each of which are composed\nof convolutional and fully connected layers and output\nsome parameters which describe a probability distribu-\ntion. They each share a set of convolutional layers which\naims to extract information that the three networks will\nshare, this is then fed into separate fully connected lay-\ners. The weights and bias of the convolutional layers are\nshared between the networks as shown in Tab. II. The\nidea being that the representation of the y data output\nfrom the convolutional layers should be common to all\nnetworks.",
+              "reviewed_at": "2026-12-11T17:53:05.981745+00:00",
+              "source": {
+                "asset_id": "sha256:e875ba8012d77dc9b3f8c87354008de78451e630b6850742d01e489046046601",
+                "source_url": "https://arxiv.org/pdf/2209.02031v2",
+                "source_version_id": "sv:arxiv-2209.02031v2"
+              },
+              "source_entry_id": "2022BayleyRapidparameterestimation",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "The three neural networks model these distributions by\noutputting parameters describing a distribution, i.e. the\nmean and variance of a Gaussian distribution. The cost\nfunction then approximates Eq. 6 by taking the average\nover a batch or draws from the prior and likelihood such\nthat\n⟨H⟩≲1\nNb\nNb\nX\nn=1\n[−log rθ2(xn|zn, yn)\n+KL [qφ(zn|xn, yn)||rθ1(zn|yn)]]\n(7)\nwhere Nb is the number of instances of x and y used per\ntraining step (the batch size).\nThe right hand side of\nEq. 7 is then used to train the network.",
+              "reviewed_at": "2026-12-11T17:53:05.981745+00:00",
+              "source": {
+                "asset_id": "sha256:e875ba8012d77dc9b3f8c87354008de78451e630b6850742d01e489046046601",
+                "source_url": "https://arxiv.org/pdf/2209.02031v2",
+                "source_version_id": "sv:arxiv-2209.02031v2"
+              },
+              "source_entry_id": "2022BayleyRapidparameterestimation",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 7,
+              "quote": "The models used for the analysis\ncontain the two encoders which approximate the distri-\nbutions rθ1(z|y) and qφ(z|x, y) and the decoder which\napproximates rθ2(x|z, y). Each of which are composed\nof convolutional and fully connected layers and output\nsome parameters which describe a probability distribu-\ntion. They each share a set of convolutional layers which\naims to extract information that the three networks will\nshare, this is then fed into separate fully connected lay-\ners. The weights and bias of the convolutional layers are\nshared between the networks as shown in Tab. II. The\nidea being that the representation of the y data output\nfrom the convolutional layers should be common to all\nnetworks.",
+              "reviewed_at": "2026-12-11T17:53:05.981745+00:00",
+              "source": {
+                "asset_id": "sha256:e875ba8012d77dc9b3f8c87354008de78451e630b6850742d01e489046046601",
+                "source_url": "https://arxiv.org/pdf/2209.02031v2",
+                "source_version_id": "sv:arxiv-2209.02031v2"
+              },
+              "source_entry_id": "2022BayleyRapidparameterestimation",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "vae",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "V18",
+      "previous_role_card_sha256": "cb141addf164ef8cce6c654cce895f923510e1a48959485b280016682cf714cb",
+      "replacement_summary": "A conditional variational autoencoder infers four continuous-wave Doppler parameters from simulated noisy tracks and SOAP Viterbi outputs. Tests compare posteriors with nested sampling and measure a 95%posterior-volume fraction relative to the SOAP search region.",
+      "review_id": "VAES7-S07E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T18:57:15.350872+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:e875ba8012d77dc9b3f8c87354008de78451e630b6850742d01e489046046601",
+        "pdf_pages": 14,
+        "source_url": "https://arxiv.org/pdf/2209.02031v2",
+        "source_version_id": "sv:arxiv-2209.02031v2"
+      },
+      "summary_source_sha256": "e5a3f8ec26a424a85ab0b97ca4c03243c6dcb1131c2c30fdfcfba30a8625ce44",
+      "target_pages_read": [
+        4,
+        7,
+        9,
+        11,
+        12,
+        13
+      ],
+      "title": "Rapid Parameter Estimation for an All-Sky Continuous Gravitational Wave Search Using Conditional Varitational Auto-Encoders"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
