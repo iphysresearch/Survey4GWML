@@ -31957,24 +31957,20 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "This work develops and compares five deep neural network architectures—LSTM encoder-decoder, CNN-LSTM hybrid, ACRED-Net (transformer), U-Net with attention gates, and a novel Multi-Scale Frequency-Aware architecture—for denoising gravitational-wave signals from binary black hole mergers. The architectures are trained on simulated signals across the full spin parameter space and validated on real LIGO-Virgo-KAGRA events spanning three observing runs.",
+      "explanation": "Compares neural denoisers for simulated binary-black-hole waveforms and applies a frequency-aware reconstruction model to selected LIGO events.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
-      "ai_ml_role": "Five neural network architectures (recurrent, convolutional-recurrent, transformer-based, U-Net with attention, and frequency-decomposed) are trained end-to-end for gravitational-wave denoising using supervised learning with MSE loss, Adam optimization, and early stopping.",
-      "gw_connection": "The networks denoise binary black hole merger signals in LIGO-Virgo-KAGRA detector data, trained on SEOBNRv4 and SEOBNRv4P waveforms spanning non-spinning, aligned-spin, and precessing-spin configurations across the mass range m₁,₂ ∈ [5,100] M☉.",
+      "ai_ml_role": "Trains and compares recurrent, convolutional, attention and U-Net denoisers on a shared finite BBH simulation dataset; applies its multiscale frequency-aware network to known-event strain.",
+      "gw_connection": "Quasi-circular aligned/precessing BBH waveforms in specified mass/spin ranges, simulated detector noise, and Hanford/Livingston reconstructions ofGW150914,GW200129andGW231226.",
       "limitations": [
-        "Training performed exclusively on H1 strain with simulated Gaussian noise; real non-Gaussian transients (glitches) are not suppressed and cause rare high-amplitude outputs in background data",
-        "Parameter space restricted to quasi-circular BBH systems; does not extend to binary neutron stars, neutron star–black hole systems, eccentric orbits, or intermediate mass-ratio inspirals",
-        "Single-detector denoising without coherent multi-detector likelihood; separate reconstructions from H1 and L1 do not guarantee consistent intrinsic source parameters",
-        "Trained SNR distribution peaks at SNR ~ 10–30; not optimized for sub-threshold or marginal-SNR events relevant to third-generation detectors",
-        "Applied as post-detection reconstruction on segments already identified as containing signals; detection performance characterized in Section 4.2 is a preliminary observation motivating future study, not a validated search pipeline"
+        "Known-event reconstruction against reference templates is distinct from blind search performance or all-waveform/noise generalization. The registered PDF has image-object warnings; only verified native-text passages are used here."
       ],
       "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:37:25+00:00",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-11T17:48:36+00:00",
       "direct_gw_experiment": true,
       "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
         "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
         "source_version_id": "arxiv:2609.13272v1",
@@ -31983,24 +31979,34 @@
       },
       "evidence": [
         {
-          "purpose": "Deep learning architectures trained for GW denoising",
-          "pdf_page": 1,
-          "quote": "cost that will become prohibitive as\nnext-generation detectors push event rates beyond current capabilities. Deep learning\ndenoising offers a path to real-time reconstruction, yet existing methods are developed on\nnarrow parameter spaces, precluding principled comparison and reliable deployment. We\npresent the first controlled comparison of five neural-network architectures for\ngravitational-wave denoising, trained identically across the complete range of\nastrophysically-motivated spinning binary-black-hole configurations. A unifying principle"
+          "purpose": "Performed five architecture alternatives, including attention U-Net and multiscale branches.",
+          "pdf_page": 4,
+          "quote": "We implement and compare five architectures representing fundamentally different processing\nparadigms, summarized in Table 1:\n1. baseline LSTM encoder-decoder (∼243K parameters), establishing the performance floor\nof purely recurrent processing;\n2. CNN-LSTM hybrid (∼26.5M parameters), prepending a pyramid of convolutional kernels\n(k = 512 →48) that extract multi-scale local features before recurrent temporal integration;\n3. ACRED-Net (∼22.0M parameters), transformer-style encoder-decoder combining\nmulti-head self- and cross-attention with convolutional and bidirectional LSTM processing;\n4. U-Net with attention gates (∼172M parameters), whose gated skip connections preserve\nfine-grained features across a 5-level multi-resolution hierarchy; and\n5. Multi-Scale Frequency-Aware (Multi-Frequency) architecture (∼59.1M parameters),\nwhich routes the input through seven parallel branches explicitly specialized for different\nfrequency bands — three large-kernel branches targeting the low-frequency inspiral and four\nsmall-kernel branches targeting the merger and ringdown — followed by cross-frequency\nintegration and recurrent reconstruction."
         },
         {
-          "purpose": "Network application to real LIGO-Virgo-KAGRA events",
-          "pdf_page": 16,
-          "quote": "noise containing no known gravitational-wave signal (Section 4.2).\n4.1\nDenoising of Real Gravitational Wave Events\nTable 6: Source parameters and denoising metrics for the three real gravitational wave events. Source\nparameters are maximum-likelihood estimates from the PE data release posteriors, used for template\ngeneration. Mc is the chirp mass, q = m2/m1 ≤1 is the mass ratio, ρnet is the network SNR, and\nfmerger is"
+          "purpose": "Actual ACRED-Net transformer-style attention/recurrent/convolutional design.",
+          "pdf_page": 40,
+          "quote": "Our transformer-based architecture, ACRED-Net\n(Attentive Convolutional Recurrent Encoder-Decoder Network), combines multi-head self-attention\nwith convolutional feature extraction and bidirectional LSTMs. For gravitational wave denoising,\nthis enables direct modeling of correlations between early inspiral and late ringdown features,\ndata-dependent feature aggregation adapting to varying signal morphologies, and efficient\nparallelization across the temporal dimension.\nArchitecture Specification\nThe complete ACRED-Net architecture is illustrated in Figure 25,\nincorporating positional encoding, multi-head self-attention, cross-attention, and convolutional\nrefinement within an encoder-decoder framework."
         },
         {
-          "purpose": "Multi-Frequency architecture with frequency-decomposed branches",
-          "pdf_page": 23,
-          "quote": "incorporating physically motivated architectural inductive biases,\n(ii) performing controlled, like-for-like comparisons across model families, and (iii) validating\nperformance on real detector data. The main findings are as follows.\nWe introduced a Multi-Scale Frequency-Aware (Multi-Frequency) architecture that routes signal\ncontent through parallel branches specialized to the inspiral-, merger-, and ringdown-dominated\nfrequency bands. This decomposition mitigates the time–frequency resolution trade-off inherent to\nfixed-kernel designs, while the cross-frequency"
+          "purpose": "Frequency-branch feature concatenation, not ensemble votes.",
+          "pdf_page": 45,
+          "quote": "All branches are then concatenated:\nhconcat = [hlow, integrated, hhigh, att\n1\n, hhigh, att\n2\n,\nhhigh, att\n3\n, hhigh, att\n4\n]\n(48)"
         },
         {
-          "purpose": "Training on full BBH spin parameter space including precessing systems",
+          "purpose": "Actual same-condition supervised denoising training.",
+          "pdf_page": 4,
+          "quote": "All five architectures are trained under identical conditions: the mean-squared-error loss between\npredicted and clean whitened waveforms, the Adam optimizer [18] with initial learning rate 10−3\nand ReduceLROnPlateau scheduling, early stopping with a patience of 5 epochs (maximum 50),\nand model checkpointing at each validation-loss minimum. To suppress spurious signal\nhallucination on noise-dominated inputs, the training set is augmented with pure-noise samples\nwhose target output is identically zero; the augmentation fraction of 30%, adopted uniformly across\nall architectures, is established by the ablation study in Section 3.1. All computations use double\nprecision on a single NVIDIA A40 GPU. Full optimization, regularization, and infrastructure\ndetails are given in Section D."
+        },
+        {
+          "purpose": "Bounded source distribution: approximants,masses and mass ratio.",
           "pdf_page": 3,
-          "quote": "methods truncated critical information. We systematically incorporate generically\nspinning BBH waveforms throughout our training framework, addressing the non-spinning\nrestriction in Wei and Huerta’s [9] work and limited validation in George and Huerta [7]. Our\ntraining encompasses the full range of astrophysically motivated spin configurations, including both\naligned and precessing systems that dominate observational catalogs. Our 14-dimensional\nparameter space described in Section A.2 substantially broadens beyond"
+          "quote": "Our training and testing datasets each comprise 20,000 simulated BBH signals, generated with the\neffective-one-body approximants SEOBNRv4 opt (non-spinning and aligned-spin systems) and\nSEOBNRv4P (precessing systems) [13, 14] using PyCBC [15]. Each signal spans 2 s at a sampling\nrate of 4096 Hz, with the merger placed 0.1 s before the end of the segment, capturing the complete\ninspiral–merger–ringdown evolution. The datasets follow a 2:1:1 composition — 50%\nprecessing-spin, 25% aligned-spin, and 25% non-spinning systems — reflecting the expectation that\ngeneric spin orientations dominate the astrophysical population [16].\nComponent masses span m1,2 ∈[5, 100] M⊙with mass ratio q ≥1/6, sampled uniformly in the"
+        },
+        {
+          "purpose": "Three H1/L1 known-event comparisons over the stated cropped metric window.",
+          "pdf_page": 17,
+          "quote": "Figure 8: Denoised outputs from the Multi-Frequency architecture applied to real LIGO strain data\nfor three binary black hole events spanning three observing runs. Each subfigure shows H1 (top) and\nL1 (bottom) data. In each panel: LIGO open data after whitening and bandpass filtering (blue), a\nposterior-ensemble 90% credible-interval band centered on the maximum-likelihood waveform tem-\nplate (grey shading; cf. Fig. 6 of [25] for the analogous construction applied to GW150914 itself), and\nthe model denoised output (red). The vertical dashed line marks the merger at t = 0. The displayed\nwindow ([−0.1, +0.01] s) captures the high-signal-power region near merger; the full 2-second prepro-\ncessed segment was used as model input. Metrics in each panel are computed over the [−0.1, +0.01] s\nwindow and compared against the maximum-likelihood template."
         }
       ]
     },
@@ -32023,7 +32029,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "First systematic comparison of five deep learning architectures for gravitational-wave denoising, trained on the full astrophysical parameter space of spinning binary black holes, with a novel Multi-Scale Frequency-Aware architecture achieving best reconstruction while generalizing to real LIGO-Virgo-KAGRA data without retraining.",
+    "summary": "Five neural architectures are compared for denoising simulated quasi-circular BBH waveforms within specified mass and spin ranges. A multiscale frequency-aware model is also applied to three known LIGO events, with reconstruction metrics compared against event-specific waveform references.",
     "detector": [
       "kagra",
       "ligo",
@@ -32047,7 +32053,7 @@
     "document_role_provenance": {
       "basis": "inclusion_rationale",
       "entry_id": "arxiv:2609.13272v1",
-      "reviewed_at": "2026-12-04T17:37:25+00:00",
+      "reviewed_at": "2026-12-11T17:48:36+00:00",
       "source": {
         "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
         "source_version_id": "arxiv:2609.13272v1",
@@ -32057,7 +32063,7 @@
       "evidence_status": "full_text",
       "authority": "source_review",
       "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
@@ -32196,6 +32202,243 @@
         "child": "unet"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The short summary claims full astrophysical parameter-space coverage and unconstrained LVK transfer; actual tests cover a bounded quasi-circular BBH simulation distribution and three H1/L1 known-event reconstructions.",
+      "entry_id": "arxiv:2609.13272v1",
+      "evidence": [
+        {
+          "native_end_offset": 3028,
+          "native_page_text_sha256": "352a769585bff16fbd621a34bdc3e4d6804268b084dcf73ffac440322ee0347a",
+          "native_start_offset": 1881,
+          "pdf_page": 4,
+          "purpose": "Performed five architecture alternatives, including attention U-Net and multiscale branches.",
+          "quote": "We implement and compare five architectures representing fundamentally different processing\nparadigms, summarized in Table 1:\n1. baseline LSTM encoder-decoder (∼243K parameters), establishing the performance floor\nof purely recurrent processing;\n2. CNN-LSTM hybrid (∼26.5M parameters), prepending a pyramid of convolutional kernels\n(k = 512 →48) that extract multi-scale local features before recurrent temporal integration;\n3. ACRED-Net (∼22.0M parameters), transformer-style encoder-decoder combining\nmulti-head self- and cross-attention with convolutional and bidirectional LSTM processing;\n4. U-Net with attention gates (∼172M parameters), whose gated skip connections preserve\nfine-grained features across a 5-level multi-resolution hierarchy; and\n5. Multi-Scale Frequency-Aware (Multi-Frequency) architecture (∼59.1M parameters),\nwhich routes the input through seven parallel branches explicitly specialized for different\nfrequency bands — three large-kernel branches targeting the low-frequency inspiral and four\nsmall-kernel branches targeting the merger and ringdown — followed by cross-frequency\nintegration and recurrent reconstruction."
+        },
+        {
+          "native_end_offset": 3581,
+          "native_page_text_sha256": "d9fe9194639717b575ba13a2228d281816eb7105f483d192270424c12f33ded8",
+          "native_start_offset": 2873,
+          "pdf_page": 40,
+          "purpose": "Actual ACRED-Net transformer-style attention/recurrent/convolutional design.",
+          "quote": "Our transformer-based architecture, ACRED-Net\n(Attentive Convolutional Recurrent Encoder-Decoder Network), combines multi-head self-attention\nwith convolutional feature extraction and bidirectional LSTMs. For gravitational wave denoising,\nthis enables direct modeling of correlations between early inspiral and late ringdown features,\ndata-dependent feature aggregation adapting to varying signal morphologies, and efficient\nparallelization across the temporal dimension.\nArchitecture Specification\nThe complete ACRED-Net architecture is illustrated in Figure 25,\nincorporating positional encoding, multi-head self-attention, cross-attention, and convolutional\nrefinement within an encoder-decoder framework."
+        },
+        {
+          "native_end_offset": 779,
+          "native_page_text_sha256": "e7981fd53a4eccfdac99432ef03a2c46abeb987f91b04e69786acf7ab688c85f",
+          "native_start_offset": 650,
+          "pdf_page": 45,
+          "purpose": "Frequency-branch feature concatenation, not ensemble votes.",
+          "quote": "All branches are then concatenated:\nhconcat = [hlow, integrated, hhigh, att\n1\n, hhigh, att\n2\n,\nhhigh, att\n3\n, hhigh, att\n4\n]\n(48)"
+        },
+        {
+          "native_end_offset": 4232,
+          "native_page_text_sha256": "352a769585bff16fbd621a34bdc3e4d6804268b084dcf73ffac440322ee0347a",
+          "native_start_offset": 3443,
+          "pdf_page": 4,
+          "purpose": "Actual same-condition supervised denoising training.",
+          "quote": "All five architectures are trained under identical conditions: the mean-squared-error loss between\npredicted and clean whitened waveforms, the Adam optimizer [18] with initial learning rate 10−3\nand ReduceLROnPlateau scheduling, early stopping with a patience of 5 epochs (maximum 50),\nand model checkpointing at each validation-loss minimum. To suppress spurious signal\nhallucination on noise-dominated inputs, the training set is augmented with pure-noise samples\nwhose target output is identically zero; the augmentation fraction of 30%, adopted uniformly across\nall architectures, is established by the ablation study in Section 3.1. All computations use double\nprecision on a single NVIDIA A40 GPU. Full optimization, regularization, and infrastructure\ndetails are given in Section D."
+        },
+        {
+          "native_end_offset": 5092,
+          "native_page_text_sha256": "744301837d448f1690427cb017e87087c73293dcb0218d3c2b8b03e93bad0516",
+          "native_start_offset": 4375,
+          "pdf_page": 3,
+          "purpose": "Bounded source distribution: approximants,masses and mass ratio.",
+          "quote": "Our training and testing datasets each comprise 20,000 simulated BBH signals, generated with the\neffective-one-body approximants SEOBNRv4 opt (non-spinning and aligned-spin systems) and\nSEOBNRv4P (precessing systems) [13, 14] using PyCBC [15]. Each signal spans 2 s at a sampling\nrate of 4096 Hz, with the merger placed 0.1 s before the end of the segment, capturing the complete\ninspiral–merger–ringdown evolution. The datasets follow a 2:1:1 composition — 50%\nprecessing-spin, 25% aligned-spin, and 25% non-spinning systems — reflecting the expectation that\ngeneric spin orientations dominate the astrophysical population [16].\nComponent masses span m1,2 ∈[5, 100] M⊙with mass ratio q ≥1/6, sampled uniformly in the"
+        },
+        {
+          "native_end_offset": 975,
+          "native_page_text_sha256": "f6f17bce07b474a020b3ed4c774df51222e1171e36e8370cd2e249394bfdcd6b",
+          "native_start_offset": 120,
+          "pdf_page": 17,
+          "purpose": "Three H1/L1 known-event comparisons over the stated cropped metric window.",
+          "quote": "Figure 8: Denoised outputs from the Multi-Frequency architecture applied to real LIGO strain data\nfor three binary black hole events spanning three observing runs. Each subfigure shows H1 (top) and\nL1 (bottom) data. In each panel: LIGO open data after whitening and bandpass filtering (blue), a\nposterior-ensemble 90% credible-interval band centered on the maximum-likelihood waveform tem-\nplate (grey shading; cf. Fig. 6 of [25] for the analogous construction applied to GW150914 itself), and\nthe model denoised output (red). The vertical dashed line marks the merger at t = 0. The displayed\nwindow ([−0.1, +0.01] s) captures the high-signal-power region near merger; the full 2-second prepro-\ncessed segment was used as model input. Metrics in each panel are computed over the [−0.1, +0.01] s\nwindow and compared against the maximum-likelihood template."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Same stated simulated dataset/training protocol and waveform references, with LSTM/CNN-LSTM/ACRED-Net/U-Net/frequency-aware models separately evaluated.",
+          "evaluation_data": "SEOBNRv4_opt/SEOBNRv4Pquasi-circularBBHwaveforms, component masses5–100solar masses,q≥1/6, stated aligned/precessing/nonspinning mixture; aLIGO-design colored Gaussian noise.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Reported denoising/reconstruction comparisons across five separately trained architectures; no universal first-study or full-astrophysical-space assertion retained.",
+          "name": "Controlled five-architecture simulation comparison",
+          "scope": "Finite waveform/model/prior support, not all astrophysical BBH or actual multi-detector search sensitivity."
+        },
+        {
+          "denominator_or_baseline": "Named event-specific waveform/template references and posterior bands; not a blind recovery rate or Virgo/KAGRAstrainvalidation.",
+          "evaluation_data": "GW150914,GW200129andGW231226 Hanford/Livingston strain; full2sinput and displayed−0.1to+0.01smergerregion.",
+          "evidence_indices": [
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Event reconstruction metrics compare output with a maximum-likelihood reference in the stated cropped window.",
+          "name": "Three known-event H1/L1 reconstruction applications",
+          "scope": "Application without target-event retraining is distinct from unconditional waveform/noise generalization."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "First systematic comparison of five deep learning architectures for gravitational-wave denoising, trained on the full astrophysical parameter space of spinning binary black holes, with a novel Multi-Scale Frequency-Aware architecture achieving best reconstruction while generalizing to real LIGO-Virgo-KAGRA data without retraining.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "We implement and compare five architectures representing fundamentally different processing\nparadigms, summarized in Table 1:\n1. baseline LSTM encoder-decoder (∼243K parameters), establishing the performance floor\nof purely recurrent processing;\n2. CNN-LSTM hybrid (∼26.5M parameters), prepending a pyramid of convolutional kernels\n(k = 512 →48) that extract multi-scale local features before recurrent temporal integration;\n3. ACRED-Net (∼22.0M parameters), transformer-style encoder-decoder combining\nmulti-head self- and cross-attention with convolutional and bidirectional LSTM processing;\n4. U-Net with attention gates (∼172M parameters), whose gated skip connections preserve\nfine-grained features across a 5-level multi-resolution hierarchy; and\n5. Multi-Scale Frequency-Aware (Multi-Frequency) architecture (∼59.1M parameters),\nwhich routes the input through seven parallel branches explicitly specialized for different\nfrequency bands — three large-kernel branches targeting the low-frequency inspiral and four\nsmall-kernel branches targeting the merger and ringdown — followed by cross-frequency\nintegration and recurrent reconstruction.",
+              "reviewed_at": "2026-12-11T17:13:37.188449+00:00",
+              "source": {
+                "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
+                "source_url": "https://arxiv.org/pdf/2609.13272v1",
+                "source_version_id": "arxiv:2609.13272v1"
+              },
+              "source_entry_id": "arxiv:2609.13272v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 40,
+              "quote": "Our transformer-based architecture, ACRED-Net\n(Attentive Convolutional Recurrent Encoder-Decoder Network), combines multi-head self-attention\nwith convolutional feature extraction and bidirectional LSTMs. For gravitational wave denoising,\nthis enables direct modeling of correlations between early inspiral and late ringdown features,\ndata-dependent feature aggregation adapting to varying signal morphologies, and efficient\nparallelization across the temporal dimension.\nArchitecture Specification\nThe complete ACRED-Net architecture is illustrated in Figure 25,\nincorporating positional encoding, multi-head self-attention, cross-attention, and convolutional\nrefinement within an encoder-decoder framework.",
+              "reviewed_at": "2026-12-11T17:13:37.188449+00:00",
+              "source": {
+                "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
+                "source_url": "https://arxiv.org/pdf/2609.13272v1",
+                "source_version_id": "arxiv:2609.13272v1"
+              },
+              "source_entry_id": "arxiv:2609.13272v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "We implement and compare five architectures representing fundamentally different processing\nparadigms, summarized in Table 1:\n1. baseline LSTM encoder-decoder (∼243K parameters), establishing the performance floor\nof purely recurrent processing;\n2. CNN-LSTM hybrid (∼26.5M parameters), prepending a pyramid of convolutional kernels\n(k = 512 →48) that extract multi-scale local features before recurrent temporal integration;\n3. ACRED-Net (∼22.0M parameters), transformer-style encoder-decoder combining\nmulti-head self- and cross-attention with convolutional and bidirectional LSTM processing;\n4. U-Net with attention gates (∼172M parameters), whose gated skip connections preserve\nfine-grained features across a 5-level multi-resolution hierarchy; and\n5. Multi-Scale Frequency-Aware (Multi-Frequency) architecture (∼59.1M parameters),\nwhich routes the input through seven parallel branches explicitly specialized for different\nfrequency bands — three large-kernel branches targeting the low-frequency inspiral and four\nsmall-kernel branches targeting the merger and ringdown — followed by cross-frequency\nintegration and recurrent reconstruction.",
+              "reviewed_at": "2026-12-11T17:13:37.188449+00:00",
+              "source": {
+                "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
+                "source_url": "https://arxiv.org/pdf/2609.13272v1",
+                "source_version_id": "arxiv:2609.13272v1"
+              },
+              "source_entry_id": "arxiv:2609.13272v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 40,
+              "quote": "Our transformer-based architecture, ACRED-Net\n(Attentive Convolutional Recurrent Encoder-Decoder Network), combines multi-head self-attention\nwith convolutional feature extraction and bidirectional LSTMs. For gravitational wave denoising,\nthis enables direct modeling of correlations between early inspiral and late ringdown features,\ndata-dependent feature aggregation adapting to varying signal morphologies, and efficient\nparallelization across the temporal dimension.\nArchitecture Specification\nThe complete ACRED-Net architecture is illustrated in Figure 25,\nincorporating positional encoding, multi-head self-attention, cross-attention, and convolutional\nrefinement within an encoder-decoder framework.",
+              "reviewed_at": "2026-12-11T17:13:37.188449+00:00",
+              "source": {
+                "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
+                "source_url": "https://arxiv.org/pdf/2609.13272v1",
+                "source_version_id": "arxiv:2609.13272v1"
+              },
+              "source_entry_id": "arxiv:2609.13272v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "rnn_lstm",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 40,
+              "quote": "Our transformer-based architecture, ACRED-Net\n(Attentive Convolutional Recurrent Encoder-Decoder Network), combines multi-head self-attention\nwith convolutional feature extraction and bidirectional LSTMs. For gravitational wave denoising,\nthis enables direct modeling of correlations between early inspiral and late ringdown features,\ndata-dependent feature aggregation adapting to varying signal morphologies, and efficient\nparallelization across the temporal dimension.\nArchitecture Specification\nThe complete ACRED-Net architecture is illustrated in Figure 25,\nincorporating positional encoding, multi-head self-attention, cross-attention, and convolutional\nrefinement within an encoder-decoder framework.",
+              "reviewed_at": "2026-12-11T17:13:37.188449+00:00",
+              "source": {
+                "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
+                "source_url": "https://arxiv.org/pdf/2609.13272v1",
+                "source_version_id": "arxiv:2609.13272v1"
+              },
+              "source_entry_id": "arxiv:2609.13272v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "transformer",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "We implement and compare five architectures representing fundamentally different processing\nparadigms, summarized in Table 1:\n1. baseline LSTM encoder-decoder (∼243K parameters), establishing the performance floor\nof purely recurrent processing;\n2. CNN-LSTM hybrid (∼26.5M parameters), prepending a pyramid of convolutional kernels\n(k = 512 →48) that extract multi-scale local features before recurrent temporal integration;\n3. ACRED-Net (∼22.0M parameters), transformer-style encoder-decoder combining\nmulti-head self- and cross-attention with convolutional and bidirectional LSTM processing;\n4. U-Net with attention gates (∼172M parameters), whose gated skip connections preserve\nfine-grained features across a 5-level multi-resolution hierarchy; and\n5. Multi-Scale Frequency-Aware (Multi-Frequency) architecture (∼59.1M parameters),\nwhich routes the input through seven parallel branches explicitly specialized for different\nfrequency bands — three large-kernel branches targeting the low-frequency inspiral and four\nsmall-kernel branches targeting the merger and ringdown — followed by cross-frequency\nintegration and recurrent reconstruction.",
+              "reviewed_at": "2026-12-11T17:13:37.188449+00:00",
+              "source": {
+                "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
+                "source_url": "https://arxiv.org/pdf/2609.13272v1",
+                "source_version_id": "arxiv:2609.13272v1"
+              },
+              "source_entry_id": "arxiv:2609.13272v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "unet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "C05",
+      "previous_role_card_sha256": "171d676345baa36dfb287d8838dff6016528b3fc64da705648877783435ab599",
+      "replacement_summary": "Five neural architectures are compared for denoising simulated quasi-circular BBH waveforms within specified mass and spin ranges. A multiscale frequency-aware model is also applied to three known LIGO events, with reconstruction metrics compared against event-specific waveform references.",
+      "review_id": "CNNS3-U01",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T17:37:57.207390+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:c5598e93d8b616725feba060612074ffe831c085e8bda2feee3fca924c48e6f9",
+        "pdf_pages": 52,
+        "source_url": "https://arxiv.org/pdf/2609.13272v1",
+        "source_version_id": "arxiv:2609.13272v1"
+      },
+      "summary_source_sha256": "e42e68f9b5c8cdeb1a26ee77ba84404816b617c0845583b83431e7b874bac300",
+      "target_pages_read": [
+        3,
+        4,
+        17,
+        40,
+        45
+      ],
+      "title": "Survey of Novel Deep Learning Architectures for Denoising Gravitational-wave Signals"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
@@ -75698,7 +75941,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper applies supervised contrastive learning with ResNet-50 to classify gravitational wave signals from core-collapse supernovae, achieving near-perfect detection rates up to 200 kpc and significantly outperforming traditional end-to-end methods.",
+    "summary": "A supervised-contrastive ResNet-50 and MLP classify simulated rotating-core-collapse, neutrino-driven and noise examples. Reported near-unity class true-positive rates at 200 kpc concern the constructed one-vs-rest test; separately held-out waveform tests probe generalization.",
     "detector": [
       "kagra",
       "ligo",
@@ -75905,6 +76148,202 @@
         "child": "resnet"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Near-perfect detection out to200kpc conflates selected simulated three-class ROC performance with a blind end-to-end search reach; the one-vs-rest FPR includes the other signal class.",
+      "entry_id": "arxiv:2601.01376v1",
+      "evidence": [
+        {
+          "native_end_offset": 1697,
+          "native_page_text_sha256": "a34c820aba13c4daeb190eeb60ad8e0e9d1c9baa9045d62fb8e5ce7515ee13e6",
+          "native_start_offset": 1056,
+          "pdf_page": 3,
+          "purpose": "Actual ResNet50 and adapted channel/class counts.",
+          "quote": "We employ the standard ResNet-50 architecture[70]\nas our detection model.\nThe ResNet series of models\nis widely utilized across various computer vision tasks\nand has achieved state-of-the-art results. Furthermore,\npre-trained ResNet models serve as the standard visual\nencoder in some vision-language large models.\nTo ac-\ncommodate our four-channel data, we modified the in-\nput channel dimension of the original model from 3 to\n4. We also adjusted the number of classes in the out-\nput layer to 3, representing rotational signals, neutrino-\ndriven signals, and a noise class, respectively. The model\narchitecture is illustrated in Figure 1."
+        },
+        {
+          "native_end_offset": 3061,
+          "native_page_text_sha256": "a34c820aba13c4daeb190eeb60ad8e0e9d1c9baa9045d62fb8e5ce7515ee13e6",
+          "native_start_offset": 1740,
+          "pdf_page": 3,
+          "purpose": "Actual supervised contrastive stage and separate trained MLP classifier.",
+          "quote": "Our training pipeline is divided into two distinct\nstages, as illustrated in Figure 2. The first stage consists\nof supervised contrastive pre-training [76]. As shown in\nFigure 2(a), each input signal is passed through a ResNet\nencoder to generate a feature vector. Signals from the\nsame class are treated as positive pairs, while signals\nfrom different classes are treated as negative pairs. The\ncontrastive loss is then calculated to train the ResNet en-\ncoder, enabling it to construct a well-structured feature\nspace.\nFIG. 2. The two-stage training pipeline for the contrastive\nlearning model. (a) The contrastive pre-training stage, where\nthe ResNet encoder (indicated by the fire icon) is trained to\noptimize a contrastive loss (Lcont). (b) The downstream clas-\nsification training stage, where the parameters of the ResNet\nencoder are frozen (indicated by the snowflake icon), and its\noutput features are used to train a separate MLP classifier.\nUpon completion of the pre-training stage, we freeze\nthe parameters of the ResNet encoder and append a\nthree-layer MLP classifier, as depicted in Figure 2(b).\nThe objective of this second stage is to fine-tune the\nclassifier to map the extracted feature vectors to their\ncorresponding class labels.\nFor this classification task,\nwe employ the standard CE loss function."
+        },
+        {
+          "native_end_offset": 1580,
+          "native_page_text_sha256": "3d418823e0c1f709ee868eca67cd1656133d78e45df1bb209f7959b9bad953a8",
+          "native_start_offset": 680,
+          "pdf_page": 6,
+          "purpose": "Synthetic class composition and sampled distances.",
+          "quote": "To evaluate the classification efficacy of our model, we\ngenerated a comprehensive synthetic test set compris-\ning 350,000 samples. This dataset includes 50,000 pure\nnoise instances, as well as 150,000 neutrino-driven signals\nand 150,000 rotational signals. Events were simulated at\nFIG. 4. Comparison of t-SNE Feature Space Visualizations.\nThe top panel illustrates the feature distribution derived from\nour contrastive learning method, while the bottom panel cor-\nresponds to features from a model trained end-to-end. The\nfeatures produced by contrastive learning are clearly dis-\ntributed more compactly.\nthree distinct source distances: 10, 200, and 1200 kpc,\nwith 50,000 samples at each distance. The 10 kpc and\n200 kpc distances represent the two distance extremes\nincluded in the training set, while the 1200 kpc data are\nused to explore whether the model can extrapolate to\ngreater distances."
+        },
+        {
+          "native_end_offset": 2259,
+          "native_page_text_sha256": "3d418823e0c1f709ee868eca67cd1656133d78e45df1bb209f7959b9bad953a8",
+          "native_start_offset": 1987,
+          "pdf_page": 6,
+          "purpose": "One-vs-rest TPR/FPR denominators.",
+          "quote": "For our three-class model, the FPR is defined\nas the proportion of samples from the other two classes\nthat are incorrectly classified as the true class depicted in\nthe ROC curve, while the TPR represents the proportion\nof true class samples that are successfully detected."
+        },
+        {
+          "native_end_offset": 529,
+          "native_page_text_sha256": "1aa6cea3e6f6fb0b97caee33aae6ec69029fd6e3a6b11359fdbcdee54c769a38",
+          "native_start_offset": 339,
+          "pdf_page": 7,
+          "purpose": "Specific simulated class ROC point, not an observing-time FAR.",
+          "quote": "For sources\nat 10 and 200 kpc (blue and orange curves), the TPR ap-\nproaches nearly 100% even at an extremely low FPR of\n10−4, and even when extended to 1200 kpc, the TPR\nremains around 80%."
+        },
+        {
+          "native_end_offset": 4187,
+          "native_page_text_sha256": "1aa6cea3e6f6fb0b97caee33aae6ec69029fd6e3a6b11359fdbcdee54c769a38",
+          "native_start_offset": 3365,
+          "pdf_page": 7,
+          "purpose": "Separate held-outKurodawaveformtests explicitly support the summary clause.",
+          "quote": "To evaluate the model’s detection and classification\nperformance on previously unseen GW signals, we with-\nheld the waveforms from Kuroda et al. [83] from the\ntraining set. These signals belong to the neutrino-driven\ncategory, comprising two waveforms: S11.2 GW Nu (N1)\nand S15.0 GW Nu (N2). Notably, N2, despite being a\nneutrino-driven signal, possesses a peak amplitude that\nsignificantly surpasses that of typical rotational signals,\nas shown in Figure 9. To test the classification perfor-\nmance of the contrastive learning model on N1 and N2\nsignals, we randomly generated 75,000 samples for each\nsignal, with 25,000 samples at each of the three distances:\n10 kpc, 200 kpc, and 1200 kpc. Additionally, we sampled\n25,000 noise instances and 25,000 rotational signals at\neach of the three distances as negative samples."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "One-vs-rest FPR includes examples from both other classes, not only instrument noise; compare the separately trained end-to-end classifier.",
+          "evaluation_data": "350000syntheticexamples:50000noise,150000neutrino-drivenand150000rotational; distances10,200and1200kpc.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "The paper reports rotational-class TPRnearly100%at200kpc/FPR10^-4 for this simulated one-vs-rest construction.",
+          "name": "Simulated three-class recognition at selected distances",
+          "scope": "A conditional simulated classification result, not a blindGWsearch distance reach or observing-time FAR."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies supervised contrastive learning with ResNet-50 to classify gravitational wave signals from core-collapse supernovae, achieving near-perfect detection rates up to 200 kpc and significantly outperforming traditional end-to-end methods.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "We employ the standard ResNet-50 architecture[70]\nas our detection model.\nThe ResNet series of models\nis widely utilized across various computer vision tasks\nand has achieved state-of-the-art results. Furthermore,\npre-trained ResNet models serve as the standard visual\nencoder in some vision-language large models.\nTo ac-\ncommodate our four-channel data, we modified the in-\nput channel dimension of the original model from 3 to\n4. We also adjusted the number of classes in the out-\nput layer to 3, representing rotational signals, neutrino-\ndriven signals, and a noise class, respectively. The model\narchitecture is illustrated in Figure 1.",
+              "reviewed_at": "2026-12-11T17:22:19.915536+00:00",
+              "source": {
+                "asset_id": "sha256:06bba01315d9f914ca7404480296f71f7f9ad563df472b970d8a01f49410142c",
+                "source_url": "https://arxiv.org/pdf/2601.01376v1",
+                "source_version_id": "arxiv:2601.01376v1"
+              },
+              "source_entry_id": "arxiv:2601.01376v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "Our training pipeline is divided into two distinct\nstages, as illustrated in Figure 2. The first stage consists\nof supervised contrastive pre-training [76]. As shown in\nFigure 2(a), each input signal is passed through a ResNet\nencoder to generate a feature vector. Signals from the\nsame class are treated as positive pairs, while signals\nfrom different classes are treated as negative pairs. The\ncontrastive loss is then calculated to train the ResNet en-\ncoder, enabling it to construct a well-structured feature\nspace.\nFIG. 2. The two-stage training pipeline for the contrastive\nlearning model. (a) The contrastive pre-training stage, where\nthe ResNet encoder (indicated by the fire icon) is trained to\noptimize a contrastive loss (Lcont). (b) The downstream clas-\nsification training stage, where the parameters of the ResNet\nencoder are frozen (indicated by the snowflake icon), and its\noutput features are used to train a separate MLP classifier.\nUpon completion of the pre-training stage, we freeze\nthe parameters of the ResNet encoder and append a\nthree-layer MLP classifier, as depicted in Figure 2(b).\nThe objective of this second stage is to fine-tune the\nclassifier to map the extracted feature vectors to their\ncorresponding class labels.\nFor this classification task,\nwe employ the standard CE loss function.",
+              "reviewed_at": "2026-12-11T17:22:19.915536+00:00",
+              "source": {
+                "asset_id": "sha256:06bba01315d9f914ca7404480296f71f7f9ad563df472b970d8a01f49410142c",
+                "source_url": "https://arxiv.org/pdf/2601.01376v1",
+                "source_version_id": "arxiv:2601.01376v1"
+              },
+              "source_entry_id": "arxiv:2601.01376v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Our training pipeline is divided into two distinct\nstages, as illustrated in Figure 2. The first stage consists\nof supervised contrastive pre-training [76]. As shown in\nFigure 2(a), each input signal is passed through a ResNet\nencoder to generate a feature vector. Signals from the\nsame class are treated as positive pairs, while signals\nfrom different classes are treated as negative pairs. The\ncontrastive loss is then calculated to train the ResNet en-\ncoder, enabling it to construct a well-structured feature\nspace.\nFIG. 2. The two-stage training pipeline for the contrastive\nlearning model. (a) The contrastive pre-training stage, where\nthe ResNet encoder (indicated by the fire icon) is trained to\noptimize a contrastive loss (Lcont). (b) The downstream clas-\nsification training stage, where the parameters of the ResNet\nencoder are frozen (indicated by the snowflake icon), and its\noutput features are used to train a separate MLP classifier.\nUpon completion of the pre-training stage, we freeze\nthe parameters of the ResNet encoder and append a\nthree-layer MLP classifier, as depicted in Figure 2(b).\nThe objective of this second stage is to fine-tune the\nclassifier to map the extracted feature vectors to their\ncorresponding class labels.\nFor this classification task,\nwe employ the standard CE loss function.",
+              "reviewed_at": "2026-12-11T17:22:19.915536+00:00",
+              "source": {
+                "asset_id": "sha256:06bba01315d9f914ca7404480296f71f7f9ad563df472b970d8a01f49410142c",
+                "source_url": "https://arxiv.org/pdf/2601.01376v1",
+                "source_version_id": "arxiv:2601.01376v1"
+              },
+              "source_entry_id": "arxiv:2601.01376v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "We employ the standard ResNet-50 architecture[70]\nas our detection model.\nThe ResNet series of models\nis widely utilized across various computer vision tasks\nand has achieved state-of-the-art results. Furthermore,\npre-trained ResNet models serve as the standard visual\nencoder in some vision-language large models.\nTo ac-\ncommodate our four-channel data, we modified the in-\nput channel dimension of the original model from 3 to\n4. We also adjusted the number of classes in the out-\nput layer to 3, representing rotational signals, neutrino-\ndriven signals, and a noise class, respectively. The model\narchitecture is illustrated in Figure 1.",
+              "reviewed_at": "2026-12-11T17:22:19.915536+00:00",
+              "source": {
+                "asset_id": "sha256:06bba01315d9f914ca7404480296f71f7f9ad563df472b970d8a01f49410142c",
+                "source_url": "https://arxiv.org/pdf/2601.01376v1",
+                "source_version_id": "arxiv:2601.01376v1"
+              },
+              "source_entry_id": "arxiv:2601.01376v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "Our training pipeline is divided into two distinct\nstages, as illustrated in Figure 2. The first stage consists\nof supervised contrastive pre-training [76]. As shown in\nFigure 2(a), each input signal is passed through a ResNet\nencoder to generate a feature vector. Signals from the\nsame class are treated as positive pairs, while signals\nfrom different classes are treated as negative pairs. The\ncontrastive loss is then calculated to train the ResNet en-\ncoder, enabling it to construct a well-structured feature\nspace.\nFIG. 2. The two-stage training pipeline for the contrastive\nlearning model. (a) The contrastive pre-training stage, where\nthe ResNet encoder (indicated by the fire icon) is trained to\noptimize a contrastive loss (Lcont). (b) The downstream clas-\nsification training stage, where the parameters of the ResNet\nencoder are frozen (indicated by the snowflake icon), and its\noutput features are used to train a separate MLP classifier.\nUpon completion of the pre-training stage, we freeze\nthe parameters of the ResNet encoder and append a\nthree-layer MLP classifier, as depicted in Figure 2(b).\nThe objective of this second stage is to fine-tune the\nclassifier to map the extracted feature vectors to their\ncorresponding class labels.\nFor this classification task,\nwe employ the standard CE loss function.",
+              "reviewed_at": "2026-12-11T17:22:19.915536+00:00",
+              "source": {
+                "asset_id": "sha256:06bba01315d9f914ca7404480296f71f7f9ad563df472b970d8a01f49410142c",
+                "source_url": "https://arxiv.org/pdf/2601.01376v1",
+                "source_version_id": "arxiv:2601.01376v1"
+              },
+              "source_entry_id": "arxiv:2601.01376v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "resnet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "C14",
+      "previous_role_card_sha256": "7d155d813fb792421556c2c5f650d99932d3356c5a3b685c1462423edf7e5345",
+      "replacement_summary": "A supervised-contrastive ResNet-50 and MLP classify simulated rotating-core-collapse, neutrino-driven and noise examples. Reported near-unity class true-positive rates at 200 kpc concern the constructed one-vs-rest test; separately held-out waveform tests probe generalization.",
+      "review_id": "CNNS3-U02E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T17:47:32.989581+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:06bba01315d9f914ca7404480296f71f7f9ad563df472b970d8a01f49410142c",
+        "pdf_pages": 12,
+        "source_url": "https://arxiv.org/pdf/2601.01376v1",
+        "source_version_id": "arxiv:2601.01376v1"
+      },
+      "summary_source_sha256": "471bd36b5f55b4c8679b342397a91387f80794c8d53081d5a0f4c4e63f39e8fd",
+      "target_pages_read": [
+        3,
+        6,
+        7
+      ],
+      "title": "Classifying Core-Collapse Supernova Gravitational Waves using Supervised Contrastive Learning"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
@@ -89647,7 +90086,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper applies manifold learning with a CNN autoencoder to separate resolvable gravitational-wave sources from LISA's confusion-limited background by combining reconstruction error with latent-space geometric structure.",
+    "summary": "A convolutional autoencoder learns synthetic LISA background scalograms. Reconstruction error and a k-nearest-neighbor latent-manifold score are combined to discriminate resolvable-source injections from background, with comparisons against reconstruction error alone.",
     "detector": [
       "ligo",
       "lisa"
@@ -89827,6 +90266,202 @@
         "source_url": "https://arxiv.org/pdf/2511.12845v4"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The public wording should describe simulated resolvable-source/background discrimination with an anomaly score, not independently reconstructed constituent sources of a confusion foreground.",
+      "entry_id": "arxiv:2511.12845v4",
+      "evidence": [
+        {
+          "native_end_offset": 2272,
+          "native_page_text_sha256": "e9b594cd3d8dca993c26cdc88553d4b610e919271876008565f356c758f6f1f5",
+          "native_start_offset": 1008,
+          "pdf_page": 6,
+          "purpose": "Actual deterministic convolutional32dimensionalencoder/decoder.",
+          "quote": "The model consists of a convolutional encoder that compresses CWT scalograms to a\n32-dimensional latent space, and a transposed convolutional decoder that reconstructs scalograms\nfrom latent representations as shown in Fig. 1.\nThe encoder processes CWT scalograms through two-dimensional convolutional layers that\nextract local time-frequency features. The input is processed through two convolutional blocks: the\nfirst uses 3 × 3 kernels to expand from 1 to 16 channels, followed by adaptive average pooling to\n8 × 8 spatial dimensions. The second block expands to 32 channels and pools to 4 × 4 dimensions.\nThis progressive downsampling through convolutions and pooling reduces the spatial dimensions\nfrom 100 × 3600 to 4 × 4 while increasing the channel depth, capturing multi-scale time-frequency\npatterns while preserving local geometric relationships.\nThe flattened spatial features (32 × 4 × 4 = 512 dimensions) are then passed through a linear\nlayer that reduces to 32 dimensions, producing the latent representation z ∈R32. The decoder\nmirrors this structure using transposed convolutions: a linear layer expands from 32 to 512\ndimensions, followed by reshaping and transposed convolutional layers that upsample back to the\noriginal 100 × 3600 dimensions."
+        },
+        {
+          "native_end_offset": 3091,
+          "native_page_text_sha256": "e9b594cd3d8dca993c26cdc88553d4b610e919271876008565f356c758f6f1f5",
+          "native_start_offset": 2556,
+          "pdf_page": 6,
+          "purpose": "Actual MSE background-reconstruction training, not variational latent training.",
+          "quote": "The model contains approximately 33,000 trainable parameters, making it computationally\nefficient while maintaining sufficient capacity to learn the structure of confusion background. We\ntrain the model to minimize mean squared error between input and reconstructed scalograms,\nusing only training background data (confusion noise plus instrumental noise). This ensures the\nmodel learns to reconstruct typical LISA-like background patterns, while resolvable sources\nembedded in the background will produce higher reconstruction errors."
+        },
+        {
+          "native_end_offset": 1168,
+          "native_page_text_sha256": "0801bf76866ef7ed60da7e520f648de9c91c0723675266bdb08279358d7626e8",
+          "native_start_offset": 584,
+          "pdf_page": 7,
+          "purpose": "Actual32-neighbor manifold index and local PCA-assisted score.",
+          "quote": "In parallel, the manifold learning branch (left side)\noperates on the latent space: k-NN search (k=32) identifies nearest neighbors from training data,\nlocal PCA estimates the tangent space, and the off-manifold distance δ⊥(z) quantifies deviation\nfrom the learned manifold. The combined anomaly score s(x) = α · ϵ(x) + β · δ⊥(z) with α = 0.5\nand β = 2.0 (optimal from grid search) leverages both reconstruction error and geometric structure\nto detect resolvable sources in confusion background. During training, the k-NN index is built on\nlatents from confusion background data only."
+        },
+        {
+          "native_end_offset": 3091,
+          "native_page_text_sha256": "e9b594cd3d8dca993c26cdc88553d4b610e919271876008565f356c758f6f1f5",
+          "native_start_offset": 2740,
+          "pdf_page": 6,
+          "purpose": "Trained reconstruction is of background scalograms.",
+          "quote": "We\ntrain the model to minimize mean squared error between input and reconstructed scalograms,\nusing only training background data (confusion noise plus instrumental noise). This ensures the\nmodel learns to reconstruct typical LISA-like background patterns, while resolvable sources\nembedded in the background will produce higher reconstruction errors."
+        },
+        {
+          "native_end_offset": 1168,
+          "native_page_text_sha256": "0801bf76866ef7ed60da7e520f648de9c91c0723675266bdb08279358d7626e8",
+          "native_start_offset": 859,
+          "pdf_page": 7,
+          "purpose": "Actual scalar anomaly score and training-latent index, not an individual-source waveform estimator.",
+          "quote": "The combined anomaly score s(x) = α · ϵ(x) + β · δ⊥(z) with α = 0.5\nand β = 2.0 (optimal from grid search) leverages both reconstruction error and geometric structure\nto detect resolvable sources in confusion background. During training, the k-NN index is built on\nlatents from confusion background data only."
+        },
+        {
+          "native_end_offset": 3067,
+          "native_page_text_sha256": "7888a8fe60d9c01421f4b63f27f2e0f43987cd46fcbfe541bdae01fb15288e69",
+          "native_start_offset": 2214,
+          "pdf_page": 10,
+          "purpose": "Explicit AE-only comparison protocol and test-sample grid selection; independence not newly certified.",
+          "quote": "The grid search includes β = 0 as a baseline corresponding to\nautoencoder-only detection without manifold geometry.\nThe implementation uses PyTorch [17] for model training, NumPy [18] and SciPy [19] for\nnumerical computations, and scikit-learn [20] for nearest-neighbor search and principal component\nanalysis.\n6\nResults\nThe optimal configuration achieves maximum ROC-AUC at α = 0.5 and β = 2.0, indicating that\nmanifold geometry contributes four times more weight than reconstruction error in the combined\nanomaly score.\nTable 2 summarizes performance metrics for the optimal configuration and the\nautoencoder-only baseline. Importantly, both methods use identical data, the same trained\nautoencoder, and the same reconstruction errors; the only difference is that the combined method\naugments the autoencoder scores with manifold geometry information."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Background-versus-injection labels; the learned decoder reconstructs background scalograms and the manifold branch supplies an anomaly score.",
+          "evaluation_data": "SyntheticLISA-likeinstrumental/confusionbackground scalograms and extra resolvable-source injections.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "ROC/anomaly-score discrimination compares the combined reconstruction/off-manifold score with reconstruction error alone; no new numeric performance claim added.",
+          "name": "SyntheticLISA background-versus-injection anomaly discrimination",
+          "scope": "This does not newly establish recovery of each constituent waveform in a confusion foreground; grid-selected score weights/model-selection isolation remain unverified."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies manifold learning with a CNN autoencoder to separate resolvable gravitational-wave sources from LISA's confusion-limited background by combining reconstruction error with latent-space geometric structure.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "The model consists of a convolutional encoder that compresses CWT scalograms to a\n32-dimensional latent space, and a transposed convolutional decoder that reconstructs scalograms\nfrom latent representations as shown in Fig. 1.\nThe encoder processes CWT scalograms through two-dimensional convolutional layers that\nextract local time-frequency features. The input is processed through two convolutional blocks: the\nfirst uses 3 × 3 kernels to expand from 1 to 16 channels, followed by adaptive average pooling to\n8 × 8 spatial dimensions. The second block expands to 32 channels and pools to 4 × 4 dimensions.\nThis progressive downsampling through convolutions and pooling reduces the spatial dimensions\nfrom 100 × 3600 to 4 × 4 while increasing the channel depth, capturing multi-scale time-frequency\npatterns while preserving local geometric relationships.\nThe flattened spatial features (32 × 4 × 4 = 512 dimensions) are then passed through a linear\nlayer that reduces to 32 dimensions, producing the latent representation z ∈R32. The decoder\nmirrors this structure using transposed convolutions: a linear layer expands from 32 to 512\ndimensions, followed by reshaping and transposed convolutional layers that upsample back to the\noriginal 100 × 3600 dimensions.",
+              "reviewed_at": "2026-12-11T17:26:12.898285+00:00",
+              "source": {
+                "asset_id": "sha256:9cb816fdc1c33325612704f5dd51ecfa68b39962b9aec02cb42c670788cab9c9",
+                "source_url": "https://arxiv.org/pdf/2511.12845v4",
+                "source_version_id": "arxiv:2511.12845v4"
+              },
+              "source_entry_id": "arxiv:2511.12845v4",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "The model contains approximately 33,000 trainable parameters, making it computationally\nefficient while maintaining sufficient capacity to learn the structure of confusion background. We\ntrain the model to minimize mean squared error between input and reconstructed scalograms,\nusing only training background data (confusion noise plus instrumental noise). This ensures the\nmodel learns to reconstruct typical LISA-like background patterns, while resolvable sources\nembedded in the background will produce higher reconstruction errors.",
+              "reviewed_at": "2026-12-11T17:26:12.898285+00:00",
+              "source": {
+                "asset_id": "sha256:9cb816fdc1c33325612704f5dd51ecfa68b39962b9aec02cb42c670788cab9c9",
+                "source_url": "https://arxiv.org/pdf/2511.12845v4",
+                "source_version_id": "arxiv:2511.12845v4"
+              },
+              "source_entry_id": "arxiv:2511.12845v4",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "The model consists of a convolutional encoder that compresses CWT scalograms to a\n32-dimensional latent space, and a transposed convolutional decoder that reconstructs scalograms\nfrom latent representations as shown in Fig. 1.\nThe encoder processes CWT scalograms through two-dimensional convolutional layers that\nextract local time-frequency features. The input is processed through two convolutional blocks: the\nfirst uses 3 × 3 kernels to expand from 1 to 16 channels, followed by adaptive average pooling to\n8 × 8 spatial dimensions. The second block expands to 32 channels and pools to 4 × 4 dimensions.\nThis progressive downsampling through convolutions and pooling reduces the spatial dimensions\nfrom 100 × 3600 to 4 × 4 while increasing the channel depth, capturing multi-scale time-frequency\npatterns while preserving local geometric relationships.\nThe flattened spatial features (32 × 4 × 4 = 512 dimensions) are then passed through a linear\nlayer that reduces to 32 dimensions, producing the latent representation z ∈R32. The decoder\nmirrors this structure using transposed convolutions: a linear layer expands from 32 to 512\ndimensions, followed by reshaping and transposed convolutional layers that upsample back to the\noriginal 100 × 3600 dimensions.",
+              "reviewed_at": "2026-12-11T17:26:12.898285+00:00",
+              "source": {
+                "asset_id": "sha256:9cb816fdc1c33325612704f5dd51ecfa68b39962b9aec02cb42c670788cab9c9",
+                "source_url": "https://arxiv.org/pdf/2511.12845v4",
+                "source_version_id": "arxiv:2511.12845v4"
+              },
+              "source_entry_id": "arxiv:2511.12845v4",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "The model contains approximately 33,000 trainable parameters, making it computationally\nefficient while maintaining sufficient capacity to learn the structure of confusion background. We\ntrain the model to minimize mean squared error between input and reconstructed scalograms,\nusing only training background data (confusion noise plus instrumental noise). This ensures the\nmodel learns to reconstruct typical LISA-like background patterns, while resolvable sources\nembedded in the background will produce higher reconstruction errors.",
+              "reviewed_at": "2026-12-11T17:26:12.898285+00:00",
+              "source": {
+                "asset_id": "sha256:9cb816fdc1c33325612704f5dd51ecfa68b39962b9aec02cb42c670788cab9c9",
+                "source_url": "https://arxiv.org/pdf/2511.12845v4",
+                "source_version_id": "arxiv:2511.12845v4"
+              },
+              "source_entry_id": "arxiv:2511.12845v4",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 7,
+              "quote": "In parallel, the manifold learning branch (left side)\noperates on the latent space: k-NN search (k=32) identifies nearest neighbors from training data,\nlocal PCA estimates the tangent space, and the off-manifold distance δ⊥(z) quantifies deviation\nfrom the learned manifold. The combined anomaly score s(x) = α · ϵ(x) + β · δ⊥(z) with α = 0.5\nand β = 2.0 (optimal from grid search) leverages both reconstruction error and geometric structure\nto detect resolvable sources in confusion background. During training, the k-NN index is built on\nlatents from confusion background data only.",
+              "reviewed_at": "2026-12-11T17:26:12.898285+00:00",
+              "source": {
+                "asset_id": "sha256:9cb816fdc1c33325612704f5dd51ecfa68b39962b9aec02cb42c670788cab9c9",
+                "source_url": "https://arxiv.org/pdf/2511.12845v4",
+                "source_version_id": "arxiv:2511.12845v4"
+              },
+              "source_entry_id": "arxiv:2511.12845v4",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "nearest_neighbors",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "C20",
+      "previous_role_card_sha256": "cacf19dae6c484257eacc2aaef0a2b2dbb5db7005a2f995e17717b2f0ec6c3ab",
+      "replacement_summary": "A convolutional autoencoder learns synthetic LISA background scalograms. Reconstruction error and a k-nearest-neighbor latent-manifold score are combined to discriminate resolvable-source injections from background, with comparisons against reconstruction error alone.",
+      "review_id": "CNNS3-U03E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T17:48:00.921787+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:9cb816fdc1c33325612704f5dd51ecfa68b39962b9aec02cb42c670788cab9c9",
+        "pdf_pages": 17,
+        "source_url": "https://arxiv.org/pdf/2511.12845v4",
+        "source_version_id": "arxiv:2511.12845v4"
+      },
+      "summary_source_sha256": "4c2c0013cc950558b9277b25b0176ebef77cfd2efa3eb5fbe6ff1d33d5903728",
+      "target_pages_read": [
+        6,
+        7,
+        10
+      ],
+      "title": "Manifold Learning for Source Separation in Confusion-Limited Gravitational-Wave Data"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
