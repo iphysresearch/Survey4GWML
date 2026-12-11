@@ -1,5 +1,309 @@
 [
   {
+    "entry_id": "arxiv:2612.16172",
+    "title": "Extending Pretrained Gravitational-Wave Inference to Higher-Dimensional Parameter Spaces",
+    "authors": [
+      "Qianyun Yun",
+      "Wenbiao Han",
+      "Haiguang Xu"
+    ],
+    "author_names": [
+      "Qianyun Yun",
+      "Wenbiao Han",
+      "Haiguang Xu"
+    ],
+    "year": 2026,
+    "date": "2026-12-10",
+    "abstract": "Neural posterior estimation (NPE) enables rapid gravitational-wave inference, but extending pretrained models to additional physical parameters typically requires retraining. We introduce a physics-gated low-rank adaptation method that extends a pretrained DINGO model from $D$ to $(D+1)$ dimensions while keeping the original network frozen. With less than $0.05\\%$ of the original model's parameters trainable, the method constructs a joint posterior over the original and additional parameters. We test the method on two beyond-general-relativity waveform extensions: a theory-independent $-1\\mathrm{PN}$ phase deformation and modified dispersion. We validate the method using simulated injections and public O4 gravitational-wave events. This approach efficiently extends NPE models to new physical parameters and marks a practical step toward a foundation-model paradigm for gravitational-wave inference.",
+    "arxiv_id": "2612.16172",
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/abs/2612.16172",
+    "journal": null,
+    "entry_type": null,
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Primary research that develops and applies a physics-gated low-rank adaptation (LoRA) method to extend a pretrained neural posterior estimation (NPE) model (DINGO) for gravitational-wave parameter inference. The work uses normalizing flows for Bayesian inference on GW signals, validates the method on simulated injections and real O4 events, and demonstrates efficient parameter-space extension for beyond-GR waveform models.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Neural posterior estimation using conditional normalizing flows (DINGO architecture) extended via physics-gated low-rank adaptation (LoRA) to incorporate additional physical parameters while keeping pretrained weights frozen.",
+      "gw_connection": "Bayesian parameter estimation for compact binary gravitational-wave signals, including tests of general relativity via beyond-GR waveform extensions",
+      "limitations": [
+        "Validation limited to two specific beyond-GR waveform extensions (FTI -1PN and modified dispersion)",
+        "O4 event analysis restricted to seven events with detector-frame chirp mass within pretrained model prior range",
+        "Calibration assessed using simulation-based calibration on test sets; full posterior accuracy at all SNR and parameter values not exhaustively verified",
+        "Independence of simulated noise realizations and injection parameter draws follows standard practice but specific noise-epoch and waveform-family isolation not explicitly documented"
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-11T12:10:48+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "model_assisted_source_review",
+      "source": {
+        "asset_id": "sha256:6daa649c9e1de358211f3b6913008b95969596c690becf5d9c95d4d867cbae72",
+        "source_version_id": "arxiv:2612.16172v1",
+        "source_url": "https://arxiv.org/pdf/2612.16172v1",
+        "pdf_pages": 11
+      },
+      "evidence": [
+        {
+          "purpose": "AI/ML method or discussion",
+          "pdf_page": 1,
+          "quote": "neural posterior estimation (NPE) has been developed using simulated signals for training [13, 14]. In particular, DINGO employs conditional normalizing flows to estimate posterior distributions of GW signal parameters [15–17]. It reproduces the results of conventional Bayesian infer- ence while reducing the inference time for a single event from days to minutes [14, 18]. However, training a neural posterior estimator intro- duces another computational cost."
+        },
+        {
+          "purpose": "GW connection",
+          "pdf_page": 1,
+          "quote": "a theory-independent −1PN phase deformation and modified dispersion. We validate the method using simulated injections and public O4 gravitational-wave events. This approach efficiently extends NPE models to new physical parameters and marks a practical step toward a foundation-model paradigm for gravitational-wave inference. I. INTRODUCTION The direct detection of gravitational waves (GWs) has opened new opportunities to study compact-binary as- trophysics, cosmology, and fundamental physics [1–6]."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "compact_binary_coalescence"
+      ],
+      "task_types": [
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "normalizing_flow"
+      ],
+      "inference_methods": [
+        "neural_posterior_estimation",
+        "simulation_based_inference"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Neural posterior estimation using conditional normalizing flows extended via physics-gated low-rank adaptation to incorporate beyond-general-relativity waveform parameters while freezing pretrained weights. Validated on simulated compact-binary injections and seven public fourth-observing-run gravitational-wave events using theory-independent phase deformation and modified-dispersion extensions.",
+    "detector": [
+      "ligo",
+      "virgo"
+    ],
+    "signal_type": [
+      "cbc",
+      "observational_data",
+      "simulated_injection"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "simulated_injection",
+        "source": "registered_signal_type",
+        "value": "simulated_injection"
+      },
+      {
+        "signal": "observational_data",
+        "source": "registered_signal_type",
+        "value": "observational_data"
+      },
+      {
+        "signal": "cbc",
+        "source": "registered_research_object",
+        "value": "compact_binary_coalescence"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-12-10",
+    "arxiv_date_source": "https://arxiv.org/abs/2612.16172",
+    "publication_status": "unverified",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "known_event_fit",
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2612.16172v1",
+      "url": "https://arxiv.org/pdf/2612.16172v1"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "FTI -1PN extension calibration and recovery",
+        "evaluation_data": "30,000 training waveforms, 288 prior-matched test injections, and 128 injections at fixed network SNR 25",
+        "metrics": "Simulation-based calibration (SBC) empirical coverage, Kolmogorov-Smirnov p-values, weighted validation negative log-likelihood, GR-limit recovery error",
+        "denominator": "288 test injections for full calibration check; 128 injections at SNR 25 for fixed-SNR calibration",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          2,
+          3
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "FTI multi-event deviation detectability",
+        "evaluation_data": "Five 20-event sets for each nonzero injection (δ−2 = ±0.01) and eight sets for GR (δ−2 = 0) at fixed network SNR 25",
+        "metrics": "Combined posterior median and 90% credible interval, equivalent sign significance, detection rate (90% CI excludes zero), false-positive rate",
+        "denominator": "20 combined events per set; detection/false-positive rates computed over multiple 20-event catalogs",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          2,
+          4,
+          5
+        ]
+      },
+      {
+        "experiment_type": "known_event_fit",
+        "name": "FTI parameter estimation on O4 events",
+        "evaluation_data": "Seven public O4 gravitational-wave events (GW231020_142947, GW231104_133418, GW231110_040320, GW231113_200417, GW231118_005626, GW231223_075055, GW231224_024321) with network SNR 9.4 to 14.0",
+        "metrics": "Posterior median and 90% credible intervals for detector-frame chirp mass and FTI deviation parameter δ−2; inference time per event",
+        "denominator": "Seven individual O4 events",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Modified-dispersion extension calibration and recovery",
+        "evaluation_data": "128 independent injections at network SNR 25 and multi-event accumulation up to 20 events at SNR 25 for injected β3 from -0.04 to +0.04",
+        "metrics": "Empirical coverage (50% and 90%), Kolmogorov-Smirnov p-value, joint posterior median and 90% credible interval",
+        "denominator": "128 injections at SNR 25 for calibration; up to 20 combined events for multi-event recovery",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5
+        ]
+      },
+      {
+        "experiment_type": "known_event_fit",
+        "name": "Modified-dispersion parameter estimation on O4 events",
+        "evaluation_data": "Seven public O4 gravitational-wave events with network SNR 9.4 to 14.0",
+        "metrics": "Posterior 90% credible intervals for modified-dispersion parameter β3",
+        "denominator": "Seven individual O4 events",
+        "independence": {
+          "event": "not_applicable",
+          "noise_period": "not_applicable",
+          "waveform_family": "not_applicable",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          6
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2612.16172",
+      "reviewed_at": "2026-12-11T12:10:48+00:00",
+      "source": {
+        "asset_id": "sha256:6daa649c9e1de358211f3b6913008b95969596c690becf5d9c95d4d867cbae72",
+        "source_version_id": "arxiv:2612.16172v1",
+        "source_url": "https://arxiv.org/pdf/2612.16172v1",
+        "pdf_pages": 11
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [
+        {
+          "entry_id": "arxiv:2612.16172",
+          "field": "analysis.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2612.16172",
+          "field": "raw.metadata.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2612.16172",
+          "field": "document_role",
+          "value": "primary_research"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-12-10",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-12-10"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2612.16172",
+        "registered_value": "ligo"
+      },
+      {
+        "label": "virgo",
+        "basis": "registered_detector",
+        "entry_id": "arxiv:2612.16172",
+        "registered_value": "virgo"
+      }
+    ],
+    "inference_methods": [
+      "neural_posterior_estimation",
+      "sbi"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "normalizing_flow",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "normalizing_flow",
+        "usage_roles": [
+          "unreviewed"
+        ],
+        "evidence_status": "unreviewed",
+        "evidence": []
+      }
+    ],
+    "citation": {
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7250277708",
+      "source_title": "Extending Pretrained Gravitational-Wave Inference to Higher-Dimensional Parameter Spaces",
+      "match_basis": "exact_title_and_author",
+      "checked_at": "2026-12-11T12:12:25+00:00"
+    },
+    "bibtex": "@article{arxiv:2612.16172,\n  title = {Extending Pretrained Gravitational-Wave Inference to Higher-Dimensional Parameter Spaces},\n  author = {Qianyun Yun and Wenbiao Han and Haiguang Xu},\n  year = {2026},\n  eprint = {2612.16172},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.16172}\n}"
+  },
+  {
     "entry_id": "arxiv:2612.10394",
     "title": "PhyTS: A Benchmark for Weak-Signal Recovery in Physics Time Series",
     "authors": [
@@ -2536,7 +2840,7 @@
       "source_url": "https://openalex.org/W7242438735",
       "source_title": "Gravitational-wave reconstruction of quark-matter equation of state",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-04T10:44:22+00:00"
+      "checked_at": "2026-12-11T12:12:25+00:00"
     },
     "bibtex": "@article{arxiv:2612.04193,\n  title = {Gravitational-wave reconstruction of quark-matter equation of state},\n  author = {Anirudh S. Nemmani and J. Leszek Zdunik and Micha{\\l} Bejger},\n  year = {2026},\n  eprint = {2612.04193},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.04193}\n}"
   },
@@ -2924,7 +3228,7 @@
       "source_url": "https://openalex.org/W7242382756",
       "source_title": "Joint Bayesian inference of massive black-hole binaries and instrumental noise with learned Galactic foreground subtraction",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-04T10:44:22+00:00"
+      "checked_at": "2026-12-11T12:12:25+00:00"
     },
     "bibtex": "@article{arxiv:2612.03439,\n  title = {Joint Bayesian inference of massive black-hole binaries and instrumental noise with learned Galactic foreground subtraction},\n  author = {Dingkai Zhang and He Wang and Minghui Du},\n  year = {2026},\n  eprint = {2612.03439},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.03439}\n}"
   },
@@ -3241,12 +3545,12 @@
     ],
     "citation": {
       "status": "matched",
-      "citation_count": 0,
+      "citation_count": 1,
       "source": "OpenAlex",
       "source_url": "https://openalex.org/W7242543052",
       "source_title": "Mapping Systematic Biases in Gravitational-Wave Parameter Estimation",
-      "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-04T10:44:22+00:00"
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-11T12:12:25+00:00"
     },
     "bibtex": "@article{arxiv:2612.04523,\n  title = {Mapping Systematic Biases in Gravitational-Wave Parameter Estimation},\n  author = {Samuel Clyne and Michael P\\\"urrer and Nihar Gupte and Stephen R. Green and Lorenzo Pompili and Annalena Kofler},\n  year = {2026},\n  eprint = {2612.04523},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.04523}\n}"
   },
@@ -3731,7 +4035,7 @@
       "source_url": "https://openalex.org/W7242524219",
       "source_title": "Train Once, Refit Many: Free-Spectrum Normalizing Flows for Rapid Multi-Model Inference of Stochastic Gravitational-Wave Backgrounds with Pulsar Timing Arrays",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-04T10:44:22+00:00"
+      "checked_at": "2026-12-11T12:12:25+00:00"
     },
     "bibtex": "@article{arxiv:2612.03520,\n  title = {Train Once, Refit Many: Free-Spectrum Normalizing Flows for Rapid Multi-Model Inference of Stochastic Gravitational-Wave Backgrounds with Pulsar Timing Arrays},\n  author = {Junrong Lai and Changhong Li},\n  year = {2026},\n  eprint = {2612.03520},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.03520}\n}"
   },
@@ -19407,7 +19711,7 @@
     "signal_type_provenance": [],
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-11-03",
-    "arxiv_date_source": "https://arxiv.org/abs/2611.04713v1",
+    "arxiv_date_source": "https://arxiv.org/abs/2611.04713",
     "publication_status": "unverified",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
@@ -24487,7 +24791,7 @@
       "source_url": "https://openalex.org/W7220674555",
       "source_title": "Puncture Evolution with Physics-Informed Neural Networks",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-04T10:44:22+00:00"
+      "checked_at": "2026-12-11T12:12:25+00:00"
     },
     "bibtex": "@article{arxiv:2610.06776,\n  title = {Puncture Evolution with Physics-Informed Neural Networks},\n  author = {Estuti Shukla and Ashwin Suriyanarayanan and D. Radice and Romit Maulik and S. Bernuzzi},\n  year = {2026},\n  eprint = {2610.06776},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.06776}\n}"
   },
@@ -34839,7 +35143,7 @@
     "signal_type_provenance": [],
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-07-31",
-    "arxiv_date_source": "https://arxiv.org/abs/2607.29561v1",
+    "arxiv_date_source": "https://arxiv.org/abs/2607.29561",
     "publication_status": "unverified",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
@@ -388232,7 +388536,7 @@
       "source_url": "https://openalex.org/W3118678777",
       "source_title": "Machine Learning Based Analysis of Gravitational Waves",
       "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-04T10:44:22+00:00"
+      "checked_at": "2026-12-11T12:12:25+00:00"
     },
     "bibtex": "@article{2020AgrawalMachineLearningBased,\n  title = {Machine Learning Based Analysis of Gravitational Waves},\n  author = {Surbhi Agrawal and Rahul Aedula and D. S. Rahul Surya},\n  year = {2020},\n  journal = {Conf. Paper.},\n  url = {https://link.springer.com/chapter/10.1007/978-981-33-6463-9_13}\n}"
   },
@@ -388427,7 +388731,7 @@
       "source_url": "https://openalex.org/W3124424785",
       "source_title": "Machine learning classification of continuous gravitational-wave signal candidates",
       "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-04T10:44:22+00:00"
+      "checked_at": "2026-12-11T12:12:25+00:00"
     },
     "bibtex": "@article{2020MorawskiMachineLearningClassification,\n  title = {Machine Learning Classification of Continuous Gravitational-Wave Signal Candidates},\n  author = {Filip Morawski and Michaand Ciecielag, Pawe Bejger},\n  year = {2020},\n  journal = {Conf. Paper.},\n  url = {https://www.pta.edu.pl/pliki/proc/vol10/v10p33.pdf.}\n}"
   },

@@ -1,36 +1,36 @@
 {
   "state": {
     "arxiv_coverage_through": "2026-12-11",
-    "arxiv_checked_at": "2026-12-11T01:15:19+00:00",
-    "source_latest_submission": "2026-12-09T19:30:41Z",
-    "feed_from": "2026-12-08",
-    "feed_records": 919,
+    "arxiv_checked_at": "2026-12-11T12:08:08+00:00",
+    "source_latest_submission": "2026-12-10T18:59:19Z",
+    "feed_from": "2026-12-09",
+    "feed_records": 764,
     "decisions": {
-      "excluded": 897,
-      "hold": 12,
-      "included": 5,
-      "duplicate": 5
+      "excluded": 746,
+      "included": 3,
+      "duplicate": 7,
+      "hold": 8
     },
     "model": "claude-opus-5-5",
-    "publication_checked_at": "2026-12-11T09:53:06+00:00",
+    "publication_checked_at": "2026-12-11T12:12:19+00:00",
     "publication_as_of": "2026-12-11",
-    "publication_checked": 2227,
-    "publication_unresolved": 609,
+    "publication_checked": 2228,
+    "publication_unresolved": 610,
     "publication_request_errors": 0,
-    "oai_response_date": "2026-12-11T01:15:19Z",
+    "oai_response_date": "2026-12-11T12:08:08Z",
     "arxiv_primary_source": "oai_pmh",
     "arxiv_overlap_days": 2
   },
   "publication_audit": {
-    "checked_at": "2026-12-11T09:53:06+00:00",
+    "checked_at": "2026-12-11T12:12:19+00:00",
     "as_of": "2026-12-11",
-    "total_checked": 2227,
+    "total_checked": 2228,
     "verified_publications": 1625,
     "metadata_updated": 0,
-    "unresolved": 609,
+    "unresolved": 610,
     "requests": {
       "matched": 1636,
-      "no_exact_match": 499,
+      "no_exact_match": 500,
       "not_found": 15,
       "identity_unverified": 77
     },
@@ -40,6 +40,16 @@
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.16172",
+      "title": "Extending Pretrained Gravitational-Wave Inference to Higher-Dimensional Parameter Spaces",
+      "first_publication": {
+        "date": "2026-12-10",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-10"
+      }
+    },
     {
       "entry_id": "arxiv:2612.10394",
       "title": "PhyTS: A Benchmark for Weak-Signal Recovery in Physics Time Series",
@@ -223,16 +233,6 @@
     {
       "entry_id": "arxiv:2612.01833",
       "title": "Remixing Quasi-Normal Modes: Exploring How Detector Calibration Errors Distort Black Hole Spectroscopy",
-      "first_publication": {
-        "date": "2026-12-01",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-01"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.01409",
-      "title": "Separating the strong field from the mass in gravitational-wave scattering by Kerr black holes",
       "first_publication": {
         "date": "2026-12-01",
         "precision": "day",
