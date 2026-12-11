@@ -235630,7 +235630,7 @@
       "primary": "traditional_ml.hmm",
       "secondary": []
     },
-    "summary": "This paper presents a follow-up search for continuous gravitational waves using LIGO O3 data targeting 515 sub-threshold candidates from a radiometer analysis, employing a semi-coherent F-statistic method with hidden Markov models to handle frequency wandering, finding 14 outliers that were ultimately deemed non-astrophysical.",
+    "summary": "Follows up 515 radiometer candidates in LIGO O3 data with a hidden-Markov-model continuous-wave search;14 outliers survive vetoes but are judged unlikely to be astrophysical after further checks.",
     "detector": [
       "kagra",
       "ligo",
@@ -235782,6 +235782,178 @@
         "source_url": "https://arxiv.org/pdf/2311.12138v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Fourteenoutliers were judged unlikely astrophysical,not conclusively established nonastrophysical;retain conditional follow-up wording.",
+      "entry_id": "2023KneeSearchcontinuousgravitational",
+      "evidence": [
+        {
+          "native_end_offset": 4313,
+          "native_page_text_sha256": "ec9ecc7414ddd332b038b3804bd2a9f6838fe975a44df724a1edf98fcacd05ef",
+          "native_start_offset": 2747,
+          "pdf_page": 3,
+          "purpose": "Actual HMM state,emission and prescribed transition construction",
+          "quote": "The next step in our analysis is to find the optimal\nfrequency path for each grid template (α, δ, ˙f) by means\nof HMM tracking [60, 61]. HMMs are statistical mod-\nels for inferring the behaviour of an unobserved (“hid-\nden”) state variable, q(t), based on an observed state\nvariable, o(t), under the assumption that the observed\nstate is influenced by the hidden state. Both states take\non a sequence of values at NT discrete epochs, tn ∈\n{t1, . . . , tNT }. The hidden state is modeled as a stochas-\ntic Markov process, jumping between NQ discrete values\nq(t) ∈{q1, . . . , qNQ} with some transition probability ma-\ntrix Aqjqi = P(q(tn) = qj|q(tn−1) = qi). At each epoch\ntn, the observed state o(tn) is related to q(tn) through\nthe emission probability, Lo(tn)qi = P(o(tn)|q(tn) = qi).\nApplied to CW analyses, q(t) represents the hereto-\nfore unknown frequency of a CW signal, f(t), which oc-\ncupies one frequency bin qi at any given epoch.\nThe\nobserved states, o(t), represent the strain data collected\nin each of the NT coherent intervals of a semi-coherent\nsearch, where the interval duration is fixed by the coher-\nence time, Tcoh = 1 d, of the matched filter. We use the\nF-statistic, conditional on a (α, δ, ˙f) template, to map\no(t) onto q(t), i.e. it is the emission probability for the\nHMM. The spin-wandering model is specified through\nthe transition probability matrix, Aqjqi. As in previous\nHMM CW searches [34–38, 60], we define the transition\nmatrix as\nAqjqi = 1\n3(δqjqi−1 + δqjqi + δqjqi+1) ,\n(1)\nwhich restricts q(t) to jump by 0 or ±1 frequency bins"
+        },
+        {
+          "native_end_offset": 5187,
+          "native_page_text_sha256": "ec9ecc7414ddd332b038b3804bd2a9f6838fe975a44df724a1edf98fcacd05ef",
+          "native_start_offset": 4922,
+          "pdf_page": 3,
+          "purpose": "Actual Viterbi decoding objective,not neural training",
+          "quote": "The objective of the HMM is to determine the optimal\nfrequency path, Q = Q∗, that maximizes P(Q|O). This\nis accomplished using the Viterbi algorithm—a dynamic\nprogramming algorithm which efficiently solves the HMM\nby strategically discarding sub-optimal paths [81]."
+        },
+        {
+          "native_end_offset": 449,
+          "native_page_text_sha256": "43aae315060287157ae3f040c07876eb6fcdfda02ef38b5e0ecfb5f8bec908b8",
+          "native_start_offset": 2,
+          "pdf_page": 4,
+          "purpose": "Actual target simulated-injection recovery in measured O3data",
+          "quote": "FIG. 2.\nRecovery of a simulated signal from a long-period binary system injected into three months of Advanced LIGO data\nfrom O3, using the search algorithm employed in this work to follow-up the ASAF candidates. The pixel colours indicate the\nvalue of the F-statistic (i.e. emission probabilities) in each Tcoh = 1 d interval (horizontal axis) and ∆f = 10−5 Hz frequency bin\n(vertical axis) after demodulating by the template ˙f and sky position."
+        },
+        {
+          "native_end_offset": 2930,
+          "native_page_text_sha256": "f1244f37f57b2c107358f2917a126607d39f26089ad1ed91c44b50da536cdb9c",
+          "native_start_offset": 2109,
+          "pdf_page": 13,
+          "purpose": "Threshold/veto denominators and explicitly probabilistic astrophysical interpretation",
+          "quote": "Of the 515 ASAF candidates, we obtain 15 outliers of\nmarginal significance passing a threshold corresponding\nto a 5% false alarm probability per candidate. Applying\na set of vetoes eliminates one outlier, leaving 14 surviv-\ning outliers. We then subjected these outliers to addi-\ntional follow-up by repeating the search with double the\ncoherence time (48 hr). None of our outliers are recov-\nered by this more sensitive, longer-coherence search, nor\ndo they exhibit the increase in log-likelihood expected\nof CW signals, suggesting the outliers are more consis-\ntent with random noise. These investigations lead us to\nconclude that our outliers are unlikely to represent true\nastrophysical signals. Data from future observing runs\nmay reveal whether any of the outliers persist, or disap-\npear into the noise background."
+        },
+        {
+          "native_end_offset": 4363,
+          "native_page_text_sha256": "5a4ad179d947013d314d9e65057b7909cd98a24f99737b20a91bb1641a30e889",
+          "native_start_offset": 3744,
+          "pdf_page": 11,
+          "purpose": "Actual candidate and source-type injection denominator",
+          "quote": "We estimate both h95%\n0\nand\nD95% at 100 ASAF candidates that contain no outliers\nor instrument lines.\nThis lets us reuse the previously\ncalculated thresholds for those candidates, without the\nneed for additional off-target simulations.\n1.\nInjection campaign\nWe characterize our sensitivity against two types of\nsignals: isolated sources, and sources in long-period bi-\nnary systems with orbital period Pb > 1 yr. For each\ncandidate and source type, we generate Ninj = 800 in-\njections within the candidate sky pixel and sub-band.\nWe further stipulate that the signal frequency must be\ncontained within the 1/32 Hz band."
+        },
+        {
+          "native_end_offset": 2313,
+          "native_page_text_sha256": "563c1bda5a2466330d6e1cac49a053cedd479d323dbdc2f0e705a55f3e0f49fb",
+          "native_start_offset": 826,
+          "pdf_page": 1,
+          "purpose": "Source overview,per-candidate threshold and separate injection-sensitivity interpretation",
+          "quote": "We present results of a follow-up search for continuous gravitational waves (CWs) associated with\nsub-threshold candidates from the LIGO-Virgo-KAGRA (LVK) All-Sky All-Frequency (ASAF) di-\nrected radiometer analysis, using Advanced LIGO data from the third observing run (O3). Each\nASAF candidate corresponds to a 1/32 Hz frequency band and ∼13 deg2 sky pixel.\nAssuming\nthey represent possible CW sources, we analyze all 515 ASAF candidates using a semi-coherent,\nF-statistic-based matched filter search. The search algorithm incorporates a hidden Markov model\n(HMM), expanding the signal model to allow frequency spin-wandering, as well as unmodeled fre-\nquency evolution of less than 10−5 Hz per day that is not captured by the searched range of\n±10−9 Hz/s in frequency derivative. Significance thresholds with a 5% probability of false alarm\nper ASAF candidate are determined empirically by searching detector noise at various off-target\nsky positions. We obtain 14 outliers surviving a set of vetoes designed to eliminate instrumental\nartifacts. Upon further investigation, these outliers are deemed unlikely to represent astrophysical\nsignals. We estimate the sensitivity of our search to both isolated and binary sources with orbital\nperiod greater than one year by recovering simulated signals added to detector data. The min-\nimum detectable strain amplitude at 95% confidence for isolated (long-period binary) sources is\nh95%\n0\n= 8.8×10−26 (9.4×10−26) at a frequency of 222.6 Hz."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Empirical 5% false-alarm probability per ASAF candidate,not a global probability or observation-time FAR",
+          "evaluation_data": "515 ASAF candidate sky pixels and 1/32-Hz bands;24-hour coherence followed by 48-hour outlier checks",
+          "evidence_indices": [
+            3,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "15 threshold outliers;14 survive vetoes;none is recovered in the longer-coherence follow-up",
+          "name": "O3 radiometer-candidate follow-up",
+          "scope": "The source judges the outliers unlikely astrophysical and does not establish their true physical origin. Random-noise consistency and no recovery in this follow-up are distinct from a proven nonastrophysical label."
+        },
+        {
+          "denominator_or_baseline": "Separate source-type injection populations and h95efficiency estimates;not a measured amplitude of any candidate",
+          "evaluation_data": "100 ASAF candidates without outliers/instrument lines;800 injections per candidate and source type;isolated and period-greater-than-one-year binaries",
+          "evidence_indices": [
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Source-reported 95%-efficiency minimum strain8.8e-26isolated and9.4e-26long-period binary at222.6Hz",
+          "name": "Simulated-signal sensitivity campaign",
+          "scope": "The injected signals have restricted frequency,orbital and sky distributions;the reused noise thresholds do not independently certify tuning-data isolation."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents a follow-up search for continuous gravitational waves using LIGO O3 data targeting 515 sub-threshold candidates from a radiometer analysis, employing a semi-coherent F-statistic method with hidden Markov models to handle frequency wandering, finding 14 outliers that were ultimately deemed non-astrophysical.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "The next step in our analysis is to find the optimal\nfrequency path for each grid template (α, δ, ˙f) by means\nof HMM tracking [60, 61]. HMMs are statistical mod-\nels for inferring the behaviour of an unobserved (“hid-\nden”) state variable, q(t), based on an observed state\nvariable, o(t), under the assumption that the observed\nstate is influenced by the hidden state. Both states take\non a sequence of values at NT discrete epochs, tn ∈\n{t1, . . . , tNT }. The hidden state is modeled as a stochas-\ntic Markov process, jumping between NQ discrete values\nq(t) ∈{q1, . . . , qNQ} with some transition probability ma-\ntrix Aqjqi = P(q(tn) = qj|q(tn−1) = qi). At each epoch\ntn, the observed state o(tn) is related to q(tn) through\nthe emission probability, Lo(tn)qi = P(o(tn)|q(tn) = qi).\nApplied to CW analyses, q(t) represents the hereto-\nfore unknown frequency of a CW signal, f(t), which oc-\ncupies one frequency bin qi at any given epoch.\nThe\nobserved states, o(t), represent the strain data collected\nin each of the NT coherent intervals of a semi-coherent\nsearch, where the interval duration is fixed by the coher-\nence time, Tcoh = 1 d, of the matched filter. We use the\nF-statistic, conditional on a (α, δ, ˙f) template, to map\no(t) onto q(t), i.e. it is the emission probability for the\nHMM. The spin-wandering model is specified through\nthe transition probability matrix, Aqjqi. As in previous\nHMM CW searches [34–38, 60], we define the transition\nmatrix as\nAqjqi = 1\n3(δqjqi−1 + δqjqi + δqjqi+1) ,\n(1)\nwhich restricts q(t) to jump by 0 or ±1 frequency bins",
+              "reviewed_at": "2026-12-11T21:43:25.130731+00:00",
+              "source": {
+                "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+                "source_url": "https://arxiv.org/pdf/2311.12138v2",
+                "source_version_id": "sv:arxiv-2311.12138v2"
+              },
+              "source_entry_id": "2023KneeSearchcontinuousgravitational",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "The objective of the HMM is to determine the optimal\nfrequency path, Q = Q∗, that maximizes P(Q|O). This\nis accomplished using the Viterbi algorithm—a dynamic\nprogramming algorithm which efficiently solves the HMM\nby strategically discarding sub-optimal paths [81].",
+              "reviewed_at": "2026-12-11T21:43:25.130731+00:00",
+              "source": {
+                "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+                "source_url": "https://arxiv.org/pdf/2311.12138v2",
+                "source_version_id": "sv:arxiv-2311.12138v2"
+              },
+              "source_entry_id": "2023KneeSearchcontinuousgravitational",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 4,
+              "quote": "FIG. 2.\nRecovery of a simulated signal from a long-period binary system injected into three months of Advanced LIGO data\nfrom O3, using the search algorithm employed in this work to follow-up the ASAF candidates. The pixel colours indicate the\nvalue of the F-statistic (i.e. emission probabilities) in each Tcoh = 1 d interval (horizontal axis) and ∆f = 10−5 Hz frequency bin\n(vertical axis) after demodulating by the template ˙f and sky position.",
+              "reviewed_at": "2026-12-11T21:43:25.130731+00:00",
+              "source": {
+                "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+                "source_url": "https://arxiv.org/pdf/2311.12138v2",
+                "source_version_id": "sv:arxiv-2311.12138v2"
+              },
+              "source_entry_id": "2023KneeSearchcontinuousgravitational",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "hidden_markov_model",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "H01",
+      "previous_role_card_sha256": "def00c82d0e9ac7c8018326aed1fc500106a08438261e5d0ed3a9790b88d52a0",
+      "replacement_summary": "Follows up 515 radiometer candidates in LIGO O3 data with a hidden-Markov-model continuous-wave search;14 outliers survive vetoes but are judged unlikely to be astrophysical after further checks.",
+      "review_id": "HMMS3-S01",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T22:38:55.851855+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:1a3090a29d4b0285525e3c3bb6ed1d15fb91f534dfff1efb05414b29b110706d",
+        "pdf_pages": 20,
+        "source_url": "https://arxiv.org/pdf/2311.12138v2",
+        "source_version_id": "sv:arxiv-2311.12138v2"
+      },
+      "summary_source_sha256": "466aac3927791706c5d8671a4e01a9cf31ff31b1d9673e73de6fe72aebe322fa",
+      "target_pages_read": [
+        1,
+        3,
+        4,
+        11,
+        13
+      ],
+      "title": "Search for Continuous Gravitational Waves Directed at Sub-Threshold Radiometer Candidates in O3 LIGO Data"
+    },
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
@@ -303019,7 +303191,7 @@
       "primary": "traditional_ml.hmm",
       "secondary": []
     },
-    "summary": "First wide-band (60-500 Hz) search for continuous gravitational waves from millisecond pulsar PSR J0437-4715 using a hidden Markov model to track frequency wandering in LIGO O3 data, yielding five candidates requiring follow-up.",
+    "summary": "Searches LIGO O3 data for continuous waves from PSR J0437-4715 using HMM/J-statistic tracking: the 10-day-coherence analysis has no veto survivors,and the 30-day analysis leaves five candidates consistent in number with expected false alarms.",
     "detector": [
       "kagra",
       "ligo",
@@ -303146,6 +303318,137 @@
         "source_url": "https://arxiv.org/pdf/2208.03932v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Separate ten-day coherence(no survivors)and thirty-day coherence(five follow-up candidates);not a confirmed detection result.",
+      "entry_id": "2022VargasSearchcontinuousgravitational",
+      "evidence": [
+        {
+          "native_end_offset": 3090,
+          "native_page_text_sha256": "6b4114bcbfc1eca6f387e254741c2e57cded66b463cf757ae1ccb38e7e6f0dbd",
+          "native_start_offset": 906,
+          "pdf_page": 2,
+          "purpose": "Actual prescribed frequency transitions,J-statistic emissions and Viterbi log-path statistic",
+          "quote": "The HMM jumps between discrete hidden state values\n{q1, ..., qNQ} at discrete epochs {t0, ..., tNT }. The proba-\nbility to jump from qi at tn to qj at tn+1 is given by the\ntransition matrix Aqjqi, which takes the form\nAqjqi = 1\n3\n\u0000δqjqi−1 + δqjqi + δqjqi+1\n\u0001\n,\n(1)\nwhere δij is the Kronecker delta.\nEq. (1) describes a\npiece-wise constant signal model, where f(t) jumps by\n0, or ±1 frequency bins with equal probability at each\nepoch. Other signal models are viable too, of course, but\ntests on synthetic data verify that the performance of the\nHMM depends weakly on the exact form of Aqjqi [33, 47].\nThe Fourier transform of the time-domain data col-\nlected by the detectors is used as the observable state\nvariable. The complete data stream, with duration Tobs,\nis divided into NT segments of duration Tdrift, follow-\ning NT = ﬂoor(Tobs/Tdrift). The coherence time Tdrift is\nchosen judiciously to avoid f(t) wandering more than one\nfrequency bin per time-step. In general HMM searches\n[34–37] use the observed X-ray ﬂux variability of systems\nlike Scorpius X-1 to infer the stochastic variation in f(t)\n[42, 48] and make an informed choice of Tdrift. Section IV\nexpands on the choice of Tdrift for this search. The like-\nlihood of observing oj if the hidden state variable is qi is\nencoded in the emission probability matrix Lojqi. We use\nthe J -statistic, a frequency domain estimator reviewed\nin Section II A, to calculate Lojqi [35].\nThe probability the hidden state variable follows a\npath Q = {q(t1), ..., q(tNT )}, given the observations O =\n{o(t0), ..., o(tNT )}, is the product of the transition and\nemission probabilities per time-step, namely\nPr(Q|O) =\nLo(tNT )q(tNT )Aq(tNT )q(tNT −1) × ...\n× Lo(t1)q(t1)Aq(t1)q(t0)Πq(t0),\n(2)\nwhere Πq(t0) is the prior probability of starting at q(t0)\nand is taken to be uniform across all initial states, with\nΠq(t0) = 1/NQ.\nThe Viterbi algorithm searches eﬃciently for the path\nQ∗that maximizes Eq. (2) [49].\nA thorough explana-\ntion of the algorithm, in the context of GW searches,\nis included in Appendix A of Ref. [34]. As a detection\nstatistic we use the log likelihood of the most likely path\ngiven the data, i.e. L = ln Pr(Q∗|O)."
+        },
+        {
+          "native_end_offset": 3879,
+          "native_page_text_sha256": "6b4114bcbfc1eca6f387e254741c2e57cded66b463cf757ae1ccb38e7e6f0dbd",
+          "native_start_offset": 3107,
+          "pdf_page": 2,
+          "purpose": "Actual circular-orbit J-statistic construction for this target",
+          "quote": "The emission probability Lo(tn)q(tn) relates the ob-\nserved data between two consecutive epochs, {o(t′)|tn ≤\nt′ ≤tn +Tdrift}, to the hidden states occupied at the ﬁrst\nepoch, q(tn). Lo(tn)q(tn) is expressed in terms of the J -\nstatistic [35, 36]. The J -statistic extends the traditional\nF-statistic [50], a matched ﬁlter for a biaxial rotor [51],\nby tracking the movement of the NS in its binary system\nand accommodating the orbital Doppler shift of the GW\ncarrier frequency. To track the NS, the J -statistic as-\nsumes a circular Keplerian orbit (PSR J0437−4715 has\norbital eccentricity e = 1.9180 × 10−5 [52]). It is a func-\ntion of three binary orbital parameters: the orbital pe-\nriod P, the orbital phase at a reference time φa, and the\nprojected semi-major axis a0."
+        },
+        {
+          "native_end_offset": 2400,
+          "native_page_text_sha256": "de8fc34f20dc8f5574e4b42e190929996195a6057d22b81c720f375dfe4a484b",
+          "native_start_offset": 724,
+          "pdf_page": 8,
+          "purpose": "Both coherence settings,sub-band/FAP denominators and unresolved source interpretation",
+          "quote": "In this paper we search for continuous GWs from\nPSR J0437−4715 in LIGO O3 data, using a HMM com-\nbined with the maximum-likelihood J -statistic and a\ntemplate grid for the time of ascension Tasc.\nAs it is\neminently possible to have f(t) ̸= f⋆(t), we search the\nband 60 Hz ≤f ≤500 Hz to play safe and cover a range\nof possibilities within the most sensitive LIGO band, gen-\neralizing previous narrowband searches at simple ratio-\nnal multiples of f⋆[30–32]. As the underlying wander-\ning time-scale of the GW-emitting quadruopole is un-\nknown [16, 61–67], we conduct two distinct analysis with\nT (i)\ndrift = 10 days and T (ii)\ndrift = 30 days. Each analysis uses\na detection threshold, Lth, with a false alarm probability\nof αNtot = 0.01 per sub-band, set via Monte-Carlo sim-\nulations. The number of sub-bands is 725 and 1088 for\nthe T (i)\ndrift and T (ii)\ndrift analyses, respectively.\nAny\nsub-band\nwith\nan\noptimal\npath\nsatisfying\nmax(L)> Lth is tested by a hierarchy of vetoes. No can-\ndidate survives the veto procedure for the T (i)\ndrift analysis,\nwhile ﬁve candidates survive the T (ii)\ndrift analysis, two of\nwhich share the same Tasc and are in the frequency ratio\n1.493. The number of survivors is consistent with the\nexpected number of false alarms. Sky maps of L(α, δ)\nversus search position do not reveal clear signatures of\ninstrumental artifacts or an astrophysical origin. All ﬁve\nsurvivors appear in sub-bands not covered by previous\nanalyses [30–32]. We record their frequencies and orbital\ntemplates in Table V. Future searches, including dur-\ning the upcoming fourth LIGO-Virgo-KAGRA observing\nrun, will shed more light on the nature of the ﬁve sur-\nvivors."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Monte-Carlo1% false-alarm probability per sub-band;this is not time-normalized FAR",
+          "evaluation_data": "PSR J0437-4715;60-500Hz;725 sub-bands with10-day coherent segments",
+          "evidence_indices": [
+            2
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "No candidates survive the veto hierarchy",
+          "name": "Ten-day-coherence O3 search",
+          "scope": "The null veto-survivor result belongs to the10-day setting and must not be collapsed into the30-day result."
+        },
+        {
+          "denominator_or_baseline": "Monte-Carlo1% false-alarm probability per sub-band;the five count is not a confirmed-source denominator",
+          "evaluation_data": "Same source and O3 band;1088 sub-bands with30-day coherent segments",
+          "evidence_indices": [
+            2
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Five veto survivors;their count is consistent with expected false alarms",
+          "name": "Thirty-day-coherence O3 search",
+          "scope": "Sky maps do not clearly establish instrumental or astrophysical origin. No new independent detector-noise,threshold-tuning or source-population verification follows from reading this conclusion."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "First wide-band (60-500 Hz) search for continuous gravitational waves from millisecond pulsar PSR J0437-4715 using a hidden Markov model to track frequency wandering in LIGO O3 data, yielding five candidates requiring follow-up.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "The HMM jumps between discrete hidden state values\n{q1, ..., qNQ} at discrete epochs {t0, ..., tNT }. The proba-\nbility to jump from qi at tn to qj at tn+1 is given by the\ntransition matrix Aqjqi, which takes the form\nAqjqi = 1\n3\n\u0000δqjqi−1 + δqjqi + δqjqi+1\n\u0001\n,\n(1)\nwhere δij is the Kronecker delta.\nEq. (1) describes a\npiece-wise constant signal model, where f(t) jumps by\n0, or ±1 frequency bins with equal probability at each\nepoch. Other signal models are viable too, of course, but\ntests on synthetic data verify that the performance of the\nHMM depends weakly on the exact form of Aqjqi [33, 47].\nThe Fourier transform of the time-domain data col-\nlected by the detectors is used as the observable state\nvariable. The complete data stream, with duration Tobs,\nis divided into NT segments of duration Tdrift, follow-\ning NT = ﬂoor(Tobs/Tdrift). The coherence time Tdrift is\nchosen judiciously to avoid f(t) wandering more than one\nfrequency bin per time-step. In general HMM searches\n[34–37] use the observed X-ray ﬂux variability of systems\nlike Scorpius X-1 to infer the stochastic variation in f(t)\n[42, 48] and make an informed choice of Tdrift. Section IV\nexpands on the choice of Tdrift for this search. The like-\nlihood of observing oj if the hidden state variable is qi is\nencoded in the emission probability matrix Lojqi. We use\nthe J -statistic, a frequency domain estimator reviewed\nin Section II A, to calculate Lojqi [35].\nThe probability the hidden state variable follows a\npath Q = {q(t1), ..., q(tNT )}, given the observations O =\n{o(t0), ..., o(tNT )}, is the product of the transition and\nemission probabilities per time-step, namely\nPr(Q|O) =\nLo(tNT )q(tNT )Aq(tNT )q(tNT −1) × ...\n× Lo(t1)q(t1)Aq(t1)q(t0)Πq(t0),\n(2)\nwhere Πq(t0) is the prior probability of starting at q(t0)\nand is taken to be uniform across all initial states, with\nΠq(t0) = 1/NQ.\nThe Viterbi algorithm searches eﬃciently for the path\nQ∗that maximizes Eq. (2) [49].\nA thorough explana-\ntion of the algorithm, in the context of GW searches,\nis included in Appendix A of Ref. [34]. As a detection\nstatistic we use the log likelihood of the most likely path\ngiven the data, i.e. L = ln Pr(Q∗|O).",
+              "reviewed_at": "2026-12-11T21:46:20.164661+00:00",
+              "source": {
+                "asset_id": "sha256:63bd5cfda10b33ad5a2fc1764bd8fc6bf846d3661b11f5d01e98ac8b750d6b97",
+                "source_url": "https://arxiv.org/pdf/2208.03932v1",
+                "source_version_id": "sv:arxiv-2208.03932v1"
+              },
+              "source_entry_id": "2022VargasSearchcontinuousgravitational",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 2,
+              "quote": "The emission probability Lo(tn)q(tn) relates the ob-\nserved data between two consecutive epochs, {o(t′)|tn ≤\nt′ ≤tn +Tdrift}, to the hidden states occupied at the ﬁrst\nepoch, q(tn). Lo(tn)q(tn) is expressed in terms of the J -\nstatistic [35, 36]. The J -statistic extends the traditional\nF-statistic [50], a matched ﬁlter for a biaxial rotor [51],\nby tracking the movement of the NS in its binary system\nand accommodating the orbital Doppler shift of the GW\ncarrier frequency. To track the NS, the J -statistic as-\nsumes a circular Keplerian orbit (PSR J0437−4715 has\norbital eccentricity e = 1.9180 × 10−5 [52]). It is a func-\ntion of three binary orbital parameters: the orbital pe-\nriod P, the orbital phase at a reference time φa, and the\nprojected semi-major axis a0.",
+              "reviewed_at": "2026-12-11T21:46:20.164661+00:00",
+              "source": {
+                "asset_id": "sha256:63bd5cfda10b33ad5a2fc1764bd8fc6bf846d3661b11f5d01e98ac8b750d6b97",
+                "source_url": "https://arxiv.org/pdf/2208.03932v1",
+                "source_version_id": "sv:arxiv-2208.03932v1"
+              },
+              "source_entry_id": "2022VargasSearchcontinuousgravitational",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "hidden_markov_model",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "H03",
+      "previous_role_card_sha256": "fbc596d740b0f094639fcb5170ab2b99a3f67d8d07c7755591cecf735915d4eb",
+      "replacement_summary": "Searches LIGO O3 data for continuous waves from PSR J0437-4715 using HMM/J-statistic tracking: the 10-day-coherence analysis has no veto survivors,and the 30-day analysis leaves five candidates consistent in number with expected false alarms.",
+      "review_id": "HMMS3-S02",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T22:38:56.019151+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:63bd5cfda10b33ad5a2fc1764bd8fc6bf846d3661b11f5d01e98ac8b750d6b97",
+        "pdf_pages": 16,
+        "source_url": "https://arxiv.org/pdf/2208.03932v1",
+        "source_version_id": "sv:arxiv-2208.03932v1"
+      },
+      "summary_source_sha256": "e1a002210248095bcea6e332832d222dd603369482d199941dd44286b905d3af",
+      "target_pages_read": [
+        2,
+        8
+      ],
+      "title": "Search for Continuous Gravitational Waves from PSR J0437$-$4715 with a Hidden Markov Model in O3 LIGO Data"
+    },
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
@@ -423713,7 +424016,7 @@
       "primary": "traditional_ml.hmm",
       "secondary": []
     },
-    "summary": "This paper presents a hidden Markov model (HMM) search for continuous gravitational waves from 12 young supernova remnants using Advanced LIGO's second observing run data, finding six candidates that passed initial thresholds but were all determined to be instrumental noise artifacts.",
+    "summary": "Searches 12 young supernova remnants in LIGO O2 data with HMM/F-statistic tracking. Eighteen candidates across six targets survive initial vetoes;off-source and manual follow-ups find them consistent with instrumental noise.",
     "detector": [
       "ligo"
     ],
@@ -423848,6 +424151,149 @@
         "source_url": "https://arxiv.org/pdf/2003.08588v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Six targets yield surviving candidates;this is not necessarily six individual candidates. Follow-up consistency with instrumental noise should keep its source scope.",
+      "entry_id": "2020MillhouseSearchGravitationalWaves",
+      "evidence": [
+        {
+          "native_end_offset": 965,
+          "native_page_text_sha256": "dd2ed89aa2a8609c0c2fae3ffa98640b9d7b0d05ebca25352ad789bcaff8b355",
+          "native_start_offset": 77,
+          "pdf_page": 3,
+          "purpose": "Actual symmetric stay/up/down transition choice for this search",
+          "quote": "The set of hidden variables constitutes a Markov\nchain.\nA Markov chain describes a state q(t) that\nwanders among a set of discrete states, {q0, q1, ...qNQ},\nwith state transitions happening at discrete time steps\n{t0, t1, ...tNt}. In this search, q(t) = f∗(t), the true GW\nfrequency. A Markov chain is memoryless, so the state\nat time ti depends only on the state at the previous time\nstep, ti−1. The probability of a transition from one state\nto another is given by the transition probability\nAqjqi = P (qj|qi) ,\n(15)\nwith q(tn+1) = qj for some j, and q(tn) = qi for some\ni. In this search, we assume that from time step tn to\ntime step tn+1, the frequency either stays in its current\nstate (qj = qi), moves up one frequency bin (qj = qi+1),\nor moves down one frequency bin with equal probability\n(qj = qi−1), viz.\nAqiqi = Aqiqi+1 = Aqiqi−1 = 1\n3.\n(16)\nAll other probabilities are zero2."
+        },
+        {
+          "native_end_offset": 1987,
+          "native_page_text_sha256": "dd2ed89aa2a8609c0c2fae3ffa98640b9d7b0d05ebca25352ad789bcaff8b355",
+          "native_start_offset": 1306,
+          "pdf_page": 3,
+          "purpose": "Actual F-statistic emission probability",
+          "quote": "The observable o(t) occupies one of the discrete states\n{o0, o1, ...oNO}.\nThe observable state is related to the\nhidden state by an emission probability deﬁned by\nLoiqj = P (oi|qj) ,\n(17)\nwith o(tn) = oi for some i, and q(tn) = qj for some j. The\nobservable in this search is the F-statistic. We calculate\nF(f0) for each segment of length Tdrift (the recipe for\nsetting Tdrift is described in Section III), at a frequency\nresolution of ∆f0 = 1/(2Tdrift). The emission probability\nis given by [29]\nLo(t)qi = P [o(t)|f0i ≤f0(t) ≤f0i + ∆f0]\n(18)\n∝exp [F(f0)] ,\n(19)\nwhere f0i is the value of f0 in the ith frequency bin,\nand the proportionality to the exponential follows from\nEq. 13."
+        },
+        {
+          "native_end_offset": 4134,
+          "native_page_text_sha256": "f9c68880e0cc2217d9c91b75ec73e6d444f721cc4c84f1f5753b5fdd1ce9a197",
+          "native_start_offset": 3906,
+          "pdf_page": 5,
+          "purpose": "Actual unnormalized path log-likelihood instead of a transplanted Viterbi z-score",
+          "quote": "For this reason in\nthis work we use the log-likelihood of the optimal path\nending in each frequency bin as our detection statistic,\nunnormalized by the log-likelihoods of the neighboring\npaths. We denote the log-likelihood as L."
+        },
+        {
+          "native_end_offset": 3108,
+          "native_page_text_sha256": "5799f9b1e05317e81c6b3ea2326bdbf15cd8c4c4b6a45771a47ab4e1e8d4b3c3",
+          "native_start_offset": 2028,
+          "pdf_page": 7,
+          "purpose": "Actual eighteen-candidate/six-target denominator and additional off-source follow-up",
+          "quote": "The fourth column of Table III lists the veto survivors.\nThere are 18 spread across six SNRs. We report the ter-\nminating frequency of the Viterbi path, L of the original\ncandidate, L of the single interferometer runs, and L of\nan oﬀ-source search.\nThe oﬀ-source search is an additional follow-up proce-\ndure. For all 18 outliers, we shift the right ascension by\n10′ hours while keeping all other search parameters ﬁxed.\nIf the candidate is a true astrophysical signal, the re-\nsulting log likelihood should be consistent with Gaussian\nnoise, with probability 1−α of falling below L threshold.\nIf the oﬀ-source search exceeds Lth, there is likely to be\nan instrumental noise artefact in that band. L for the\nsingle interferometer runs is included to show whether\nthe candidate is much stronger in one detector than the\nother. A candidate with a large asymmetry in the re-\nported log-likelihoods from single interferometers can still\nbe indicative of an instrumental noise artefact, even if\nneither log-likelihood exceeds L2ifo in the dual detector\nrun as described in Section V A."
+        },
+        {
+          "native_end_offset": 351,
+          "native_page_text_sha256": "92ea8d49a89f612a94a21f67791da5b233c6e3c5a2b43a5c41d2a260c370b3de",
+          "native_start_offset": 3,
+          "pdf_page": 10,
+          "purpose": "Final source-attributed follow-up interpretation and target-specific coherence",
+          "quote": "For each target, we select the search band and coherent\nanalysis time, Tdrift, to maximize the GW discovery po-\ntential. After performing data quality vetoes, we ﬁnd sur-\nviving candidates in six SNR targets. Oﬀ-source searches\nand manual follow-up of these survivors indicates that all\nof them are due to instrumental noise artefacts, and not\nGWs."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Six is the number of targets with survivors,not the number of candidate paths;18is the candidate count before the additional off-source follow-up",
+          "evaluation_data": "12young-SNR targets with target-dependent search bands and1-8.5hour coherence;known-line and single-interferometer vetoes",
+          "evidence_indices": [
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "18veto-surviving candidates across six targets;off-source and manual follow-up indicate instrumental-noise artefacts",
+          "name": "Twelve-remnant O2 search and candidate follow-up",
+          "scope": "This paper does not quote a new detection. The corrected public wording follows the source attribution;physical noise origin and new independence dimensions are not independently reproduced or certified."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents a hidden Markov model (HMM) search for continuous gravitational waves from 12 young supernova remnants using Advanced LIGO's second observing run data, finding six candidates that passed initial thresholds but were all determined to be instrumental noise artifacts.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "The set of hidden variables constitutes a Markov\nchain.\nA Markov chain describes a state q(t) that\nwanders among a set of discrete states, {q0, q1, ...qNQ},\nwith state transitions happening at discrete time steps\n{t0, t1, ...tNt}. In this search, q(t) = f∗(t), the true GW\nfrequency. A Markov chain is memoryless, so the state\nat time ti depends only on the state at the previous time\nstep, ti−1. The probability of a transition from one state\nto another is given by the transition probability\nAqjqi = P (qj|qi) ,\n(15)\nwith q(tn+1) = qj for some j, and q(tn) = qi for some\ni. In this search, we assume that from time step tn to\ntime step tn+1, the frequency either stays in its current\nstate (qj = qi), moves up one frequency bin (qj = qi+1),\nor moves down one frequency bin with equal probability\n(qj = qi−1), viz.\nAqiqi = Aqiqi+1 = Aqiqi−1 = 1\n3.\n(16)\nAll other probabilities are zero2.",
+              "reviewed_at": "2026-12-11T21:56:39.940546+00:00",
+              "source": {
+                "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+                "source_url": "https://arxiv.org/pdf/2003.08588v2",
+                "source_version_id": "sv:arxiv-2003.08588v2"
+              },
+              "source_entry_id": "2020MillhouseSearchGravitationalWaves",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "The observable o(t) occupies one of the discrete states\n{o0, o1, ...oNO}.\nThe observable state is related to the\nhidden state by an emission probability deﬁned by\nLoiqj = P (oi|qj) ,\n(17)\nwith o(tn) = oi for some i, and q(tn) = qj for some j. The\nobservable in this search is the F-statistic. We calculate\nF(f0) for each segment of length Tdrift (the recipe for\nsetting Tdrift is described in Section III), at a frequency\nresolution of ∆f0 = 1/(2Tdrift). The emission probability\nis given by [29]\nLo(t)qi = P [o(t)|f0i ≤f0(t) ≤f0i + ∆f0]\n(18)\n∝exp [F(f0)] ,\n(19)\nwhere f0i is the value of f0 in the ith frequency bin,\nand the proportionality to the exponential follows from\nEq. 13.",
+              "reviewed_at": "2026-12-11T21:56:39.940546+00:00",
+              "source": {
+                "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+                "source_url": "https://arxiv.org/pdf/2003.08588v2",
+                "source_version_id": "sv:arxiv-2003.08588v2"
+              },
+              "source_entry_id": "2020MillhouseSearchGravitationalWaves",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "For this reason in\nthis work we use the log-likelihood of the optimal path\nending in each frequency bin as our detection statistic,\nunnormalized by the log-likelihoods of the neighboring\npaths. We denote the log-likelihood as L.",
+              "reviewed_at": "2026-12-11T21:56:39.940546+00:00",
+              "source": {
+                "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+                "source_url": "https://arxiv.org/pdf/2003.08588v2",
+                "source_version_id": "sv:arxiv-2003.08588v2"
+              },
+              "source_entry_id": "2020MillhouseSearchGravitationalWaves",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "hidden_markov_model",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "H08",
+      "previous_role_card_sha256": "41e3f4632f4458bfcc5f2b3e331d2f6bce6cc31e1de96e370dd4ffbe2cd4a347",
+      "replacement_summary": "Searches 12 young supernova remnants in LIGO O2 data with HMM/F-statistic tracking. Eighteen candidates across six targets survive initial vetoes;off-source and manual follow-ups find them consistent with instrumental noise.",
+      "review_id": "HMMS3-S03",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T22:38:56.159744+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:5c4456d938f9c22089f8107f0577c91c94521e2020d890ef679830ce64e695ec",
+        "pdf_pages": 14,
+        "source_url": "https://arxiv.org/pdf/2003.08588v2",
+        "source_version_id": "sv:arxiv-2003.08588v2"
+      },
+      "summary_source_sha256": "af9696b84dc0c126edb1566643ea14ff6bd5f36708a9292101f1a4a4da71a3c2",
+      "target_pages_read": [
+        3,
+        5,
+        7,
+        10
+      ],
+      "title": "Search for Gravitational Waves from 12 Young Supernova Remnants with a Hidden Markov Model in Advanced LIGO's Second Observing Run"
+    },
     "model_usage": [
       {
         "model_type": "hidden_markov_model",
