@@ -119864,7 +119864,7 @@
       ]
     },
     "registered_models": {},
-    "summary": "Training Dingo network for high-redshift third-generation signals and processing long BNS signals. Comparison of neural posterior with Bilby using independent ET injections.",
+    "summary": "Dingo-IS estimates high-redshift binary-black-hole parameters in simulated triangular Einstein Telescope data. A neural posterior flow and importance sampling are compared with Bilby/Nessai inference.",
     "detector": [
       "einstein_telescope"
     ],
@@ -120002,6 +120002,173 @@
         "operation": "translation_only",
         "source_sha256": "c21bcbe3913d1875f2ddadb3927dde82b2c6b8961cd842b68fdd90afb3cb0eaf"
       }
+    },
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The actual analysis is high-redshift BBHs in eight-second ET data; long BNS processing is explicitly attributed to a different cited study on physical page15. The current public summary conflates that future/reference discussion with performed analysis.",
+      "entry_id": "arxiv:2504.21087",
+      "evidence": [
+        {
+          "native_end_offset": 722,
+          "native_page_text_sha256": "d19f5c220eeb765e53914b9613503339b19034b0e5b437c417161579f2607ea9",
+          "native_start_offset": 285,
+          "pdf_page": 5,
+          "purpose": "Actual neural128-feature strain embedding and conditional posterior flow; no unsupported subtype inferred.",
+          "quote": "The Dingo network architecture is the one presented\nin [72], with hyperparameters kept unchanged. In short,\nDingo consists of two neural networks: an embedding\nnetwork and a normalizing flow. The embedding network\ncompresses the input strain data to a set of 128 features,\nwhile the normalizing flows generate the Bayesian pos-\nterior conditioned on these features. Together, the two\nnetworks have more than 3 × 108 learnable parameters."
+        },
+        {
+          "native_end_offset": 877,
+          "native_page_text_sha256": "d19f5c220eeb765e53914b9613503339b19034b0e5b437c417161579f2607ea9",
+          "native_start_offset": 723,
+          "pdf_page": 5,
+          "purpose": "Actually generated ET waveform training set.",
+          "quote": "To train Dingo, we generate 5 million waveforms with\nparameters extracted from the priors listed in Table I and\nthe detector setup described in Sec. II A."
+        },
+        {
+          "native_end_offset": 5403,
+          "native_page_text_sha256": "281e60e072c4a80c6dfd82b5f5e8d7353b2bbb6149ad98db6f4fdf845afb6ff5",
+          "native_start_offset": 5212,
+          "pdf_page": 15,
+          "purpose": "Long BNS handling belongs to a different cited study and requires a separate summary correction.",
+          "quote": "Methods for processing longer signals with\nDingo-IS have been developed in [261], where they in-\nclude the use of multibanding and heterodyning to handle\nBNS signals up to one hour in length."
+        },
+        {
+          "native_end_offset": 1524,
+          "native_page_text_sha256": "66cdd383679b343b36cff63f9685f18cb8554306e7eaa43e202f998ca63eab41",
+          "native_start_offset": 1387,
+          "pdf_page": 3,
+          "purpose": "The actual analysis is high-redshift BBHs in eight-second ET data; long BNS processing is explicitly attributed to a different cited study on physical page15. The current public summary conflates that future/reference discussion with performed analysis.",
+          "quote": "We also consider a frequency range\nbetween fmin = 6 Hz and fmax = 256 Hz. We use eight-\nsecond time segments, resulting in frequency bins"
+        },
+        {
+          "native_end_offset": 2736,
+          "native_page_text_sha256": "6c808656aeb2b779c2014572ed6133ac236e49857d363a0d0e6e4b30189daeb8",
+          "native_start_offset": 2544,
+          "pdf_page": 4,
+          "purpose": "Actually implemented Bilby/Nessai comparison sampler.",
+          "quote": "To sample from Eq. 1 with the likelihood defined in\nEq. 9, we use the nested sampling algorithm nessai [78,\n79, 141], which offers fast convergence by being accelerated\nwith normalizing flows."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Bilby/Nessai analysis of simulated BBH signals; long-BNS treatment belongs to a cited separate study.",
+          "evaluation_data": "Eight-second simulated ET-triangle strain segments over6–256Hz with fixed HFLF stationary Gaussian noise.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Posterior comparisons and importance-sampling diagnostics; no long-BNS capability or universal speedup adopted.",
+          "name": "Short high-redshift BBH posterior inference",
+          "scope": "This paper tests high-redshift BBHs rather than hours-long BNS signals."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "Training Dingo network for high-redshift third-generation signals and processing long BNS signals. Comparison of neural posterior with Bilby using independent ET injections.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "The Dingo network architecture is the one presented\nin [72], with hyperparameters kept unchanged. In short,\nDingo consists of two neural networks: an embedding\nnetwork and a normalizing flow. The embedding network\ncompresses the input strain data to a set of 128 features,\nwhile the normalizing flows generate the Bayesian pos-\nterior conditioned on these features. Together, the two\nnetworks have more than 3 × 108 learnable parameters.",
+              "reviewed_at": "2026-12-11T15:42:27.671187+00:00",
+              "source": {
+                "asset_id": "sha256:c8ed835326e1e9aceb2d6cb234fd46dbfdad9781bf02aade654bee05933c2fff",
+                "source_url": "https://arxiv.org/pdf/2504.21087v2",
+                "source_version_id": "arxiv:2504.21087v2"
+              },
+              "source_entry_id": "arxiv:2504.21087",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "To train Dingo, we generate 5 million waveforms with\nparameters extracted from the priors listed in Table I and\nthe detector setup described in Sec. II A.",
+              "reviewed_at": "2026-12-11T15:42:27.671187+00:00",
+              "source": {
+                "asset_id": "sha256:c8ed835326e1e9aceb2d6cb234fd46dbfdad9781bf02aade654bee05933c2fff",
+                "source_url": "https://arxiv.org/pdf/2504.21087v2",
+                "source_version_id": "arxiv:2504.21087v2"
+              },
+              "source_entry_id": "arxiv:2504.21087",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "The Dingo network architecture is the one presented\nin [72], with hyperparameters kept unchanged. In short,\nDingo consists of two neural networks: an embedding\nnetwork and a normalizing flow. The embedding network\ncompresses the input strain data to a set of 128 features,\nwhile the normalizing flows generate the Bayesian pos-\nterior conditioned on these features. Together, the two\nnetworks have more than 3 × 108 learnable parameters.",
+              "reviewed_at": "2026-12-11T15:42:27.671187+00:00",
+              "source": {
+                "asset_id": "sha256:c8ed835326e1e9aceb2d6cb234fd46dbfdad9781bf02aade654bee05933c2fff",
+                "source_url": "https://arxiv.org/pdf/2504.21087v2",
+                "source_version_id": "arxiv:2504.21087v2"
+              },
+              "source_entry_id": "arxiv:2504.21087",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "To train Dingo, we generate 5 million waveforms with\nparameters extracted from the priors listed in Table I and\nthe detector setup described in Sec. II A.",
+              "reviewed_at": "2026-12-11T15:42:27.671187+00:00",
+              "source": {
+                "asset_id": "sha256:c8ed835326e1e9aceb2d6cb234fd46dbfdad9781bf02aade654bee05933c2fff",
+                "source_url": "https://arxiv.org/pdf/2504.21087v2",
+                "source_version_id": "arxiv:2504.21087v2"
+              },
+              "source_entry_id": "arxiv:2504.21087",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N29",
+      "previous_role_card_sha256": "4976bfc7d3cc12d07e9de01fe579436774abac59813c2c2d3dac5d20774b9aed",
+      "replacement_summary": "Dingo-IS estimates high-redshift binary-black-hole parameters in simulated triangular Einstein Telescope data. A neural posterior flow and importance sampling are compared with Bilby/Nessai inference.",
+      "review_id": "NFS13-S01",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:29:39.572516+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:c8ed835326e1e9aceb2d6cb234fd46dbfdad9781bf02aade654bee05933c2fff",
+        "pdf_pages": 24,
+        "source_url": "https://arxiv.org/pdf/2504.21087v2",
+        "source_version_id": "arxiv:2504.21087v2"
+      },
+      "summary_source_sha256": "aab591dd8da6758c7a843b18c99d14f88dbf56675f288e0244f0eeaefe1c90d3",
+      "target_pages_read": [
+        3,
+        4,
+        5,
+        15
+      ],
+      "title": "Fast and accurate parameter estimation of high-redshift sources with the Einstein Telescope"
     },
     "model_usage": [
       {
@@ -147659,7 +147826,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper presents a machine learning workflow using neural network compression and normalizing flows to perform parameter estimation and equation of state inference for hours-long binary neutron star gravitational wave signals in seconds, addressing the computational bottleneck that traditional Bayesian methods face for third-generation detectors.",
+    "summary": "Neural posterior models analyze simulated hours-long BNS signals in an ET-plus-CE network, followed by explicit-likelihood importance correction. A separate conditional flow and convolutional autoencoder infer the neutron-star equation of state from source-parameter posteriors.",
     "detector": [
       "generic"
     ],
@@ -147881,6 +148048,265 @@
         "source_url": "https://arxiv.org/pdf/2412.03454v3"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Physical page5 separates subsecond initial neural samples from O(1)-O(10) CPU hours for likelihood importance sampling. The EOS flow is a second separately timed stage.",
+      "entry_id": "hu2024Decoding",
+      "evidence": [
+        {
+          "native_end_offset": 2177,
+          "native_page_text_sha256": "9433d30877b3946e35dd5f169fe4699e901b9c1f767d83671c0195656ae26e2b",
+          "native_start_offset": 1528,
+          "pdf_page": 4,
+          "purpose": "Actual residual-MLP and Vision Transformer embedding variants; ViT restricted to low-SNR models.",
+          "quote": "For cross-validation, we explore two types of neural net-\nworks for embedding: a residual network (He et al. 2015)\nof Multi-Layer Perceptrons (MLPResNet) and a Vision\nTransformer (ViT) (Dosovitskiy et al. 2021). However,\ndue to the larger memory requirement of ViT, we only\nperform the cross-validation in low-SNR models. The\nfive data streams from the 1ET+2CE network are com-\npressed into a vector of length of 128, which is used to\ncondition CNF for parameter estimation. We note that\nthe compression by the embedding layer is not as di-\nrectly verifiable as SVD. Instead, it is trained together\nwith the CNF and assessed by the final PE results."
+        },
+        {
+          "native_end_offset": 3536,
+          "native_page_text_sha256": "9433d30877b3946e35dd5f169fe4699e901b9c1f767d83671c0195656ae26e2b",
+          "native_start_offset": 3224,
+          "pdf_page": 4,
+          "purpose": "Actual neural spline PE flow and joint embedding training.",
+          "quote": "The CNF model used for PE is a\nneural spline flow (Durkan et al. 2019). Each PE model\n(the embedding network after SVD and the CNF) has\nroughly 160 million learnable parameters with 96 mil-\nlion belonging to the normalizing flow, and all param-\neters optimized jointly by minimizing the negative log-\nlikelihood."
+        },
+        {
+          "native_end_offset": 4239,
+          "native_page_text_sha256": "7184d4dc27e19ba0df7a0c642471aaa9a8bd3dbdc6db6b8874dad9a8b1e2deec",
+          "native_start_offset": 3433,
+          "pdf_page": 5,
+          "purpose": "Actual RealNVP EOS flow plus convolutional autoencoder; distinct from the source-PE flow.",
+          "quote": "Following McGinn et al. (2024), we train another CNF\nbased on RealNVP (Dinh et al. 2017) to infer the NS\nEOS. The EOS used for training is generated using\nthe publicly available code CUTER (Davis et al. 2024),\nwhich uses a semi-agnostic approach with a meta-model\nconstrained by nuclear theory at low density, and piece-\nwise polytropes at high density. We generate physically\nplausible BNS source parameters {m1, m2, Λ1, Λ2} from\neach EOS. The CNF, conditioned on the BNS source\nparameters, is trained to infer a 12 dimensional rep-\nresentation of the EOS compressed by a convolutional\nauto-encoder, along with hyperparameters of each EOS,\nincluding maximum allowed pressure and energy den-\nsity. The trained auto-encoder can then reconstruct the\nP −ρ EOS by providing the 12 dimensional representa-\ntion."
+        },
+        {
+          "native_end_offset": 2088,
+          "native_page_text_sha256": "7184d4dc27e19ba0df7a0c642471aaa9a8bd3dbdc6db6b8874dad9a8b1e2deec",
+          "native_start_offset": 1761,
+          "pdf_page": 5,
+          "purpose": "Fast neural draws and O(1)-O(10)CPU-hour importance correction have different timing boundaries.",
+          "quote": "As an example, we simulate\na BNS event of network SNR 35 and analyze it with\nour low-SNR models and bilby. Our model can accom-\nplish sampling within a second on an NVIDIA 3080Ti\nGPU and the importance sampling costs O(1) −O(10)\nCPU hours, depending on the sampling efficiency. By\ncontrast, the full PE requires 3500 CPU hours."
+        },
+        {
+          "native_end_offset": 4239,
+          "native_page_text_sha256": "7184d4dc27e19ba0df7a0c642471aaa9a8bd3dbdc6db6b8874dad9a8b1e2deec",
+          "native_start_offset": 3433,
+          "pdf_page": 5,
+          "purpose": "Actual second-stage EOS flow/autoencoder.",
+          "quote": "Following McGinn et al. (2024), we train another CNF\nbased on RealNVP (Dinh et al. 2017) to infer the NS\nEOS. The EOS used for training is generated using\nthe publicly available code CUTER (Davis et al. 2024),\nwhich uses a semi-agnostic approach with a meta-model\nconstrained by nuclear theory at low density, and piece-\nwise polytropes at high density. We generate physically\nplausible BNS source parameters {m1, m2, Λ1, Λ2} from\neach EOS. The CNF, conditioned on the BNS source\nparameters, is trained to infer a 12 dimensional rep-\nresentation of the EOS compressed by a convolutional\nauto-encoder, along with hyperparameters of each EOS,\nincluding maximum allowed pressure and energy den-\nsity. The trained auto-encoder can then reconstruct the\nP −ρ EOS by providing the 12 dimensional representa-\ntion."
+        },
+        {
+          "native_end_offset": 5076,
+          "native_page_text_sha256": "7184d4dc27e19ba0df7a0c642471aaa9a8bd3dbdc6db6b8874dad9a8b1e2deec",
+          "native_start_offset": 4240,
+          "pdf_page": 5,
+          "purpose": "Separate EOS simulation test and timing boundary.",
+          "quote": "We simulate two BNS events with identical underly-\ning EOS but differing network SNRs of 39 and 390 and\nthen perform parameter estimation with our PE mod-\nels. The resulting posterior samples (converted to source\nframe using a ΛCDM cosmology model informed by the\nPlanck observatory data of 2015 (Ade et al. 2016)) are\npassed to the EOS inference model to generate EOS\nposteriors (samples of 12D representation plus hyperpa-\nrameters), which are then decoded into pressure-density\nrelationships using the auto-encoder (Fig. 4). We suc-\ncessfully recover the underlying EOS in both cases,\nwith tighter constraints in the high-SNR scenario as\nexpected. The EOS inference takes less than one sec-\nond, greatly reducing the computation cost compared\nwith traditional stochastic sampling, as initially demon-\nstrated in McGinn et al. (2024)."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Bilby/Dynesty full PE3500CPUh for this example; fast neural draws and CPU correction have different timing boundaries.",
+          "evaluation_data": "Simulated1ET+2CE BNS event of networkSNR35; noise and waveform assumptions specified by the training model.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Neural draws below1s onRTX3080Ti; likelihood importance correction O(1)–O(10)CPUh.",
+          "name": "Simulated BNS posterior timing",
+          "scope": "Draw time excludes the likelihood-correction stage and multiweek model training; this is not complete PE in one second."
+        },
+        {
+          "denominator_or_baseline": "Separate RealNVP EOS flow and convolutional autoencoder, after source PE; no new whole-workflow speedup ratio adopted.",
+          "evaluation_data": "Two simulated events sharing an EOS, networkSNR39and390, source-parameter posterior inputs.",
+          "evidence_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "EOS inference stage reported below1s; reconstruction from12-dimensional compressed representation.",
+          "name": "EOS conditional-flow reconstruction",
+          "scope": "EOS timing is distinct from the source-posterior correction cost."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents a machine learning workflow using neural network compression and normalizing flows to perform parameter estimation and equation of state inference for hours-long binary neutron star gravitational wave signals in seconds, addressing the computational bottleneck that traditional Bayesian methods face for third-generation detectors.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "Following McGinn et al. (2024), we train another CNF\nbased on RealNVP (Dinh et al. 2017) to infer the NS\nEOS. The EOS used for training is generated using\nthe publicly available code CUTER (Davis et al. 2024),\nwhich uses a semi-agnostic approach with a meta-model\nconstrained by nuclear theory at low density, and piece-\nwise polytropes at high density. We generate physically\nplausible BNS source parameters {m1, m2, Λ1, Λ2} from\neach EOS. The CNF, conditioned on the BNS source\nparameters, is trained to infer a 12 dimensional rep-\nresentation of the EOS compressed by a convolutional\nauto-encoder, along with hyperparameters of each EOS,\nincluding maximum allowed pressure and energy den-\nsity. The trained auto-encoder can then reconstruct the\nP −ρ EOS by providing the 12 dimensional representa-\ntion.",
+              "reviewed_at": "2026-12-11T15:43:28.679885+00:00",
+              "source": {
+                "asset_id": "sha256:9a482ce7ec86c4cbe24c4d3a51da0261375c595a391928105deb10ec6524e8ab",
+                "source_url": "https://arxiv.org/pdf/2412.03454v3",
+                "source_version_id": "sv:arxiv-2412.03454v3"
+              },
+              "source_entry_id": "hu2024Decoding",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "Following McGinn et al. (2024), we train another CNF\nbased on RealNVP (Dinh et al. 2017) to infer the NS\nEOS. The EOS used for training is generated using\nthe publicly available code CUTER (Davis et al. 2024),\nwhich uses a semi-agnostic approach with a meta-model\nconstrained by nuclear theory at low density, and piece-\nwise polytropes at high density. We generate physically\nplausible BNS source parameters {m1, m2, Λ1, Λ2} from\neach EOS. The CNF, conditioned on the BNS source\nparameters, is trained to infer a 12 dimensional rep-\nresentation of the EOS compressed by a convolutional\nauto-encoder, along with hyperparameters of each EOS,\nincluding maximum allowed pressure and energy den-\nsity. The trained auto-encoder can then reconstruct the\nP −ρ EOS by providing the 12 dimensional representa-\ntion.",
+              "reviewed_at": "2026-12-11T15:43:28.679885+00:00",
+              "source": {
+                "asset_id": "sha256:9a482ce7ec86c4cbe24c4d3a51da0261375c595a391928105deb10ec6524e8ab",
+                "source_url": "https://arxiv.org/pdf/2412.03454v3",
+                "source_version_id": "sv:arxiv-2412.03454v3"
+              },
+              "source_entry_id": "hu2024Decoding",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "For cross-validation, we explore two types of neural net-\nworks for embedding: a residual network (He et al. 2015)\nof Multi-Layer Perceptrons (MLPResNet) and a Vision\nTransformer (ViT) (Dosovitskiy et al. 2021). However,\ndue to the larger memory requirement of ViT, we only\nperform the cross-validation in low-SNR models. The\nfive data streams from the 1ET+2CE network are com-\npressed into a vector of length of 128, which is used to\ncondition CNF for parameter estimation. We note that\nthe compression by the embedding layer is not as di-\nrectly verifiable as SVD. Instead, it is trained together\nwith the CNF and assessed by the final PE results.",
+              "reviewed_at": "2026-12-11T15:43:28.679885+00:00",
+              "source": {
+                "asset_id": "sha256:9a482ce7ec86c4cbe24c4d3a51da0261375c595a391928105deb10ec6524e8ab",
+                "source_url": "https://arxiv.org/pdf/2412.03454v3",
+                "source_version_id": "sv:arxiv-2412.03454v3"
+              },
+              "source_entry_id": "hu2024Decoding",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 4,
+              "quote": "The CNF model used for PE is a\nneural spline flow (Durkan et al. 2019). Each PE model\n(the embedding network after SVD and the CNF) has\nroughly 160 million learnable parameters with 96 mil-\nlion belonging to the normalizing flow, and all param-\neters optimized jointly by minimizing the negative log-\nlikelihood.",
+              "reviewed_at": "2026-12-11T15:43:28.679885+00:00",
+              "source": {
+                "asset_id": "sha256:9a482ce7ec86c4cbe24c4d3a51da0261375c595a391928105deb10ec6524e8ab",
+                "source_url": "https://arxiv.org/pdf/2412.03454v3",
+                "source_version_id": "sv:arxiv-2412.03454v3"
+              },
+              "source_entry_id": "hu2024Decoding",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "The CNF model used for PE is a\nneural spline flow (Durkan et al. 2019). Each PE model\n(the embedding network after SVD and the CNF) has\nroughly 160 million learnable parameters with 96 mil-\nlion belonging to the normalizing flow, and all param-\neters optimized jointly by minimizing the negative log-\nlikelihood.",
+              "reviewed_at": "2026-12-11T15:43:28.679885+00:00",
+              "source": {
+                "asset_id": "sha256:9a482ce7ec86c4cbe24c4d3a51da0261375c595a391928105deb10ec6524e8ab",
+                "source_url": "https://arxiv.org/pdf/2412.03454v3",
+                "source_version_id": "sv:arxiv-2412.03454v3"
+              },
+              "source_entry_id": "hu2024Decoding",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "Following McGinn et al. (2024), we train another CNF\nbased on RealNVP (Dinh et al. 2017) to infer the NS\nEOS. The EOS used for training is generated using\nthe publicly available code CUTER (Davis et al. 2024),\nwhich uses a semi-agnostic approach with a meta-model\nconstrained by nuclear theory at low density, and piece-\nwise polytropes at high density. We generate physically\nplausible BNS source parameters {m1, m2, Λ1, Λ2} from\neach EOS. The CNF, conditioned on the BNS source\nparameters, is trained to infer a 12 dimensional rep-\nresentation of the EOS compressed by a convolutional\nauto-encoder, along with hyperparameters of each EOS,\nincluding maximum allowed pressure and energy den-\nsity. The trained auto-encoder can then reconstruct the\nP −ρ EOS by providing the 12 dimensional representa-\ntion.",
+              "reviewed_at": "2026-12-11T15:43:28.679885+00:00",
+              "source": {
+                "asset_id": "sha256:9a482ce7ec86c4cbe24c4d3a51da0261375c595a391928105deb10ec6524e8ab",
+                "source_url": "https://arxiv.org/pdf/2412.03454v3",
+                "source_version_id": "sv:arxiv-2412.03454v3"
+              },
+              "source_entry_id": "hu2024Decoding",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "For cross-validation, we explore two types of neural net-\nworks for embedding: a residual network (He et al. 2015)\nof Multi-Layer Perceptrons (MLPResNet) and a Vision\nTransformer (ViT) (Dosovitskiy et al. 2021). However,\ndue to the larger memory requirement of ViT, we only\nperform the cross-validation in low-SNR models. The\nfive data streams from the 1ET+2CE network are com-\npressed into a vector of length of 128, which is used to\ncondition CNF for parameter estimation. We note that\nthe compression by the embedding layer is not as di-\nrectly verifiable as SVD. Instead, it is trained together\nwith the CNF and assessed by the final PE results.",
+              "reviewed_at": "2026-12-11T15:43:28.679885+00:00",
+              "source": {
+                "asset_id": "sha256:9a482ce7ec86c4cbe24c4d3a51da0261375c595a391928105deb10ec6524e8ab",
+                "source_url": "https://arxiv.org/pdf/2412.03454v3",
+                "source_version_id": "sv:arxiv-2412.03454v3"
+              },
+              "source_entry_id": "hu2024Decoding",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "transformer",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N34",
+      "previous_role_card_sha256": "638fdf92e5a61bc078fe67d99c84da4367958cd0c4a20e43269e81becddaeec1",
+      "replacement_summary": "Neural posterior models analyze simulated hours-long BNS signals in an ET-plus-CE network, followed by explicit-likelihood importance correction. A separate conditional flow and convolutional autoencoder infer the neutron-star equation of state from source-parameter posteriors.",
+      "review_id": "NFS13-S02",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:30:00.763360+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:9a482ce7ec86c4cbe24c4d3a51da0261375c595a391928105deb10ec6524e8ab",
+        "pdf_pages": 10,
+        "source_url": "https://arxiv.org/pdf/2412.03454v3",
+        "source_version_id": "sv:arxiv-2412.03454v3"
+      },
+      "summary_source_sha256": "f7b78709e5f1fd51673f4df22e4512385e32338d9714bef6973589f30b6146c2",
+      "target_pages_read": [
+        4,
+        5
+      ],
+      "title": "Decoding Long-duration Gravitational Waves from Binary Neutron Stars with Machine Learning: Parameter Estimation and Equations of State"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
@@ -171356,7 +171782,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "A machine learning framework that performs complete binary neutron star gravitational-wave inference in one second without approximations, enabling real-time multi-messenger astronomy through data compression, prior conditioning, and neural network-based simulation.",
+    "summary": "Dingo-BNS combines heterodyning, multibanding and prior-conditioned neural posterior flows with accelerated likelihood importance sampling. It analyzes observed BNS events and simulated next-generation-detector signals, with subsecond inference reported for specified sample counts and GPU hardware.",
     "detector": [
       "generic"
     ],
@@ -171707,6 +172133,297 @@
         "source_url": "https://arxiv.org/pdf/2407.09602v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The subsecond timing includes50,000 neural draws and accelerated likelihood evaluations on an H100 GPU. Asymptotic importance-correction exactness is not an unconditional guarantee of finite-sample accuracy or approximation-free physical modeling.",
+      "entry_id": "dax2024Realtime",
+      "evidence": [
+        {
+          "native_end_offset": 1152,
+          "native_page_text_sha256": "c3e91c404fe202a199c9b2d48090e1e222eb7b48fade173c92aacdcd481e12ac",
+          "native_start_offset": 384,
+          "pdf_page": 9,
+          "purpose": "Actual conditional NF framework and named predecessor, with explicit GNPE exclusion.",
+          "quote": "Our framework is based on neural posterior estimation\n(NPE) [49–51], which trains a density estimation neu-\nral network q(θ|d) to estimate p(θ|d). We parameterize\nq(θ|d) with a conditional normalizing flow [52, 53]. Train-\ning minimizes the loss L = −log q(θ|d) across a dataset\n(θi, di) of parameters θi ∼p(θ) paired with corresponding\nlikelihood simulations di ∼p(d|θi). After training, q(θ|d)\nserves as a surrogate for p(θ|d), and inference for any ob-\nserved data do can be performed by sampling θ ∼q(θ|do).\nDingo [27, 28] uses a group-equivariant formulation of\nNPE (GNPE [27, 54]), which simplifies GW data by align-\ning coalescence times in the different detectors. However,\nthis comes at the cost of longer inference times, so we do\nnot use GNPE for Dingo-BNS."
+        },
+        {
+          "native_end_offset": 4663,
+          "native_page_text_sha256": "bcb0f25ff4ae016fc631d19e820f13c8f3d1e3a49ee83c0eff854e91732b039b",
+          "native_start_offset": 4496,
+          "pdf_page": 13,
+          "purpose": "Actual architecture inheritance binds the registered constructor, not a generic bibliography mention.",
+          "quote": "For our experiments, we train Dingo-BNS networks us-\ning the hyperparameters and neural architecture [53, 69]\nfrom Ref. [27], with a slightly larger embedding network."
+        },
+        {
+          "native_end_offset": 4156,
+          "native_page_text_sha256": "70e0e82bfc848c3902cd8102c57d991ef6f5c8e9a327b043882030a1946a9248",
+          "native_start_offset": 3944,
+          "pdf_page": 6,
+          "purpose": "Exact2106.12594 citation establishes constructor identity.",
+          "quote": "[27] M. Dax, S. R. Green, J. Gair, J. H. Macke, A. Buonanno,\nand B. Schölkopf, Real-Time Gravitational Wave Science\nwith Neural Posterior Estimation, Phys. Rev. Lett. 127,\n241103 (2021), arXiv:2106.12594 [gr-qc]."
+        },
+        {
+          "native_end_offset": 2983,
+          "native_page_text_sha256": "502a56783a2a4df8497ac06932edeaf28b87929fa3bdb857e01241f6bf9ddc8c",
+          "native_start_offset": 2837,
+          "pdf_page": 15,
+          "purpose": "Published timing is conditional on sample count, H100 hardware and accelerated likelihood calculation.",
+          "quote": "For 50,000 samples on an H100 GPU, (1) takes\n∼0.370 seconds and (2) takes ∼0.190 seconds, resulting\nin an inference time of less than 0.6 seconds."
+        },
+        {
+          "native_end_offset": 1571,
+          "native_page_text_sha256": "c3e91c404fe202a199c9b2d48090e1e222eb7b48fade173c92aacdcd481e12ac",
+          "native_start_offset": 1448,
+          "pdf_page": 9,
+          "purpose": "Importance correction is asymptotic and tied to effective sample count.",
+          "quote": "This reweighting enables asymptotically exact\nresults, and the sample efficiency ϵ = neff/n serves as a\nperformance metric."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Neural-forward and accelerated JAX likelihood stages timed separately on specified hardware; not a universal wall-time ratio.",
+          "evaluation_data": "Reported Dingo-BNS inference configuration; observed BNS and separate simulated next-generation detector analyses elsewhere in the paper.",
+          "evidence_indices": [
+            0,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "50,000 samples: approximately0.370s neural draws plus0.190s likelihood weights, below0.6s onH100.",
+          "name": "H100 sampling and likelihood timing",
+          "scope": "Finite trained-model inference and accelerated likelihood evaluation; asymptotic importance exactness does not remove physical modeling or finite-sample assumptions."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "A machine learning framework that performs complete binary neutron star gravitational-wave inference in one second without approximations, enabling real-time multi-messenger astronomy through data compression, prior conditioning, and neural network-based simulation.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "method_dependencies": [
+                {
+                  "actual_architecture_use_evidence": {
+                    "pdf_page": 13,
+                    "quote": "For our experiments, we train Dingo-BNS networks us-\ning the hyperparameters and neural architecture [53, 69]\nfrom Ref. [27], with a slightly larger embedding network."
+                  },
+                  "evidence": [
+                    {
+                      "pdf_page": 2,
+                      "quote": "all of the optimizations we describe, we call the method\nDeep INference for Gravitational-wave Observations, or\nDINGO."
+                    },
+                    {
+                      "pdf_page": 9,
+                      "quote": "Following the SVD layer is a fully-connected residual\nnetwork. This consists of a sequence of two-layer residual\nblocks; prior to each linear mapping are batch normal-\nization layers and ELU activation functions. We take six\nblocks each of 1024, 512, 256, and 128 hidden dimensions,\nresulting in a total of 48 hidden layers in the residual\nnetwork."
+                    }
+                  ],
+                  "identity_alias_review": {
+                    "kind": "case_only",
+                    "rationale": "Dingo and DINGO are ASCII-case variants of the same named predecessor. The target cites2106.12594 and explicitly inherits its neural architecture, while excluding its GNPE procedure.",
+                    "source_identifier": "arxiv:2106.12594",
+                    "target_reference_evidence": {
+                      "pdf_page": 6,
+                      "quote": "[27] M. Dax, S. R. Green, J. Gair, J. H. Macke, A. Buonanno,\nand B. Schölkopf, Real-Time Gravitational Wave Science\nwith Neural Posterior Estimation, Phys. Rev. Lett. 127,\n241103 (2021), arXiv:2106.12594 [gr-qc]."
+                    }
+                  },
+                  "model_identifier": "DINGO",
+                  "original_target_evidence": {
+                    "pdf_page": 9,
+                    "quote": "Dingo [27, 28] uses a group-equivariant formulation of\nNPE (GNPE [27, 54]), which simplifies GW data by align-\ning coalescence times in the different detectors. However,\nthis comes at the cost of longer inference times, so we do\nnot use GNPE for Dingo-BNS."
+                  },
+                  "rationale": "The target experimental-details paragraph explicitly inherits the neural architecture from Ref27 with a larger embedding network. The registered Ref27 defines a fully connected residual embedding. Only that inherited component is bound; its GNPE mechanism is explicitly not transferred.",
+                  "source": {
+                    "asset_id": "sha256:7a506105e87806f05fc8d4429f20c2866661be5a64e477757482af7c1b552707",
+                    "pdf_pages": 19,
+                    "source_url": "https://arxiv.org/pdf/2106.12594v2",
+                    "source_version_id": "sv:arxiv-2106.12594v2"
+                  },
+                  "source_entry_id": "dax2021Realtime",
+                  "target_evidence": {
+                    "pdf_page": 9,
+                    "quote": "Our framework is based on neural posterior estimation\n(NPE) [49–51], which trains a density estimation neu-\nral network q(θ|d) to estimate p(θ|d). We parameterize\nq(θ|d) with a conditional normalizing flow [52, 53]. Train-\ning minimizes the loss L = −log q(θ|d) across a dataset\n(θi, di) of parameters θi ∼p(θ) paired with corresponding\nlikelihood simulations di ∼p(d|θi). After training, q(θ|d)\nserves as a surrogate for p(θ|d), and inference for any ob-\nserved data do can be performed by sampling θ ∼q(θ|do).\nDingo [27, 28] uses a group-equivariant formulation of\nNPE (GNPE [27, 54]), which simplifies GW data by align-\ning coalescence times in the different detectors. However,\nthis comes at the cost of longer inference times, so we do\nnot use GNPE for Dingo-BNS."
+                  },
+                  "target_evidence_expansion": "Same-source exact native context already present in source card N37; retain original subset. Expanded to identical reviewed-use anchor for shared metadata validation.",
+                  "target_model_identifier_literal": "Dingo"
+                }
+              ],
+              "pdf_page": 9,
+              "quote": "Our framework is based on neural posterior estimation\n(NPE) [49–51], which trains a density estimation neu-\nral network q(θ|d) to estimate p(θ|d). We parameterize\nq(θ|d) with a conditional normalizing flow [52, 53]. Train-\ning minimizes the loss L = −log q(θ|d) across a dataset\n(θi, di) of parameters θi ∼p(θ) paired with corresponding\nlikelihood simulations di ∼p(d|θi). After training, q(θ|d)\nserves as a surrogate for p(θ|d), and inference for any ob-\nserved data do can be performed by sampling θ ∼q(θ|do).\nDingo [27, 28] uses a group-equivariant formulation of\nNPE (GNPE [27, 54]), which simplifies GW data by align-\ning coalescence times in the different detectors. However,\nthis comes at the cost of longer inference times, so we do\nnot use GNPE for Dingo-BNS.",
+              "reviewed_at": "2026-12-11T15:54:56.266056+00:00",
+              "source": {
+                "asset_id": "sha256:76169e3f035aa684a6d422bab2c7dd6c57e742f8279d1ed00fb5c88afddf713c",
+                "source_url": "https://arxiv.org/pdf/2407.09602v2",
+                "source_version_id": "sv:arxiv-2407.09602v2"
+              },
+              "source_entry_id": "dax2024Realtime",
+              "usage_role": "actual_use"
+            },
+            {
+              "method_dependencies": [
+                {
+                  "actual_architecture_use_evidence": {
+                    "pdf_page": 13,
+                    "quote": "For our experiments, we train Dingo-BNS networks us-\ning the hyperparameters and neural architecture [53, 69]\nfrom Ref. [27], with a slightly larger embedding network."
+                  },
+                  "evidence": [
+                    {
+                      "pdf_page": 2,
+                      "quote": "all of the optimizations we describe, we call the method\nDeep INference for Gravitational-wave Observations, or\nDINGO."
+                    },
+                    {
+                      "pdf_page": 9,
+                      "quote": "Following the SVD layer is a fully-connected residual\nnetwork. This consists of a sequence of two-layer residual\nblocks; prior to each linear mapping are batch normal-\nization layers and ELU activation functions. We take six\nblocks each of 1024, 512, 256, and 128 hidden dimensions,\nresulting in a total of 48 hidden layers in the residual\nnetwork."
+                    }
+                  ],
+                  "identity_alias_review": {
+                    "kind": "case_only",
+                    "rationale": "Dingo and DINGO are ASCII-case variants of the same named predecessor. The target cites2106.12594 and explicitly inherits its neural architecture, while excluding its GNPE procedure.",
+                    "source_identifier": "arxiv:2106.12594",
+                    "target_reference_evidence": {
+                      "pdf_page": 6,
+                      "quote": "[27] M. Dax, S. R. Green, J. Gair, J. H. Macke, A. Buonanno,\nand B. Schölkopf, Real-Time Gravitational Wave Science\nwith Neural Posterior Estimation, Phys. Rev. Lett. 127,\n241103 (2021), arXiv:2106.12594 [gr-qc]."
+                    }
+                  },
+                  "model_identifier": "DINGO",
+                  "original_target_evidence": {
+                    "pdf_page": 9,
+                    "quote": "Dingo [27, 28] uses a group-equivariant formulation of\nNPE (GNPE [27, 54]), which simplifies GW data by align-\ning coalescence times in the different detectors. However,\nthis comes at the cost of longer inference times, so we do\nnot use GNPE for Dingo-BNS."
+                  },
+                  "rationale": "The target experimental-details paragraph explicitly inherits the neural architecture from Ref27 with a larger embedding network. The registered Ref27 defines a fully connected residual embedding. Only that inherited component is bound; its GNPE mechanism is explicitly not transferred.",
+                  "source": {
+                    "asset_id": "sha256:7a506105e87806f05fc8d4429f20c2866661be5a64e477757482af7c1b552707",
+                    "pdf_pages": 19,
+                    "source_url": "https://arxiv.org/pdf/2106.12594v2",
+                    "source_version_id": "sv:arxiv-2106.12594v2"
+                  },
+                  "source_entry_id": "dax2021Realtime",
+                  "target_evidence": {
+                    "pdf_page": 9,
+                    "quote": "Our framework is based on neural posterior estimation\n(NPE) [49–51], which trains a density estimation neu-\nral network q(θ|d) to estimate p(θ|d). We parameterize\nq(θ|d) with a conditional normalizing flow [52, 53]. Train-\ning minimizes the loss L = −log q(θ|d) across a dataset\n(θi, di) of parameters θi ∼p(θ) paired with corresponding\nlikelihood simulations di ∼p(d|θi). After training, q(θ|d)\nserves as a surrogate for p(θ|d), and inference for any ob-\nserved data do can be performed by sampling θ ∼q(θ|do).\nDingo [27, 28] uses a group-equivariant formulation of\nNPE (GNPE [27, 54]), which simplifies GW data by align-\ning coalescence times in the different detectors. However,\nthis comes at the cost of longer inference times, so we do\nnot use GNPE for Dingo-BNS."
+                  },
+                  "target_evidence_expansion": "Same-source exact native context already present in source card N37; retain original subset. Expanded to identical reviewed-use anchor for shared metadata validation.",
+                  "target_model_identifier_literal": "Dingo"
+                }
+              ],
+              "pdf_page": 13,
+              "quote": "For our experiments, we train Dingo-BNS networks us-\ning the hyperparameters and neural architecture [53, 69]\nfrom Ref. [27], with a slightly larger embedding network.",
+              "reviewed_at": "2026-12-11T15:54:56.266056+00:00",
+              "source": {
+                "asset_id": "sha256:76169e3f035aa684a6d422bab2c7dd6c57e742f8279d1ed00fb5c88afddf713c",
+                "source_url": "https://arxiv.org/pdf/2407.09602v2",
+                "source_version_id": "sv:arxiv-2407.09602v2"
+              },
+              "source_entry_id": "dax2024Realtime",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "method_dependencies": [
+                {
+                  "actual_architecture_use_evidence": {
+                    "pdf_page": 13,
+                    "quote": "For our experiments, we train Dingo-BNS networks us-\ning the hyperparameters and neural architecture [53, 69]\nfrom Ref. [27], with a slightly larger embedding network."
+                  },
+                  "evidence": [
+                    {
+                      "pdf_page": 2,
+                      "quote": "all of the optimizations we describe, we call the method\nDeep INference for Gravitational-wave Observations, or\nDINGO."
+                    },
+                    {
+                      "pdf_page": 9,
+                      "quote": "Following the SVD layer is a fully-connected residual\nnetwork. This consists of a sequence of two-layer residual\nblocks; prior to each linear mapping are batch normal-\nization layers and ELU activation functions. We take six\nblocks each of 1024, 512, 256, and 128 hidden dimensions,\nresulting in a total of 48 hidden layers in the residual\nnetwork."
+                    }
+                  ],
+                  "identity_alias_review": {
+                    "kind": "case_only",
+                    "rationale": "Dingo and DINGO are ASCII-case variants of the same named predecessor. The target cites2106.12594 and explicitly inherits its neural architecture, while excluding its GNPE procedure.",
+                    "source_identifier": "arxiv:2106.12594",
+                    "target_reference_evidence": {
+                      "pdf_page": 6,
+                      "quote": "[27] M. Dax, S. R. Green, J. Gair, J. H. Macke, A. Buonanno,\nand B. Schölkopf, Real-Time Gravitational Wave Science\nwith Neural Posterior Estimation, Phys. Rev. Lett. 127,\n241103 (2021), arXiv:2106.12594 [gr-qc]."
+                    }
+                  },
+                  "model_identifier": "DINGO",
+                  "original_target_evidence": {
+                    "pdf_page": 9,
+                    "quote": "Dingo [27, 28] uses a group-equivariant formulation of\nNPE (GNPE [27, 54]), which simplifies GW data by align-\ning coalescence times in the different detectors. However,\nthis comes at the cost of longer inference times, so we do\nnot use GNPE for Dingo-BNS."
+                  },
+                  "rationale": "The target experimental-details paragraph explicitly inherits the neural architecture from Ref27 with a larger embedding network. The registered Ref27 defines a fully connected residual embedding. Only that inherited component is bound; its GNPE mechanism is explicitly not transferred.",
+                  "source": {
+                    "asset_id": "sha256:7a506105e87806f05fc8d4429f20c2866661be5a64e477757482af7c1b552707",
+                    "pdf_pages": 19,
+                    "source_url": "https://arxiv.org/pdf/2106.12594v2",
+                    "source_version_id": "sv:arxiv-2106.12594v2"
+                  },
+                  "source_entry_id": "dax2021Realtime",
+                  "target_evidence": {
+                    "pdf_page": 9,
+                    "quote": "Our framework is based on neural posterior estimation\n(NPE) [49–51], which trains a density estimation neu-\nral network q(θ|d) to estimate p(θ|d). We parameterize\nq(θ|d) with a conditional normalizing flow [52, 53]. Train-\ning minimizes the loss L = −log q(θ|d) across a dataset\n(θi, di) of parameters θi ∼p(θ) paired with corresponding\nlikelihood simulations di ∼p(d|θi). After training, q(θ|d)\nserves as a surrogate for p(θ|d), and inference for any ob-\nserved data do can be performed by sampling θ ∼q(θ|do).\nDingo [27, 28] uses a group-equivariant formulation of\nNPE (GNPE [27, 54]), which simplifies GW data by align-\ning coalescence times in the different detectors. However,\nthis comes at the cost of longer inference times, so we do\nnot use GNPE for Dingo-BNS."
+                  },
+                  "target_evidence_expansion": "Same-source exact native context already present in source card N37; retain original subset. Expanded to identical reviewed-use anchor for shared metadata validation.",
+                  "target_model_identifier_literal": "Dingo"
+                }
+              ],
+              "pdf_page": 13,
+              "quote": "For our experiments, we train Dingo-BNS networks us-\ning the hyperparameters and neural architecture [53, 69]\nfrom Ref. [27], with a slightly larger embedding network.",
+              "reviewed_at": "2026-12-11T15:54:56.266056+00:00",
+              "source": {
+                "asset_id": "sha256:76169e3f035aa684a6d422bab2c7dd6c57e742f8279d1ed00fb5c88afddf713c",
+                "source_url": "https://arxiv.org/pdf/2407.09602v2",
+                "source_version_id": "sv:arxiv-2407.09602v2"
+              },
+              "source_entry_id": "dax2024Realtime",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "resnet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N37",
+      "previous_role_card_sha256": "b245e3b5ed518191d0c40ef1759b1e16e2dfa79f21768f3a5ac8c4cd69c9eea8",
+      "replacement_summary": "Dingo-BNS combines heterodyning, multibanding and prior-conditioned neural posterior flows with accelerated likelihood importance sampling. It analyzes observed BNS events and simulated next-generation-detector signals, with subsecond inference reported for specified sample counts and GPU hardware.",
+      "review_id": "NFS13-S03",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:30:13.785585+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:76169e3f035aa684a6d422bab2c7dd6c57e742f8279d1ed00fb5c88afddf713c",
+        "pdf_pages": 16,
+        "source_url": "https://arxiv.org/pdf/2407.09602v2",
+        "source_version_id": "sv:arxiv-2407.09602v2"
+      },
+      "summary_source_sha256": "867ea0bd92da4b9803396239c6cdcb2a0f2ecfe84f8e31df1c4f7889f3ded1d7",
+      "target_pages_read": [
+        6,
+        9,
+        13,
+        15
+      ],
+      "title": "Real-Time Inference for Binary Neutron Star Mergers Using Machine Learning"
+    },
     "model_usage": [
       {
         "model_type": "normalizing_flow",
@@ -176185,7 +176902,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper applies Flow-Matching Posterior Estimation to infer chirp mass and mass ratio of intermediate-mass binary black holes using real LIGO/Virgo detector noise, demonstrating reduced measurement bias compared to traditional Gaussian-noise assumptions.",
+    "summary": "An exploratory continuous flow-matching posterior model infers chirp mass and mass ratio for simulated intermediate-mass BBH signals in LIGO Hanford noise. Gaussian-noise and observed-noise injection tests compare its posteriors with Bilby/Dynesty estimates.",
     "detector": [
       "generic"
     ],
@@ -176329,6 +177046,159 @@
         "source_url": "https://arxiv.org/pdf/2406.03935v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Physical pp3-4 identify single-detector LIGO Hanford for both training and experiments. The current public summary incorrectly includes Virgo noise.",
+      "entry_id": "raymond2024Simulationbased",
+      "evidence": [
+        {
+          "native_end_offset": 3125,
+          "native_page_text_sha256": "b9d1f683aa45e902bd05d77368b16dcf929c33bfb70ab602f3efb309c785ec23",
+          "native_start_offset": 2872,
+          "pdf_page": 2,
+          "purpose": "Actual continuous-flow FMPE, distinct from the introductory discussion of discrete flows.",
+          "quote": "In the FMPE regime, we utilise continuous normalising\nflows, which are parameterised by a continuous ”time”\nparameter t ∈[0, 1], such that qt=0(θ|x) = q0(θ) and\nqt=1(θ|x) = q(θ|x) [32].\nEach t defines the flow by a\nvector field vt,x on the sample space."
+        },
+        {
+          "native_end_offset": 3421,
+          "native_page_text_sha256": "1f7c066f8fc5c732a9a855d1b1146bdc8c67212d97072afd4a1bcc6bd38ede76",
+          "native_start_offset": 3184,
+          "pdf_page": 3,
+          "purpose": "Actual velocity-network implementation is a deep MLP, not the generic U-Net mentioned in the method discussion.",
+          "quote": "This work uses LAMPE’s implementation of FMPE\nwhich we combine with GWpy [37] and Bilby library [6,\n38]. In particular, we are using a Multi-Layer Perceptron\nwith 32 layers of 256 features and Exponential Linear\nUnit activation function."
+        },
+        {
+          "native_end_offset": 627,
+          "native_page_text_sha256": "c7942ad682e3d80062c61e515a2380b669a438047e4f09bf5ba3a03c8239f852",
+          "native_start_offset": 348,
+          "pdf_page": 4,
+          "purpose": "Real-noise experiment uses a14h Hanford stretch; no Virgo detector is included.",
+          "quote": "The training data was generated by injecting simu-\nlated signals at randomly selected starting points within\na roughly 14 h stretch of LIGO Hanford data around\nFebruary 20th 2020 (GPS time 1266213786.7). For train-\ning, we used the same network architecture from Sec-\ntion III A."
+        },
+        {
+          "native_end_offset": 4918,
+          "native_page_text_sha256": "1f7c066f8fc5c732a9a855d1b1146bdc8c67212d97072afd4a1bcc6bd38ede76",
+          "native_start_offset": 4015,
+          "pdf_page": 3,
+          "purpose": "Actual Gaussian-injection reference comparison and example JSDs.",
+          "quote": "To check the convergence\nof the training we perform a set of simulated injections in\nGaussian noise in the LIGO Hanford detector using IM-\nRPhenomXPHM and recover them with both the trained\nSBI network, as well as the Dynesty [39] sampler imple-\nmented in the bilby software library. We used the same\nAdvanced LIGO zero-detuned high power [34] noise curve\nand the IMRPhenomXPHM waveform model. We ran 4\nparallel analyses using 4000 live points each. Two ex-\namples are shown in the top panels of Figure 1, where\nthe sampled distributions are near-identical with Jensen-\nShannon Divergence (JSD) values of 0.001 nat and 0.006\nnat, respectively, thus confirming that our training sam-\nples accurately represented the 9-dimensional parameter\nspace. We provide the JSD values as they are commonly\nused in gravitational-wave astronomy [40].\nA typical\nthreshold to indicate statistical agreement is 0.035 nat."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Bilby/Dynesty estimated-Gaussian likelihood with the same waveform and Gaussian PSD.",
+          "evaluation_data": "Nonspinning IMRPhenomXPHM IMBH waveforms in a single Hanford Gaussian-noise channel; two inferred parameters.",
+          "evidence_indices": [
+            1,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Example one-dimensional posterior JSDs0.001and0.006nat;100-injection two-dimensional coverage study described separately.",
+          "name": "Gaussian-noise single-H1 injections",
+          "scope": "Two examples do not establish all-waveform or network-wide agreement; only chirp mass and mass ratio are outputs."
+        },
+        {
+          "denominator_or_baseline": "Bilby/Dynesty Gaussian-likelihood posterior with estimated PSD.",
+          "evaluation_data": "Simulated signals injected into roughly14hours of Hanford data near2020-02-20; network trained with this noise source.",
+          "evidence_indices": [
+            2
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Example JSDs0.004nat for q and0.013nat for chirp mass; not blanket real-noise robustness.",
+          "name": "Observed-noise single-H1 injections",
+          "scope": "Actual detector noise with simulated GW signals, not a new observed GW-event detection or Virgo-network test."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies Flow-Matching Posterior Estimation to infer chirp mass and mass ratio of intermediate-mass binary black holes using real LIGO/Virgo detector noise, demonstrating reduced measurement bias compared to traditional Gaussian-noise assumptions.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "In the FMPE regime, we utilise continuous normalising\nflows, which are parameterised by a continuous ”time”\nparameter t ∈[0, 1], such that qt=0(θ|x) = q0(θ) and\nqt=1(θ|x) = q(θ|x) [32].\nEach t defines the flow by a\nvector field vt,x on the sample space.",
+              "reviewed_at": "2026-12-11T15:56:34.365462+00:00",
+              "source": {
+                "asset_id": "sha256:83809f57e7efa952678ecb9cc407c82876ce5ba32f122d30e039ad1719ab9f25",
+                "source_url": "https://arxiv.org/pdf/2406.03935v2",
+                "source_version_id": "sv:arxiv-2406.03935v2"
+              },
+              "source_entry_id": "raymond2024Simulationbased",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "This work uses LAMPE’s implementation of FMPE\nwhich we combine with GWpy [37] and Bilby library [6,\n38]. In particular, we are using a Multi-Layer Perceptron\nwith 32 layers of 256 features and Exponential Linear\nUnit activation function.",
+              "reviewed_at": "2026-12-11T15:56:34.365462+00:00",
+              "source": {
+                "asset_id": "sha256:83809f57e7efa952678ecb9cc407c82876ce5ba32f122d30e039ad1719ab9f25",
+                "source_url": "https://arxiv.org/pdf/2406.03935v2",
+                "source_version_id": "sv:arxiv-2406.03935v2"
+              },
+              "source_entry_id": "raymond2024Simulationbased",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 4,
+              "quote": "The training data was generated by injecting simu-\nlated signals at randomly selected starting points within\na roughly 14 h stretch of LIGO Hanford data around\nFebruary 20th 2020 (GPS time 1266213786.7). For train-\ning, we used the same network architecture from Sec-\ntion III A.",
+              "reviewed_at": "2026-12-11T15:56:34.365462+00:00",
+              "source": {
+                "asset_id": "sha256:83809f57e7efa952678ecb9cc407c82876ce5ba32f122d30e039ad1719ab9f25",
+                "source_url": "https://arxiv.org/pdf/2406.03935v2",
+                "source_version_id": "sv:arxiv-2406.03935v2"
+              },
+              "source_entry_id": "raymond2024Simulationbased",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N38",
+      "previous_role_card_sha256": "4f7d6d537b0dc2d7b69a37ec4a129ec6e9050f1ecc30c7eb79f1594a9a1d9d37",
+      "replacement_summary": "An exploratory continuous flow-matching posterior model infers chirp mass and mass ratio for simulated intermediate-mass BBH signals in LIGO Hanford noise. Gaussian-noise and observed-noise injection tests compare its posteriors with Bilby/Dynesty estimates.",
+      "review_id": "NFS13-S04",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:30:35.557651+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:83809f57e7efa952678ecb9cc407c82876ce5ba32f122d30e039ad1719ab9f25",
+        "pdf_pages": 6,
+        "source_url": "https://arxiv.org/pdf/2406.03935v2",
+        "source_version_id": "sv:arxiv-2406.03935v2"
+      },
+      "summary_source_sha256": "83c1c45799625dc7761c8859ab417386f9d940a1b5f5fe8b3d59d8c208fe5c11",
+      "target_pages_read": [
+        2,
+        3,
+        4
+      ],
+      "title": "Simulation-Based Inference for Gravitational-waves from Intermediate-Mass Binary Black Holes in Real Noise"
+    },
     "model_usage": [
       {
         "model_type": "normalizing_flow",
@@ -179997,7 +180867,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper demonstrates that normalizing flows trained only on Gaussian noise can robustly infer gravitational wave source parameters from data contaminated by glitches (noise transients), without requiring explicit glitch removal.",
+    "summary": "A ResNet-50 encoder and neural spline posterior flow are trained on simulated GW signals in Gaussian noise. Tests add modeled sine-Gaussian glitches and compare source-parameter posteriors with Bilby/Dynesty across detector configurations and glitch settings.",
     "detector": [
       "generic"
     ],
@@ -180168,6 +181038,171 @@
         "child": "resnet"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Physical p3 specifies simulated Gaussian noise, SEOBNRv4 signals and modeled sine-Gaussian glitch injection tests. Robustness depends on the glitch parameters and overlap; arbitrary real glitches were not tested.",
+      "entry_id": "2024XiongRobustinferencegravitational",
+      "evidence": [
+        {
+          "native_end_offset": 5372,
+          "native_page_text_sha256": "8f39714902e360285db372e070cf4188ec75dd702186d02156c9404564bc698a",
+          "native_start_offset": 5087,
+          "pdf_page": 2,
+          "purpose": "Actual rational-quadratic spline posterior architecture.",
+          "quote": "We also employed neural spline flow\n[110], which utilizes monotonic rational quadratic spline\ncoupling transformations. Between coupled transforma-\ntions, sample components were inverted to ensure that\nthe transformation sequence specifically and completely\ntransformed all components."
+        },
+        {
+          "native_end_offset": 757,
+          "native_page_text_sha256": "3cf2614fb663952460a27eb8a935c532e366ba08c669a5993bb1d9fb011c6ce8",
+          "native_start_offset": 561,
+          "pdf_page": 3,
+          "purpose": "Explicitly chosen one-dimensional ResNet-50 feature extractor.",
+          "quote": "Our network architecture combines a one-\ndimensional ResNet-50 network [115] for feature extrac-\ntion with the normalizing flow network for estimating\nthe parameters of the posterior distribution."
+        },
+        {
+          "native_end_offset": 2271,
+          "native_page_text_sha256": "3cf2614fb663952460a27eb8a935c532e366ba08c669a5993bb1d9fb011c6ce8",
+          "native_start_offset": 2053,
+          "pdf_page": 3,
+          "purpose": "Actual learning input is simulated GW plus Gaussian noise.",
+          "quote": "In terms of dataset preparation, the data used during\nthe training phase consists of simulated Gaussian noise\nand simulated GW signals. The signals used are from\nthe GW signals simulated by the SEOBNRv4 opt model\n[117]"
+        },
+        {
+          "native_end_offset": 4585,
+          "native_page_text_sha256": "3cf2614fb663952460a27eb8a935c532e366ba08c669a5993bb1d9fb011c6ce8",
+          "native_start_offset": 4044,
+          "pdf_page": 3,
+          "purpose": "Synthetic sine-Gaussian glitch injection tests do not establish robustness to arbitrary real detector glitches.",
+          "quote": "In the test dataset, we utilize simulated Gaussian noise\nand simulated GW signals, injecting simulated glitches\ninto them, as illustrated in Fig. 2. The glitches we use\nare modeled using sine-Gaussian functions [123], which\ncover most of the types of glitches currently observed\nby the LIGO, Virgo, and KAGRA networks. Note that\nwhen injecting glitches into detectors, we selected the\nLIGO Livingston detector due to its higher sensitivity\nand higher occurrence frequency of glitches, as random\nglitches typically occur in only one detector."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Bilby/Dynesty under the stated Gaussian-likelihood assumptions.",
+          "evaluation_data": "SEOBNRv4_opt signals in simulated Gaussian detector noise, tested with parametrized sine-Gaussian glitches; training signalSNR8–32.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Conditional-posterior comparisons across detector, signal and glitch settings; no universal unknown-glitch success rate adopted.",
+          "name": "Modeled transient robustness tests",
+          "scope": "Modeled transient injection study, not validation on arbitrary observed glitches or a new real-event search."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper demonstrates that normalizing flows trained only on Gaussian noise can robustly infer gravitational wave source parameters from data contaminated by glitches (noise transients), without requiring explicit glitch removal.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Our network architecture combines a one-\ndimensional ResNet-50 network [115] for feature extrac-\ntion with the normalizing flow network for estimating\nthe parameters of the posterior distribution.",
+              "reviewed_at": "2026-12-11T15:57:46.889739+00:00",
+              "source": {
+                "asset_id": "sha256:5f397f549aeee5c9336469ac94404f247b022a37cb0f59e9c88abdd672692b57",
+                "source_url": "https://arxiv.org/pdf/2405.09475v2",
+                "source_version_id": "sv:arxiv-2405.09475v2"
+              },
+              "source_entry_id": "2024XiongRobustinferencegravitational",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "We also employed neural spline flow\n[110], which utilizes monotonic rational quadratic spline\ncoupling transformations. Between coupled transforma-\ntions, sample components were inverted to ensure that\nthe transformation sequence specifically and completely\ntransformed all components.",
+              "reviewed_at": "2026-12-11T15:57:46.889739+00:00",
+              "source": {
+                "asset_id": "sha256:5f397f549aeee5c9336469ac94404f247b022a37cb0f59e9c88abdd672692b57",
+                "source_url": "https://arxiv.org/pdf/2405.09475v2",
+                "source_version_id": "sv:arxiv-2405.09475v2"
+              },
+              "source_entry_id": "2024XiongRobustinferencegravitational",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "Our network architecture combines a one-\ndimensional ResNet-50 network [115] for feature extrac-\ntion with the normalizing flow network for estimating\nthe parameters of the posterior distribution.",
+              "reviewed_at": "2026-12-11T15:57:46.889739+00:00",
+              "source": {
+                "asset_id": "sha256:5f397f549aeee5c9336469ac94404f247b022a37cb0f59e9c88abdd672692b57",
+                "source_url": "https://arxiv.org/pdf/2405.09475v2",
+                "source_version_id": "sv:arxiv-2405.09475v2"
+              },
+              "source_entry_id": "2024XiongRobustinferencegravitational",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Our network architecture combines a one-\ndimensional ResNet-50 network [115] for feature extrac-\ntion with the normalizing flow network for estimating\nthe parameters of the posterior distribution.",
+              "reviewed_at": "2026-12-11T15:57:46.889739+00:00",
+              "source": {
+                "asset_id": "sha256:5f397f549aeee5c9336469ac94404f247b022a37cb0f59e9c88abdd672692b57",
+                "source_url": "https://arxiv.org/pdf/2405.09475v2",
+                "source_version_id": "sv:arxiv-2405.09475v2"
+              },
+              "source_entry_id": "2024XiongRobustinferencegravitational",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "resnet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N39",
+      "previous_role_card_sha256": "e790bbd94109d54f9146fe81bc59680492149717be7339c4af31792ebea3996b",
+      "replacement_summary": "A ResNet-50 encoder and neural spline posterior flow are trained on simulated GW signals in Gaussian noise. Tests add modeled sine-Gaussian glitches and compare source-parameter posteriors with Bilby/Dynesty across detector configurations and glitch settings.",
+      "review_id": "NFS13-S05",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:30:48.569096+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:5f397f549aeee5c9336469ac94404f247b022a37cb0f59e9c88abdd672692b57",
+        "pdf_pages": 14,
+        "source_url": "https://arxiv.org/pdf/2405.09475v2",
+        "source_version_id": "sv:arxiv-2405.09475v2"
+      },
+      "summary_source_sha256": "a6a9c81d94483a777094ba9bb81168a50807341ff63316a4eca1b9496f09bdde",
+      "target_pages_read": [
+        2,
+        3
+      ],
+      "title": "Robust Inference of Gravitational Wave Source Parameters in the Presence of Noise Transients Using Normalizing Flows"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
@@ -183748,7 +184783,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper presents the first population-level evidence for orbital eccentricity in binary black hole mergers detected by LIGO-Virgo-KAGRA, using a machine-learning accelerated analysis of 57 gravitational wave events with a two-parameter eccentric waveform model.",
+    "summary": "DINGO posterior flows with importance sampling analyze 57 observed BBH events under eccentric and quasi-circular waveform hypotheses. The study compares injection posteriors with pBilby and examines how higher modes, spin-precession hypotheses and glitch treatment affect eccentricity support.",
     "detector": [
       "kagra",
       "ligo",
@@ -183933,6 +184968,172 @@
         "source_url": "https://arxiv.org/pdf/2404.14286v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Population/eccentricity support is conditional on aligned-spin eccentric versus quasi-circular hypotheses, waveform validity and glitch handling. Physical p20 explicitly says the candidates cannot conclusively be declared eccentric.",
+      "entry_id": "gupte2024Evidence",
+      "evidence": [
+        {
+          "native_end_offset": 2794,
+          "native_page_text_sha256": "0207874e01be1b22fe5a6240974b007fdd3cdcdfc38b162c83813cfd8c908dcb",
+          "native_start_offset": 2234,
+          "pdf_page": 6,
+          "purpose": "Explicit actual conditional posterior-flow inference rather than a passing reference.",
+          "quote": "Here we use DINGO [153],\nwhich has been shown to achieve results with the same ac-\ncuracy as standard samplers [115]. We pay the upfront cost\nof training a neural network for O(week), but then we can do\ninference on any events within the trained priors in O(hour).\nDINGO learns a mapping fd,S n : u →ϑ from a simple-base\ndistribution p(u) = N(0,1)D to the complex target GW poste-\nrior p(ϑ|d) (it is implied this is also conditioned on Ha). This\nmapping is learned through a series of composable functions\nparameterized by neural networks (a normalizing flow)."
+        },
+        {
+          "native_end_offset": 3540,
+          "native_page_text_sha256": "ec7d613e84018b3365a9cf77d5c681c8f7024ed76981e1ce315d6df62c75c572",
+          "native_start_offset": 3051,
+          "pdf_page": 8,
+          "purpose": "Performed training for several waveform/prior/detector settings.",
+          "quote": "We train twenty-five DINGO networks on 80GB NVIDIA-\nA100 GPUs each for 11 days. We train eleven networks for\nthe eccentric aligned-spin case, eleven networks for quasi-\ncircular aligned-spin case and four networks for the quasi-\ncircular precessing-spin case. The number of networks cor-\nresponds to the fact that one has to train a separate network\nfor each observing run (noise curve), detector configuration,\nwaveform model, choice of gravitational modes, mass prior\nand distance prior."
+        },
+        {
+          "native_end_offset": 2604,
+          "native_page_text_sha256": "82e5195186a8d94cc731e356e67fa34d2536af0041a8af726a51dcec2ee44967",
+          "native_start_offset": 2226,
+          "pdf_page": 20,
+          "purpose": "Two zero-noise injection comparisons check the performed flow inference.",
+          "quote": "We compare DINGO with pBilby [134] using two zero-\nnoise injections, and find consistency between the samplers.\nThe posteriors are completely consistent with JSDs in the 1D\nmarginals less than 0.002 bits. This gives us confidence that\nDINGO is able to achieve the same accuracy as standard sam-\nplers for eccentric waveforms, while requiring orders of mag-\nnitude lower compute."
+        },
+        {
+          "native_end_offset": 3067,
+          "native_page_text_sha256": "82e5195186a8d94cc731e356e67fa34d2536af0041a8af726a51dcec2ee44967",
+          "native_start_offset": 2859,
+          "pdf_page": 20,
+          "purpose": "Population/eccentricity support is conditional on aligned-spin eccentric versus quasi-circular hypotheses, waveform validity and glitch handling. Physical p20 explicitly says the candidates cannot conclusively be declared eccentric.",
+          "quote": "We cannot say conclusively that\nthese three binaries are eccentric, however, the eccentric hy-\npothesis fits the data better than the quasi-circular aligned-spin\nand quasi-circular spin-precessing hypotheses."
+        },
+        {
+          "native_end_offset": 2430,
+          "native_page_text_sha256": "82e5195186a8d94cc731e356e67fa34d2536af0041a8af726a51dcec2ee44967",
+          "native_start_offset": 1813,
+          "pdf_page": 20,
+          "purpose": "Actual57-event analysis and separate two-injection sampler comparison.",
+          "quote": "In this paper we performed an analysis of 57 GWs us-\ning the multipolar eccentric non-precessing waveform model\nSEOBNRv4EHM [133]. This waveform model includes eccen-\ntricity corrections to the GW multipoles up to the 2PN order,\nand allows for sampling in both the eccentricity and relativis-\ntic anomaly. This large scale analysis was made possible with\nthe normalizing-flow approach available with DINGO [153].\nWe compare DINGO with pBilby [134] using two zero-\nnoise injections, and find consistency between the samplers.\nThe posteriors are completely consistent with JSDs in the 1D\nmarginals less than 0.002 bits."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "pBilby posterior comparisons under the stated waveform and inference setups.",
+          "evaluation_data": "Two specified zero-noise injections under eccentric waveform hypotheses.",
+          "evidence_indices": [
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Reported one-dimensional marginal JSDs below0.002bits.",
+          "name": "Two zero-noise eccentric injection checks",
+          "scope": "Two injections support the demonstrated comparison, not universal eccentric-waveform posterior accuracy."
+        },
+        {
+          "denominator_or_baseline": "Competing waveform, spin-precession and glitch-mitigation hypotheses, with rate-prior assumptions for population statements.",
+          "evaluation_data": "57observed BBH signals under multipolar eccentric/nonprecessing and quasi-circular model hypotheses.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Bayes factors and conditional population eccentricity probabilities; no conclusive classification of the three candidate binaries adopted.",
+          "name": "Observed-event eccentricity hypothesis comparisons",
+          "scope": "Eccentricity support is conditional on waveform and glitch treatment rather than a conclusive model-independent detection."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents the first population-level evidence for orbital eccentricity in binary black hole mergers detected by LIGO-Virgo-KAGRA, using a machine-learning accelerated analysis of 57 gravitational wave events with a two-parameter eccentric waveform model.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "Here we use DINGO [153],\nwhich has been shown to achieve results with the same ac-\ncuracy as standard samplers [115]. We pay the upfront cost\nof training a neural network for O(week), but then we can do\ninference on any events within the trained priors in O(hour).\nDINGO learns a mapping fd,S n : u →ϑ from a simple-base\ndistribution p(u) = N(0,1)D to the complex target GW poste-\nrior p(ϑ|d) (it is implied this is also conditioned on Ha). This\nmapping is learned through a series of composable functions\nparameterized by neural networks (a normalizing flow).",
+              "reviewed_at": "2026-12-11T16:03:17.814215+00:00",
+              "source": {
+                "asset_id": "sha256:9bfcba8dd94e61e18dd58b1c203ab5f592815005743a6cdd7cf71152c7edbdcd",
+                "source_url": "https://arxiv.org/pdf/2404.14286v2",
+                "source_version_id": "sv:arxiv-2404.14286v2"
+              },
+              "source_entry_id": "gupte2024Evidence",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 8,
+              "quote": "We train twenty-five DINGO networks on 80GB NVIDIA-\nA100 GPUs each for 11 days. We train eleven networks for\nthe eccentric aligned-spin case, eleven networks for quasi-\ncircular aligned-spin case and four networks for the quasi-\ncircular precessing-spin case. The number of networks cor-\nresponds to the fact that one has to train a separate network\nfor each observing run (noise curve), detector configuration,\nwaveform model, choice of gravitational modes, mass prior\nand distance prior.",
+              "reviewed_at": "2026-12-11T16:03:17.814215+00:00",
+              "source": {
+                "asset_id": "sha256:9bfcba8dd94e61e18dd58b1c203ab5f592815005743a6cdd7cf71152c7edbdcd",
+                "source_url": "https://arxiv.org/pdf/2404.14286v2",
+                "source_version_id": "sv:arxiv-2404.14286v2"
+              },
+              "source_entry_id": "gupte2024Evidence",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 20,
+              "quote": "We compare DINGO with pBilby [134] using two zero-\nnoise injections, and find consistency between the samplers.\nThe posteriors are completely consistent with JSDs in the 1D\nmarginals less than 0.002 bits. This gives us confidence that\nDINGO is able to achieve the same accuracy as standard sam-\nplers for eccentric waveforms, while requiring orders of mag-\nnitude lower compute.",
+              "reviewed_at": "2026-12-11T16:03:17.814215+00:00",
+              "source": {
+                "asset_id": "sha256:9bfcba8dd94e61e18dd58b1c203ab5f592815005743a6cdd7cf71152c7edbdcd",
+                "source_url": "https://arxiv.org/pdf/2404.14286v2",
+                "source_version_id": "sv:arxiv-2404.14286v2"
+              },
+              "source_entry_id": "gupte2024Evidence",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N41",
+      "previous_role_card_sha256": "fa5c9962136925cb4f47c6f015e649f2c4c050378d659e76378bc03c22ba5a64",
+      "replacement_summary": "DINGO posterior flows with importance sampling analyze 57 observed BBH events under eccentric and quasi-circular waveform hypotheses. The study compares injection posteriors with pBilby and examines how higher modes, spin-precession hypotheses and glitch treatment affect eccentricity support.",
+      "review_id": "NFS13-S06",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:31:08.921114+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:9bfcba8dd94e61e18dd58b1c203ab5f592815005743a6cdd7cf71152c7edbdcd",
+        "pdf_pages": 35,
+        "source_url": "https://arxiv.org/pdf/2404.14286v2",
+        "source_version_id": "sv:arxiv-2404.14286v2"
+      },
+      "summary_source_sha256": "cbb3a1a939fc20b43c1499dad9a91b06248d29b4de50f84dab65d6e72270546e",
+      "target_pages_read": [
+        6,
+        8,
+        20
+      ],
+      "title": "Evidence for Eccentricity in the Population of Binary Black Holes Observed by LIGO-Virgo-KAGRA"
+    },
     "model_usage": [
       {
         "model_type": "normalizing_flow",
@@ -184416,7 +185617,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper presents HYPERION, a deep learning pipeline using Conditional Normalizing Flows for fast detection and parameter estimation of gravitational waves from highly eccentric binary close encounters, achieving ~5 orders of magnitude speedup over traditional Bayesian methods.",
+    "summary": "HYPERION combines convolutional embeddings, residual compression and conditional affine-coupling flows to infer close-encounter BBH burst parameters. Simulated injections are compared with Bilby/Dynesty; trained-model sampling benchmarks distinguish CPU and GPU execution.",
     "detector": [
       "ligo",
       "virgo"
@@ -184627,6 +185828,182 @@
         "child": "resnet"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Physical p33 compares5,000 Bilby/Dynesty samples in~10h with50,000 HYPERION samples in16s CPU or0.5s GPU after training. Simulation/training and hardware boundaries matter to the five-order headline.",
+      "entry_id": "desanti2024Deep",
+      "evidence": [
+        {
+          "native_end_offset": 252,
+          "native_page_text_sha256": "9c37f6563de72861f06fb470c95fffd252f4354d286d8af5a937dc5e26ec732c",
+          "native_start_offset": 0,
+          "pdf_page": 26,
+          "purpose": "Actual32 affine coupling NF layers.",
+          "quote": "FIG. 5. The architecture of the Normalizing Flow implemented in HYPERION which consists of\na stacking of 32 coupling layers with affine transformations. The red arrows refer to training, while\nthe blue ones to inference (inverse of the transformation)."
+        },
+        {
+          "native_end_offset": 1521,
+          "native_page_text_sha256": "467c76c13e3a5197f6e4780dee0d8fa62a677d249b08db2f772895aa18b3d6ec",
+          "native_start_offset": 1071,
+          "pdf_page": 25,
+          "purpose": "Performed parallel convolutional feature extraction branch.",
+          "quote": "This motivated introducing a parallel CNN block acting differently from the former. The\ncrucial difference is that many convolutional layers, with different filters and kernel sizes, slide\nindependently over the time series and after each of them a Global Max Pooling layer keeps\nthe maximum neuron’s response. The resulting outputs are then concatenated together, and\nin this way, the temporal information about the neuron’s response gets preserved."
+        },
+        {
+          "native_end_offset": 1863,
+          "native_page_text_sha256": "467c76c13e3a5197f6e4780dee0d8fa62a677d249b08db2f772895aa18b3d6ec",
+          "native_start_offset": 1522,
+          "pdf_page": 25,
+          "purpose": "Actual dense residual compressor is separate from the preceding convolutional branches.",
+          "quote": "The output of each CNN block is then passed to Linear layers with 2048 neurons that are\nsubsequently concatenated and then compressed into a final layer with 256 output neurons\nby means of the ResNet block (Fig. 4b). This block is composed of four sub-blocks sized\n[2048, 1024, 512, 256] respectively, each one containing 3 skip connections."
+        },
+        {
+          "native_end_offset": 1437,
+          "native_page_text_sha256": "b547c2ad4dae0da3023f420c5f2bc4743d6b77aa78a9af1a3b148264f051fa9c",
+          "native_start_offset": 1120,
+          "pdf_page": 29,
+          "purpose": "Training uses simulated colored Gaussian noise with varying reference O3a ASD.",
+          "quote": "This simulated signal is embedded into 8 seconds of Gaussian colored noise sampled from the\nreference O3a amplitude spectral density and saved in a Hierarchical Data Format file. We\nallowed the amplitude spectral density to vary for each simulated event in order to reproduce\nthe non-stationarity of background noise."
+        },
+        {
+          "native_end_offset": 835,
+          "native_page_text_sha256": "8e8adbd2f2de463fca31903de1cea502a9eeae14db01e59bbb6f0b2f671e4192",
+          "native_start_offset": 157,
+          "pdf_page": 33,
+          "purpose": "Reported inference speed compares5,000 Bilby samples with50,000 trained-network draws and different CPU/GPU execution.",
+          "quote": "HYPERION’s inference has been compared with the one produced by BILBY [71],\nadopting the Dinesty [72] sampler.\nWe tested different hyperparameters/settings, al-\nthough with minimal discrepancies in the outputs. Henceforth we will refer to the results\nobtained with these settings: r-walk sampling method, nlive = 1000, nact = 50, npool = 42.\nWith these parameters, 5 × 103 posterior samples were obtained in ∼10 hours. Using\nthe same hardware, we produced 5 × 104 samples in 16 seconds by HYPERION running on\nthe CPU only. When using the GPU, the same amount of samples were produced in just\n0.5 seconds, improving by almost 5 orders of magnitude over standard Bayesian methods."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Different sample counts and execution devices; reported inference costs exclude separately generated/preprocessed data and model training.",
+          "evaluation_data": "Synthetic EFB-T close-encounter BBH signals in Gaussian colored noise based on varying O3a ASDs for H1/L1/V1.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Bilby/Dynesty5,000posterior samples in about10h; HYPERION50,000draws in16sCPU or0.5sGPU.",
+          "name": "Close-encounter posterior comparison and sampling time",
+          "scope": "No unqualified five-orders full-workflow speedup or real-glitch rejection adopted."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents HYPERION, a deep learning pipeline using Conditional Normalizing Flows for fast detection and parameter estimation of gravitational waves from highly eccentric binary close encounters, achieving ~5 orders of magnitude speedup over traditional Bayesian methods.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 25,
+              "quote": "This motivated introducing a parallel CNN block acting differently from the former. The\ncrucial difference is that many convolutional layers, with different filters and kernel sizes, slide\nindependently over the time series and after each of them a Global Max Pooling layer keeps\nthe maximum neuron’s response. The resulting outputs are then concatenated together, and\nin this way, the temporal information about the neuron’s response gets preserved.",
+              "reviewed_at": "2026-12-11T16:05:59.023952+00:00",
+              "source": {
+                "asset_id": "sha256:cbec774c8374ca19c2753ff51fef5905a3ad3693eedf17e3fa3bb5dc7097d8ea",
+                "source_url": "https://arxiv.org/pdf/2404.12028v1",
+                "source_version_id": "sv:arxiv-2404.12028v1"
+              },
+              "source_entry_id": "desanti2024Deep",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 26,
+              "quote": "FIG. 5. The architecture of the Normalizing Flow implemented in HYPERION which consists of\na stacking of 32 coupling layers with affine transformations. The red arrows refer to training, while\nthe blue ones to inference (inverse of the transformation).",
+              "reviewed_at": "2026-12-11T16:05:59.023952+00:00",
+              "source": {
+                "asset_id": "sha256:cbec774c8374ca19c2753ff51fef5905a3ad3693eedf17e3fa3bb5dc7097d8ea",
+                "source_url": "https://arxiv.org/pdf/2404.12028v1",
+                "source_version_id": "sv:arxiv-2404.12028v1"
+              },
+              "source_entry_id": "desanti2024Deep",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 29,
+              "quote": "This simulated signal is embedded into 8 seconds of Gaussian colored noise sampled from the\nreference O3a amplitude spectral density and saved in a Hierarchical Data Format file. We\nallowed the amplitude spectral density to vary for each simulated event in order to reproduce\nthe non-stationarity of background noise.",
+              "reviewed_at": "2026-12-11T16:05:59.023952+00:00",
+              "source": {
+                "asset_id": "sha256:cbec774c8374ca19c2753ff51fef5905a3ad3693eedf17e3fa3bb5dc7097d8ea",
+                "source_url": "https://arxiv.org/pdf/2404.12028v1",
+                "source_version_id": "sv:arxiv-2404.12028v1"
+              },
+              "source_entry_id": "desanti2024Deep",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 25,
+              "quote": "The output of each CNN block is then passed to Linear layers with 2048 neurons that are\nsubsequently concatenated and then compressed into a final layer with 256 output neurons\nby means of the ResNet block (Fig. 4b). This block is composed of four sub-blocks sized\n[2048, 1024, 512, 256] respectively, each one containing 3 skip connections.",
+              "reviewed_at": "2026-12-11T16:05:59.023952+00:00",
+              "source": {
+                "asset_id": "sha256:cbec774c8374ca19c2753ff51fef5905a3ad3693eedf17e3fa3bb5dc7097d8ea",
+                "source_url": "https://arxiv.org/pdf/2404.12028v1",
+                "source_version_id": "sv:arxiv-2404.12028v1"
+              },
+              "source_entry_id": "desanti2024Deep",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "resnet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N43",
+      "previous_role_card_sha256": "e9e1bb45ca16c98a138daff958603c6da7444726ac55afe598d25ce1bf28fb8e",
+      "replacement_summary": "HYPERION combines convolutional embeddings, residual compression and conditional affine-coupling flows to infer close-encounter BBH burst parameters. Simulated injections are compared with Bilby/Dynesty; trained-model sampling benchmarks distinguish CPU and GPU execution.",
+      "review_id": "NFS13-S07",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:31:34.388922+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:cbec774c8374ca19c2753ff51fef5905a3ad3693eedf17e3fa3bb5dc7097d8ea",
+        "pdf_pages": 49,
+        "source_url": "https://arxiv.org/pdf/2404.12028v1",
+        "source_version_id": "sv:arxiv-2404.12028v1"
+      },
+      "summary_source_sha256": "8fa25bb50640c02ee6759b6cf438381fb3625ee27e97748d0e021b6a36dc857c",
+      "target_pages_read": [
+        25,
+        26,
+        29,
+        33
+      ],
+      "title": "Deep Learning to Detect Gravitational Waves from Binary Close Encounters: Fast Parameter Estimation Using Normalizing Flows"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
@@ -241972,7 +243349,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper applies simulation-based inference with masked autoregressive flows to analyze the ringdown of GW150914, achieving calibrated posteriors with guaranteed frequentist coverage, and finds only mild (~2σ) evidence for the first overtone of the dominant quasi-normal mode.",
+    "summary": "Sequential masked autoregressive flows infer GW150914 ringdown parameters. Injection-based calibration of two-dimensional confidence regions is used to assess remnant parameters and overtone support under the stated ringdown and noise models.",
     "detector": [
       "generic"
     ],
@@ -242108,6 +243485,181 @@
         "source_url": "https://arxiv.org/pdf/2305.18528v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Coverage maps vary displayed mass/spin or mode amplitudes while holding other coordinates at approximate most-probable values, using finite simulated noise realizations. The public guarantee must be scoped to that specified calibration construction.",
+      "entry_id": "crisostomi2023Neural",
+      "evidence": [
+        {
+          "native_end_offset": 5035,
+          "native_page_text_sha256": "dab2d00821ebe231ae07e48a8a11b022484eec7e4c96234a737fd528925e4064",
+          "native_start_offset": 4070,
+          "pdf_page": 2,
+          "purpose": "Actual MAF/MADE density model; no independent reconstruction autoencoder.",
+          "quote": "For the density estimation, we rely on a type of normal-\nizing flow that stacks a series of autoregressive models,\nreferred to as Masked Autoregressive Flow (MAF) [48].\nAutoregressive models [49] decompose the joint poste-\nrior density as a product of one-dimensional condition-\nals as p(θ|x) = Q\ni qϕi(θi|θ1:i−1, x). Each conditional is\nmodeled as a parametric density whose parameters are\na function of a hidden state ϕi, which in turn is a func-\ntion of the previous hidden state ϕi−1 and the current\ninput variable θi.\nMAF uses an autoregressive model\ncalled Masked Autoencoder for Distribution Estimation\n(MADE) [50], which enforces the autoregressive property\n(i.e. the ordering of the variables) with a single forward\npass, dropping out connections by multiplying the weight\nmatrices of a fully-connected autoencoder with suitably\nconstructed binary masks. An autoregressive model can\nbe equivalently interpreted as a normalizing flow (see [48]\nfor details)."
+        },
+        {
+          "native_end_offset": 176,
+          "native_page_text_sha256": "8aadfbfabb67e0233588dba818516c27f0162106094dea4fb53631091e4f0852",
+          "native_start_offset": 2,
+          "pdf_page": 3,
+          "purpose": "Gaussian-conditional MADE blocks are the actual flow building layers.",
+          "quote": "The flow is usually obtained from composing multiple\nsuch invertible transformations. In practice, MAF uses\nMADE with Gaussian conditionals as the building layer\nof the flow."
+        },
+        {
+          "native_end_offset": 1454,
+          "native_page_text_sha256": "8aadfbfabb67e0233588dba818516c27f0162106094dea4fb53631091e4f0852",
+          "native_start_offset": 1065,
+          "pdf_page": 3,
+          "purpose": "Actual iterative per-observation truncation training, not global amortization.",
+          "quote": "Specifically, we restrict the prior by keeping\nonly the highest probability density region that contains\na 4σ volume of the approximate posterior (evaluated for\nthe target data). After each truncation, a new network\nis initialized and trained on samples generated with the\nnewly constrained priors. We stop truncating when none\nof the parameter ranges shrinks by more than a factor of\ntwo."
+        },
+        {
+          "native_end_offset": 5510,
+          "native_page_text_sha256": "8aadfbfabb67e0233588dba818516c27f0162106094dea4fb53631091e4f0852",
+          "native_start_offset": 4960,
+          "pdf_page": 3,
+          "purpose": "Calibration maps vary two displayed coordinates while fixing remaining parameters at approximate most-probable values.",
+          "quote": "In the right panels, we show the maps of the required\ncredibility for 68% exact coverage resulting from the\namortized approximate posteriors. At each discrete pa-\nrameter value (at the center of each pixel shown), we\nfix all other parameters to the most probable values ob-\ntained from the approximate posteriors of the uncali-\nbrated network for the GW150914 ringdown (given in\nAppendix C, Fig. 2). We simulate the signal and 103 re-\nalizations of the LIGO noise at each pixel. For each time\nseries (signal plus noise) simulated in this way, we then"
+        },
+        {
+          "native_end_offset": 4022,
+          "native_page_text_sha256": "8aadfbfabb67e0233588dba818516c27f0162106094dea4fb53631091e4f0852",
+          "native_start_offset": 3767,
+          "pdf_page": 3,
+          "purpose": "Actual displayed two-dimensional observed-event confidence regions.",
+          "quote": "Shaded areas represent the 68% and 95% cali-\nbrated (i.e. guaranteed-coverage) credible regions for the\nmass and spin (upper plot) and for the amplitude of the\nfundamental mode and first overtone (lower plot). All\nthe other parameters are marginalized on."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "pyRing likelihood-based comparison and calibrated versus uncalibrated neural regions.",
+          "evaluation_data": "Joint Hanford/Livingston ringdown starting at amplitude peak, with fundamental220mode and first overtone.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Reported68%and95%two-dimensional confidence regions and overtone-amplitude support.",
+          "name": "Observed GW150914 ringdown",
+          "scope": "A model-specific observed-event inference, not unconditional exact coverage in all six dimensions."
+        },
+        {
+          "denominator_or_baseline": "Conditional fixed-nuisance simulation construction; no claim of general finite-sample six-dimensional guarantee.",
+          "evaluation_data": "1,000simulated noise realizations at each grid point; other parameters fixed at approximate most-probable values.",
+          "evidence_indices": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Required credibility maps used to produce specified confidence regions.",
+          "name": "Conditional two-dimensional injection calibration maps",
+          "scope": "Two-dimensional maps and stated noise/ringdown assumptions bound the coverage statement."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies simulation-based inference with masked autoregressive flows to analyze the ringdown of GW150914, achieving calibrated posteriors with guaranteed frequentist coverage, and finds only mild (~2σ) evidence for the first overtone of the dominant quasi-normal mode.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "For the density estimation, we rely on a type of normal-\nizing flow that stacks a series of autoregressive models,\nreferred to as Masked Autoregressive Flow (MAF) [48].\nAutoregressive models [49] decompose the joint poste-\nrior density as a product of one-dimensional condition-\nals as p(θ|x) = Q\ni qϕi(θi|θ1:i−1, x). Each conditional is\nmodeled as a parametric density whose parameters are\na function of a hidden state ϕi, which in turn is a func-\ntion of the previous hidden state ϕi−1 and the current\ninput variable θi.\nMAF uses an autoregressive model\ncalled Masked Autoencoder for Distribution Estimation\n(MADE) [50], which enforces the autoregressive property\n(i.e. the ordering of the variables) with a single forward\npass, dropping out connections by multiplying the weight\nmatrices of a fully-connected autoencoder with suitably\nconstructed binary masks. An autoregressive model can\nbe equivalently interpreted as a normalizing flow (see [48]\nfor details).",
+              "reviewed_at": "2026-12-11T16:17:26.920985+00:00",
+              "source": {
+                "asset_id": "sha256:ce26dd230ff167efbd15a35dd50da56f145f3885dd210c1cfe56d33ce7e338fc",
+                "source_url": "https://arxiv.org/pdf/2305.18528v2",
+                "source_version_id": "sv:arxiv-2305.18528v2"
+              },
+              "source_entry_id": "crisostomi2023Neural",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "For the density estimation, we rely on a type of normal-\nizing flow that stacks a series of autoregressive models,\nreferred to as Masked Autoregressive Flow (MAF) [48].\nAutoregressive models [49] decompose the joint poste-\nrior density as a product of one-dimensional condition-\nals as p(θ|x) = Q\ni qϕi(θi|θ1:i−1, x). Each conditional is\nmodeled as a parametric density whose parameters are\na function of a hidden state ϕi, which in turn is a func-\ntion of the previous hidden state ϕi−1 and the current\ninput variable θi.\nMAF uses an autoregressive model\ncalled Masked Autoencoder for Distribution Estimation\n(MADE) [50], which enforces the autoregressive property\n(i.e. the ordering of the variables) with a single forward\npass, dropping out connections by multiplying the weight\nmatrices of a fully-connected autoencoder with suitably\nconstructed binary masks. An autoregressive model can\nbe equivalently interpreted as a normalizing flow (see [48]\nfor details).",
+              "reviewed_at": "2026-12-11T16:17:26.920985+00:00",
+              "source": {
+                "asset_id": "sha256:ce26dd230ff167efbd15a35dd50da56f145f3885dd210c1cfe56d33ce7e338fc",
+                "source_url": "https://arxiv.org/pdf/2305.18528v2",
+                "source_version_id": "sv:arxiv-2305.18528v2"
+              },
+              "source_entry_id": "crisostomi2023Neural",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "The flow is usually obtained from composing multiple\nsuch invertible transformations. In practice, MAF uses\nMADE with Gaussian conditionals as the building layer\nof the flow.",
+              "reviewed_at": "2026-12-11T16:17:26.920985+00:00",
+              "source": {
+                "asset_id": "sha256:ce26dd230ff167efbd15a35dd50da56f145f3885dd210c1cfe56d33ce7e338fc",
+                "source_url": "https://arxiv.org/pdf/2305.18528v2",
+                "source_version_id": "sv:arxiv-2305.18528v2"
+              },
+              "source_entry_id": "crisostomi2023Neural",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N50",
+      "previous_role_card_sha256": "7eb3a2381d960b3a1d52e280cde93b92f7cd6981921f45e1a50e30a280425fe2",
+      "replacement_summary": "Sequential masked autoregressive flows infer GW150914 ringdown parameters. Injection-based calibration of two-dimensional confidence regions is used to assess remnant parameters and overtone support under the stated ringdown and noise models.",
+      "review_id": "NFS13-S08",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:32:06.844451+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:ce26dd230ff167efbd15a35dd50da56f145f3885dd210c1cfe56d33ce7e338fc",
+        "pdf_pages": 9,
+        "source_url": "https://arxiv.org/pdf/2305.18528v2",
+        "source_version_id": "sv:arxiv-2305.18528v2"
+      },
+      "summary_source_sha256": "c51f8fb60bb23d5242e3e8cbef0cf9e75a8eff5534c2b80963ef112ddf26dfe6",
+      "target_pages_read": [
+        2,
+        3
+      ],
+      "title": "Neural Posterior Estimation with Guaranteed Exact Coverage: The Ringdown of GW150914"
+    },
     "model_usage": [
       {
         "model_type": "neural_network",
@@ -266831,7 +268383,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper applies normalizing flows to gravitational wave population modeling, demonstrating that flexible neural density models can recover complex population structure from noisy LIGO/Virgo data while avoiding biases from rigid phenomenological assumptions.",
+    "summary": "Planar normalizing flows fit the observed GWTC-3 population from event posterior samples within a hierarchical Bayesian model. Synthetic population tests also evaluate block neural autoregressive flows; the catalog analysis does not apply selection correction.",
     "detector": [
       "ligo"
     ],
@@ -266979,6 +268531,161 @@
         "source_url": "https://arxiv.org/pdf/2211.09008v3"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The observed GWTC-3 population omits selection effects; intrinsic selection-corrected demographics and broad bias removal are not established.",
+      "entry_id": "2022RuheNormalizingFlowsHierarchical",
+      "evidence": [
+        {
+          "native_end_offset": 2372,
+          "native_page_text_sha256": "02c012fd36e59ac511478439fea3587b9e378f8a6920934191f96fe1359cbf06",
+          "native_start_offset": 2194,
+          "pdf_page": 3,
+          "purpose": "Actual two selected flow families, not an assumed spline architecture.",
+          "quote": "In this work, we use planar ﬂows [38] and block neural autoregressive ﬂows [12],\nas we experimentally found that they are sufﬁciently ﬂexible while not using too many parameters."
+        },
+        {
+          "native_end_offset": 1870,
+          "native_page_text_sha256": "bef0335eca2921b0ce85d458915720aeef897f0144f7f97bb2889590c77e92d7",
+          "native_start_offset": 1411,
+          "pdf_page": 10,
+          "purpose": "Actual GWTC-3 experiment uses ten planar-flow layers and76 observed events.",
+          "quote": "We have N = 76 gravitational wave events available. The number of posterior samples per event\nranges from Mi = 3194 to Mi = 268806. We use 10 layers of planar ﬂow, resulting in a total of\nw = 90 free parameters, limiting the risk of severe over-ﬁtting resulting in unnatural population\ndistribution shapes. We use mini-batches of N ′ := 76 events and M ′\ni := 32 posterior samples per\nevent. We use the Adam optimizer [23] with learning rate 0.001. to ﬁnd w⋆."
+        },
+        {
+          "native_end_offset": 1399,
+          "native_page_text_sha256": "bef0335eca2921b0ce85d458915720aeef897f0144f7f97bb2889590c77e92d7",
+          "native_start_offset": 1112,
+          "pdf_page": 10,
+          "purpose": "Synthetic population test uses one block-neural-autoregressive flow.",
+          "quote": "We reparameterize the m1 samples to log-space and q samples to logit-space. We sample N = 1024\nevents and use 32 hierarchical samples per batch. We used the Adam optimizer [23] with learning\nrate of 0.001 and 1 layer of block neural autoregressive ﬂow with 2 8-dimensional hidden layers."
+        },
+        {
+          "native_end_offset": 2858,
+          "native_page_text_sha256": "72770be2e1157bb9cbe9b1c236d60566c3caed1d71505b9941e47d8502a05dcb",
+          "native_start_offset": 2605,
+          "pdf_page": 4,
+          "purpose": "Selection correction was not successfully incorporated; observed rather than intrinsic population.",
+          "quote": "To draw conclusions about the true population, one should\ninclude selection bias effects. Optimization was highly unstable when including the selection function\nin the objective. Hence, including selection bias effects was left for future investigation."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Ten planar-flow layers with hierarchical weight inference; results compared qualitatively with prior population models.",
+          "evaluation_data": "76GWTC-3 event posterior sets in mass, redshift and effective-spin coordinates.",
+          "evidence_indices": [
+            1,
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Observed-population posterior-predictive marginals; no selection-corrected intrinsic population or blanket bias removal adopted.",
+          "name": "Observed GWTC-3 population density",
+          "scope": "Selection-function optimization was unstable and omitted. Detected-population density is distinct from intrinsic demographics."
+        },
+        {
+          "denominator_or_baseline": "One BNAF layer for this experiment, separate from the real-catalog planar-flow model.",
+          "evaluation_data": "Synthetic events sampled from specified population models with simulated Gaussian event posteriors.",
+          "evidence_indices": [
+            1,
+            2
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Recovery of conditional shapes and correlations under the toy/simulation setup.",
+          "name": "Synthetic population recovery",
+          "scope": "Synthetic recovery does not repair omitted real-catalog selection effects."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies normalizing flows to gravitational wave population modeling, demonstrating that flexible neural density models can recover complex population structure from noisy LIGO/Virgo data while avoiding biases from rigid phenomenological assumptions.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "In this work, we use planar ﬂows [38] and block neural autoregressive ﬂows [12],\nas we experimentally found that they are sufﬁciently ﬂexible while not using too many parameters.",
+              "reviewed_at": "2026-12-11T16:19:00.921140+00:00",
+              "source": {
+                "asset_id": "sha256:bfce8d1f0eaea76e8c12904fd902bb95c97e4cf028bf4bf80996a88ed584dc75",
+                "source_url": "https://arxiv.org/pdf/2211.09008v3",
+                "source_version_id": "sv:arxiv-2211.09008v3"
+              },
+              "source_entry_id": "2022RuheNormalizingFlowsHierarchical",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 10,
+              "quote": "We have N = 76 gravitational wave events available. The number of posterior samples per event\nranges from Mi = 3194 to Mi = 268806. We use 10 layers of planar ﬂow, resulting in a total of\nw = 90 free parameters, limiting the risk of severe over-ﬁtting resulting in unnatural population\ndistribution shapes. We use mini-batches of N ′ := 76 events and M ′\ni := 32 posterior samples per\nevent. We use the Adam optimizer [23] with learning rate 0.001. to ﬁnd w⋆.",
+              "reviewed_at": "2026-12-11T16:19:00.921140+00:00",
+              "source": {
+                "asset_id": "sha256:bfce8d1f0eaea76e8c12904fd902bb95c97e4cf028bf4bf80996a88ed584dc75",
+                "source_url": "https://arxiv.org/pdf/2211.09008v3",
+                "source_version_id": "sv:arxiv-2211.09008v3"
+              },
+              "source_entry_id": "2022RuheNormalizingFlowsHierarchical",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 10,
+              "quote": "We reparameterize the m1 samples to log-space and q samples to logit-space. We sample N = 1024\nevents and use 32 hierarchical samples per batch. We used the Adam optimizer [23] with learning\nrate of 0.001 and 1 layer of block neural autoregressive ﬂow with 2 8-dimensional hidden layers.",
+              "reviewed_at": "2026-12-11T16:19:00.921140+00:00",
+              "source": {
+                "asset_id": "sha256:bfce8d1f0eaea76e8c12904fd902bb95c97e4cf028bf4bf80996a88ed584dc75",
+                "source_url": "https://arxiv.org/pdf/2211.09008v3",
+                "source_version_id": "sv:arxiv-2211.09008v3"
+              },
+              "source_entry_id": "2022RuheNormalizingFlowsHierarchical",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N53",
+      "previous_role_card_sha256": "174a6698c365e57073189200f831ce56a5d495b396f001fe973c90429c0cc523",
+      "replacement_summary": "Planar normalizing flows fit the observed GWTC-3 population from event posterior samples within a hierarchical Bayesian model. Synthetic population tests also evaluate block neural autoregressive flows; the catalog analysis does not apply selection correction.",
+      "review_id": "NFS13-S09",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:32:06.981348+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:bfce8d1f0eaea76e8c12904fd902bb95c97e4cf028bf4bf80996a88ed584dc75",
+        "pdf_pages": 10,
+        "source_url": "https://arxiv.org/pdf/2211.09008v3",
+        "source_version_id": "sv:arxiv-2211.09008v3"
+      },
+      "summary_source_sha256": "22d16761d8b9bb68be6e38c9264f9a021bb629efa1cc5744a891c3483f39daba",
+      "target_pages_read": [
+        3,
+        4,
+        10
+      ],
+      "title": "Normalizing Flows for Hierarchical Bayesian Analysis: A Gravitational Wave Population Study"
+    },
     "model_usage": [
       {
         "model_type": "normalizing_flow",
@@ -361603,7 +363310,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "The paper proposes estimating lower-dimensional marginal posterior distributions directly instead of full high-dimensional posteriors, using marginal flows and Moment Networks that compute posterior moments, demonstrated on gravitational wave data.",
+    "summary": "Moment Networks estimate posterior strain moments for simulated binary-black-hole signals in LIGO-like noise. A separate Gaussian toy example tests marginal masked autoregressive flows and compares neural moment estimates with known-likelihood inference.",
     "detector": [
       "ligo"
     ],
@@ -361741,6 +363448,161 @@
         "source_url": "https://arxiv.org/pdf/2011.05991v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Marginal MAF flows are actually trained for the Gaussian toy model; the GW time-series demonstration uses Moment Networks. The combined public sentence blurs the experiments.",
+      "entry_id": "2020JeffreySolvingHighdimensional",
+      "evidence": [
+        {
+          "native_end_offset": 859,
+          "native_page_text_sha256": "6020979c2b07c8899d59bb9ca69a36b614fef6d2a5cf2e0c79bb5f63d7195213",
+          "native_start_offset": 298,
+          "pdf_page": 4,
+          "purpose": "MAF actual use restricted to the stated toy benchmark.",
+          "quote": "High-dimensional inference: We use a 100-dimensional parameter inference toy model to demon-\nstrate marginal posterior estimation for pairs of parameters. The model consists of 100-element data\nvectors with non-stationary Gaussian noise and a Gaussian prior distribution with non-trivial covari-\nance introducing parameter correlation. We estimate the marginal posterior density for parameter\npairs using MAF (using the pyDELFI package [3]) and estimate the 2D marginal mean, variance and\ncovariance using Moment Networks. The results are represented in Fig. 1."
+        },
+        {
+          "native_end_offset": 2451,
+          "native_page_text_sha256": "6020979c2b07c8899d59bb9ca69a36b614fef6d2a5cf2e0c79bb5f63d7195213",
+          "native_start_offset": 1741,
+          "pdf_page": 4,
+          "purpose": "Actual synthetic GW dataset and simplified physical assumptions.",
+          "quote": "Gravitational wave signal demonstration: Fig. 2 shows two example simulated gravitational wave\ntime series. The two signals (dashed orange) are ∼0.12s intervals from the 1s before a binary black\nhole merger using the SEOBNRv4 model [6].\nWe have simpliﬁed the problem for this demonstration by removing all “geometric” effects (black\nhole spin, inclination, detector geometry) and use only the + polarization for the detector strain\nh+,×. We do, however, sample the merger events with an independent prior distribution for each\nmass p(M) = U(10, 30)Msol and distance p(χ) = U(500, 1500)Mpc. The noise is LIGO-like noise,\nwhich, along with the signal, was generated using the pyCBC package for 35000 simulations."
+        },
+        {
+          "native_end_offset": 2731,
+          "native_page_text_sha256": "6020979c2b07c8899d59bb9ca69a36b614fef6d2a5cf2e0c79bb5f63d7195213",
+          "native_start_offset": 2452,
+          "pdf_page": 4,
+          "purpose": "Actual GW result uses trained Moment Network, not marginal flow.",
+          "quote": "With the time series elements forming a high-dimensional parameter space, the left panel of Fig. 3\nshows a representation of the marginal posterior standard deviation for each of 128 parameters for a\nsimulated data set. This result was evaluated using the trained Moment Network."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "pyDELFI marginal MAF and Moment Network outputs are compared on the toy task.",
+          "evaluation_data": "100-dimensional correlated Gaussian toy inference problem.",
+          "evidence_indices": [
+            0,
+            1,
+            2
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Marginal-density and posterior-moment comparisons with analytic/known-likelihood inference.",
+          "name": "Gaussian toy marginal-density benchmark",
+          "scope": "These actually trained flows were not the model used for the separate GW demonstration."
+        },
+        {
+          "denominator_or_baseline": "Moment Network GW output; right-panel MCMC comparison is a similar-complexity known-likelihood case.",
+          "evaluation_data": "35,000simulated SEOBNRv4 plus-polarization BBH strain examples with LIGO-like noise and simplified geometry.",
+          "evidence_indices": [
+            0,
+            1,
+            2
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Posterior strain-moment/standard-deviation estimates rather than full binary source-parameter posteriors.",
+          "name": "Synthetic GW strain moment demonstration",
+          "scope": "No real-event flow inference, spin/geometry generalization or observed-detector calibration claimed."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "The paper proposes estimating lower-dimensional marginal posterior distributions directly instead of full high-dimensional posteriors, using marginal flows and Moment Networks that compute posterior moments, demonstrated on gravitational wave data.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "Gravitational wave signal demonstration: Fig. 2 shows two example simulated gravitational wave\ntime series. The two signals (dashed orange) are ∼0.12s intervals from the 1s before a binary black\nhole merger using the SEOBNRv4 model [6].\nWe have simpliﬁed the problem for this demonstration by removing all “geometric” effects (black\nhole spin, inclination, detector geometry) and use only the + polarization for the detector strain\nh+,×. We do, however, sample the merger events with an independent prior distribution for each\nmass p(M) = U(10, 30)Msol and distance p(χ) = U(500, 1500)Mpc. The noise is LIGO-like noise,\nwhich, along with the signal, was generated using the pyCBC package for 35000 simulations.",
+              "reviewed_at": "2026-12-11T16:21:45.996896+00:00",
+              "source": {
+                "asset_id": "sha256:f3dd1fe3c51b766e56140a6407f171f4649057d215bb8bb4ecf157d0a3bd8437",
+                "source_url": "https://arxiv.org/pdf/2011.05991v1",
+                "source_version_id": "sv:arxiv-2011.05991v1"
+              },
+              "source_entry_id": "2020JeffreySolvingHighdimensional",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 4,
+              "quote": "With the time series elements forming a high-dimensional parameter space, the left panel of Fig. 3\nshows a representation of the marginal posterior standard deviation for each of 128 parameters for a\nsimulated data set. This result was evaluated using the trained Moment Network.",
+              "reviewed_at": "2026-12-11T16:21:45.996896+00:00",
+              "source": {
+                "asset_id": "sha256:f3dd1fe3c51b766e56140a6407f171f4649057d215bb8bb4ecf157d0a3bd8437",
+                "source_url": "https://arxiv.org/pdf/2011.05991v1",
+                "source_version_id": "sv:arxiv-2011.05991v1"
+              },
+              "source_entry_id": "2020JeffreySolvingHighdimensional",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "High-dimensional inference: We use a 100-dimensional parameter inference toy model to demon-\nstrate marginal posterior estimation for pairs of parameters. The model consists of 100-element data\nvectors with non-stationary Gaussian noise and a Gaussian prior distribution with non-trivial covari-\nance introducing parameter correlation. We estimate the marginal posterior density for parameter\npairs using MAF (using the pyDELFI package [3]) and estimate the 2D marginal mean, variance and\ncovariance using Moment Networks. The results are represented in Fig. 1.",
+              "reviewed_at": "2026-12-11T16:21:45.996896+00:00",
+              "source": {
+                "asset_id": "sha256:f3dd1fe3c51b766e56140a6407f171f4649057d215bb8bb4ecf157d0a3bd8437",
+                "source_url": "https://arxiv.org/pdf/2011.05991v1",
+                "source_version_id": "sv:arxiv-2011.05991v1"
+              },
+              "source_entry_id": "2020JeffreySolvingHighdimensional",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N59",
+      "previous_role_card_sha256": "85dc77c37c1c4112d92d25fad66bc42d86e070548272a61faacd0a485bf45138",
+      "replacement_summary": "Moment Networks estimate posterior strain moments for simulated binary-black-hole signals in LIGO-like noise. A separate Gaussian toy example tests marginal masked autoregressive flows and compares neural moment estimates with known-likelihood inference.",
+      "review_id": "NFS13-S10",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:32:07.093007+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:f3dd1fe3c51b766e56140a6407f171f4649057d215bb8bb4ecf157d0a3bd8437",
+        "pdf_pages": 7,
+        "source_url": "https://arxiv.org/pdf/2011.05991v1",
+        "source_version_id": "sv:arxiv-2011.05991v1"
+      },
+      "summary_source_sha256": "581d26ec5c5785161b836850ddf866ec980477d5f08b3229e7a25cb6a8e82db7",
+      "target_pages_read": [
+        4
+      ],
+      "title": "Solving High-Dimensional Parameter Inference: Marginal Posterior Densities & Moment Networks"
+    },
     "model_usage": [
       {
         "model_type": "neural_network",
@@ -374021,7 +375883,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper unifies supervised learning and VAEs through a KL-divergence framework using normalizing flows, enabling neural networks in astro-particle physics to simultaneously provide point predictions, uncertainty quantification, coverage guarantees, systematic uncertainty handling, and goodness-of-fit tests.",
+    "summary": "A variational framework connects supervised posterior learning with VAE-style latent inference using conditional normalizing flows. Toy neutrino-detector experiments examine uncertainty, systematics and goodness-of-fit, while gravitational-wave inference is discussed as a related application.",
     "detector": [
       "generic"
     ],
@@ -374201,6 +376063,195 @@
         "source_url": "https://arxiv.org/pdf/2008.05825v5"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Actual tests are toy neutrino-detector simulations; the extended-supervised model and coverage constructions are conditional and finite-trained, not universal guarantees or a performed GW implementation.",
+      "entry_id": "Glusenkamp2020gtr",
+      "evidence": [
+        {
+          "native_end_offset": 1336,
+          "native_page_text_sha256": "95569ebebcc95668ab04acd20ad30eb9ff6088073b6917c3000cb0daea931bd9",
+          "native_start_offset": 875,
+          "pdf_page": 17,
+          "purpose": "Performed Gaussianization/affine flow reconstruction in toy photon-detector data.",
+          "quote": "For dataset 1, which\nconsists of a single photon collection module, the\nresulting posterior is highly non-Gaussian. The\nflexible Gaussianization flow can approximate the\nposterior much better than an affine flow with a\nsingle width parameter. For dataset 2 the events\ngenerally contain more observed photons and the\nposteriors become more Gaussian-like as dictated\nby the Bernstein-von-Mises theorem [48]. Both\nflows have more comparable shapes in this\nexample."
+        },
+        {
+          "native_end_offset": 1219,
+          "native_page_text_sha256": "366c46127807ae512645f458d17ce02755d5c3721891dfc929bb6e9285fcddc2",
+          "native_start_offset": 400,
+          "pdf_page": 26,
+          "purpose": "Actual extended supervised plus ELBO-like latent-variable training.",
+          "quote": "In order to illustrate the overall procedure of\ngoodness-of-fit testing, the extended supervised\ntraining is performed on dataset 5 (see table 1\nfor information on all datasets) using the loss\nfunction described in eq. 36. In principle, the\nposterior qϕ could be a model trained in a purely\nsupervised fashion as described in section 2.1,\nwith its weights fixed, and only afterwards the\nadditional normalizing flows are trained using\nthe loss function in eq. 36. However, in the\nfollowing we train everything together from\nscratch, including the supervised term and the\nELBO-like term. For the ELBO-like term, we\nsample one latent variable zu,i per observed\ninput pair zo,i, xi using the reparametrization\ntrick, and minimize the overall resulting loss\nfunction, including Lsupervised, with stochastic\ngradient descent."
+        },
+        {
+          "native_end_offset": 3828,
+          "native_page_text_sha256": "21b2d0ba67dd898c852e310c5af258e8a28dded7b640a6d68c5f2b0a7e684dc9",
+          "native_start_offset": 3394,
+          "pdf_page": 32,
+          "purpose": "Actual shared GRU/MLP encoder, not an assumed Transformer.",
+          "quote": "The first encoding part is similar for\nall experiments. A GRU encodes the input data\nsequentially, the output is aggregated and\nmapped by a single layer MLP to a\nrepresentation h that summarizes the data.\nThe second step in the posterior is another\nMLP that maps the summary representation h to\nthe respective flow parameters. We use two inner\nlayers for this second MLP, and vary its number\nof dimensions for the various experiments."
+        },
+        {
+          "native_end_offset": 1024,
+          "native_page_text_sha256": "ef705897324a59955128b12ef4e537f55b4f69bc63e07d047cceeb813926a675",
+          "native_start_offset": 773,
+          "pdf_page": 33,
+          "purpose": "Actual specified GRU dimensions.",
+          "quote": "We choose a single-layer GRU with hidden\ndimension 10 and for the aggregation MLP\nchoose intermediate dimension 15 and map to a\n20-dimensional representation h for the first 3\ndatasets in the paper. This encoding part then\nhas roughly 1000 parameters."
+        },
+        {
+          "native_end_offset": 3735,
+          "native_page_text_sha256": "7019e470811154029a9ea90e0a0b13936d289680c8a6d65945098080ced6d005",
+          "native_start_offset": 3412,
+          "pdf_page": 29,
+          "purpose": "GW application is a discussion of existing autoregressive flow inference, not this study’s experiment.",
+          "quote": "For gravitational waves, posterior inference\nwith autoregressive flows has been discussed\nrecently in [17]. In this line of work, coverage is\nchecked with 1-dimensional marginal\ndistributions which seems more computationally\ndemanding than our approach. Systematics or\ngoodness-of-fit tests are not discussed in that\npaper."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Affine/Gaussianization and extended-supervised flow models under the defined toy simulation.",
+          "evaluation_data": "Toy photon/neutrino shower detector simulations, including a400-module setup and alternate containment/morphology tests.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Posterior, coverage-construction and goodness-of-fit comparisons; no universal physical-data coverage guarantee adopted.",
+          "name": "Toy detector posterior and goodness-of-fit studies",
+          "scope": "Actual tests use toy neutrino-detector data; GW flow inference is discussed as related work rather than performed here."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper unifies supervised learning and VAEs through a KL-divergence framework using normalizing flows, enabling neural networks in astro-particle physics to simultaneously provide point predictions, uncertainty quantification, coverage guarantees, systematic uncertainty handling, and goodness-of-fit tests.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 32,
+              "quote": "The first encoding part is similar for\nall experiments. A GRU encodes the input data\nsequentially, the output is aggregated and\nmapped by a single layer MLP to a\nrepresentation h that summarizes the data.\nThe second step in the posterior is another\nMLP that maps the summary representation h to\nthe respective flow parameters. We use two inner\nlayers for this second MLP, and vary its number\nof dimensions for the various experiments.",
+              "reviewed_at": "2026-12-11T16:23:11.431291+00:00",
+              "source": {
+                "asset_id": "sha256:423663706ff5ba31d188c7e2eff24d8180af2abde83706215816eb18d7f8d75f",
+                "source_url": "https://arxiv.org/pdf/2008.05825v5",
+                "source_version_id": "sv:arxiv-2008.05825v5"
+              },
+              "source_entry_id": "Glusenkamp2020gtr",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 33,
+              "quote": "We choose a single-layer GRU with hidden\ndimension 10 and for the aggregation MLP\nchoose intermediate dimension 15 and map to a\n20-dimensional representation h for the first 3\ndatasets in the paper. This encoding part then\nhas roughly 1000 parameters.",
+              "reviewed_at": "2026-12-11T16:23:11.431291+00:00",
+              "source": {
+                "asset_id": "sha256:423663706ff5ba31d188c7e2eff24d8180af2abde83706215816eb18d7f8d75f",
+                "source_url": "https://arxiv.org/pdf/2008.05825v5",
+                "source_version_id": "sv:arxiv-2008.05825v5"
+              },
+              "source_entry_id": "Glusenkamp2020gtr",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "gru",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 17,
+              "quote": "For dataset 1, which\nconsists of a single photon collection module, the\nresulting posterior is highly non-Gaussian. The\nflexible Gaussianization flow can approximate the\nposterior much better than an affine flow with a\nsingle width parameter. For dataset 2 the events\ngenerally contain more observed photons and the\nposteriors become more Gaussian-like as dictated\nby the Bernstein-von-Mises theorem [48]. Both\nflows have more comparable shapes in this\nexample.",
+              "reviewed_at": "2026-12-11T16:23:11.431291+00:00",
+              "source": {
+                "asset_id": "sha256:423663706ff5ba31d188c7e2eff24d8180af2abde83706215816eb18d7f8d75f",
+                "source_url": "https://arxiv.org/pdf/2008.05825v5",
+                "source_version_id": "sv:arxiv-2008.05825v5"
+              },
+              "source_entry_id": "Glusenkamp2020gtr",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 26,
+              "quote": "In order to illustrate the overall procedure of\ngoodness-of-fit testing, the extended supervised\ntraining is performed on dataset 5 (see table 1\nfor information on all datasets) using the loss\nfunction described in eq. 36. In principle, the\nposterior qϕ could be a model trained in a purely\nsupervised fashion as described in section 2.1,\nwith its weights fixed, and only afterwards the\nadditional normalizing flows are trained using\nthe loss function in eq. 36. However, in the\nfollowing we train everything together from\nscratch, including the supervised term and the\nELBO-like term. For the ELBO-like term, we\nsample one latent variable zu,i per observed\ninput pair zo,i, xi using the reparametrization\ntrick, and minimize the overall resulting loss\nfunction, including Lsupervised, with stochastic\ngradient descent.",
+              "reviewed_at": "2026-12-11T16:23:11.431291+00:00",
+              "source": {
+                "asset_id": "sha256:423663706ff5ba31d188c7e2eff24d8180af2abde83706215816eb18d7f8d75f",
+                "source_url": "https://arxiv.org/pdf/2008.05825v5",
+                "source_version_id": "sv:arxiv-2008.05825v5"
+              },
+              "source_entry_id": "Glusenkamp2020gtr",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 26,
+              "quote": "In order to illustrate the overall procedure of\ngoodness-of-fit testing, the extended supervised\ntraining is performed on dataset 5 (see table 1\nfor information on all datasets) using the loss\nfunction described in eq. 36. In principle, the\nposterior qϕ could be a model trained in a purely\nsupervised fashion as described in section 2.1,\nwith its weights fixed, and only afterwards the\nadditional normalizing flows are trained using\nthe loss function in eq. 36. However, in the\nfollowing we train everything together from\nscratch, including the supervised term and the\nELBO-like term. For the ELBO-like term, we\nsample one latent variable zu,i per observed\ninput pair zo,i, xi using the reparametrization\ntrick, and minimize the overall resulting loss\nfunction, including Lsupervised, with stochastic\ngradient descent.",
+              "reviewed_at": "2026-12-11T16:23:11.431291+00:00",
+              "source": {
+                "asset_id": "sha256:423663706ff5ba31d188c7e2eff24d8180af2abde83706215816eb18d7f8d75f",
+                "source_url": "https://arxiv.org/pdf/2008.05825v5",
+                "source_version_id": "sv:arxiv-2008.05825v5"
+              },
+              "source_entry_id": "Glusenkamp2020gtr",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "vae",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N61",
+      "previous_role_card_sha256": "5529628454a4619975e8b5487339af4bbbcaa68d2778a5338ed3fdaf215b8c10",
+      "replacement_summary": "A variational framework connects supervised posterior learning with VAE-style latent inference using conditional normalizing flows. Toy neutrino-detector experiments examine uncertainty, systematics and goodness-of-fit, while gravitational-wave inference is discussed as a related application.",
+      "review_id": "NFS13-S11",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:32:31.853642+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:423663706ff5ba31d188c7e2eff24d8180af2abde83706215816eb18d7f8d75f",
+        "pdf_pages": 39,
+        "source_url": "https://arxiv.org/pdf/2008.05825v5",
+        "source_version_id": "sv:arxiv-2008.05825v5"
+      },
+      "summary_source_sha256": "f9cfff7668020a2abd67f2ca182669d27ec9b051e395565374e768ec527bb112",
+      "target_pages_read": [
+        17,
+        26,
+        29,
+        32,
+        33
+      ],
+      "title": "Unifying Supervised Learning and VAEs -- Automating Statistical Inference in High-Energy Physics"
+    },
     "model_usage": [
       {
         "model_type": "gru",
@@ -374406,7 +376457,7 @@
       "primary": "generative_model.nflow",
       "secondary": []
     },
-    "summary": "This paper demonstrates the first successful application of deep learning (specifically neural spline normalizing flows) to perform fast, likelihood-free Bayesian inference on real gravitational wave data, recovering all 15 parameters of the GW150914 black hole merger in seconds rather than days.",
+    "summary": "A conditional neural spline flow estimates all 15 precessing-BBH parameters for GW150914 and is compared with Bilby/Dynesty. The trained model samples at about 5,000 draws per second in the reported setup, with a separate 100-injection calibration check.",
     "detector": [
       "ligo",
       "virgo"
@@ -374595,6 +376646,199 @@
         "source_url": "https://arxiv.org/pdf/2008.03312v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The actual result is fifteen-parameter GW150914 inference under a fixed event PSD, with5000draws/s after six-day training. The broad first-successful deep-learning claim and unqualified seconds-versus-days comparison should not be republished.",
+      "entry_id": "green2021Complete",
+      "evidence": [
+        {
+          "native_end_offset": 2182,
+          "native_page_text_sha256": "a4a368cb1680e99c374ec65bbdfe25922336bf25ee84d82f545c8fa74126f24c",
+          "native_start_offset": 1966,
+          "pdf_page": 2,
+          "purpose": "Target uses neural spline flow, not prior affine-MAF architecture.",
+          "quote": "In\nthe present work, we use a much more powerful ﬂow called\na neural spline ﬂow [22]. We use directly the original neu-\nral spline ﬂow implementation [26], which we illustrate in\nﬁgure 1. We now give a brief summary."
+        },
+        {
+          "native_end_offset": 3431,
+          "native_page_text_sha256": "a4a368cb1680e99c374ec65bbdfe25922336bf25ee84d82f545c8fa74126f24c",
+          "native_start_offset": 3099,
+          "pdf_page": 2,
+          "purpose": "Actual fully connected residual conditioner configuration.",
+          "quote": "The residual network is made up of nblocks residual\nblocks, each with two fully-connected hidden layers of nhidden\nunits. Prior to each linear transformation [23], we inserted\nbatch normalization layers to speed training [24] and Expo-\nnential Linear Units for nonlinearity [25]. Each block is also\nconditioned on the strain data s."
+        },
+        {
+          "native_end_offset": 4905,
+          "native_page_text_sha256": "31d0b27db9f3d65fe5fc670f6cf5fd70842015cc77f66cd4506deaee39131568",
+          "native_start_offset": 4495,
+          "pdf_page": 3,
+          "purpose": "Actual observed-event inference and5000draws/s benchmark.",
+          "quote": "To perform inference on GW150914, we took 8 s of\ndetector data containing the signal and expressed it in the\nRB representation. We then drew samples from the base\nspace, and applied the normalizing ﬂow conditioned on the\nstrain data to obtain samples from q(θ|s). This produced\nsamples at a rate of 5,000 per second. We benchmarked\nthese against samples produced by bilby [8, 37] with the\ndynesty sampler [38]."
+        },
+        {
+          "native_end_offset": 1223,
+          "native_page_text_sha256": "42d02fca6ccbab119b724d6483e69d56450d124c8b6e6956ddc9a3d5cb2bcceb",
+          "native_start_offset": 884,
+          "pdf_page": 4,
+          "purpose": "Separate100synthetic-injection posterior check, not an expanded real-event sample.",
+          "quote": "Although our demonstration has focused on GW150914,\nthe neural network has been trained to generate any pos-\nterior consistent with the prior and the given noise PSD.\nTo demonstrate this, performed inference on 100 injec-\ntions of waveforms drawn from the prior with added noise.\nPerformance is summarized in the P–P plot shown in\nﬁgure 3."
+        },
+        {
+          "native_end_offset": 1643,
+          "native_page_text_sha256": "31d0b27db9f3d65fe5fc670f6cf5fd70842015cc77f66cd4506deaee39131568",
+          "native_start_offset": 1279,
+          "pdf_page": 3,
+          "purpose": "Actual full15-parameter source space.",
+          "quote": "Prior.—We perform inference over the full D = 15\ndimensional set of precessing quasi-circular binary black\nhole parameters: detector-frame masses mi (i = 1, 2),\nreference phase φc, time of coalescence tc, geocent, lu-\nminosity distance dL, spin magnitudes ai, spin angles\n(θi, φ12, φJL) [30], inclination angle θJN, polarization an-\ngle ψ, and sky position (α, δ)."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Bilby/Dynesty posterior comparison under the specified prior/data/waveform; not a universal first-ever deep-learning application or hardware-independent speedup.",
+          "evaluation_data": "Observed GW150914 strain from two LIGO detectors, event-specific estimated noise PSD and stated prior.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Trained sampling rate5,000draws/s; all15source parameters represented.",
+          "name": "Observed GW150914 posterior sampling",
+          "scope": "Sampling after roughly six-day training is distinguished from end-to-end training plus inference."
+        },
+        {
+          "denominator_or_baseline": "Same prior and stated noise setup; this does not prove cross-waveform-family robustness.",
+          "evaluation_data": "100waveform injections drawn from the prior with added modeled noise.",
+          "evidence_indices": [
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "One-dimensional marginalized posterior P–P calibration plot.",
+          "name": "Synthetic prior injection calibration",
+          "scope": "Separate synthetic check, not100observed events."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper demonstrates the first successful application of deep learning (specifically neural spline normalizing flows) to perform fast, likelihood-free Bayesian inference on real gravitational wave data, recovering all 15 parameters of the GW150914 black hole merger in seconds rather than days.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "The residual network is made up of nblocks residual\nblocks, each with two fully-connected hidden layers of nhidden\nunits. Prior to each linear transformation [23], we inserted\nbatch normalization layers to speed training [24] and Expo-\nnential Linear Units for nonlinearity [25]. Each block is also\nconditioned on the strain data s.",
+              "reviewed_at": "2026-12-11T16:23:39.860720+00:00",
+              "source": {
+                "asset_id": "sha256:58662b5c2d0a4a22d4f07b6d2e78a401e105e54fc82bc852386a4d7330fe05b4",
+                "source_url": "https://arxiv.org/pdf/2008.03312v1",
+                "source_version_id": "sv:arxiv-2008.03312v1"
+              },
+              "source_entry_id": "green2021Complete",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "In\nthe present work, we use a much more powerful ﬂow called\na neural spline ﬂow [22]. We use directly the original neu-\nral spline ﬂow implementation [26], which we illustrate in\nﬁgure 1. We now give a brief summary.",
+              "reviewed_at": "2026-12-11T16:23:39.860720+00:00",
+              "source": {
+                "asset_id": "sha256:58662b5c2d0a4a22d4f07b6d2e78a401e105e54fc82bc852386a4d7330fe05b4",
+                "source_url": "https://arxiv.org/pdf/2008.03312v1",
+                "source_version_id": "sv:arxiv-2008.03312v1"
+              },
+              "source_entry_id": "green2021Complete",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 2,
+              "quote": "The residual network is made up of nblocks residual\nblocks, each with two fully-connected hidden layers of nhidden\nunits. Prior to each linear transformation [23], we inserted\nbatch normalization layers to speed training [24] and Expo-\nnential Linear Units for nonlinearity [25]. Each block is also\nconditioned on the strain data s.",
+              "reviewed_at": "2026-12-11T16:23:39.860720+00:00",
+              "source": {
+                "asset_id": "sha256:58662b5c2d0a4a22d4f07b6d2e78a401e105e54fc82bc852386a4d7330fe05b4",
+                "source_url": "https://arxiv.org/pdf/2008.03312v1",
+                "source_version_id": "sv:arxiv-2008.03312v1"
+              },
+              "source_entry_id": "green2021Complete",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "The residual network is made up of nblocks residual\nblocks, each with two fully-connected hidden layers of nhidden\nunits. Prior to each linear transformation [23], we inserted\nbatch normalization layers to speed training [24] and Expo-\nnential Linear Units for nonlinearity [25]. Each block is also\nconditioned on the strain data s.",
+              "reviewed_at": "2026-12-11T16:23:39.860720+00:00",
+              "source": {
+                "asset_id": "sha256:58662b5c2d0a4a22d4f07b6d2e78a401e105e54fc82bc852386a4d7330fe05b4",
+                "source_url": "https://arxiv.org/pdf/2008.03312v1",
+                "source_version_id": "sv:arxiv-2008.03312v1"
+              },
+              "source_entry_id": "green2021Complete",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "resnet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N62",
+      "previous_role_card_sha256": "206b56ff2a3634b79df818a9a3ea58bc6debcc6d97d223e6e134caaec67da1e5",
+      "replacement_summary": "A conditional neural spline flow estimates all 15 precessing-BBH parameters for GW150914 and is compared with Bilby/Dynesty. The trained model samples at about 5,000 draws per second in the reported setup, with a separate 100-injection calibration check.",
+      "review_id": "NFS13-S12",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:32:32.073790+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:58662b5c2d0a4a22d4f07b6d2e78a401e105e54fc82bc852386a4d7330fe05b4",
+        "pdf_pages": 7,
+        "source_url": "https://arxiv.org/pdf/2008.03312v1",
+        "source_version_id": "sv:arxiv-2008.03312v1"
+      },
+      "summary_source_sha256": "a1797a6a2a948ff4c8e02057aea7f454af337251ffc44777ad3c74b899c33ebc",
+      "target_pages_read": [
+        2,
+        3,
+        4
+      ],
+      "title": "Complete Parameter Inference for GW150914 Using Deep Learning"
+    },
     "model_usage": [
       {
         "model_type": "neural_network",
@@ -425459,7 +427703,7 @@
       "primary": "deep_learning.cnn.wavenet",
       "secondary": []
     },
-    "summary": "The paper introduces a deep learning framework combining WaveNet, contrastive learning, and normalizing flows to rapidly estimate gravitational wave source parameters (masses, final spin, ringdown frequencies) from LIGO data, producing results in milliseconds that are statistically consistent with traditional Bayesian methods.",
+    "summary": "WaveNet encoders and conditional spline flows estimate mass and remnant-parameter distributions for simulated and observed BBH signals. Separate mass and remnant models use contrastive training, with comparisons to PyCBC inference and statistical checks on analytic and simulated examples.",
     "detector": [
       "generic"
     ],
@@ -425650,6 +427894,203 @@
         "child": "wavenet"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Two separate models infer mass and remnant labels whose QNM targets are derived from spin relations. The paper explicitly does not expect exact reproduction of standard Bayesian posteriors. Runtime belongs to a trained V100 setup.",
+      "entry_id": "2021ShenStatisticallyinformedDeep",
+      "evidence": [
+        {
+          "native_end_offset": 2526,
+          "native_page_text_sha256": "cd7cd22689895ae5d52ec2af432bbfa306e5a611bada102ecb5777cdb2c2cff4",
+          "native_start_offset": 2141,
+          "pdf_page": 4,
+          "purpose": "Actual conditional autoregressive spline implementation.",
+          "quote": "Normalizing ﬂow is a technique to transform distributions with invertible\nparameterized functions. Speciﬁcally, we use a conditional version of normalizing ﬂow:\nconditional autoregressive spline [63–67] to learn the posterior distribution on top of the\nencoded latent space by WaveNet encoding. and we implement it through a PyTorch-\nbased probabilistic programming package: Pyro [65]."
+        },
+        {
+          "native_end_offset": 2140,
+          "native_page_text_sha256": "cd7cd22689895ae5d52ec2af432bbfa306e5a611bada102ecb5777cdb2c2cff4",
+          "native_start_offset": 1514,
+          "pdf_page": 4,
+          "purpose": "Actual dilated convolution/residual feature extraction.",
+          "quote": "We use WaveNet [61] to extract features from the input noisy waveforms. WaveNet\nwas ﬁrst introduced as an audio synthesis tool to generate human-like audios given\nrandom inputs. It uses dilated convolutional kernel and residual network to capture\nthe spatial information both in the time domain and the model depth, which has been\nshown to be a powerful tool in model time-series data. Previously, [40, 62] tailored this\narchitecture for gravitational wave denoising and detection. The encoded feature vector\nh ∈RL comes from an embedding function parameterized by the WaveNet weights ω,\nfω : y 7→h. In other words, h = fω(y)."
+        },
+        {
+          "native_end_offset": 1224,
+          "native_page_text_sha256": "e2b87ac47b28838af608ce0c07c774383059acc02f694eade2725af81fe4e121",
+          "native_start_offset": 1028,
+          "pdf_page": 12,
+          "purpose": "Actual distinct three/eight-layer flow modules.",
+          "quote": "The number of normalizing ﬂow\nlayers also varies for the two models. We use a 3-layer normalizing ﬂow module for\nmasses prediction, and an 8-layer module for the predictions of ﬁnal spin and QNMs."
+        },
+        {
+          "native_end_offset": 477,
+          "native_page_text_sha256": "e2ac01ae32e5a28c49404358026625d38607668e1e0d76bfea6168bd760cbb37",
+          "native_start_offset": 83,
+          "pdf_page": 6,
+          "purpose": "Actual eleven-block WaveNet encoder and254-dimensional conditioning.",
+          "quote": "Figure 1.\nModel Architecture.\nThe ﬁrst component of our model is a WaveNet\narchitecture with 11 blocks, whose input is a 1s-long waveform sampled at 4096Hz,\ndenoted by y. The output of the WaveNet modulo is a 254 dimensional vector, h, that\nis fed into a normalizing ﬂow modulo, which is then combined with a base distribution,\np(z), to provide the posterior distribution estimation ˆpω,θ(x|y)."
+        },
+        {
+          "native_end_offset": 834,
+          "native_page_text_sha256": "06723b5962d18baf7f9e323f37411c84ec714619feab0296c96553d864800efb",
+          "native_start_offset": 600,
+          "pdf_page": 7,
+          "purpose": "Remnant QNM training labels are related to final spin, not independently measured QNM freedoms.",
+          "quote": "The ﬁnal spin of the remnant and its QNMs have similar range of values when the\nQNMs are cast in dimensionless units. We trained the second model using the fact that\nthe QNMs are determined by the ﬁnal spin af using the relation [56]:"
+        },
+        {
+          "native_end_offset": 2646,
+          "native_page_text_sha256": "e2b87ac47b28838af608ce0c07c774383059acc02f694eade2725af81fe4e121",
+          "native_start_offset": 2436,
+          "pdf_page": 12,
+          "purpose": "Author explicitly distinguishes its posteriors from exact reproduction of traditional Bayesian results.",
+          "quote": "given the nature of the signal processing tools and computing approaches we use in this\nstudy, we do not expect our data-driven results to exactly reproduce the traditional\nBayesian results reported in [4, 80]."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "PyCBC and published Bayesian comparisons; remnant QNM training targets use prescribed spin relations.",
+          "evaluation_data": "Simulated waveforms and five observed BBHs; separate mass and remnant-label outputs.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Posterior medians and50%/90%regions, with analytic-conjugate and simulated-injection checks.",
+          "name": "Two-model source and remnant inference",
+          "scope": "Not independent free-QNM spectroscopy or exact reproduction of the standard Bayesian posterior."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "The paper introduces a deep learning framework combining WaveNet, contrastive learning, and normalizing flows to rapidly estimate gravitational wave source parameters (masses, final spin, ringdown frequencies) from LIGO data, producing results in milliseconds that are statistically consistent with traditional Bayesian methods.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "We use WaveNet [61] to extract features from the input noisy waveforms. WaveNet\nwas ﬁrst introduced as an audio synthesis tool to generate human-like audios given\nrandom inputs. It uses dilated convolutional kernel and residual network to capture\nthe spatial information both in the time domain and the model depth, which has been\nshown to be a powerful tool in model time-series data. Previously, [40, 62] tailored this\narchitecture for gravitational wave denoising and detection. The encoded feature vector\nh ∈RL comes from an embedding function parameterized by the WaveNet weights ω,\nfω : y 7→h. In other words, h = fω(y).",
+              "reviewed_at": "2026-12-11T16:24:45.845560+00:00",
+              "source": {
+                "asset_id": "sha256:e98e09e636cb000c4c38be583f1b7917880f31bf536b26d8796e276f0da100c8",
+                "source_url": "https://arxiv.org/pdf/1903.01998v4",
+                "source_version_id": "sv:arxiv-1903.01998v4"
+              },
+              "source_entry_id": "2021ShenStatisticallyinformedDeep",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "Normalizing ﬂow is a technique to transform distributions with invertible\nparameterized functions. Speciﬁcally, we use a conditional version of normalizing ﬂow:\nconditional autoregressive spline [63–67] to learn the posterior distribution on top of the\nencoded latent space by WaveNet encoding. and we implement it through a PyTorch-\nbased probabilistic programming package: Pyro [65].",
+              "reviewed_at": "2026-12-11T16:24:45.845560+00:00",
+              "source": {
+                "asset_id": "sha256:e98e09e636cb000c4c38be583f1b7917880f31bf536b26d8796e276f0da100c8",
+                "source_url": "https://arxiv.org/pdf/1903.01998v4",
+                "source_version_id": "sv:arxiv-1903.01998v4"
+              },
+              "source_entry_id": "2021ShenStatisticallyinformedDeep",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 12,
+              "quote": "The number of normalizing ﬂow\nlayers also varies for the two models. We use a 3-layer normalizing ﬂow module for\nmasses prediction, and an 8-layer module for the predictions of ﬁnal spin and QNMs.",
+              "reviewed_at": "2026-12-11T16:24:45.845560+00:00",
+              "source": {
+                "asset_id": "sha256:e98e09e636cb000c4c38be583f1b7917880f31bf536b26d8796e276f0da100c8",
+                "source_url": "https://arxiv.org/pdf/1903.01998v4",
+                "source_version_id": "sv:arxiv-1903.01998v4"
+              },
+              "source_entry_id": "2021ShenStatisticallyinformedDeep",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "normalizing_flow",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "We use WaveNet [61] to extract features from the input noisy waveforms. WaveNet\nwas ﬁrst introduced as an audio synthesis tool to generate human-like audios given\nrandom inputs. It uses dilated convolutional kernel and residual network to capture\nthe spatial information both in the time domain and the model depth, which has been\nshown to be a powerful tool in model time-series data. Previously, [40, 62] tailored this\narchitecture for gravitational wave denoising and detection. The encoded feature vector\nh ∈RL comes from an embedding function parameterized by the WaveNet weights ω,\nfω : y 7→h. In other words, h = fω(y).",
+              "reviewed_at": "2026-12-11T16:24:45.845560+00:00",
+              "source": {
+                "asset_id": "sha256:e98e09e636cb000c4c38be583f1b7917880f31bf536b26d8796e276f0da100c8",
+                "source_url": "https://arxiv.org/pdf/1903.01998v4",
+                "source_version_id": "sv:arxiv-1903.01998v4"
+              },
+              "source_entry_id": "2021ShenStatisticallyinformedDeep",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "Figure 1.\nModel Architecture.\nThe ﬁrst component of our model is a WaveNet\narchitecture with 11 blocks, whose input is a 1s-long waveform sampled at 4096Hz,\ndenoted by y. The output of the WaveNet modulo is a 254 dimensional vector, h, that\nis fed into a normalizing ﬂow modulo, which is then combined with a base distribution,\np(z), to provide the posterior distribution estimation ˆpω,θ(x|y).",
+              "reviewed_at": "2026-12-11T16:24:45.845560+00:00",
+              "source": {
+                "asset_id": "sha256:e98e09e636cb000c4c38be583f1b7917880f31bf536b26d8796e276f0da100c8",
+                "source_url": "https://arxiv.org/pdf/1903.01998v4",
+                "source_version_id": "sv:arxiv-1903.01998v4"
+              },
+              "source_entry_id": "2021ShenStatisticallyinformedDeep",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "wavenet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N64",
+      "previous_role_card_sha256": "077f3516a34511e36bc91dced060154685a95e340490f8538aa7103c5f31ed2a",
+      "replacement_summary": "WaveNet encoders and conditional spline flows estimate mass and remnant-parameter distributions for simulated and observed BBH signals. Separate mass and remnant models use contrastive training, with comparisons to PyCBC inference and statistical checks on analytic and simulated examples.",
+      "review_id": "NFS13-S13",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T16:32:32.232599+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:e98e09e636cb000c4c38be583f1b7917880f31bf536b26d8796e276f0da100c8",
+        "pdf_pages": 23,
+        "source_url": "https://arxiv.org/pdf/1903.01998v4",
+        "source_version_id": "sv:arxiv-1903.01998v4"
+      },
+      "summary_source_sha256": "62c99ee0904f28d811d5ceb510518a11fc5eff00731b7600a86ed461c055236d",
+      "target_pages_read": [
+        4,
+        6,
+        7,
+        12
+      ],
+      "title": "Statistically-Informed Deep Learning for Gravitational Wave Parameter Estimation"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
