@@ -135753,7 +135753,7 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "DeepGrav introduces a ResNet-inspired CNN architecture for gravitational wave anomaly detection that achieved first place in the A3D3 competition by learning high-dimensional latent features to identify unknown waveform signals beyond traditional matched filtering.",
+    "summary": "DeepGrav trains a residual CNN to distinguish simulated BBH and SGLF injections from background in two-detector LIGO time-series challenge data.",
     "detector": [
       "pta"
     ],
@@ -135878,6 +135878,210 @@
         "child": "resnet"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The final classifier is supervised on both provided BBH and SGLF signals versus background;do not imply a blind arbitrary-unseen-waveform search or an independently confirmed competition rank.",
+      "entry_id": "yan2025DeepGrav",
+      "evidence": [
+        {
+          "native_end_offset": 4931,
+          "native_page_text_sha256": "67d86cf11ea8bc239c7c6aed96c4a9d811871d0155a363ab961c1cb0675433c7",
+          "native_start_offset": 3035,
+          "pdf_page": 2,
+          "purpose": "Actually executed autoencoder/Transformer comparison and architectural alternatives",
+          "quote": "2.2\nImplementation Ideas\nIn the competition, we first analyze the time series data provided by the organizers. There are three subsets are\nprovided, including background signals, simulated Binary Black Hole (BBH) mergers signal and Sine-Gaussian Low\nFrequency (SGLF) signals. We then study the organizers’ sample code, which employs an AutoEncoder [6] architecture\nthat integrates a Transformer [7] encoder with a dense [8] decoder to differentiate between background signals and\ngravitational wave signals. The key idea of using AutoEncoder in anomaly detection is that using self-supervised\nlearning to reconstruct background signal so that the presence of a gravitational wave signal leads to a significant\nincrease in reconstruction error.\nWe then run the codes and reproduce the experiments to evaluate the performance of using AutoEncoder with\nTransformer encoder. Our results indicate that the Autoencoder architecture is not effective for this task. Since the\nAutoencoder is designed to produce outputs that mirror its inputs, it becomes highly dependent on the training data\nand consequently exhibits high reconstruction errors for unseen background samples. Moreover, the experimental\noutcomes indicate that no clear hyperplane exists to separate BBH or SGLF signals from the background, highlighting\nthe similarity in the data representations.\nSubsequently, we attempt to replace the encoder with other advanced time series architectures, such as TsMixer [9]\nand Mamba [10]. However, these modifications still did not yield the expected improvements. This suggests that the\nlimitation is not due to the Transformer’s capacity to represent the input data but rather that the Autoencoder architecture\nis not well-suited for this task. Finally, we propose an improved network architecture tailored to better address this\nproblem, with detailed design specifications provided in Section 3."
+        },
+        {
+          "native_end_offset": 3332,
+          "native_page_text_sha256": "21e626ee87a3bc4917743d3f931618d36923b8a460e171a04298a77f3fb182b1",
+          "native_start_offset": 553,
+          "pdf_page": 3,
+          "purpose": "Actual differential residual CNN and supervised binary objective",
+          "quote": "3\nOur proposed Network Architecture\nIn this section, we mainly describe our improved network architecture. We begin by inputting 200 × 2 time series data\ninto a convolutional network inspired by ResNet[11]. High-dimensional features are extracted by multiple convolutional\nlayers, batch normalization [12], and max pooling, with residual blocks repeatedly incorporated into the network.\nWithin each residual block, the network learns a high-dimensional projection output C and explicitly retains the\ndifference between C and the original input (C −input). This design enables the model to capture the discrepancies\nin high-dimensional space when learning both background signals and various signals containing gravitational wave\ninformation.\nThe overall network architecture is illustrated in Figure 2. Furthermore, we introduce an improved residual model that\nobtains a high-dimensional feature representation C from the original input A, followed by post-processing steps (max\npooling, average pooling, and a fully connected layer) to further characterize the differential features between A and C.\n4\nExperimental Details\n4.1\nExperimental Setting\nIn this experiment, the task is formulated as a binary classification problem. The BBH and SGLF classes are combined\ninto one category to facilitate their distinction from background signals. The dataset is divided into three subsets: 70%\nfor training, 10% for validation, and 20% for testing. The loss function adopted in this study is the cross-entropy loss\nfor binary classification. A Dense layer with two neurons combined with a Softmax activation function is applied at the\noutput to perform binary classification, with label 0 corresponding to background data and label 1 to data containing\ngravitational-wave signals. This design enables direct optimization using integer-based labels by minimizing the loss,\neffectively distinguishing between background and gravitational wave signals.\nThe training uses the NAdam [13] optimizer with a learning rate of 0.0001, incorporating an early stopping mechanism\nthat monitors the validation loss and terminates training if no improvement is observed over 10 epochs. Additionally, an\nadaptive learning rate strategy reduces the learning rate to 10% of its current value if the validation loss fails to decrease\nfor 5 epochs. The training is conducted for up to 100 epochs with a batch size of 512, and the dataset is randomly\nshuffled at the start of each epoch to improve generalization. Upon completion of training, the model’s performance in\ndetecting gravitational-wave signals is evaluated by visualizing training and validation accuracy and loss trends, as well\nas assessing metrics on the validation set, including the Receiver Operating Characteristic (ROC) curves and AUC."
+        },
+        {
+          "native_end_offset": 3399,
+          "native_page_text_sha256": "21e626ee87a3bc4917743d3f931618d36923b8a460e171a04298a77f3fb182b1",
+          "native_start_offset": 1702,
+          "pdf_page": 3,
+          "purpose": "Actual supervised labels,split,selection and validation metrics",
+          "quote": "In this experiment, the task is formulated as a binary classification problem. The BBH and SGLF classes are combined\ninto one category to facilitate their distinction from background signals. The dataset is divided into three subsets: 70%\nfor training, 10% for validation, and 20% for testing. The loss function adopted in this study is the cross-entropy loss\nfor binary classification. A Dense layer with two neurons combined with a Softmax activation function is applied at the\noutput to perform binary classification, with label 0 corresponding to background data and label 1 to data containing\ngravitational-wave signals. This design enables direct optimization using integer-based labels by minimizing the loss,\neffectively distinguishing between background and gravitational wave signals.\nThe training uses the NAdam [13] optimizer with a learning rate of 0.0001, incorporating an early stopping mechanism\nthat monitors the validation loss and terminates training if no improvement is observed over 10 epochs. Additionally, an\nadaptive learning rate strategy reduces the learning rate to 10% of its current value if the validation loss fails to decrease\nfor 5 epochs. The training is conducted for up to 100 epochs with a batch size of 512, and the dataset is randomly\nshuffled at the start of each epoch to improve generalization. Upon completion of training, the model’s performance in\ndetecting gravitational-wave signals is evaluated by visualizing training and validation accuracy and loss trends, as well\nas assessing metrics on the validation set, including the Receiver Operating Characteristic (ROC) curves and AUC. All\nour models and experimental settings are available on Github3."
+        },
+        {
+          "native_end_offset": 1418,
+          "native_page_text_sha256": "8b9c73e21fb7d874254163ebe3f6baa37ff88bac85596615a5a1938bd0340cb8",
+          "native_start_offset": 735,
+          "pdf_page": 4,
+          "purpose": "Augmentation population and test accuracy used in tuning",
+          "quote": "Moreover, by performing random sampling with replacement from the entire dataset and varying the number of signals\ncombined, we can continuously create new data, as illustrated in Algorithm 1. In this experiment, n is set to 3, 5, and\n10 and N is set to 200,000 for each signal. Finally, all augmented data are merged to form a new dataset. Overall, there\nare 300,000 signals for each type are utilized to train the model by merging augmented data. During the model tuning\nphase, this data augmentation method improves the accuracy from 98.8% to 99.5% on the test set, indicating that this\napproach is both efficient and effective for anomaly detection in gravitational-wave signals."
+        },
+        {
+          "native_end_offset": 1420,
+          "native_page_text_sha256": "ac69e0e5a0f39ff01c6253d4586297c5e119bfe79c3645e0207cbb436a04650b",
+          "native_start_offset": 195,
+          "pdf_page": 5,
+          "purpose": "Declared TNR denominator and separate competition phases",
+          "quote": "In this competition, 272 teams participated, generating a total of 2478 submissions.4 The event was structured into two\nphases: a development/validation phase, during which each team could submit up to 500 entries, and a final/testing\nphase, which permitted only one model submission per team. To ensure a fair comparison, the organizers employed the\nTrue Negative Rate (TNR) as the evaluation metric, defined as:\nTNR =\nTN\nFP + TN\n(2)\nwhere TN (True Negatives) denotes the number of negative samples correctly identified, and FP (False Positives) refers\nto the number of negative samples misclassified as positive.\nFigure 3 compares the best performances of our team with those of other participants throughout both phases. Our\nmodel achieves the highest TNR of 0.9708 in the development/validation phase and 0.9832 in the final/testing phase.\nNotably, our approach also deliver superior results on an entirely unseen challenge dataset, underscoring the excellent\ngeneralization capability of our method. This demonstrates that our model not only excels on known datasets but also\nexhibits robust adaptability and resilience in addressing the complex and uncertain challenges inherent in gravitational\nwave anomaly detection."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Sample classification accuracy;averaged within-class training examples;not a blind arbitrary-waveform detection efficiency",
+          "evaluation_data": "BBH/SGLF combined as the positive class and measured-noise background as negative;70/10/20 declared train/validation/test split",
+          "evidence_indices": [
+            1,
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "The source reports accuracy98.8% to99.5% during augmentation/model tuning;validation ROC/AUC are monitored",
+          "name": "Supervised challenge development and augmentation",
+          "scope": "Test-set improvement is discussed during tuning;the sentence about sampling the entire dataset and the algorithm naming the training set require care. No untouched-test independence is certified."
+        },
+        {
+          "denominator_or_baseline": "TNR=TN/(FP+TN),over negative background samples,not GW efficiency or time-normalized FAR",
+          "evaluation_data": "Development/validation competition phase and one final/testing model submission",
+          "evidence_indices": [
+            1,
+            2,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Source-reported TNR0.9708development and0.9832final",
+          "name": "Competition final and development submissions",
+          "scope": "Competition ranks and unseen-set language are source-reported,not independently rechecked. Positive classes were provided in supervised training;no generalized unknown-waveform discovery follows."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "DeepGrav introduces a ResNet-inspired CNN architecture for gravitational wave anomaly detection that achieved first place in the A3D3 competition by learning high-dimensional latent features to identify unknown waveform signals beyond traditional matched filtering.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "2.2\nImplementation Ideas\nIn the competition, we first analyze the time series data provided by the organizers. There are three subsets are\nprovided, including background signals, simulated Binary Black Hole (BBH) mergers signal and Sine-Gaussian Low\nFrequency (SGLF) signals. We then study the organizers’ sample code, which employs an AutoEncoder [6] architecture\nthat integrates a Transformer [7] encoder with a dense [8] decoder to differentiate between background signals and\ngravitational wave signals. The key idea of using AutoEncoder in anomaly detection is that using self-supervised\nlearning to reconstruct background signal so that the presence of a gravitational wave signal leads to a significant\nincrease in reconstruction error.\nWe then run the codes and reproduce the experiments to evaluate the performance of using AutoEncoder with\nTransformer encoder. Our results indicate that the Autoencoder architecture is not effective for this task. Since the\nAutoencoder is designed to produce outputs that mirror its inputs, it becomes highly dependent on the training data\nand consequently exhibits high reconstruction errors for unseen background samples. Moreover, the experimental\noutcomes indicate that no clear hyperplane exists to separate BBH or SGLF signals from the background, highlighting\nthe similarity in the data representations.\nSubsequently, we attempt to replace the encoder with other advanced time series architectures, such as TsMixer [9]\nand Mamba [10]. However, these modifications still did not yield the expected improvements. This suggests that the\nlimitation is not due to the Transformer’s capacity to represent the input data but rather that the Autoencoder architecture\nis not well-suited for this task. Finally, we propose an improved network architecture tailored to better address this\nproblem, with detailed design specifications provided in Section 3.",
+              "reviewed_at": "2026-12-11T20:21:39.630685+00:00",
+              "source": {
+                "asset_id": "sha256:010108146ae2ce41dab41a4d3f8ecde8286f29dbbf7a89841c48aa7935a171b0",
+                "source_url": "https://arxiv.org/pdf/2503.03799v2",
+                "source_version_id": "sv:arxiv-2503.03799v2"
+              },
+              "source_entry_id": "yan2025DeepGrav",
+              "usage_role": "baseline"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "baseline"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "3\nOur proposed Network Architecture\nIn this section, we mainly describe our improved network architecture. We begin by inputting 200 × 2 time series data\ninto a convolutional network inspired by ResNet[11]. High-dimensional features are extracted by multiple convolutional\nlayers, batch normalization [12], and max pooling, with residual blocks repeatedly incorporated into the network.\nWithin each residual block, the network learns a high-dimensional projection output C and explicitly retains the\ndifference between C and the original input (C −input). This design enables the model to capture the discrepancies\nin high-dimensional space when learning both background signals and various signals containing gravitational wave\ninformation.\nThe overall network architecture is illustrated in Figure 2. Furthermore, we introduce an improved residual model that\nobtains a high-dimensional feature representation C from the original input A, followed by post-processing steps (max\npooling, average pooling, and a fully connected layer) to further characterize the differential features between A and C.\n4\nExperimental Details\n4.1\nExperimental Setting\nIn this experiment, the task is formulated as a binary classification problem. The BBH and SGLF classes are combined\ninto one category to facilitate their distinction from background signals. The dataset is divided into three subsets: 70%\nfor training, 10% for validation, and 20% for testing. The loss function adopted in this study is the cross-entropy loss\nfor binary classification. A Dense layer with two neurons combined with a Softmax activation function is applied at the\noutput to perform binary classification, with label 0 corresponding to background data and label 1 to data containing\ngravitational-wave signals. This design enables direct optimization using integer-based labels by minimizing the loss,\neffectively distinguishing between background and gravitational wave signals.\nThe training uses the NAdam [13] optimizer with a learning rate of 0.0001, incorporating an early stopping mechanism\nthat monitors the validation loss and terminates training if no improvement is observed over 10 epochs. Additionally, an\nadaptive learning rate strategy reduces the learning rate to 10% of its current value if the validation loss fails to decrease\nfor 5 epochs. The training is conducted for up to 100 epochs with a batch size of 512, and the dataset is randomly\nshuffled at the start of each epoch to improve generalization. Upon completion of training, the model’s performance in\ndetecting gravitational-wave signals is evaluated by visualizing training and validation accuracy and loss trends, as well\nas assessing metrics on the validation set, including the Receiver Operating Characteristic (ROC) curves and AUC.",
+              "reviewed_at": "2026-12-11T20:21:39.630685+00:00",
+              "source": {
+                "asset_id": "sha256:010108146ae2ce41dab41a4d3f8ecde8286f29dbbf7a89841c48aa7935a171b0",
+                "source_url": "https://arxiv.org/pdf/2503.03799v2",
+                "source_version_id": "sv:arxiv-2503.03799v2"
+              },
+              "source_entry_id": "yan2025DeepGrav",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "3\nOur proposed Network Architecture\nIn this section, we mainly describe our improved network architecture. We begin by inputting 200 × 2 time series data\ninto a convolutional network inspired by ResNet[11]. High-dimensional features are extracted by multiple convolutional\nlayers, batch normalization [12], and max pooling, with residual blocks repeatedly incorporated into the network.\nWithin each residual block, the network learns a high-dimensional projection output C and explicitly retains the\ndifference between C and the original input (C −input). This design enables the model to capture the discrepancies\nin high-dimensional space when learning both background signals and various signals containing gravitational wave\ninformation.\nThe overall network architecture is illustrated in Figure 2. Furthermore, we introduce an improved residual model that\nobtains a high-dimensional feature representation C from the original input A, followed by post-processing steps (max\npooling, average pooling, and a fully connected layer) to further characterize the differential features between A and C.\n4\nExperimental Details\n4.1\nExperimental Setting\nIn this experiment, the task is formulated as a binary classification problem. The BBH and SGLF classes are combined\ninto one category to facilitate their distinction from background signals. The dataset is divided into three subsets: 70%\nfor training, 10% for validation, and 20% for testing. The loss function adopted in this study is the cross-entropy loss\nfor binary classification. A Dense layer with two neurons combined with a Softmax activation function is applied at the\noutput to perform binary classification, with label 0 corresponding to background data and label 1 to data containing\ngravitational-wave signals. This design enables direct optimization using integer-based labels by minimizing the loss,\neffectively distinguishing between background and gravitational wave signals.\nThe training uses the NAdam [13] optimizer with a learning rate of 0.0001, incorporating an early stopping mechanism\nthat monitors the validation loss and terminates training if no improvement is observed over 10 epochs. Additionally, an\nadaptive learning rate strategy reduces the learning rate to 10% of its current value if the validation loss fails to decrease\nfor 5 epochs. The training is conducted for up to 100 epochs with a batch size of 512, and the dataset is randomly\nshuffled at the start of each epoch to improve generalization. Upon completion of training, the model’s performance in\ndetecting gravitational-wave signals is evaluated by visualizing training and validation accuracy and loss trends, as well\nas assessing metrics on the validation set, including the Receiver Operating Characteristic (ROC) curves and AUC.",
+              "reviewed_at": "2026-12-11T20:21:39.630685+00:00",
+              "source": {
+                "asset_id": "sha256:010108146ae2ce41dab41a4d3f8ecde8286f29dbbf7a89841c48aa7935a171b0",
+                "source_url": "https://arxiv.org/pdf/2503.03799v2",
+                "source_version_id": "sv:arxiv-2503.03799v2"
+              },
+              "source_entry_id": "yan2025DeepGrav",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "resnet",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "2.2\nImplementation Ideas\nIn the competition, we first analyze the time series data provided by the organizers. There are three subsets are\nprovided, including background signals, simulated Binary Black Hole (BBH) mergers signal and Sine-Gaussian Low\nFrequency (SGLF) signals. We then study the organizers’ sample code, which employs an AutoEncoder [6] architecture\nthat integrates a Transformer [7] encoder with a dense [8] decoder to differentiate between background signals and\ngravitational wave signals. The key idea of using AutoEncoder in anomaly detection is that using self-supervised\nlearning to reconstruct background signal so that the presence of a gravitational wave signal leads to a significant\nincrease in reconstruction error.\nWe then run the codes and reproduce the experiments to evaluate the performance of using AutoEncoder with\nTransformer encoder. Our results indicate that the Autoencoder architecture is not effective for this task. Since the\nAutoencoder is designed to produce outputs that mirror its inputs, it becomes highly dependent on the training data\nand consequently exhibits high reconstruction errors for unseen background samples. Moreover, the experimental\noutcomes indicate that no clear hyperplane exists to separate BBH or SGLF signals from the background, highlighting\nthe similarity in the data representations.\nSubsequently, we attempt to replace the encoder with other advanced time series architectures, such as TsMixer [9]\nand Mamba [10]. However, these modifications still did not yield the expected improvements. This suggests that the\nlimitation is not due to the Transformer’s capacity to represent the input data but rather that the Autoencoder architecture\nis not well-suited for this task. Finally, we propose an improved network architecture tailored to better address this\nproblem, with detailed design specifications provided in Section 3.",
+              "reviewed_at": "2026-12-11T20:21:39.630685+00:00",
+              "source": {
+                "asset_id": "sha256:010108146ae2ce41dab41a4d3f8ecde8286f29dbbf7a89841c48aa7935a171b0",
+                "source_url": "https://arxiv.org/pdf/2503.03799v2",
+                "source_version_id": "sv:arxiv-2503.03799v2"
+              },
+              "source_entry_id": "yan2025DeepGrav",
+              "usage_role": "baseline"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "transformer",
+          "usage_roles": [
+            "baseline"
+          ]
+        }
+      ],
+      "previous_role_card": "N04",
+      "previous_role_card_sha256": "52d50502afa3eab5490b03f0c3459b01773708b6ad35a73e0a0bccc8411b6677",
+      "replacement_summary": "DeepGrav trains a residual CNN to distinguish simulated BBH and SGLF injections from background in two-detector LIGO time-series challenge data.",
+      "review_id": "CNNNEXTS5-S01",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T21:00:34.990363+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:010108146ae2ce41dab41a4d3f8ecde8286f29dbbf7a89841c48aa7935a171b0",
+        "pdf_pages": 6,
+        "source_url": "https://arxiv.org/pdf/2503.03799v2",
+        "source_version_id": "sv:arxiv-2503.03799v2"
+      },
+      "summary_source_sha256": "9db601a7379ec42fb550bd2942a82b51c4df2b3035b52c1f94fa87b3101aaefb",
+      "target_pages_read": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "title": "DeepGrav: Anomalous Gravitational-Wave Detection Through Deep Latent Features"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
@@ -165702,22 +165906,21 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "This work applies a convolutional neural network with a physics-informed loss function derived from general relativity constraints to perform super-resolution on numerical relativity simulations of binary black hole mergers, achieving improved constraint satisfaction for gravitational waveform generation.",
+      "explanation": "Uses a convolutional network trained with general-relativistic constraint losses to refine numerical fields in binary-black-hole simulations.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
-      "ai_ml_role": "A convolutional neural network corrects upsampled black hole simulation data by minimizing violation of Hamiltonian and momentum constraints from general relativity, trained without high-resolution labels.",
-      "gw_connection": "The framework improves numerical relativity simulations of binary black hole mergers to generate more accurate gravitational waveforms for analysis of LIGO and Virgo detector data.",
+      "ai_ml_role": "Trains a four-hidden-layer convolutional corrector using Hamiltonian and momentum constraints,with interpolation and supervised reference comparisons.",
+      "gw_connection": "The target improves numerical-relativity fields for binary black holes,with gravitational-wave modeling as the scientific motivation.",
       "limitations": [
-        "Analysis conducted offline after simulation completion rather than integrated online",
-        "Separate network required for each grid spacing in adaptive mesh refinement",
-        "Does not exploit all available symmetries such as rotational equivariance"
+        "The reported evaluation concerns spacetime constraint residuals and reference-field errors;no binary GW-radiation or waveform-accuracy experiment is demonstrated.",
+        "Different low-constraint solutions can differ from the high-resolution reference."
       ],
       "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:37:07+00:00",
-      "direct_gw_experiment": true,
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-11T21:16:50+00:00",
+      "direct_gw_experiment": false,
       "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
         "asset_id": "sha256:7f42945ed99f560790771ec6760bc4c2a1830c4948e02a7c8d8800ff2708da8d",
         "source_version_id": "sv:arxiv-2411.02453v1",
@@ -165726,19 +165929,14 @@
       },
       "evidence": [
         {
-          "purpose": "Convolutional neural network for simulation correction",
-          "pdf_page": 2,
-          "quote": "2023]. However, existing numerical methods\nface challenges in meeting these demands, which could limit the scientific return on the significant\nfinancial investments made in these detectors.\nNext-generation detectors will require more advanced solutions capable of handling longer, higher-\nresolution simulations and larger mass ratios for Black Hole binaries. In this work, we present a\nsuper-resolution-inspired method that employs a convolutional neural network and uses constraints"
-        },
-        {
-          "purpose": "Physics-aware loss from GR constraints",
+          "purpose": "Actual learned correction and GR-constraint training objective",
           "pdf_page": 4,
-          "quote": "truth as a loss – here we use the sum of squares of the violation of Eq. 2 and Eq. 3.\nLGR =\nX\nj\n \n|H(xj)|2 +\nD\nX\ni=0\n|Mi(xj)|2\n!\n,\n(4)\nwhere D is the number of spatial dimensions (three for our experiments) and xj represent positions\non the simulation grid. We defined the normalized loss to evaluate the performance of our"
+          "quote": "3\nMethodology\nOur approach combines deep learning and NR techniques to improve Black Hole simulations. We\ndesigned a super-resolution framework that applies a neural network correction to up-sampled\nsimulations using higher order interpolation used in the GRTL code, optimizing it with a physics-\naware loss based on the Hamiltonian and Momentum constraints of general relativity. By per-\nforming small correction to enforce constraints, we aim to achieve a more accurate simula-\ntion as depicted in Fig. 2.\nThe code used for training and evaluation is available at https:\n//github.com/ThomasHelfer/TorchGRTL. The higher order interpolation is separately avail-\nable at https://github.com/ThomasHelfer/PyInterpX and via pip install pyinterpx.\n3.1\nLoss functions\nIn contrast to supervised ML methods – where we would use the distance between predicted and\nground truth as a loss – here we use the sum of squares of the violation of Eq. 2 and Eq. 3."
         },
         {
-          "purpose": "Application to black hole merger waveforms for GW detectors",
-          "pdf_page": 2,
-          "quote": "essential for the successful\nanalysis of data observed by gravitational wave detectors like LIGO and Virgo [Abbott et al., 2016].\nAs the sensitivity of upcoming detectors (e.g., LISA Amaro-Seoane et al. [2017]) will increase\nby orders of magnitude, the demand for more accurate and diverse waveforms generated by NR\nsimulations grows exponentially [Afshordi et al., 2023]. However, existing numerical methods\nface challenges in meeting these"
+          "purpose": "Actual four-hidden-layer CNN construction",
+          "pdf_page": 6,
+          "quote": "Neural Network Details\nSince translation symmetry is inherently encoded in Einstein’s gravity\nwhen using a Cartesian grid, convolutional neural networks are a natural choice for our framework.\nWe constructed a convolutional neural network composed of 4 hidden layers with 64 channels and\nReLU non-linearity at the end of every hidden layer. To keep both input and output sizes the same,\nwe employ padding. Lastly, as the gradients involved in this process can be very small, we use double\nprecision to avoid any underflow issues."
         }
       ]
     },
@@ -165756,7 +165954,7 @@
       "confidence": 0.85
     },
     "registered_models": {},
-    "summary": "A super-resolution method for black hole simulations that improves accuracy without requiring high-resolution training labels by using general relativity's Hamiltonian and momentum constraints as a physics-informed loss function.",
+    "summary": "Uses a convolutional network with general-relativistic constraint losses to refine binary-black-hole simulation fields and evaluates constraint residuals against interpolation and supervised reference methods.",
     "detector": [
       "generic"
     ],
@@ -165778,7 +165976,7 @@
     "document_role_provenance": {
       "basis": "inclusion_rationale",
       "entry_id": "helfer2024SuperResolution",
-      "reviewed_at": "2026-12-04T17:37:07+00:00",
+      "reviewed_at": "2026-12-11T21:16:50+00:00",
       "source": {
         "asset_id": "sha256:7f42945ed99f560790771ec6760bc4c2a1830c4948e02a7c8d8800ff2708da8d",
         "source_version_id": "sv:arxiv-2411.02453v1",
@@ -165788,7 +165986,7 @@
       "evidence_status": "full_text",
       "authority": "source_review",
       "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
@@ -165859,6 +166057,199 @@
       "model_types": [
         "cnn"
       ]
+    },
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Narrow waveform-generation improvement wording to the actual GR-constraint metric on corrected NR fields;scope of direct GW radiation validation must remain explicit.",
+      "entry_id": "helfer2024SuperResolution",
+      "evidence": [
+        {
+          "native_end_offset": 2808,
+          "native_page_text_sha256": "fb1a998c12601a48827d2428af376badca119b3b6772a62a8598c3de62528c58",
+          "native_start_offset": 1861,
+          "pdf_page": 4,
+          "purpose": "Actual learned correction and GR-constraint training objective",
+          "quote": "3\nMethodology\nOur approach combines deep learning and NR techniques to improve Black Hole simulations. We\ndesigned a super-resolution framework that applies a neural network correction to up-sampled\nsimulations using higher order interpolation used in the GRTL code, optimizing it with a physics-\naware loss based on the Hamiltonian and Momentum constraints of general relativity. By per-\nforming small correction to enforce constraints, we aim to achieve a more accurate simula-\ntion as depicted in Fig. 2.\nThe code used for training and evaluation is available at https:\n//github.com/ThomasHelfer/TorchGRTL. The higher order interpolation is separately avail-\nable at https://github.com/ThomasHelfer/PyInterpX and via pip install pyinterpx.\n3.1\nLoss functions\nIn contrast to supervised ML methods – where we would use the distance between predicted and\nground truth as a loss – here we use the sum of squares of the violation of Eq. 2 and Eq. 3."
+        },
+        {
+          "native_end_offset": 2390,
+          "native_page_text_sha256": "acb34cfe3e8eeac74d4683cc626c3d8a0f32549b18d9d0780b0f46491baeb7d6",
+          "native_start_offset": 1861,
+          "pdf_page": 6,
+          "purpose": "Actual four-hidden-layer CNN construction",
+          "quote": "Neural Network Details\nSince translation symmetry is inherently encoded in Einstein’s gravity\nwhen using a Cartesian grid, convolutional neural networks are a natural choice for our framework.\nWe constructed a convolutional neural network composed of 4 hidden layers with 64 channels and\nReLU non-linearity at the end of every hidden layer. To keep both input and output sizes the same,\nwe employ padding. Lastly, as the gradients involved in this process can be very small, we use double\nprecision to avoid any underflow issues."
+        },
+        {
+          "native_end_offset": 1372,
+          "native_page_text_sha256": "61b0174e068892759cfeb47ca815522f98fd58995ab536edaa7e69871e6512ab",
+          "native_start_offset": 563,
+          "pdf_page": 5,
+          "purpose": "Actual NR variables,split and different-mass evaluation",
+          "quote": "3.2\nDataset generation\nOur framework employs GRTeclyn (formerly GRChombo [Radia et al., 2022, Andrade et al., 2021])\nan established open-source codebase for the NR simulations. We simulate two equal-mass Black\nHoles in a quasi-circular orbit1, a common reference benchmark in numerical relativity (similar to\nhow the MNIST dataset is used as a benchmark in computer vision).\nTo be able to fit our simulations in GPU memory we subdivided them into blocks of (16 × 16 × 16)\npoints and 25 channels representing different evolution variables (i.e., χ, K, ˜Aik, ˜γkl, α and βi).\nWe trained on 80% of the data and used 20% to test the in-distribution performance. To test out-\nof-distribution performance, we also created several independent simulations with increasing Black\nHole masses2 (See Table 3 for details)."
+        },
+        {
+          "native_end_offset": 2894,
+          "native_page_text_sha256": "acb34cfe3e8eeac74d4683cc626c3d8a0f32549b18d9d0780b0f46491baeb7d6",
+          "native_start_offset": 2391,
+          "pdf_page": 6,
+          "purpose": "Actual constraint-loss result and metric boundary",
+          "quote": "4\nResults\nOur framework improves simulation quality by one to two orders of magnitude, as measured by our\nloss LGR, with performance varying based on the specific data and model. It also generalizes well to\nout-of-distribution simulations, as shown in Fig. 3.3 and Table 2 for a comprehensive overview. The\nimportant contribution of our paper is the introduction of the physics-aware loss LGR, because of\nit our approach does not need any high resolution labels, making the data generation significantly"
+        },
+        {
+          "native_end_offset": 1356,
+          "native_page_text_sha256": "7c5d59514bf8223b8df6dd438fd71b2640187be8f64848615d90545863aec5e6",
+          "native_start_offset": 566,
+          "pdf_page": 7,
+          "purpose": "Interpolation and same-resolution applications",
+          "quote": "There are two ways to use the presented framework (see Table 2). The first, as discussed so far, is\nto correct errors introduced by the interpolation routine in adaptive mesh refinement. The second\napproach involves maintaining the original resolution of the simulation and using the framework\nto correct numerical errors that accumulate during the simulation. This second use case extends\nthe framework’s applicability beyond adaptive mesh refinement. By applying it directly to fixed-\nresolution or single-resolution simulations, our method can enhance simulations on any mesh. This\ncapability is particularly valuable for improving the accuracy of complex simulations prone to\nconstraint buildup, such as those in modified gravity scenarios or simulations of highly spinning\nblack holes."
+        },
+        {
+          "native_end_offset": 2680,
+          "native_page_text_sha256": "7c5d59514bf8223b8df6dd438fd71b2640187be8f64848615d90545863aec5e6",
+          "native_start_offset": 1404,
+          "pdf_page": 7,
+          "purpose": "Different constraints and field-truth metrics,warm-start provenance",
+          "quote": "In this section, we compare the results of training with the L1 loss versus the LGR loss. In Fig. 3\n(left), we observe that training with the L1 loss also minimizes LGR, which is expected since the\nground truth approximately satisfies the LGR constraints. However, Fig. 3 (right) shows that training\nwith the LGR loss versus the L1 loss leads to different solutions. When trained with the LGR loss,\nthe model converges to a solution close to the interpolation baseline. In contrast, training with the L1\nloss produces a solution closer to 0, indicating alignment with the ground truth. These differences in\nsolutions are due to the under-specified nature of the LGR loss, which allows for multiple solutions\nthat satisfy the constraints but are distinct from the ground truth.\nIt is also possible to achieve convergence to the ground truth solution without directly using the L1\nloss (as depicted in Fig. 5). This is based on the observation that the ground truth solution found by\nL1 is, at least approximately, also a solution for LGR. By initializing closer to the desired solution,\nwe can improve convergence to that solution under LGR. To demonstrate this, we took a network\nalready trained with L1 loss and resumed training using LGR on a different simulation, where the"
+        },
+        {
+          "native_end_offset": 620,
+          "native_page_text_sha256": "3919909d216cc550c50a0b3c477945a12cebf32067dac5576aeccbbf978b1a60",
+          "native_start_offset": 0,
+          "pdf_page": 8,
+          "purpose": "Factor-specific table meaning and reference denominator",
+          "quote": "Table 2: The normalized loss of models in our GitHub repository (https://github.com/\nThomasHelfer/TorchGRTL/tree/main/models). The column “config-name” corresponds to the\nfolder name in the repository, “factor” specifies the upscaling factor applied to the simulation, and\n“level” indicates the resolution level at which the model was trained. A factor of 1 corresponds to the\nuse case where the framework is applied at the original simulation resolution to correct accumulated\nnumerical errors, while factors of 2 and 4 represent the use case where the framework corrects errors\nintroduced by the interpolation routine."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Interpolation baseline;Table2factor2/4entries and different-mass configurations,not a waveform mismatch denominator",
+          "evaluation_data": "Equal-mass quasi-circular binary-black-hole NR fields divided into16cubed blocks with25channels;80/20in-distribution split plus different-mass simulations",
+          "evidence_indices": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Hamiltonian/momentum constraint loss L_GR;source reports one-to-two-order improvements depending on data/configuration",
+          "name": "Post-interpolation simulation-field correction",
+          "scope": "Reducing constraints does not uniquely identify high-resolution truth or establish GW-radiation accuracy. Different-mass tests are not automatically independent time/field blocks."
+        },
+        {
+          "denominator_or_baseline": "Original same-resolution fields and supervised L1 reference,not radiation data or detected-event calibration",
+          "evaluation_data": "Same-resolution factor1field correction;separate L1-supervised and L_GR training/initialization comparisons",
+          "evidence_indices": [
+            2,
+            4,
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Normalized constraint residuals and L1 reference-field error are distinct metrics",
+          "name": "Resolution-preserving correction and reference-solution diagnostic",
+          "scope": "The source finds different solutions with similarly low constraints;warm-start experiments use a previously L1-trained network and are not label-free from initialization."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "A super-resolution method for black hole simulations that improves accuracy without requiring high-resolution training labels by using general relativity's Hamiltonian and momentum constraints as a physics-informed loss function.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "Neural Network Details\nSince translation symmetry is inherently encoded in Einstein’s gravity\nwhen using a Cartesian grid, convolutional neural networks are a natural choice for our framework.\nWe constructed a convolutional neural network composed of 4 hidden layers with 64 channels and\nReLU non-linearity at the end of every hidden layer. To keep both input and output sizes the same,\nwe employ padding. Lastly, as the gradients involved in this process can be very small, we use double\nprecision to avoid any underflow issues.",
+              "reviewed_at": "2026-12-11T20:35:48.063092+00:00",
+              "source": {
+                "asset_id": "sha256:7f42945ed99f560790771ec6760bc4c2a1830c4948e02a7c8d8800ff2708da8d",
+                "source_url": "https://arxiv.org/pdf/2411.02453v1",
+                "source_version_id": "sv:arxiv-2411.02453v1"
+              },
+              "source_entry_id": "helfer2024SuperResolution",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "3\nMethodology\nOur approach combines deep learning and NR techniques to improve Black Hole simulations. We\ndesigned a super-resolution framework that applies a neural network correction to up-sampled\nsimulations using higher order interpolation used in the GRTL code, optimizing it with a physics-\naware loss based on the Hamiltonian and Momentum constraints of general relativity. By per-\nforming small correction to enforce constraints, we aim to achieve a more accurate simula-\ntion as depicted in Fig. 2.\nThe code used for training and evaluation is available at https:\n//github.com/ThomasHelfer/TorchGRTL. The higher order interpolation is separately avail-\nable at https://github.com/ThomasHelfer/PyInterpX and via pip install pyinterpx.\n3.1\nLoss functions\nIn contrast to supervised ML methods – where we would use the distance between predicted and\nground truth as a loss – here we use the sum of squares of the violation of Eq. 2 and Eq. 3.",
+              "reviewed_at": "2026-12-11T20:35:48.063092+00:00",
+              "source": {
+                "asset_id": "sha256:7f42945ed99f560790771ec6760bc4c2a1830c4948e02a7c8d8800ff2708da8d",
+                "source_url": "https://arxiv.org/pdf/2411.02453v1",
+                "source_version_id": "sv:arxiv-2411.02453v1"
+              },
+              "source_entry_id": "helfer2024SuperResolution",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "Neural Network Details\nSince translation symmetry is inherently encoded in Einstein’s gravity\nwhen using a Cartesian grid, convolutional neural networks are a natural choice for our framework.\nWe constructed a convolutional neural network composed of 4 hidden layers with 64 channels and\nReLU non-linearity at the end of every hidden layer. To keep both input and output sizes the same,\nwe employ padding. Lastly, as the gradients involved in this process can be very small, we use double\nprecision to avoid any underflow issues.",
+              "reviewed_at": "2026-12-11T20:35:48.063092+00:00",
+              "source": {
+                "asset_id": "sha256:7f42945ed99f560790771ec6760bc4c2a1830c4948e02a7c8d8800ff2708da8d",
+                "source_url": "https://arxiv.org/pdf/2411.02453v1",
+                "source_version_id": "sv:arxiv-2411.02453v1"
+              },
+              "source_entry_id": "helfer2024SuperResolution",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "physics_informed_neural_network",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N10",
+      "previous_role_card_sha256": "b184dd39966de76eeb40046407eb98de6f4b80cbc75176220e72a5d92b6ba46c",
+      "replacement_summary": "Uses a convolutional network with general-relativistic constraint losses to refine binary-black-hole simulation fields and evaluates constraint residuals against interpolation and supervised reference methods.",
+      "review_id": "CNNNEXTS5-S02",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T21:00:35.046886+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:7f42945ed99f560790771ec6760bc4c2a1830c4948e02a7c8d8800ff2708da8d",
+        "pdf_pages": 11,
+        "source_url": "https://arxiv.org/pdf/2411.02453v1",
+        "source_version_id": "sv:arxiv-2411.02453v1"
+      },
+      "summary_source_sha256": "4d6c5f9ec5dc426f5e305192170bce0fae7f295eb64c626129c537a7b2459be8",
+      "target_pages_read": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "title": "Super-Resolution without High-Resolution Labels for Black Hole Simulations"
     },
     "model_usage": [
       {
@@ -184505,24 +184896,21 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "This work applies deep learning to separate overlapping gravitational wave signals in detector strain data. The authors adapt neural network architectures from speech separation (DPRNN, Conv-TasNet, DPTNet) to the problem of disentangling multiple compact binary coalescence signals that overlap in time within future third-generation detector data.",
+      "explanation": "Adapts dual-path recurrent networks with convolutional encoding to separate overlapping simulated binary-black-hole waveforms in Einstein Telescope noise.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
-      "ai_ml_role": "DPRNN (Dual-Path Recurrent Neural Network) and related architectures perform encoder-separation-decoder processing on simulated Einstein Telescope strain containing two overlapping binary black hole signals plus noise. The network learns to output masks that separate the individual waveforms, trained with scale-invariant SNR loss and permutation-invariant training.",
-      "gw_connection": "The task addresses a future third-generation detector challenge where high event rates will produce overlapping gravitational wave signals from compact binary mergers. The model is trained and tested on simulated Einstein Telescope data containing binary black hole inspiral-merger-ringdown waveforms generated with SEOBNRv4, evaluating separation performance across different peak time and SNR differences.",
+      "ai_ml_role": "Uses convolutional encoding and decoding with dual-path recurrent BiLSTM separator blocks to estimate each clean source from a two-signal noisy mixture.",
+      "gw_connection": "The target evaluates signal separation for overlapping compact-binary gravitational waves using a simulated single Einstein Telescope detector.",
       "limitations": [
-        "Only two-signal overlaps are considered; higher-order overlaps are not addressed",
-        "Training uses only SEOBNRv4 waveforms for binary black holes with specific mass and spin ranges; generalization to other source types (neutron stars, precessing systems) or waveform models is not demonstrated",
-        "Performance degrades when both signals have low SNR or very similar merger times",
-        "Real detector noise with non-Gaussian features and glitches is not tested; only stationary Gaussian noise from ET PSD is used",
-        "No comparison with alternative approaches such as hierarchical subtraction or joint parameter estimation on the same test cases"
+        "Conv-TasNet and DPTNet are cited prior architectures rather than three separately evaluated target models.",
+        "Waveform-overlap recovery in synthetic ET noise is distinct from a real detector search or posterior calibration."
       ],
       "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:37:09+00:00",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-11T21:17:03+00:00",
       "direct_gw_experiment": true,
       "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
         "asset_id": "sha256:34badbe376f4c31cc4f8b6571c42450af058bd786c597045bf51df348bc95061",
         "source_version_id": "sv:arxiv-2407.13239v1",
@@ -184531,24 +184919,19 @@
       },
       "evidence": [
         {
-          "purpose": "Deep learning architecture for GW separation",
-          "pdf_page": 2,
-          "quote": "it has been exceed-\ningly challenging to replicate in machines.\nHowever,\nin recent years, deep learning strategies have notably\npushed the boundaries of this problem [29–40], surpass-\ning traditional techniques like independent component\nanalysis (ICA) [41] and semi-nonnegative matrix factor-\nization (semi-NMF) [42]. The mixed speech can be com-\npared to mixed GW signals. Drawing inspiration from\nthe task of speech separation, this study marks"
+          "purpose": "Actual convolutional encoding and dual-path mask separator",
+          "pdf_page": 3,
+          "quote": "A.\nEncoder stage\nSuppose the Encoder receives an input signal s ∈\nR1×L, where L denotes the number of time samples of\nthe input strain. Through the Encoder stage, we get the\nsignal feature F ∈RC×L by\nF = ReLU (Conv1D (s)) ,\n(5)\nwhere in the 1D convolutional layer, C=256 ﬁlters are\nused, and the ﬁlter size is conﬁgured to 2.\nB.\nSeparation stage\nThe input of the separation stage is signal feature\nF and the output generates two feature masks namely\nMA and MB.\nThe signal feature F is initially passed\nthrough Layer Normalization and a Conv1D layer, under-\ngoing transformation into a tensor representation having\na shape of RN×L where N = 64 represents the number\nof Conv1D ﬁlters. Afterward, the tensor sequentially un-\ndergoes a segmentation operation, followed by process-\ning through four DPRNN blocks, and concludes with\nan overlap-add operation. In the segmentation step, the\n2D tensor undergoes a transformation into a 3D tensor\nthrough sub-frame alternation. This transformed tensor\nis then relayed to a stack of DPRNN blocks, where both\nlocal and global modeling are alternately and interac-\ntively employed. Upon completion of DPRNN process-\ning, the output from the ﬁnal layer is conveyed to a 2D\nconvolutional layer and subsequently reverted to two 2D\ntensors via the Overlap-Add operation.\nThese tensors\nare then simultaneously processed through two distinct\nconvolutional modules equipped with diﬀerent activation\nfunctions: Tanh and Sigmoid. Following this, the tensors\nare combined and subjected to a ReLU activation func-\ntion, ultimately yielding two masks, designated as MA\nand MB."
         },
         {
-          "purpose": "Application to overlapping GW signals in future detectors",
-          "pdf_page": 1,
-          "quote": "event, potentially biasing the estimated parameters of mixture\nGWs. In this paper, we adapt the concept of speech separation to address this issue by applying\nit to signal separation of overlapping GWs.\nWe show that deep learning models can eﬀectively\nseparate overlapping GW signals. The proposed method may aid in eliminating biases in parameter\nestimation for such signals.\nI.\nINTRODUCTION\nThe ﬁeld of gravitational-wave (GW)"
+          "purpose": "Actual four-block DPRNN and bidirectional LSTM construction",
+          "pdf_page": 3,
+          "quote": "2.\nDPRNN block\nThe segmentation output T is subsequently forwarded\nto a stack consisting of 4 DPRNN blocks. Each block\nmaps a 3D tensor into another 3D tensor of the same\nshape. Let’s take the map Ti →Ti+1 as an example to\nillustrate the calculation process of a DPRNN block. The\nﬂow chart depicting the DPRNN block is illustrated in\nFig. 3. Initially, the input tensor is processed through\na local modeling block, followed by a global modeling\nblock. The key distinction between these two blocks lies\nin their approach to signal slicing. Speciﬁcally, the local\nmodeling block slices the 3D tensor based on the third\nindicator, whereas the global modeling block performs\nslicing using the second indicator. For brevity, we only\ndetail the mathematical expression pertaining to local\nmodeling in this context.\nSuppose the input of the local modeling is Ti and the\noutput is ˆTi. We ﬁrst put each divided chunk to a bidi-\nrectional LSTM block and concatenate them together to\nget a tensor Ui ∈RH×K×S. In this work, we set H to\n256."
         },
         {
-          "purpose": "Training with simulated Einstein Telescope data",
-          "pdf_page": 6,
-          "quote": "training, validation, and testing pro-\ncesses. The strain captured by the detector can be repre-\nsented as a combination of noise and two mixture signals:\nn(t)+hA(t)+hB(t), where n(t) signiﬁes the noise compo-\nnent. This noise is generated using the power spectrum\ndensity (PSD) linked to the Einstein Telescope, which of-\nfers insights into the detector’s sensitivity at various fre-\nquencies. Speciﬁcally, we use EinsteinTelescopeP1600143\nto"
-        },
-        {
-          "purpose": "Separation performance evaluation using overlap metric",
-          "pdf_page": 9,
-          "quote": "0.9).\nnetwork and analyze the outputs. Fig. 5 displays the indi-\nvidual outputs corresponding to each of the eight strains.\nTo measure the separation performance, we utilize the\noverlap between the two separated signals and the two\noriginal signals. The overlap of signal h and eh can be\nwritten as\noverlap\n\u0000h, ˜h\n\u0001\n=\nR\nh(t)˜h(t)dt\nqR\nh2(t)dt\nR ˜h2(t)dt\n(14)\nFrom Fig. 5"
+          "purpose": "Actual transposed-convolution source-stream reconstruction",
+          "pdf_page": 5,
+          "quote": "C.\nDecoder stage\nThe Decoder stage maps the masked Encoded feature\nFMi = Mi⊙F ∈RC×L to separated signal. Each element\nin FMi (which can be likened to feature values) may be\nviewed as a component of a hidden vector (comparable\nto feature vectors) at a speciﬁc time.\n˜hi = ConvT ranspose1d(FMi),\n(10)\nThe hidden vectors can be regarded as the adjustable\nparameters of the transposed convolutional layer. This\nlayer accepts N input channels and outputs a single chan-\nnel. Its purpose is to decrease the channel count of the\nmasked encoded features from C to 1. By conﬁguring\nthe kernel size as 2, stride as 1, and padding as 0, the\ntransposed convolution preserves the length of the time\nseries at L. As a result, the masked encoded features are\nreconstituted into a one-dimensional time series,"
         }
       ]
     },
@@ -184572,7 +184955,7 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "This paper applies deep learning models inspired by speech separation techniques to separate overlapping gravitational wave signals that will be common in future third-generation detectors like the Einstein Telescope.",
+    "summary": "Uses a convolutional encoder and dual-path recurrent separator to reconstruct two overlapping simulated binary-black-hole signals in Einstein Telescope noise,testing merger-time and signal-strength differences.",
     "detector": [
       "einstein_telescope"
     ],
@@ -184594,7 +184977,7 @@
     "document_role_provenance": {
       "basis": "inclusion_rationale",
       "entry_id": "ma2024Gravitational",
-      "reviewed_at": "2026-12-04T17:37:09+00:00",
+      "reviewed_at": "2026-12-11T21:17:03+00:00",
       "source": {
         "asset_id": "sha256:34badbe376f4c31cc4f8b6571c42450af058bd786c597045bf51df348bc95061",
         "source_version_id": "sv:arxiv-2407.13239v1",
@@ -184604,7 +184987,7 @@
       "evidence_status": "full_text",
       "authority": "source_review",
       "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
@@ -184680,6 +185063,224 @@
         "source_url": "https://arxiv.org/pdf/2407.13239v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The actual separator uses convolutional encoding and DPRNN/BiLSTM blocks;DPTNet and Conv-TasNet are attributed prior architectures,not three evaluated target models;correct the Why accordingly.",
+      "entry_id": "ma2024Gravitational",
+      "evidence": [
+        {
+          "native_end_offset": 2630,
+          "native_page_text_sha256": "c5a9ac8966386663ae5abcb2c666d8a7075de3cd1ae5ff7a1dfbfd0819b11939",
+          "native_start_offset": 1029,
+          "pdf_page": 3,
+          "purpose": "Actual convolutional encoding and dual-path mask separator",
+          "quote": "A.\nEncoder stage\nSuppose the Encoder receives an input signal s ∈\nR1×L, where L denotes the number of time samples of\nthe input strain. Through the Encoder stage, we get the\nsignal feature F ∈RC×L by\nF = ReLU (Conv1D (s)) ,\n(5)\nwhere in the 1D convolutional layer, C=256 ﬁlters are\nused, and the ﬁlter size is conﬁgured to 2.\nB.\nSeparation stage\nThe input of the separation stage is signal feature\nF and the output generates two feature masks namely\nMA and MB.\nThe signal feature F is initially passed\nthrough Layer Normalization and a Conv1D layer, under-\ngoing transformation into a tensor representation having\na shape of RN×L where N = 64 represents the number\nof Conv1D ﬁlters. Afterward, the tensor sequentially un-\ndergoes a segmentation operation, followed by process-\ning through four DPRNN blocks, and concludes with\nan overlap-add operation. In the segmentation step, the\n2D tensor undergoes a transformation into a 3D tensor\nthrough sub-frame alternation. This transformed tensor\nis then relayed to a stack of DPRNN blocks, where both\nlocal and global modeling are alternately and interac-\ntively employed. Upon completion of DPRNN process-\ning, the output from the ﬁnal layer is conveyed to a 2D\nconvolutional layer and subsequently reverted to two 2D\ntensors via the Overlap-Add operation.\nThese tensors\nare then simultaneously processed through two distinct\nconvolutional modules equipped with diﬀerent activation\nfunctions: Tanh and Sigmoid. Following this, the tensors\nare combined and subjected to a ReLU activation func-\ntion, ultimately yielding two masks, designated as MA\nand MB."
+        },
+        {
+          "native_end_offset": 4496,
+          "native_page_text_sha256": "c5a9ac8966386663ae5abcb2c666d8a7075de3cd1ae5ff7a1dfbfd0819b11939",
+          "native_start_offset": 3467,
+          "pdf_page": 3,
+          "purpose": "Actual four-block DPRNN and bidirectional LSTM construction",
+          "quote": "2.\nDPRNN block\nThe segmentation output T is subsequently forwarded\nto a stack consisting of 4 DPRNN blocks. Each block\nmaps a 3D tensor into another 3D tensor of the same\nshape. Let’s take the map Ti →Ti+1 as an example to\nillustrate the calculation process of a DPRNN block. The\nﬂow chart depicting the DPRNN block is illustrated in\nFig. 3. Initially, the input tensor is processed through\na local modeling block, followed by a global modeling\nblock. The key distinction between these two blocks lies\nin their approach to signal slicing. Speciﬁcally, the local\nmodeling block slices the 3D tensor based on the third\nindicator, whereas the global modeling block performs\nslicing using the second indicator. For brevity, we only\ndetail the mathematical expression pertaining to local\nmodeling in this context.\nSuppose the input of the local modeling is Ti and the\noutput is ˆTi. We ﬁrst put each divided chunk to a bidi-\nrectional LSTM block and concatenate them together to\nget a tensor Ui ∈RH×K×S. In this work, we set H to\n256."
+        },
+        {
+          "native_end_offset": 1732,
+          "native_page_text_sha256": "1a1400c5dd4d4b77824cee57d8bf203d1fb5f08f3b446145801df2ed66596c03",
+          "native_start_offset": 939,
+          "pdf_page": 5,
+          "purpose": "Actual transposed-convolution source-stream reconstruction",
+          "quote": "C.\nDecoder stage\nThe Decoder stage maps the masked Encoded feature\nFMi = Mi⊙F ∈RC×L to separated signal. Each element\nin FMi (which can be likened to feature values) may be\nviewed as a component of a hidden vector (comparable\nto feature vectors) at a speciﬁc time.\n˜hi = ConvT ranspose1d(FMi),\n(10)\nThe hidden vectors can be regarded as the adjustable\nparameters of the transposed convolutional layer. This\nlayer accepts N input channels and outputs a single chan-\nnel. Its purpose is to decrease the channel count of the\nmasked encoded features from C to 1. By conﬁguring\nthe kernel size as 2, stride as 1, and padding as 0, the\ntransposed convolution preserves the length of the time\nseries at L. As a result, the masked encoded features are\nreconstituted into a one-dimensional time series,"
+        },
+        {
+          "native_end_offset": 1735,
+          "native_page_text_sha256": "4ac0a42a6bcf768ac0e9daa6881f0903f72d85dc189262c770cce164f3d6f4cc",
+          "native_start_offset": 2,
+          "pdf_page": 6,
+          "purpose": "Actual single-ET-detector simulation and clean-reference population",
+          "quote": "III.\nDATA FOR TRAINING AND TESTING\nIn this paper, we concentrate on the Einstein Tele-\nscope, which could potentially consist of three detec-\ntors arranged in a triangular conﬁguration. For simplic-\nity, we limit our analysis to just one of these detectors.\nWe utilize the PyCBC package [83–86] for synthesizing\ndata, which aids in training, validation, and testing pro-\ncesses. The strain captured by the detector can be repre-\nsented as a combination of noise and two mixture signals:\nn(t)+hA(t)+hB(t), where n(t) signiﬁes the noise compo-\nnent. This noise is generated using the power spectrum\ndensity (PSD) linked to the Einstein Telescope, which of-\nfers insights into the detector’s sensitivity at various fre-\nquencies. Speciﬁcally, we use EinsteinTelescopeP1600143\nto simulate this noise.\nBoth hA(t) and hB(t) are generated through a lin-\near combination of h+(t) and h×(t), which are accu-\nrately modeled by SEOBNRv4. In our waveform sim-\nulation, the masses of the two black holes range from\n(10M⊙, 80M⊙). The dimensionless spin is randomly sam-\npled within the interval (0, 0.998). Additionally, the dec-\nlination and right ascension are uniformly sampled across\nthe entire sphere. During the simulation of h+(t) and\nh×(t), the luminosity distance from the astrophysical\nsource to Earth is ﬁxed at 4000 Mpc.\nIn the training phase, the amplitudes of hA(t) and\nhB(t) undergo random rescaling to align with two ran-\ndomly generated signal-to-noise ratios (SNRs) falling be-\ntween 5 and 20. Furthermore, the peak amplitude times\nof hA(t) and hB(t) are randomly positioned between 50%\nand 95% of the designated time window, which spans a\nduration of 4 seconds. The entire simulation operates at\na sampling frequency of 4096 Hz."
+        },
+        {
+          "native_end_offset": 968,
+          "native_page_text_sha256": "91ccfaec67f3dcaec3c75ddc2f2646f57ce9cbc1275f92345949660b0fa077d1",
+          "native_start_offset": 221,
+          "pdf_page": 9,
+          "purpose": "Actual11000pair denominator and per-source success definition",
+          "quote": "FIG. 6: the separation outcomes for each peak time diﬀerence ranging from -1 to 0 second, increasing in increments of 0.1\ns. The test dataset of each peak time diﬀerence has 1000 samples. The plot organizes the separation results into distinct\ncategories, denoted by diﬀerent colors: orange signiﬁes successful separation of both signals (where the overlap between each\nseparated signal and its corresponding source signal exceeds 0.9); green and blue represent cases in which either signal A or\nsignal B, respectively, is successfully separated (where only one signal overlaps with its source by more than 0.9); and red\nindicates scenarios where neither signal is successfully separated (both signals overlap with their sources by less than 0.9)."
+        },
+        {
+          "native_end_offset": 2960,
+          "native_page_text_sha256": "91ccfaec67f3dcaec3c75ddc2f2646f57ce9cbc1275f92345949660b0fa077d1",
+          "native_start_offset": 1565,
+          "pdf_page": 9,
+          "purpose": "Statistical time sweep and source-reported coincident-peak result",
+          "quote": "Fig. 5 presents a single case study demonstrating the\neﬀect of peak time diﬀerence on GW separation. Here,\nwe undertake a comprehensive statistical analysis to in-\nvestigate the broader inﬂuence of peak time disparities\non the process of GW separation. To this end, we have\ngenerated eleven sub-test-datasets, with the sole diﬀer-\nence among them being the peak time disparities, specif-\nically {-1.0 s, -0.9 s, -0.8 s, -0.7 s, -0.6 s, -0.5 s, -0.4 s,\n-0.3 s, -0.2 s, -0.1 s, 0 s}.\nEach of these sub-datasets\ncomprises 1000 samples, ensuring consistency in noise\ndistribution and other parameter distribution across all\ndatasets. The stack plot in Fig. 6 illustrates the distribu-\ntion of separated signals based on their relative merger\ntime (TB −TA). Please note that if the overlap between\nthe isolated signal and the actual injected signal exceeds\n0.9, we consider the signal to be successfully isolated.\nThis ﬁgure reveals that in most scenarios, both signal A\nand signal B are eﬀectively separated. Notably, even in\nthe most extreme circumstance, where the merger time\nof signal A and signal B coincide, over 80% of the sam-\nples are still accurately separated, while approximately\n10% of the samples yield successful separation of only one\nof the two injections. Approximately 5% of the samples\nshow unsuccessful separation for both signal A and signal\nB. These results further underscore"
+        },
+        {
+          "native_end_offset": 773,
+          "native_page_text_sha256": "52d561e3e25734c6aa9e492cae8d1183b5a8e3d85256102e718d187bb214dff9",
+          "native_start_offset": 181,
+          "pdf_page": 11,
+          "purpose": "1000samples per SNR group and definition",
+          "quote": "FIG. 8: Separation outcomes for 1,000 samples generated for each SNR diﬀerence, ranging from -4 to 10 in steps of 2. The\norange section represents scenarios where both signals are successfully separated (both signals have an overlap greater than\n0.9 with their corresponding source signals). The green and blue sections represent cases where only Signal A or Signal B,\nrespectively, is successfully separated (only one signal has an overlap greater than 0.9). The red section indicates scenarios\nwhere neither signal was successfully separated (both signals have an overlap of less than 0.9)."
+        },
+        {
+          "native_end_offset": 1626,
+          "native_page_text_sha256": "52d561e3e25734c6aa9e492cae8d1183b5a8e3d85256102e718d187bb214dff9",
+          "native_start_offset": 1357,
+          "pdf_page": 11,
+          "purpose": "SNR population definition",
+          "quote": "To be speciﬁc, we maintain an SNR of 10 for\nsignal A while adjusting the SNR diﬀerential between\nsignal B and signal A in increments of 2, spanning from -\n4 to 10. Consequently, the SNRs for signal B are adjusted\nto the following values: {6, 8, 10, 12, 14, 16, 18, 20}."
+        },
+        {
+          "native_end_offset": 924,
+          "native_page_text_sha256": "86da2f7e162269b2330607dcefb0e015faad3e3191d0c75e95e92d72b719d6fc",
+          "native_start_offset": 419,
+          "pdf_page": 12,
+          "purpose": "Actual independently scoped SNR sweep denominator",
+          "quote": "To further investigate the impact of SNR diﬀerences on\nseparation performance and identify potential shortcom-\nings of our model, we prepared 1,000 samples for each\nSNR diﬀerence value. Fig. 8 illustrates the four separa-\ntion scenarios under diﬀerent SNR diﬀerences, with the\nx-axis representing SNR diﬀerences ranging from -4 to\n10. Note that the SNR of signal A is set to 10. We set\nthe SNR of signal B to {6, 8, 10, 12, 14, 16, 18, 20} corre-\nsponding to the SNR diﬀerence {-4, -2, 0, 2, 4, 6, 8, 10}."
+        },
+        {
+          "native_end_offset": 2644,
+          "native_page_text_sha256": "52d561e3e25734c6aa9e492cae8d1183b5a8e3d85256102e718d187bb214dff9",
+          "native_start_offset": 2484,
+          "pdf_page": 11,
+          "purpose": "Direct single illustrated low-SNR overlap,not the1000-sample success rate",
+          "quote": "When the Signal-to-Noise Ratio (SNR) of signal B is\n6, we can see that the overlap between the separated sig-\nnal B and the buried signal is approximately 0.82."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "1000synthetic pairs per offset;the two reconstructed outputs are compared to their own injected clean sources",
+          "evaluation_data": "One simulated ET detector;SEOBNRv4BBH pairs in Gaussian noise;eleven time offsets from-1s to0s with1000samples each",
+          "evidence_indices": [
+            3,
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Success requires overlap>0.9with each corresponding source;source reports over80%both-source success for coincident peaks",
+          "name": "Merger-time separation sweep",
+          "scope": "Fig5single illustrated case and Fig6statistical samples are distinct. This is waveform separation,not actual ET search or calibrated posterior inference."
+        },
+        {
+          "denominator_or_baseline": "Eight1000-sample groups;both/one/neither recovered using overlap0.9,not detector FAR or an astrophysical occurrence rate",
+          "evaluation_data": "Simulated ET mixtures with signalA SNR10and signalB SNR6,8,10,12,14,16,18,20;fixed illustrative offset-0.2s",
+          "evidence_indices": [
+            3,
+            6,
+            7,
+            8,
+            9
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Overlap-based success;1000synthetic pairs per SNR-difference value;single low-SNR illustrative Boverlap~0.82",
+          "name": "Signal-strength separation sweep",
+          "scope": "Low-SNR noise and overlap effects are separately investigated. All share a reference waveform model;no cross-family or tuning independence is newly certified."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper applies deep learning models inspired by speech separation techniques to separate overlapping gravitational wave signals that will be common in future third-generation detectors like the Einstein Telescope.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "A.\nEncoder stage\nSuppose the Encoder receives an input signal s ∈\nR1×L, where L denotes the number of time samples of\nthe input strain. Through the Encoder stage, we get the\nsignal feature F ∈RC×L by\nF = ReLU (Conv1D (s)) ,\n(5)\nwhere in the 1D convolutional layer, C=256 ﬁlters are\nused, and the ﬁlter size is conﬁgured to 2.\nB.\nSeparation stage\nThe input of the separation stage is signal feature\nF and the output generates two feature masks namely\nMA and MB.\nThe signal feature F is initially passed\nthrough Layer Normalization and a Conv1D layer, under-\ngoing transformation into a tensor representation having\na shape of RN×L where N = 64 represents the number\nof Conv1D ﬁlters. Afterward, the tensor sequentially un-\ndergoes a segmentation operation, followed by process-\ning through four DPRNN blocks, and concludes with\nan overlap-add operation. In the segmentation step, the\n2D tensor undergoes a transformation into a 3D tensor\nthrough sub-frame alternation. This transformed tensor\nis then relayed to a stack of DPRNN blocks, where both\nlocal and global modeling are alternately and interac-\ntively employed. Upon completion of DPRNN process-\ning, the output from the ﬁnal layer is conveyed to a 2D\nconvolutional layer and subsequently reverted to two 2D\ntensors via the Overlap-Add operation.\nThese tensors\nare then simultaneously processed through two distinct\nconvolutional modules equipped with diﬀerent activation\nfunctions: Tanh and Sigmoid. Following this, the tensors\nare combined and subjected to a ReLU activation func-\ntion, ultimately yielding two masks, designated as MA\nand MB.",
+              "reviewed_at": "2026-12-11T20:39:45.933638+00:00",
+              "source": {
+                "asset_id": "sha256:34badbe376f4c31cc4f8b6571c42450af058bd786c597045bf51df348bc95061",
+                "source_url": "https://arxiv.org/pdf/2407.13239v1",
+                "source_version_id": "sv:arxiv-2407.13239v1"
+              },
+              "source_entry_id": "ma2024Gravitational",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "C.\nDecoder stage\nThe Decoder stage maps the masked Encoded feature\nFMi = Mi⊙F ∈RC×L to separated signal. Each element\nin FMi (which can be likened to feature values) may be\nviewed as a component of a hidden vector (comparable\nto feature vectors) at a speciﬁc time.\n˜hi = ConvT ranspose1d(FMi),\n(10)\nThe hidden vectors can be regarded as the adjustable\nparameters of the transposed convolutional layer. This\nlayer accepts N input channels and outputs a single chan-\nnel. Its purpose is to decrease the channel count of the\nmasked encoded features from C to 1. By conﬁguring\nthe kernel size as 2, stride as 1, and padding as 0, the\ntransposed convolution preserves the length of the time\nseries at L. As a result, the masked encoded features are\nreconstituted into a one-dimensional time series,",
+              "reviewed_at": "2026-12-11T20:39:45.933638+00:00",
+              "source": {
+                "asset_id": "sha256:34badbe376f4c31cc4f8b6571c42450af058bd786c597045bf51df348bc95061",
+                "source_url": "https://arxiv.org/pdf/2407.13239v1",
+                "source_version_id": "sv:arxiv-2407.13239v1"
+              },
+              "source_entry_id": "ma2024Gravitational",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "2.\nDPRNN block\nThe segmentation output T is subsequently forwarded\nto a stack consisting of 4 DPRNN blocks. Each block\nmaps a 3D tensor into another 3D tensor of the same\nshape. Let’s take the map Ti →Ti+1 as an example to\nillustrate the calculation process of a DPRNN block. The\nﬂow chart depicting the DPRNN block is illustrated in\nFig. 3. Initially, the input tensor is processed through\na local modeling block, followed by a global modeling\nblock. The key distinction between these two blocks lies\nin their approach to signal slicing. Speciﬁcally, the local\nmodeling block slices the 3D tensor based on the third\nindicator, whereas the global modeling block performs\nslicing using the second indicator. For brevity, we only\ndetail the mathematical expression pertaining to local\nmodeling in this context.\nSuppose the input of the local modeling is Ti and the\noutput is ˆTi. We ﬁrst put each divided chunk to a bidi-\nrectional LSTM block and concatenate them together to\nget a tensor Ui ∈RH×K×S. In this work, we set H to\n256.",
+              "reviewed_at": "2026-12-11T20:39:45.933638+00:00",
+              "source": {
+                "asset_id": "sha256:34badbe376f4c31cc4f8b6571c42450af058bd786c597045bf51df348bc95061",
+                "source_url": "https://arxiv.org/pdf/2407.13239v1",
+                "source_version_id": "sv:arxiv-2407.13239v1"
+              },
+              "source_entry_id": "ma2024Gravitational",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "rnn_lstm",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N12E1",
+      "previous_role_card_sha256": "b430adfb509c845b2d12870721f1c43ab595b2e8b2575a4b7b47785f6203b44f",
+      "replacement_summary": "Uses a convolutional encoder and dual-path recurrent separator to reconstruct two overlapping simulated binary-black-hole signals in Einstein Telescope noise,testing merger-time and signal-strength differences.",
+      "review_id": "CNNNEXTS5-S03E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T21:00:35.212502+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:34badbe376f4c31cc4f8b6571c42450af058bd786c597045bf51df348bc95061",
+        "pdf_pages": 15,
+        "source_url": "https://arxiv.org/pdf/2407.13239v1",
+        "source_version_id": "sv:arxiv-2407.13239v1"
+      },
+      "summary_source_sha256": "9ae55630374ccb8fcbea8e4fb13c721435ac13a863b1fd554455d8bd9f8b87ad",
+      "target_pages_read": [
+        3,
+        5,
+        6,
+        9,
+        11,
+        12
+      ],
+      "title": "Gravitational Wave Mixture Separation for Future Gravitational Wave Observatories Utilizing Deep Learning"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
@@ -197561,7 +198162,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper uses convolutional neural networks trained on LIGO data (O2, O3a, O3b) to search for relic gravitational waves from inflation and first-order phase transitions, finding no evidence of these signals and establishing upper limits on their spectral energy densities at h²Ωgw ~ 10⁻⁵.",
+    "summary": "Trains one-dimensional CNNs on simulated inflationary and phase-transition spectra combined with LIGO-derived samples,and applies the classifiers to O2/O3 data to study model-dependent relic-gravitational-wave signatures.",
     "detector": [
       "ligo",
       "virgo"
@@ -197668,6 +198269,191 @@
         "source_url": "https://arxiv.org/pdf/2405.04547v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "The displayed h2Omega~1e-5 physical upper limit requires its own data/score/calibration experiment;source sigmoid output is called a p-value and is not automatically a calibrated limit.",
+      "entry_id": "arxiv:2405.04547v1",
+      "evidence": [
+        {
+          "native_end_offset": 260,
+          "native_page_text_sha256": "2dfd487f9ab5c8273787a2e8c829140d92424bcd9c407188801623bce20abc8d",
+          "native_start_offset": 0,
+          "pdf_page": 4,
+          "purpose": "Implemented three Conv1D/Relu stages and classification output",
+          "quote": "TABLE I: The structure of CNN used to calculate the\nconfidence of GW signals in the real LIGO data.\nLayer type\nChannel Kernel size\nInput\nConv1D+Relu\n8\n4\nMaxPool1D\n4\nConv1D+Relu\n16\n8\nMaxPool1D\n3\nConv1D+Relu\n32\n3\nMaxPool1D\n2\nFlatten\nDropout(0.8)\nDense+Softmax(2)"
+        },
+        {
+          "native_end_offset": 3193,
+          "native_page_text_sha256": "2dfd487f9ab5c8273787a2e8c829140d92424bcd9c407188801623bce20abc8d",
+          "native_start_offset": 1880,
+          "pdf_page": 4,
+          "purpose": "Actual trained CNN and source-specific score interpretation",
+          "quote": "We construct a suitable one-dimensional CNN model\nafter lengthy adjustment and adaptation process, using\nthe alternation of convolutional layers and pooling layers\nto extract the features of the samples. The structure of\nthe CNN model is shown in Table I.\nBefore training, we normalize the sample data to be-\ntween 0 and 1. Using relu[65] as the activation function,\nusing the Categorical Cross-Entropy(CCE) loss function\nto evaluate the deviation between the predicted values\nand the actual values, using the Adam optimizer[66–68]\nto optimize the weights and biases of the CNN, and set-\nting the learning rate to 10−5. Finally, we employ the\nbinary output score s of the network to calculate the con-\nfidence of the GW signal in LIGO data through the soft-\nmax function[64]:\np =\n1\n1 + e−s\n(13)\nThe p-value is in the range of 0-1, and we adopt it to\ncharacterize the confidence of that the LIGO data con-\ntain typical RGW signals. In this paper, we use 0.5 as\nthe threshold, and closer the p-value is to 1, the higher\nthe likelihood that the data contain the targeted GW sig-\nnals. In our analysis, we first generate simulated GW\nsignals of different orders of magnitudes using different\nparameter spaces (as mentioned in the Sect. II), then we\ntrain CNNs for signals of different orders of magnitudes\nseparately."
+        },
+        {
+          "native_end_offset": 3135,
+          "native_page_text_sha256": "417f6934cef14af1cd9be595e33b7aff82fa9f416f5c7de35e5537ab160a96f9",
+          "native_start_offset": 2826,
+          "pdf_page": 3,
+          "purpose": "Actual LIGO-derived spectral-density input",
+          "quote": "We use PyCBC to filter the datasets, making their fre-\nquencies between 20-300Hz, and transform them into the\nfrequency domain. Then we take the modulus of the fre-\nquency domain data and divide it by\n√\n2 to get the char-\nacteristic amplitude. The spectral energy density of O2\ndata can be acquired from Eq12."
+        },
+        {
+          "native_end_offset": 1769,
+          "native_page_text_sha256": "2dfd487f9ab5c8273787a2e8c829140d92424bcd9c407188801623bce20abc8d",
+          "native_start_offset": 1424,
+          "pdf_page": 4,
+          "purpose": "Actual synthetic spectral populations and declared split",
+          "quote": "With\ngenerating simulated samples of above GWs in forms\nof spectral energy densities, we overlay them with spec-\ntral energy densities of O2 data. Among all the obtained\nsamples, in which half are pure O2 data samples and the\nother half are samples of O2 data plus the simulated GW\nsignals. We split the training set and test set in a 7:3 ratio."
+        },
+        {
+          "native_end_offset": 3717,
+          "native_page_text_sha256": "2dfd487f9ab5c8273787a2e8c829140d92424bcd9c407188801623bce20abc8d",
+          "native_start_offset": 2675,
+          "pdf_page": 4,
+          "purpose": "Source score definition,threshold,and6000sample groups",
+          "quote": "The p-value is in the range of 0-1, and we adopt it to\ncharacterize the confidence of that the LIGO data con-\ntain typical RGW signals. In this paper, we use 0.5 as\nthe threshold, and closer the p-value is to 1, the higher\nthe likelihood that the data contain the targeted GW sig-\nnals. In our analysis, we first generate simulated GW\nsignals of different orders of magnitudes using different\nparameter spaces (as mentioned in the Sect. II), then we\ntrain CNNs for signals of different orders of magnitudes\nseparately.\nIn each parameter space for trained CNN\nmodel, we calculate the confidence that the real LIGO\ndata (based on the 6000 raw sample obtained by O2, O3a\nand O3b data, respectively) contain the above mentioned\nthree types of potential RGW signals. We give the dis-\ntribution and mean values of the confidence that the O2,\nO3a and O3b data would contain these GW signals. Ta-\nble II and III respectively shows the parameter space of\nthree GW models that we consider, and corresponding\nmean values of the confidence or likelihood."
+        },
+        {
+          "native_end_offset": 4663,
+          "native_page_text_sha256": "2dfd487f9ab5c8273787a2e8c829140d92424bcd9c407188801623bce20abc8d",
+          "native_start_offset": 3718,
+          "pdf_page": 4,
+          "purpose": "Actual stronger/weaker sample-recognition results and restricted simulation regimes",
+          "quote": "From set 1 and 2 in Table II and Fig. 3 (a) and (b),\nwe can see that when the parameter spaces of the RG-\nWinfl are [ β ∈(−1.8, −1.85), α ∈(0.004, 0.008) ] and\n[ β ∈(−1.85, −1.87), α ∈(0.005, 0.007) ], the magni-\ntude of spectral energy density of RGWinfl is ∼10−4 and\n∼10−5; the recognition accuracy (the accuracy of the\nbuilt CNN in determining whether the test data is mixed\nwith the simulated GW signals, in addition to the real\nLIGO data) of the constructed CNN is around 0.99; the\ndistributions of the confidence of containing RGWs in\nthe 6000 samples from the O2, O3a and O3b data are\nless than 0.5, or, we found no evidence of RGW signals\nin the data obtained by the O2, O3a or O3b. From set\n3 in Table II and Fig. 3 (d), we can see that when the\nparameter space of the RGWs is [ β ∈(−1.88, −1.91),\nα ∈(0.006, 0.008) ], the magnitude of spectral energy\ndensity of RGWs is ∼10−6; the recognition accuracy of\nthe built CNN are around 0.49;"
+        },
+        {
+          "native_end_offset": 1339,
+          "native_page_text_sha256": "647de88c99fb7e1727320a75f1a2e87b0063cb168d3eb8bde558bb312a91989b",
+          "native_start_offset": 547,
+          "pdf_page": 9,
+          "purpose": "Parameter-recovery checks and unsupported-score example",
+          "quote": "FIG. 5: Figures (a) and (b) express the results of\nsimultaneous estimation of parameters of GWs β and α\nfor 10000 samples in set 1 in Table II. Here\nβ ∈(−1.8, −1.85), α ∈(0.004, 0.008). The residuals are\n0.00071 and 0.00025, respectively. Figures (c) and (d)\ndisplay the results of simultaneous estimation of β and α\nfor 10000 samples in set 3 of Table II. Here\nβ ∈(−1.88, −1.91), α ∈(0.006, 0.008). Importantly, the\nresult shown in figures (c) and (d) indicate that for such\norder of magnitude of GW signals, the built CNN has no\nability to correctly recognize the characteristics of the\nGW signals, or, the parameters cannot be properly\nestimated, so in such case the p-value given by the CNN\nis not reliable, and this is also the reason of the false\npositive in the subfigure (d) of Fig.3."
+        },
+        {
+          "native_end_offset": 2482,
+          "native_page_text_sha256": "647de88c99fb7e1727320a75f1a2e87b0063cb168d3eb8bde558bb312a91989b",
+          "native_start_offset": 1749,
+          "pdf_page": 9,
+          "purpose": "Exact source-reported physical-limit interpretation,not independently calibrated",
+          "quote": "Briefly, the results indicate no evidence of targeted\nGWs from 1) inflation, 2) sound waves, or 3) bub-\nble collisions, predicted by focused typical models,\nand for these 3 cases, the result provides upper lim-\nits of their GW spectral energy densities, respectively\nas: 1) h2ΩGW\n∼10−5 [correspondingly in reversely\nmapped 2D parameter surface within rectangle of β ∈\n(−1.85, −1.87) × α ∈(0.005, 0.007)], and 2) h2ΩGW ∼\n10−5 [in reversely mapped 3D parameter volume within\ncuboid of β/Hpt ∈(0.02, 0.16) × α ∈(1, 10) × Tpt ∈\n(5 × 109, 1010) Gev], and 3) h2ΩGW\n∼10−5 [in re-\nversely mapped 3D parameter volume within cuboid of\nβ/Hpt ∈(0.08, 0.2) × α ∈(1, 10) × Tpt ∈(5×109, 8×1010)\nGev]. Although only null results and upper limits are"
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Class-balanced pure O2 versus signal-plus-O2 samples;classifier threshold0.5and restricted physical parameter regions",
+          "evaluation_data": "Inflation/sound-wave/bubble-collision model spectra mixed with O2-derived spectral-density samples;7:3declared split",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Source recognition accuracy~0.99for selected signal-strength/model regions and~0.49for weaker inflation case;parameter-recovery residuals are separately examined",
+          "name": "Synthetic-spectrum classification and parameter checks",
+          "scope": "Scores are called p-values/confidences in the source,but calibrated frequentist p-values or physical upper-limit coverage are not established by this role/summary readback."
+        },
+        {
+          "denominator_or_baseline": "6000samples per observing-data group;mean/distribution of classifier scores compared to0.5,not exposure-normalized FAR or a conventional calibrated SGWB likelihood",
+          "evaluation_data": "6000raw samples separately from O2,O3a,O3b,scanned with signal-strength/model-specific CNNs",
+          "evidence_indices": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Source reports no evidence and model-dependent order1e-5spectral-density limits;the public summary is narrowed to actual procedure rather than endorsing a calibrated limit",
+          "name": "Application to measured O2/O3 spectral-density samples",
+          "scope": "The physical limits are preserved as source claims in this private experiment record. Score naming and simulation accuracy alone do not certify an upper-limit confidence level."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper uses convolutional neural networks trained on LIGO data (O2, O3a, O3b) to search for relic gravitational waves from inflation and first-order phase transitions, finding no evidence of these signals and establishing upper limits on their spectral energy densities at h²Ωgw ~ 10⁻⁵.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "TABLE I: The structure of CNN used to calculate the\nconfidence of GW signals in the real LIGO data.\nLayer type\nChannel Kernel size\nInput\nConv1D+Relu\n8\n4\nMaxPool1D\n4\nConv1D+Relu\n16\n8\nMaxPool1D\n3\nConv1D+Relu\n32\n3\nMaxPool1D\n2\nFlatten\nDropout(0.8)\nDense+Softmax(2)",
+              "reviewed_at": "2026-12-11T20:50:27.657007+00:00",
+              "source": {
+                "asset_id": "sha256:5c7fc0578c5ff516c7b6d95480c7b7879e76eebcf7829312c65c66b3ef9d91f0",
+                "source_url": "https://arxiv.org/pdf/2405.04547v1",
+                "source_version_id": "arxiv:2405.04547v1"
+              },
+              "source_entry_id": "arxiv:2405.04547v1",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 4,
+              "quote": "We construct a suitable one-dimensional CNN model\nafter lengthy adjustment and adaptation process, using\nthe alternation of convolutional layers and pooling layers\nto extract the features of the samples. The structure of\nthe CNN model is shown in Table I.\nBefore training, we normalize the sample data to be-\ntween 0 and 1. Using relu[65] as the activation function,\nusing the Categorical Cross-Entropy(CCE) loss function\nto evaluate the deviation between the predicted values\nand the actual values, using the Adam optimizer[66–68]\nto optimize the weights and biases of the CNN, and set-\nting the learning rate to 10−5. Finally, we employ the\nbinary output score s of the network to calculate the con-\nfidence of the GW signal in LIGO data through the soft-\nmax function[64]:\np =\n1\n1 + e−s\n(13)\nThe p-value is in the range of 0-1, and we adopt it to\ncharacterize the confidence of that the LIGO data con-\ntain typical RGW signals. In this paper, we use 0.5 as\nthe threshold, and closer the p-value is to 1, the higher\nthe likelihood that the data contain the targeted GW sig-\nnals. In our analysis, we first generate simulated GW\nsignals of different orders of magnitudes using different\nparameter spaces (as mentioned in the Sect. II), then we\ntrain CNNs for signals of different orders of magnitudes\nseparately.",
+              "reviewed_at": "2026-12-11T20:50:27.657007+00:00",
+              "source": {
+                "asset_id": "sha256:5c7fc0578c5ff516c7b6d95480c7b7879e76eebcf7829312c65c66b3ef9d91f0",
+                "source_url": "https://arxiv.org/pdf/2405.04547v1",
+                "source_version_id": "arxiv:2405.04547v1"
+              },
+              "source_entry_id": "arxiv:2405.04547v1",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N18",
+      "previous_role_card_sha256": "9f0a595d6610725c208d112867042b7f70dd59940d24d7eb99453a1b968e4856",
+      "replacement_summary": "Trains one-dimensional CNNs on simulated inflationary and phase-transition spectra combined with LIGO-derived samples,and applies the classifiers to O2/O3 data to study model-dependent relic-gravitational-wave signatures.",
+      "review_id": "CNNNEXTS5-S04",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T21:00:35.503724+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:5c7fc0578c5ff516c7b6d95480c7b7879e76eebcf7829312c65c66b3ef9d91f0",
+        "pdf_pages": 11,
+        "source_url": "https://arxiv.org/pdf/2405.04547v1",
+        "source_version_id": "arxiv:2405.04547v1"
+      },
+      "summary_source_sha256": "02f3b9bd25b8237a3bd7b3ce9e02656a39d4766f9a5841367b45901c6b6fe7fe",
+      "target_pages_read": [
+        3,
+        4,
+        9
+      ],
+      "title": "Constraints on typical relic gravitational waves based on data of LIGO"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
@@ -211426,7 +212212,7 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "This paper presents a convolutional neural network approach for detecting gravitational wave signals from compact binary mergers in LIGO data, achieving performance comparable to matched-filter baselines on Gaussian noise while requiring further optimization for real non-Gaussian detector noise.",
+    "summary": "Develops a coherent two-detector CNN search,compares Gaussian and measured-noise challenge tests,and applies updated searches to catalogued binary-black-hole events in O3b data.",
     "detector": [
       "ligo"
     ],
@@ -211563,6 +212349,234 @@
         "source_url": "https://arxiv.org/pdf/2402.07492v1"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Separate Gaussian challenge comparison,real-noise challenge sensitivity and actual O3b search;the present summary omits the latter and must not imply universal matched-filter parity.",
+      "entry_id": "2024ZelenkaConvolutionalNeuralNetworks",
+      "evidence": [
+        {
+          "native_end_offset": 1575,
+          "native_page_text_sha256": "361d9dc44f622147391ca2fb311849a12dff075f1b4630beb5cd4aa42513bf79",
+          "native_start_offset": 921,
+          "pdf_page": 5,
+          "purpose": "Actual coherent two-detector CNN construction",
+          "quote": "In this work, we use a simple convolutional neural\nnetwork (CNN) design, which is an extension of the ar-\nchitecture used in [17]. For a simple implementation of\nthe method used there, we first define a CNN called the\nbase network, which does not have a final activation. Its\narchitecture is shown in Table II.\nUnlike coincident searches such as the CNN-Coinc\nsubmission [18] to the MLGWSC-1, wherein the streams\nfrom each detector are analyzed separately and com-\nbined using a probability-based formula, we employ a\ncoherent approach. The network accepts a two-channel\ninput to carry data from two detector streams.\nThe base network produces 2 outputs,"
+        },
+        {
+          "native_end_offset": 688,
+          "native_page_text_sha256": "361d9dc44f622147391ca2fb311849a12dff075f1b4630beb5cd4aa42513bf79",
+          "native_start_offset": 458,
+          "pdf_page": 5,
+          "purpose": "Actual nonlinear multi-layer dense classifier in TableII",
+          "quote": "flatten\n3712\ndense\n128\nELU\ndropout\n128\ndense\n128\nELU\ndropout\n128\ndense\n2\nTable II. Architecture of the base network. It accepts an in-\nput with 2 channels corresponding to 2 detector streams and\npossesses 635318 trainable weights."
+        },
+        {
+          "native_end_offset": 4506,
+          "native_page_text_sha256": "d93eac0a57680059c7219d2fb727b64fd16ef1182d997c3ea401cffc6e6658be",
+          "native_start_offset": 4244,
+          "pdf_page": 6,
+          "purpose": "Condition-specific original Gaussian comparator",
+          "quote": "In\nthe final testing, their performances are close to each\nother with D operating at a slightly higher sensitivity\nat all SNRs, this gap widening as we approach F =\n1 month−1, on test dataset 3 (in fact, this holds on all\ndatasets which use Gaussian noise [20])."
+        },
+        {
+          "native_end_offset": 744,
+          "native_page_text_sha256": "f95e040ae06e2fa924c1675f305f5a2a4cd68522b1216900b974bfd845773352",
+          "native_start_offset": 205,
+          "pdf_page": 7,
+          "purpose": "Separate Gaussian and real-noise challenge panels",
+          "quote": "Figure 4. Sensitivity curves of 3 selected submissions, along with updated versions of 2 of them, on datasets 3 and 4 of the\nMLGWSC-1. Each panel contains the performance of the submissions on one test dataset. Dashed lines mark conventional\nanalyses and solid lines mark ML-based search algorithms. In case of the TPI FSU Jena and Virgo-AUTh teams, the dotted\nlines mark the original submissions, while the solid lines mark the updated algorithms. The remaining submissions are shown\nin gray for illustration of overall challenge results."
+        },
+        {
+          "native_end_offset": 1699,
+          "native_page_text_sha256": "f95e040ae06e2fa924c1675f305f5a2a4cd68522b1216900b974bfd845773352",
+          "native_start_offset": 872,
+          "pdf_page": 7,
+          "purpose": "Noise-condition-specific original sensitivity and hardware-qualified timing",
+          "quote": "Moving to dataset 4, the performance of the Virgo-\nAUTh algorithm degrades only mildly. In contrast, the\nperformance of our submission deteriorates much more,\nlosing all sensitivity at F < 102 month−1. This is due\nto the noise transients which are omnipresent in real de-\ntector data, and which are revealed to produce triggers\nlouder than injected waveforms in further analysis.\nFinally, the runtimes of our algorithm are consistently\nlower than those of the other submissions. On average,\nthe Virgo-AUTh search takes ∼50% longer to run on\nthe challenge hardware on all 4 test datasets due to\nthe higher complexity of its network architecture. On\ndatasets 2-4 the estimated runtimes of PyCBC are ∼40\ntimes as large. We note that the given PyCBC runtimes\nare estimations as a different hardware setup is used to\nrun the search."
+        },
+        {
+          "native_end_offset": 772,
+          "native_page_text_sha256": "1c869d512702a20502c39d5123e2f44c10731f2ab94d8218402d2b7e70f30158",
+          "native_start_offset": 19,
+          "pdf_page": 8,
+          "purpose": "Updated comparison with precise data/FAR/comparator boundary",
+          "quote": "The sensitivity on datasets using Gaussian noise dete-\nriorates slightly; this is to be expected as one optimizes\nfor a different noise distribution, rejecting potential\nglitches in data containing none. At F = 1 month−1,\nthe sensitive distance is reduced by 5.4%. In the over-\nall ranking, ours remains the most sensitive of all ML\nsubmissions on Gaussian noise.\nOn real noise, the updated submission reaches the\nhighest sensitivity of all ML submissions at F\n≲\n10 month−1 and is narrowly outperformed by Virgo-\nAUTh at higher FARs. At F = 1 month−1, our up-\ndated submission has a sensitivite distance of 1316 Mpc,\nand Virgo-AUTh operates at 87% of this value. At the\nsame time, the updated version of their algorithm out-\nperforms ours in both cases."
+        },
+        {
+          "native_end_offset": 1712,
+          "native_page_text_sha256": "1c869d512702a20502c39d5123e2f44c10731f2ab94d8218402d2b7e70f30158",
+          "native_start_offset": 773,
+          "pdf_page": 8,
+          "purpose": "Actual real-data training/application periods,exposure and available-data selection",
+          "quote": "D.\nApplication to O3b data\nThe O3 LIGO observing run was split by a commis-\nsioning break into two phases, O3a and O3b [23, 41].\nThe first part is used to train the CNNs above to rec-\nognize BBH waveform injections in real LIGO noise. In\nthis section, we apply the searches developed above to\nreal data recorded by LIGO through the O3b phase and\ncross-reference the output with the transients recorded\nin the GWTC-3 catalog [3].\nTo query O3b data, we require a minimum segment\nlength of one minute and the same data quality require-\nments as the real noise file used in the MLGWSC-1,\nknown injections are not removed. This leaves us with\na total of 8 228 706 seconds of data in a total of 2377\nsegments, amounting approximately to 95 days and 6\nhours. In comparison, the full O3b observing run was\n147 days and 2 hours in length.\nWe apply all 6 searches trained in Sec. IV C 2 to these\ndata. The GWTC-3 catalog [3] consists of 35 confident"
+        },
+        {
+          "native_end_offset": 2694,
+          "native_page_text_sha256": "1c869d512702a20502c39d5123e2f44c10731f2ab94d8218402d2b7e70f30158",
+          "native_start_offset": 1713,
+          "pdf_page": 8,
+          "purpose": "Available31+4event denominator,matching window and actual FAR definition",
+          "quote": "detections and 7 marginal ones. Events lying outside the\nsegments of available data are excluded, leaving us with\n31 confident and 4 marginal events to be found. These\nexcluded events are listed in the left column of Tab. IV.\nIn addition, we confirm that none of the events con-\ntained in available segments take place closer to either\nend of their respective segments than 46 seconds.\nA catalog event is marked as found, if the search out-\nput contains an event within 0.2 seconds of the time\ngiven in the catalog, and it is assigned its correspond-\ning ranking statistic t. The remaining catalog events are\nconsidered missed, and the remaining events reported\nby the search are considered false alarms. The catalog\nevent is then considered detected at a FAR of\nF = Nf>t\nT\n,\n(9)\nwhere Nf>t is the number of false alarms louder than\nt, and T is the total length of the analyzed seg-\nments. In addition, if the FAR of an event is at least\n1000 month−1, it is also considered missed."
+        },
+        {
+          "native_end_offset": 1064,
+          "native_page_text_sha256": "258e87386ce7585f416ea2a5c1d13e5090c24d864e088b4c9a204a8699b34ffd",
+          "native_start_offset": 2,
+          "pdf_page": 9,
+          "purpose": "Actual recovery scope,missed marginals and weak-event exception",
+          "quote": "None of the events marked marginal in the GWTC-3\ncatalog are found by either of the searches.\nThe re-\nsulting FARs of confident events in the analyzed seg-\nments are shown in Tab. III. The table is split into\nthree sections: in the first, the 90% credible intervals on\nboth component masses lie fully in the [10M⊙, 50M⊙]\nrange used for training the networks, while in the third,\nat least one of them lies fully outside [10M⊙, 50M⊙].\nThe remaining cases are contained in the second sec-\ntion.\nThe credible intervals and accompanying SNR\nvalues come from the catalog’s parameter estimation\npipeline based on Bilby [42, 43] and are supplied by\nGWOSC [44].\nLet us comment shortly on the results of Tab. III.\nMost importantly, all events in the first section, where\nthe search algorithms are expected to operate at a\nhigh sensitivity, are found by all 6 tested networks at\na FAR lower than 40 month−1, with the exception of\nGW200308 173609, which is the second weakest event\nin the catalog at ρMF = 7.1. In the vast majority, the\nevents are detected at F < 4 month−1."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Sensitive distance versus time-normalized FAR;comparison to Virgo-AUTh and PyCBC,with PyCBC runtimes estimated on different hardware",
+          "evaluation_data": "MLGWSC-1datasets3Gaussian and4measured detector noise;original submitted algorithms",
+          "evidence_indices": [
+            3,
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Original search has high Gaussian sensitivity but loses sensitivity below~100/month on measured-noise dataset4",
+          "name": "Original challenge Gaussian and measured-noise comparison",
+          "scope": "The Gaussian comparison is not universal matched-filter parity. Hardware-dependent estimated~40times runtime difference is not a same-hardware benchmark."
+        },
+        {
+          "denominator_or_baseline": "Specified original versus updated algorithms and original Virgo-AUTh at sameFAR;updated Virgo-AUTh remains a distinct stronger comparator",
+          "evaluation_data": "Updated training/no-normalization search variants on challenge Gaussian and real-noise datasets",
+          "evidence_indices": [
+            5,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "At1/month source reports1316Mpcsensitive distance on measured noise and5.4%Gaussian-distance decrease",
+          "name": "Updated challenge searches",
+          "scope": "Search selection and optimization are not independently certified as isolated from final testing. Do not transfer one noise condition or comparator to all conditions."
+        },
+        {
+          "denominator_or_baseline": "Event found within0.2sof cataloguetime;FAR>=1000/month countedmissed;catalogue mass posterior is not a new network output",
+          "evaluation_data": "8228706seconds across2377segments;31confident and4marginal availableGWTC3events;6trainedsearches",
+          "evidence_indices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Per-event FAR=N_false_louder/T;all networks recover most in-training-mass-region events below40/month with named weak-event exception;no marginal events recovered",
+          "name": "O3b catalogue-recovery application",
+          "scope": "Catalogue-event recovery is not an independent new-event discovery. Known injections are not removed from available data;all mass ranges are not uniformly recovered."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents a convolutional neural network approach for detecting gravitational wave signals from compact binary mergers in LIGO data, achieving performance comparable to matched-filter baselines on Gaussian noise while requiring further optimization for real non-Gaussian detector noise.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "In this work, we use a simple convolutional neural\nnetwork (CNN) design, which is an extension of the ar-\nchitecture used in [17]. For a simple implementation of\nthe method used there, we first define a CNN called the\nbase network, which does not have a final activation. Its\narchitecture is shown in Table II.\nUnlike coincident searches such as the CNN-Coinc\nsubmission [18] to the MLGWSC-1, wherein the streams\nfrom each detector are analyzed separately and com-\nbined using a probability-based formula, we employ a\ncoherent approach. The network accepts a two-channel\ninput to carry data from two detector streams.\nThe base network produces 2 outputs,",
+              "reviewed_at": "2026-12-11T20:50:29.220090+00:00",
+              "source": {
+                "asset_id": "sha256:a8ce4f4dc7473dbdabbbe597b3298fb5ded014275ea66896a01737e082108966",
+                "source_url": "https://arxiv.org/pdf/2402.07492v1",
+                "source_version_id": "sv:arxiv-2402.07492v1"
+              },
+              "source_entry_id": "2024ZelenkaConvolutionalNeuralNetworks",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "flatten\n3712\ndense\n128\nELU\ndropout\n128\ndense\n128\nELU\ndropout\n128\ndense\n2\nTable II. Architecture of the base network. It accepts an in-\nput with 2 channels corresponding to 2 detector streams and\npossesses 635318 trainable weights.",
+              "reviewed_at": "2026-12-11T20:50:29.220090+00:00",
+              "source": {
+                "asset_id": "sha256:a8ce4f4dc7473dbdabbbe597b3298fb5ded014275ea66896a01737e082108966",
+                "source_url": "https://arxiv.org/pdf/2402.07492v1",
+                "source_version_id": "sv:arxiv-2402.07492v1"
+              },
+              "source_entry_id": "2024ZelenkaConvolutionalNeuralNetworks",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 5,
+              "quote": "flatten\n3712\ndense\n128\nELU\ndropout\n128\ndense\n128\nELU\ndropout\n128\ndense\n2\nTable II. Architecture of the base network. It accepts an in-\nput with 2 channels corresponding to 2 detector streams and\npossesses 635318 trainable weights.",
+              "reviewed_at": "2026-12-11T20:50:29.220090+00:00",
+              "source": {
+                "asset_id": "sha256:a8ce4f4dc7473dbdabbbe597b3298fb5ded014275ea66896a01737e082108966",
+                "source_url": "https://arxiv.org/pdf/2402.07492v1",
+                "source_version_id": "sv:arxiv-2402.07492v1"
+              },
+              "source_entry_id": "2024ZelenkaConvolutionalNeuralNetworks",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "mlp",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "N20",
+      "previous_role_card_sha256": "b68ebc6c342291bb6fe73581d527d2a9b6a4efb7b872ecf036dad25440b2de80",
+      "replacement_summary": "Develops a coherent two-detector CNN search,compares Gaussian and measured-noise challenge tests,and applies updated searches to catalogued binary-black-hole events in O3b data.",
+      "review_id": "CNNNEXTS5-S05",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T21:00:35.764726+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:a8ce4f4dc7473dbdabbbe597b3298fb5ded014275ea66896a01737e082108966",
+        "pdf_pages": 11,
+        "source_url": "https://arxiv.org/pdf/2402.07492v1",
+        "source_version_id": "sv:arxiv-2402.07492v1"
+      },
+      "summary_source_sha256": "363fb0cc40dd1f460fde3feef7f04c027ed9a0fb87aeca7c61a916cf6faef08c",
+      "target_pages_read": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "title": "Convolutional Neural Networks for Signal Detection in Real LIGO Data"
+    },
     "model_usage": [
       {
         "model_type": "cnn",
