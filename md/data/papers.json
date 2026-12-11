@@ -209477,462 +209477,6 @@
     "bibtex": "@article{ussipov2024Classification,\n  title = {Classification of Gravitational Waves from Black Hole-Neutron Star Mergers with Machine Learning},\n  author = {Nurzhan Ussipov and Zeinulla Zhanabaev and Almat Akhmetali and Marat Zaidyn and Dana Turlykozhayeva and Aigerim Akniyazova and Timur Namazbayev},\n  year = {2024},\n  doi = {10.5140/jass.2024.41.3.149},\n  journal = {Journal of Astronomy and Space Sciences},\n  volume = {41},\n  number = {3},\n  pages = {149-158},\n  publisher = {The Korean Space Science Society},\n  url = {https://doi.org/10.5140/JASS.2024.41.3.149}\n}"
   },
   {
-    "entry_id": "excel_row_407",
-    "title": "Comparison of Neural Network Architectures for Feature Extraction from Binary Black Hole Merger Waveforms",
-    "authors": [
-      "Freitas, Osvaldo Gramaxo, Juan Calderón Bustillo, José A. Font, Solange Nunes, Antonio Onofre,",
-      "Alejandro Torres-Forné."
-    ],
-    "author_names": [
-      "Osvaldo Gramaxo, Juan Calderón Bustillo, José A. Font, Solange Nunes, Antonio Onofre, Freitas",
-      "Alejandro Torres-Forné."
-    ],
-    "year": 2024,
-    "date": "",
-    "abstract": "",
-    "arxiv_id": null,
-    "doi": "10.1088/2632-2153/ad2972",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.1088/2632-2153/ad2972",
-    "journal": "Machine Learning: Science and Technology",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": null,
-      "checked_at": "2026-12-11T01:28:18+00:00",
-      "date": "2024-03-01",
-      "dates": {
-        "published": "2024-03-01",
-        "published-online": "2024-03-01",
-        "published-print": "2024-03-01"
-      },
-      "doi": "10.1088/2632-2153/ad2972",
-      "identity_basis": "doi_title_author",
-      "issue": "1",
-      "journal": "Machine Learning: Science and Technology",
-      "pages": "015036",
-      "publisher": "IOP Publishing",
-      "source_url": "https://api.crossref.org/works/10.1088/2632-2153/ad2972",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "5",
-      "year": 2024
-    },
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "This work trains and compares ten neural network architectures (convolutional and recurrent networks including TCN, xResNet, InceptionTime, LSTM, GRU) to extract features from binary black hole merger gravitational waveforms and perform point parameter estimation on noisy injections from LIGO-Virgo-KAGRA data.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "Multiple neural network architectures applied to gravitational waveform feature extraction and parameter estimation, including temporal convolutional networks, residual networks, recurrent networks, and others for time-series analysis of gravitational-wave signals.",
-      "gw_connection": "Direct application to binary black hole merger waveforms injected into LIGO-Virgo-KAGRA detector noise, estimating physical parameters (chirp mass, mass ratio, effective spin, luminosity distance) and testing on actual GW events from O3 catalog.",
-      "limitations": [
-        "Aligned-spin systems only, no precession effects",
-        "Limited parameter space: mass ratio up to 8, four parameters estimated",
-        "Conservative results due to potential glitch superposition in real strain data",
-        "Systematic saturation effect for highest mass injections above ~70 solar masses",
-        "Training limited to O3 noise conditions"
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:37:06+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
-      "source": {
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972",
-        "pdf_pages": 14
-      },
-      "evidence": [
-        {
-          "purpose": "Neural network architectures for GW parameter estimation",
-          "pdf_page": 2,
-          "quote": "∗Author to whom any correspondence should be addressed.\nE-mail: ogf1996@gmail.com, juan.calderon.bustillo@gmail.com, j.antonio.font@uv.es, solangesilnunes@gmail.com,\nantonio.onofre@cern.ch and alejandro.torres@uv.es\nKeywords: gravitational wave, neural network, binary merger, approximant comparison\nAbstract\nWe evaluate several neural-network architectures, both convolutional and recurrent, for\ngravitational-wave time-series feature extraction by performing point parameter estimation on\nnoisy waveforms from binary-black-hole mergers. We build datasets of 100 000 elements for each\nof four different waveform models"
-        },
-        {
-          "purpose": "Training on BBH waveforms in LVK detector noise",
-          "pdf_page": 4,
-          "quote": "injections, therefore providing conservative results. The injection is\nperformed using the bilby package for python [12]. An important choice made at this stage was to limit the\ndetector network’s SNR (given by the quadrature sum of the individual detector SNRs) to the interval\n[10,50]. This guarantees some minimal signal quality without going into unrealistically high values. To this\nend, for each approximant used, the process"
-        },
-        {
-          "purpose": "Application to actual O3 GW events",
-          "pdf_page": 11,
-          "quote": "apply our best performing network (across all approximants) on actual GW events identified by the LVK\ncollaboration. Given the parameter ranges of our training dataset, and the noise conditions of the training\nset, we limited this analysis to events from the O3 catalog with 10 < M < 80 M⊙. The results for the\nrecovery of the chirp mass M are plotted in figure 7."
-        },
-        {
-          "purpose": "Feature extraction methodology and architecture comparison",
-          "pdf_page": 3,
-          "quote": "a number of\nstate-of-the-art network architectures implemented in the tsai python package [48] on the task of point\nparameter estimation, as a way to evaluate how well the waveform’s relevant features are identified. Our goal\nis to find out if it is possible to select a specific type of architecture that might extract the features of the data\nrelevant to GWs in a more accurate"
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "astrophysical_sources",
-        "gw_signals"
-      ],
-      "task_types": [
-        "parameter_estimation"
-      ],
-      "model_types": [
-        "cnn",
-        "dilated_cnn",
-        "resnet",
-        "rnn_lstm"
-      ],
-      "confidence": 0.95
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.cnn",
-      "secondary": []
-    },
-    "summary": "This paper compares neural network architectures (convolutional and recurrent) for extracting parameters from binary black hole merger gravitational waveforms, finding that temporal convolutional networks perform best and that the choice of waveform approximant significantly affects training performance.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "bbh",
-      "cbc"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "bbh",
-        "source": "registered_signal_type",
-        "value": "bbh"
-      },
-      {
-        "signal": "cbc",
-        "source": "registered_signal_type",
-        "value": "cbc"
-      },
-      {
-        "signal": "bbh",
-        "source": "registered_research_object",
-        "value": "compact_binary.bbh"
-      },
-      {
-        "signal": "bbh",
-        "source": "explicit_title_target",
-        "value": "Comparison of Neural Network Architectures for Feature Extraction from Binary Black Hole Merger Waveforms"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "published",
-    "publication_venue": "Machine Learning: Science and Technology, 5, 1, 015036",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "excel_row_407",
-      "reviewed_at": "2026-12-04T17:37:06+00:00",
-      "source": {
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972",
-        "pdf_pages": 14
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2024,
-    "first_publication": {
-      "date": "2024",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2024-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "generic",
-        "basis": "registered_detector",
-        "entry_id": "excel_row_407",
-        "registered_value": "generic"
-      }
-    ],
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "astrophysical_sources"
-      ],
-      "model_types": [
-        "cnn",
-        "rnn_lstm"
-      ]
-    },
-    "model_review": {
-      "normalizing_flow": false,
-      "reason": "The method-comparison study actually trains seven convolutional architectures on BBH injection data, then uses the selected TCN for approximant and observed-event feature-extraction checks. The paper actually implements and trains RNN, LSTM and GRU architectures as co-evaluated methods; unsuccessful convergence does not turn their performed training into introductory discussion. Three xResNet1d depths are explicitly trained in the target architecture comparison, and their convolutional residual construction is stated directly in the registered PDF. The selected temporal convolutional network explicitly uses causal dilated convolutions and is actually trained for point feature extraction across waveform approximants.",
-      "basis": "registered_pdf",
-      "scope": "model_labels_only"
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
-        "pdf_page": 6,
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
-        "pdf_page": 7,
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "Correspondingly, our sample of recurrent networks comprises the following ones:\n• Recurrent neural network (RNN) [63]: RNN makes use of memory cells which keep track of the network’s\nimmediate past state during training, using it as one of the parameters that defines the next step in the\nnetwork’s parameter space.\n• Long short-term memory (LSTM) [64]: LSTMs are an extension of the RNN framework. However, they\naddress a weakness in the simple RNN setup. RNNs have difficulty incorporating long-term dependencies,\nas gradients of older states often either vanish (the most common case) or explode as they propagate. Under\nthe LSTM setup, the network is endowed with ‘input’, ‘output’ and ‘forget’ gates that allow it to control\ninformation flow, for example being able to ignore potential updates to its memory cells if the input is\ndeemed irrelevant, and being able to forget contents of its memory. As such it is less susceptible (though not\nimmune) to the vanishing/exploding gradients problem.\n• Gated recurrent unit (GRU) [65]: the GRU architecture adopts the information flow modulation idea from\nthe LSTM concept, but crucially GRU networks do not have an equivalent to the output gate, which modu-\nlates the contents of the memory cell that get exposed to the other components of the network. This makes\nthe network computationally simpler but potentially less able to detect long-distance correlations.\n4. Results",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
-        "pdf_page": 7,
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
-        "pdf_page": 7,
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-      },
-      {
-        "model_type": "resnet",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
-        "pdf_page": 6,
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-      },
-      {
-        "model_type": "resnet",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
-        "pdf_page": 7,
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-      },
-      {
-        "model_type": "dilated_cnn",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
-        "pdf_page": 6,
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-      },
-      {
-        "model_type": "dilated_cnn",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
-        "pdf_page": 7,
-        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "model_family",
-        "child": "resnet"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "cnn",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "excel_row_407",
-            "source": {
-              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-            },
-            "pdf_page": 6,
-            "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
-            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "excel_row_407",
-            "source": {
-              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-            },
-            "pdf_page": 7,
-            "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
-            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "dilated_cnn",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "excel_row_407",
-            "source": {
-              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-            },
-            "pdf_page": 6,
-            "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
-            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "excel_row_407",
-            "source": {
-              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-            },
-            "pdf_page": 7,
-            "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
-            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "resnet",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "excel_row_407",
-            "source": {
-              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-            },
-            "pdf_page": 6,
-            "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
-            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "excel_row_407",
-            "source": {
-              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-            },
-            "pdf_page": 7,
-            "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
-            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "rnn_lstm",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "excel_row_407",
-            "source": {
-              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-            },
-            "pdf_page": 7,
-            "quote": "Correspondingly, our sample of recurrent networks comprises the following ones:\n• Recurrent neural network (RNN) [63]: RNN makes use of memory cells which keep track of the network’s\nimmediate past state during training, using it as one of the parameters that defines the next step in the\nnetwork’s parameter space.\n• Long short-term memory (LSTM) [64]: LSTMs are an extension of the RNN framework. However, they\naddress a weakness in the simple RNN setup. RNNs have difficulty incorporating long-term dependencies,\nas gradients of older states often either vanish (the most common case) or explode as they propagate. Under\nthe LSTM setup, the network is endowed with ‘input’, ‘output’ and ‘forget’ gates that allow it to control\ninformation flow, for example being able to ignore potential updates to its memory cells if the input is\ndeemed irrelevant, and being able to forget contents of its memory. As such it is less susceptible (though not\nimmune) to the vanishing/exploding gradients problem.\n• Gated recurrent unit (GRU) [65]: the GRU architecture adopts the information flow modulation idea from\nthe LSTM concept, but crucially GRU networks do not have an equivalent to the output gate, which modu-\nlates the contents of the memory cell that get exposed to the other components of the network. This makes\nthe network computationally simpler but potentially less able to detect long-distance correlations.\n4. Results",
-            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "excel_row_407",
-            "source": {
-              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
-              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
-              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
-            },
-            "pdf_page": 7,
-            "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
-            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
-          }
-        ]
-      }
-    ],
-    "citation": {
-      "status": "matched",
-      "citation_count": 11,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4391805464",
-      "source_title": "Comparison of neural network architectures for feature extraction from binary black hole merger waveforms",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T06:19:45+00:00"
-    },
-    "bibtex": "@article{excel_row_407,\n  title = {Comparison of Neural Network Architectures for Feature Extraction from Binary Black Hole Merger Waveforms},\n  author = {Osvaldo Gramaxo, Juan Calderón Bustillo, José A. Font, Solange Nunes, Antonio Onofre, Freitas and Alejandro Torres-Forné.},\n  year = {2024},\n  doi = {10.1088/2632-2153/ad2972},\n  journal = {Machine Learning: Science and Technology},\n  volume = {5},\n  number = {1},\n  pages = {015036},\n  publisher = {IOP Publishing},\n  url = {https://doi.org/10.1088/2632-2153/ad2972}\n}"
-  },
-  {
     "entry_id": "doi:10.3390/math12111661",
     "title": "Convolutional Neural Networks for Local Component Number Estimation from Time–Frequency Distributions of Multicomponent Nonstationary Signals",
     "authors": [
@@ -241777,57 +241321,46 @@
     "bibtex": "@article{doi:10.3847/1538-4357/ad65ce,\n  title = {Search for Eccentric Black Hole Coalescences during the Third Observing Run of LIGO and Virgo},\n  author = {T. L. Collaboration and The Virgo Collaboration and The Kagra Collaboration A. G. Abac and R. Abbott and H. Abe and F. Acernese and K. Ackley and C. Adamcewicz and S. Adhicary and N. Adhikari and R. Adhikari and V. K. Adkins and V. Adya and C. Affeldt and D. Agarwal and M. Agathos and O. Aguiar and I. Aguilar and L. Aiello and A. Ain and P. Ajith and T. Akutsu and S. Albanesi and R. Alfaidi and A. Al-Jodah and C. Alléné and A. Allocca and M. Almualla and P. Altin and S. Álvarez-López and A. Amato and L. Amez-Droz and A. Amorosi and S. Anand and A. Ananyeva and R. Andersen and S. Anderson and W. Anderson and M. Andia and M. Ando and T. Andrade and N. Andres and M. Andrés-Carcasona and T. Andric and S. Ansoldi and J. Antelis and S. Antier and M. Aoumi and T. Apostolatos and E. Z. Appavuravther and S. Appert and S. Apple and K. Arai and A. Araya and M. Araya and J. Areeda and N. Aritomi and F. Armato and N. Arnaud and M. Arogeti and S. Aronson and K. Arun and G. Ashton and Y. Aso and M. Assiduo and S. A. de Souza Melo and S. Aston and P. Astone and F. Aubin and K. AultONeal and S. Babak and A. Badalyan and F. Badaracco and C. Badger and S. Bae and S. Bagnasco and Y. Bai and J. Baier and R. Bajpai and T. Baka and M. Ball and G. Ballardin and S. Ballmer and G. Baltus and S. Banagiri and B. Banerjee and D. Bankar and P. Baral and J. C. Barayoga and J. Barber and B. Barish and D. Barker and P. Barneo and F. Barone and B. Barr and L. Barsotti and M. Barsuglia and D. Barta and S. Barthelmy and M. Barton and I. Bartos and S. Basak and A. Basalaev and R. Bassiri and A. Basti and M. Bawaj and P. Baxi and J. Bayley and A. Baylor and M. Bazzan and B. Bécsy and V. M. Bedakihale and F. Beirnaert and M. Bejger and A. Bell and V. Benedetto and D. Beniwal and W. Benoit and J. Bentley and M. BenYaala and S. Bera and M. Berbel and F. Bergamin and B. Berger and S. Bernuzzi and M. Beroiz and C. Berry and D. Bersanetti and A. Bertolini and J. Betzwieser and D. Beveridge and N. Bevins and R. Bhandare and A. Bhandari and U. Bhardwaj and R. Bhatt and D. Bhattacharjee and S. Bhaumik and A. Bianchi and I. Bilenko and Maciej Bilicki and G. Billingsley and A. Binetti and S. Bini and O. Birnholtz and S. Biscans and M. Bischi and S. Biscoveanu and A. Bisht and M. Bitossi and M. Bizouard and J. K. Blackburn and C. Blair and D. Blair and F. Bobba and N. Bode and M. Boër and G. Bogaert and G. Boileau and M. Boldrini and G. N. Bolingbroke and L. D. Bonavena and R. Bondarescu and F. Bondu and E. Bonilla and M. S. Bonilla and R. Bonnand and P. Booker and V. Boschi and S. Bose and V. Bossilkov and V. Boudart and A. Bozzi and C. Bradaschia and P. Brady and M. Braglia and A. Branch and M. Branchesi and M. Breschi and T. Briant and A. Brillet and M. Brinkmann and P. Brockill and A. Brooks and D. Brown and M. Brozzetti and S. Brunett and G. Bruno and R. Bruntz and J. Bryant and F. Bucci and J. Buchanan and O. Bulashenko and T. Bulik and H. Bulten and A. Buonanno and K. Burtnyk and R. Buscicchio and D. Buskulic and C. Buy and G. C. Cabourn Davies and G. Cabras and R. Cabrita and L. Cadonati and G. Cagnoli and C. Cahillane and H. Cain and J. Calderón Bustillo and J. D. Callaghan and T. Callister and E. Calloni and J. Camp and M. Canepa and G. Caneva Santoro and M. Cannavacciuolo and K. Cannon and H. Cao and Z. Cao and L. A. Capistran and E. Capocasa and E. Capote and G. Carapella and F. Carbognani and M. Carlassara and J. Carlin and M. Carpinelli and J. J. Carter and Gregorio Carullo and J. Casanueva Diaz and C. Casentini and G. Castaldi and S. C. Castro-Lucas and S. Caudill and M. Cavagliá and R. Cavalieri and G. Cella and P. Cerdá-Durán and E. Cesarini and W. Chaibi and S. Chalathadka-Subrahmanya and C. Chan and J. Chan and K. Chan and M. Chan and W. L. Chan and K. Chandra and I. Chang and Rcc Chang and W. Chang and P. Chanial and S. Chao and C. Chapman-Bird and E. Charlton and P. Charlton and É. Chassande-Mottin and L. Chastain and C. Chatterjee and Debarati Chatterjee and Deep Chatterjee and M. Chaturvedi and S. Chaty and K. Chatziioannou and A. Chen and H.-Y. A. Chen and D. Chen and H. Chen and H.-Y. Chen and J. Chen and K.-H. Chen and X. Chen and Y. Chen and Y. Chen and H. Cheng and P. Chessa and H. Chia and F. Chiadini and C. Chiang and G. Chiarini and A. Chiba and R. Chiba and R. Chierici and A. Chincarini and M. Chiofalo and A. Chiummo and C. Chou and S. Choudhary and N. Christensen and S. Chua and K. W. Chung and G. Ciani and P. Cieciela̧g and M. Cieślar and M. Cifaldi and A. Ciobanu and R. Ciolfi and F. Clara and J. A. Clark and T. Clarke and P. Clearwater and S. Clesse and F. Cleva and E. Coccia and E. Codazzo and P. Cohadon and M. Colleoni and C. Collette and J. Collins and A. Colombo and M. Colpi and C. Compton and L. Conti and S. Cooper and T. Corbitt and I. Cordero-Carrión and S. Corezzi and N. Cornish and A. Corsi and S. Cortese and C. A. Costa and R. Cottingham and M. Coughlin and A. Couineaux and J. Coulon and S. Countryman and J.-F. Coupechoux and B. Cousins and P. Couvares and D. Coward and M. Cowart and B. D. Cowburn and D. Coyne and R. Coyne and K. Craig and J. Creighton and T. Creighton and A. Criswell and J. C. G. Crockett-Gray and M. Croquette and R. Crouch and S. G. Crowder and J. Cudell and T. Cullen and A. Cumming and E. Cuoco and M. Curyło and M. Cusinato and P. Dabadie and T. Dal Canton and S. Dall'Osso and G. Dálya and Beatrice D'Angelo and S. Danilishin and S. D'Antonio and K. Danzmann and K. E. Darroch and C. Darsow-Fromm and L. Dartez and A. Dasgupta and S. Datta and V. Dattilo and A. Daumas and I. Dave and A. Davenport and M. Davier and D. Davis and M. C. Davis and E. Daw and M. Dax and M. Deenadayalan and J. Degallaix and M. de Laurentis and S. Deléglise and V. Delfavero and F. De Lillo and D. Dell'aquila and W. Del Pozzo and F. De Marco and F. de Matteis and V. d'Emilio and N. Demos and T. Dent and A. Depasse and R. De Pietri and R. Derosa and C. de Rossi and R. De Simone and S. Dhurandhar and R. Diab and P. Z. Diamond and M. Díaz and N. Didio and T. Dietrich and L. Di Fiore and C. Di Fronzo and F. Di Giovanni and M. di Giovanni and T. Di Girolamo and D. Diksha and A. Di Lieto and A. di Michele and J. Ding and S. Di Pace and I. di Palma and F. Di Renzo and Divyajyoti and A. Dmitriev and Zoheyr Doctor and E. Dohmen and P. P. Doleva and L. Donahue and L. D'Onofrio and F. Donovan and K. Dooley and T. Dooney and S. Doravari and O. Dorosh and M. Drago and J. Driggers and Y. Drori and H. Du and J. Ducoin and L. Dunn and U. Dupletsa and D. D'Urso and H. Duval and P. Duverne and S. Dwyer and C. Eassa and M. Ebersold and T. Eckhardt and G. Eddolls and B. Edelman and T. Edo and O. Edy and A. Effler and J. Eichholz and H. Einsle and M. Eisenmann and R. Eisenstein and A. Ejlli and E. Engelby and A. Engl and L. Errico and R. Essick and H. Estellés and D. Estevez and T. Etzel and C. Evans and M. Evans and T. Evans and T. Evstafyeva and B. Ewing and J. Ezquiaga and F. Fabrizi and F. Faedi and V. Fafone and H. Fair and S. Fairhurst and Pin-Chen Fan and A. Farah and B. Farr and W. Farr and E. Fauchon-Jones and G. Favaro and Marc Favata and M. Fays and J. Feicht and M. Fejer and E. Fenyvesi and D. Ferguson and I. Ferrante and T. A. Ferreira and F. Fidecaro and A. Fiori and I. Fiori and M. Fishbach and R. Fisher and R. Fittipaldi and V. Fiumara and R. Flaminio and S. Fleischer and L. Fleming and E. Floden and H. Fong and J. Font and B. Fornal and P. Forsyth and K. Franceschetti and A. Franke and S. Frasca and F. Frasconi and A. Frattale Mascioli and Z. Frei and A. Freise and O. Freitas and R. Frey and W. Frischhertz and P. Fritschel and V. Frolov and G. Fronze},\n  year = {2024},\n  eprint = {2308.03822},\n  archivePrefix = {arXiv},\n  doi = {10.3847/1538-4357/ad65ce},\n  journal = {The Astrophysical Journal},\n  volume = {973},\n  number = {2},\n  pages = {132},\n  publisher = {American Astronomical Society},\n  url = {https://arxiv.org/pdf/2308.03822v1}\n}"
   },
   {
-    "entry_id": "2023FreitasComparisonneuralnetwork",
-    "title": "Comparison of Training Methods for Convolutional Neural Network Model for Gravitational-Wave Detection from Neutron Star-Black Hole Binaries",
+    "entry_id": "excel_row_407",
+    "title": "Comparison of Neural Network Architectures for Feature Extraction from Binary Black Hole Merger Waveforms",
     "authors": [
-      "Garg, Suyog",
-      "Sasaoka, Seiya",
-      "Dominguez, Diego Sebastian",
-      "Hou, Yilun",
-      "Koyama, Naoki",
-      "Somiya, Kentaro",
-      "Takahashi, Hirotaka",
-      "Ohashi, Masatake"
+      "Freitas, Osvaldo Gramaxo, Juan Calderón Bustillo, José A. Font, Solange Nunes, Antonio Onofre,",
+      "Alejandro Torres-Forné."
     ],
     "author_names": [
-      "Suyog Garg",
-      "Seiya Sasaoka",
-      "Diego Sebastian Dominguez",
-      "Yilun Hou",
-      "Naoki Koyama",
-      "Kentaro Somiya",
-      "Hirotaka Takahashi",
-      "Masatake Ohashi"
+      "Osvaldo Gramaxo, Juan Calderón Bustillo, José A. Font, Solange Nunes, Antonio Onofre, Freitas",
+      "Alejandro Torres-Forné."
     ],
     "year": 2023,
     "date": "",
-    "abstract": "We evaluate several neural-network architectures, both convolutional and recurrent, for gravitational-wave time-series feature extraction by performing point parameter estimation on noisy waveforms from binary-black-hole mergers. We build datasets of 100,000 elements for each of four different waveform models (or approximants) in order to test how approximant choice affects feature extraction. Our choices include textttSEOBNRv4Pand textttIMRPhenomPv3, which contain only the dominant quadrupole emission mode, alongside textttIMRPhenomPv3HMand textttNRHybSur3dq8, which also account for high-order modes. Each dataset element is injected into detector noise corresponding to the third observing run of the LIGO-Virgo-KAGRA (LVK) collaboration. We identify the Temporal Convolutional Network (TCN) architecture as the overall best performer in terms of training and validation losses and absence of overfitting to data. Comparison of results between datasets shows that the choice of waveform approximant for the creation of a dataset conditions the feature extraction ability of a trained network. Hence, care should be taken when building a dataset for the training of neural networks, as certain approximants may result in better network convergence of evaluation metrics. However, this performance does not necessarily translate to data which is more faithful to numerical relativity simulations. We also apply this network on actual signals from LVK runs, finding that its feature-extracting performance can be effective on real data.",
+    "abstract": "We evaluate several neural-network architectures, both convolutional and recurrent, for gravitational-wave time-series feature extraction by performing point parameter estimation on noisy waveforms from binary-black-hole mergers. We build datasets of 100,000 elements for each of four different waveform models (or approximants) in order to test how approximant choice affects feature extraction. Our choices include SEOBNRv4P and IMRPhenomPv3, which contain only the dominant quadrupole emission mode, alongside IMRPhenomPv3HM and NRHybSur3dq8, which also account for high-order modes. Each dataset element is injected into detector noise corresponding to the third observing run of the LIGO-Virgo-KAGRA (LVK) collaboration. We identify the Temporal Convolutional Network (TCN) architecture as the overall best performer in terms of training and validation losses and absence of overfitting to data. Comparison of results between datasets shows that the choice of waveform approximant for the creation of a dataset conditions the feature extraction ability of a trained network. Hence, care should be taken when building a dataset for the training of neural networks, as certain approximants may result in better network convergence of evaluation metrics. However, this performance does not necessarily translate to data which is more faithful to numerical relativity simulations. We also apply this network on actual signals from LVK runs, finding that its feature-extracting performance can be effective on real data.",
     "arxiv_id": "2307.16668",
-    "doi": "10.22323/1.444.1536",
+    "doi": "10.1088/2632-2153/ad2972",
     "bibliographic_aliases": [],
-    "url": "https://doi.org/10.22323/1.444.1536",
-    "journal": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)",
+    "url": "https://doi.org/10.1088/2632-2153/ad2972",
+    "journal": "Machine Learning: Science and Technology",
     "entry_type": null,
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-11T01:19:26+00:00",
-      "date": "2023-08-18",
+      "checked_at": "2026-12-11T01:28:18+00:00",
+      "date": "2024-03-01",
       "dates": {
-        "published": "2023-08-18",
-        "published-print": "2023-08-18"
+        "published": "2024-03-01",
+        "published-online": "2024-03-01",
+        "published-print": "2024-03-01"
       },
-      "doi": "10.22323/1.444.1536",
+      "doi": "10.1088/2632-2153/ad2972",
       "identity_basis": "doi_title_author",
-      "issue": null,
-      "journal": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)",
-      "pages": "1536",
-      "publisher": "Sissa Medialab",
-      "source_url": "https://api.crossref.org/works/10.22323/1.444.1536",
-      "stage": "online_first",
-      "status": "proceedings",
-      "volume": null,
-      "year": 2023
+      "issue": "1",
+      "journal": "Machine Learning: Science and Technology",
+      "pages": "015036",
+      "publisher": "IOP Publishing",
+      "source_url": "https://api.crossref.org/works/10.1088/2632-2153/ad2972",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "5",
+      "year": 2024
     },
     "is_relevant": true,
     "relevance_confidence": 0.95,
@@ -241836,51 +241369,50 @@
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "This work trains and compares multiple neural network architectures, including convolutional networks (TCN, FCN, xResNet1d, InceptionTime, MiniRocket) and recurrent networks (RNN, LSTM, GRU), to perform point parameter estimation on simulated gravitational-wave signals from binary black hole mergers injected into real detector noise.",
+      "explanation": "This work trains and compares ten neural network architectures (convolutional and recurrent networks including TCN, xResNet, InceptionTime, LSTM, GRU) to extract features from binary black hole merger gravitational waveforms and perform point parameter estimation on noisy injections from LIGO-Virgo-KAGRA data.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
-      "ai_ml_role": "Convolutional and recurrent neural networks extract features from gravitational-wave time series to estimate physical parameters (chirp mass, mass ratio, effective inspiral spin, luminosity distance) of binary black hole systems.",
-      "gw_connection": "The networks are trained on datasets of 100,000 simulated BBH merger waveforms generated using four different approximants (SEOBNRv4P, IMRPhenomPv3, IMRPhenomPv3HM, NRHybSur3dq8) and injected into LIGO-Virgo detector noise from the O3 run. The best-performing TCN architecture is also tested on actual GW events from the LVK O3 catalog.",
+      "ai_ml_role": "Multiple neural network architectures applied to gravitational waveform feature extraction and parameter estimation, including temporal convolutional networks, residual networks, recurrent networks, and others for time-series analysis of gravitational-wave signals.",
+      "gw_connection": "Direct application to binary black hole merger waveforms injected into LIGO-Virgo-KAGRA detector noise, estimating physical parameters (chirp mass, mass ratio, effective spin, luminosity distance) and testing on actual GW events from O3 catalog.",
       "limitations": [
-        "Only four physical parameters are estimated (chirp mass, mass ratio, effective inspiral spin, luminosity distance) rather than the full parameter space",
-        "Mass ratio is restricted to [1/8, 1] and spin components are limited to z-components to respect NRHybSur3dq8 limitations",
-        "Network SNR is artificially constrained to [10, 50], which may not reflect the full range of detectable events",
-        "Analysis does not account for glitches in detector data, potentially introducing biases",
-        "Training performed with out-of-the-box architectures without further hyperparameter tuning",
-        "Limited to aligned-spin systems; precession effects not fully explored"
+        "Aligned-spin systems only, no precession effects",
+        "Limited parameter space: mass ratio up to 8, four parameters estimated",
+        "Conservative results due to potential glitch superposition in real strain data",
+        "Systematic saturation effect for highest mass injections above ~70 solar masses",
+        "Training limited to O3 noise conditions"
       ],
       "authority": "source_review",
       "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:36:32+00:00",
+      "reviewed_at": "2026-12-04T17:37:06+00:00",
       "direct_gw_experiment": true,
       "evidence_basis": "full_text",
       "review_method": "model_assisted_source_review",
       "source": {
-        "asset_id": "sha256:1554acfa1737c8310276229203ab32f36bf2ce56b02ca12ce3f4ca5bd714aaaa",
-        "source_version_id": "sv:arxiv-2307.16668v2",
-        "source_url": "https://arxiv.org/pdf/2307.16668v2",
-        "pdf_pages": 13
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972",
+        "pdf_pages": 14
       },
       "evidence": [
         {
-          "purpose": "AI/ML method: neural network architectures for GW parameter estimation",
-          "pdf_page": 1,
-          "quote": "for\ngravitational-wave time-series feature extraction by performing point parameter estimation on noisy\nwaveforms from binary-black-hole mergers. We build datasets of 100,000 elements for each of four\ndifferent waveform models (or approximants) in order to test how approximant choice affects fea-\nture extraction. Our choices include SEOBNRv4P and IMRPhenomPv3, which contain only the dominant\nquadrupole emission mode, alongside IMRPhenomPv3HM and NRHybSur3dq8, which also account for\nhigh-order"
+          "purpose": "Neural network architectures for GW parameter estimation",
+          "pdf_page": 2,
+          "quote": "∗Author to whom any correspondence should be addressed.\nE-mail: ogf1996@gmail.com, juan.calderon.bustillo@gmail.com, j.antonio.font@uv.es, solangesilnunes@gmail.com,\nantonio.onofre@cern.ch and alejandro.torres@uv.es\nKeywords: gravitational wave, neural network, binary merger, approximant comparison\nAbstract\nWe evaluate several neural-network architectures, both convolutional and recurrent, for\ngravitational-wave time-series feature extraction by performing point parameter estimation on\nnoisy waveforms from binary-black-hole mergers. We build datasets of 100 000 elements for each\nof four different waveform models"
         },
         {
-          "purpose": "Specific GW connection: BBH waveform datasets and LIGO-Virgo detector noise",
+          "purpose": "Training on BBH waveforms in LVK detector noise",
+          "pdf_page": 4,
+          "quote": "injections, therefore providing conservative results. The injection is\nperformed using the bilby package for python [12]. An important choice made at this stage was to limit the\ndetector network’s SNR (given by the quadrature sum of the individual detector SNRs) to the interval\n[10,50]. This guarantees some minimal signal quality without going into unrealistically high values. To this\nend, for each approximant used, the process"
+        },
+        {
+          "purpose": "Application to actual O3 GW events",
+          "pdf_page": 11,
+          "quote": "apply our best performing network (across all approximants) on actual GW events identified by the LVK\ncollaboration. Given the parameter ranges of our training dataset, and the noise conditions of the training\nset, we limited this analysis to events from the O3 catalog with 10 < M < 80 M⊙. The results for the\nrecovery of the chirp mass M are plotted in figure 7."
+        },
+        {
+          "purpose": "Feature extraction methodology and architecture comparison",
           "pdf_page": 3,
-          "quote": "during the\ninjection process according to the selected signal-to-noise\n(SNR) criterion (see below).\nThe second step comprises the injection of the gener-\nated waveforms into real detector strain for each of the\nLIGO detectors [52] and Virgo [53], taken from a 6.5-\nhour time interval from the O3 observation run, starting\nat GPS time 1264316210. No GW signals have been re-\nported by the LVK"
-        },
-        {
-          "purpose": "AI/ML implementation: training procedure with loss function and validation",
-          "pdf_page": 6,
-          "quote": "they fit in the inter-\nval [0, 1]. To evaluate the parameter values predicted by\nthe network in comparison to the real injection param-\neters in the dataset we use a simple mean-square-error\n(MSE) loss function, given by\nMSE(xin, ytruth, Θ) =\nP\ni[yi\ntruth −f(xi\nin, Θ)]2\nN\n,\n(6)\nwhere N is the number of inputs passed to the net-\nwork, ytruth is"
-        },
-        {
-          "purpose": "Real GW data application: testing on LVK O3 catalog events",
-          "pdf_page": 10,
-          "quote": "extraction capabilities of\nthe studied method under real-world conditions, we ap-\nply our best performing network on actual GW events\nidentified by the LVK collaboration. Given the parame-\nter ranges of our training dataset, and the noise condi-\ntions of the training set, we limited this analysis to events\nfrom the O3 catalog with 10 < M < 80 M⊙. The re-\nsults for the"
+          "quote": "a number of\nstate-of-the-art network architectures implemented in the tsai python package [48] on the task of point\nparameter estimation, as a way to evaluate how well the waveform’s relevant features are identified. Our goal\nis to find out if it is possible to select a specific type of architecture that might extract the features of the data\nrelevant to GWs in a more accurate"
         }
       ]
     },
@@ -241894,6 +241426,8 @@
       ],
       "model_types": [
         "cnn",
+        "dilated_cnn",
+        "resnet",
         "rnn_lstm"
       ],
       "confidence": 0.95
@@ -241903,42 +241437,51 @@
       "primary": "deep_learning.cnn",
       "secondary": []
     },
-    "summary": "This paper compares neural network architectures (convolutional and recurrent) for extracting features from gravitational wave signals of binary black hole mergers, finding that the Temporal Convolutional Network performs best and that the choice of waveform approximant significantly affects training performance.",
+    "summary": "This paper compares neural network architectures (convolutional and recurrent) for extracting parameters from binary black hole merger gravitational waveforms, finding that temporal convolutional networks perform best and that the choice of waveform approximant significantly affects training performance.",
     "detector": [
-      "kagra",
-      "ligo",
-      "virgo"
+      "generic"
     ],
     "signal_type": [
-      "nsbh"
+      "bbh",
+      "cbc"
     ],
     "signal_type_provenance": [
       {
-        "signal": "nsbh",
-        "source": "registered_research_object",
-        "value": "compact_binary.nsbh"
+        "signal": "bbh",
+        "source": "registered_signal_type",
+        "value": "bbh"
       },
       {
-        "signal": "nsbh",
+        "signal": "cbc",
+        "source": "registered_signal_type",
+        "value": "cbc"
+      },
+      {
+        "signal": "bbh",
+        "source": "registered_research_object",
+        "value": "compact_binary.bbh"
+      },
+      {
+        "signal": "bbh",
         "source": "explicit_title_target",
-        "value": "Comparison of Training Methods for Convolutional Neural Network Model for Gravitational-Wave Detection from Neutron Star-Black Hole Binaries"
+        "value": "Comparison of Neural Network Architectures for Feature Extraction from Binary Black Hole Merger Waveforms"
       }
     ],
     "bibliographic_metadata": null,
     "arxiv_first_published": "2023-07-31",
     "arxiv_date_source": "https://arxiv.org/abs/2307.16668v2",
-    "publication_status": "proceedings",
-    "publication_venue": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023), 1536",
+    "publication_status": "published",
+    "publication_venue": "Machine Learning: Science and Technology, 5, 1, 015036",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
-      "entry_id": "2023FreitasComparisonneuralnetwork",
-      "reviewed_at": "2026-12-04T17:36:32+00:00",
+      "entry_id": "excel_row_407",
+      "reviewed_at": "2026-12-04T17:37:06+00:00",
       "source": {
-        "asset_id": "sha256:1554acfa1737c8310276229203ab32f36bf2ce56b02ca12ce3f4ca5bd714aaaa",
-        "source_version_id": "sv:arxiv-2307.16668v2",
-        "source_url": "https://arxiv.org/pdf/2307.16668v2",
-        "pdf_pages": 13
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972",
+        "pdf_pages": 14
       },
       "evidence_status": "full_text",
       "authority": "source_review",
@@ -241947,7 +241490,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2023,
+    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2023-07-31",
       "precision": "day",
@@ -241956,22 +241499,10 @@
     },
     "detector_provenance": [
       {
-        "label": "kagra",
+        "label": "generic",
         "basis": "registered_detector",
-        "entry_id": "2023FreitasComparisonneuralnetwork",
-        "registered_value": "kagra"
-      },
-      {
-        "label": "ligo",
-        "basis": "registered_detector",
-        "entry_id": "2023FreitasComparisonneuralnetwork",
-        "registered_value": "ligo"
-      },
-      {
-        "label": "virgo",
-        "basis": "registered_detector",
-        "entry_id": "2023FreitasComparisonneuralnetwork",
-        "registered_value": "virgo"
+        "entry_id": "excel_row_407",
+        "registered_value": "generic"
       }
     ],
     "original_labels": {
@@ -241979,59 +241510,264 @@
         "gw_signals",
         "astrophysical_sources"
       ],
-      "detector": [
-        "ligo",
-        "virgo",
-        "kagra"
+      "model_types": [
+        "cnn",
+        "rnn_lstm"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The method-comparison study actually trains seven convolutional architectures on BBH injection data, then uses the selected TCN for approximant and observed-event feature-extraction checks. The paper actually implements and trains RNN, LSTM and GRU architectures as co-evaluated methods; unsuccessful convergence does not turn their performed training into introductory discussion. Three xResNet1d depths are explicitly trained in the target architecture comparison, and their convolutional residual construction is stated directly in the registered PDF. The selected temporal convolutional network explicitly uses causal dilated convolutions and is actually trained for point feature extraction across waveform approximants.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+      },
+      {
+        "model_type": "rnn_lstm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Correspondingly, our sample of recurrent networks comprises the following ones:\n• Recurrent neural network (RNN) [63]: RNN makes use of memory cells which keep track of the network’s\nimmediate past state during training, using it as one of the parameters that defines the next step in the\nnetwork’s parameter space.\n• Long short-term memory (LSTM) [64]: LSTMs are an extension of the RNN framework. However, they\naddress a weakness in the simple RNN setup. RNNs have difficulty incorporating long-term dependencies,\nas gradients of older states often either vanish (the most common case) or explode as they propagate. Under\nthe LSTM setup, the network is endowed with ‘input’, ‘output’ and ‘forget’ gates that allow it to control\ninformation flow, for example being able to ignore potential updates to its memory cells if the input is\ndeemed irrelevant, and being able to forget contents of its memory. As such it is less susceptible (though not\nimmune) to the vanishing/exploding gradients problem.\n• Gated recurrent unit (GRU) [65]: the GRU architecture adopts the information flow modulation idea from\nthe LSTM concept, but crucially GRU networks do not have an equivalent to the output gate, which modu-\nlates the contents of the memory cell that get exposed to the other components of the network. This makes\nthe network computationally simpler but potentially less able to detect long-distance correlations.\n4. Results",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+      },
+      {
+        "model_type": "rnn_lstm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+      },
+      {
+        "model_type": "dilated_cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+      },
+      {
+        "model_type": "dilated_cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T18:08:10.332887+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+        "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+        "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "excel_row_407",
+            "source": {
+              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+            },
+            "pdf_page": 6,
+            "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
+            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "excel_row_407",
+            "source": {
+              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+            },
+            "pdf_page": 7,
+            "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
+            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "dilated_cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "excel_row_407",
+            "source": {
+              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+            },
+            "pdf_page": 6,
+            "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
+            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "excel_row_407",
+            "source": {
+              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+            },
+            "pdf_page": 7,
+            "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
+            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "resnet",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "excel_row_407",
+            "source": {
+              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+            },
+            "pdf_page": 6,
+            "quote": "The sample of convolutional networks we employ is the following:\n• Fully convolutional network (FCN) [57]: the FCN architecture makes use of simple convolution operations\nin sequence in order to extract the features of the data, followed by a linear layer which maps the convolu-\ntions’ output to the desired output size (in our case, the number of parameters).\n• xResNet1d: The xResNet1d architecture is a tweaked version of the ResNet architecture [58]. ResNets are\nconvolutional-based networks which make use of residual connections between layers, that is, the original\ninput of the layer is added to the output of a convolution operation happening within the layer. To be more\nprecise, for a layer input x, the layer output is f(x) = x + C(x), where C stands for the convolutional opera-\ntion within the layer. The xResNet architecture tweaks the original ResNets, avoiding some information loss\nby delaying feature reduction operations and replacing expensive convolutions with multiple cheap convo-\nlutions [59]. We use three different depths for this network, namely 18, 34, and 50 layers, due to our previous\npositive results for GW parameter estimation using xResNets obtained in [31].\n• InceptionTime [60]: The InceptionTime architecture is at heart a residual network. Its main distinguishing\nfeature is the use of the Inception block, which combines concurrent information on the various channels\nof a multivariate time series in order to obtain a univariate representation of the original data.\n• Temporal convolutional network (TCN) [61]: the TCN architecture is once again typically based on residual\nblocks. However, TCN stands out by the use of causal convolutions, that is, throughout the network elements\nof a layer are considered to be in sequence and are only affected by the elements of the previous layer which\nare in the past. TCN also employs dilated convolutions, so that deeper layers can have a larger receptive field,\ni.e. they can look further into the past.",
+            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "excel_row_407",
+            "source": {
+              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+            },
+            "pdf_page": 7,
+            "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
+            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
+          }
+        ]
       },
       {
         "model_type": "rnn_lstm",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "excel_row_407",
+            "source": {
+              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+            },
+            "pdf_page": 7,
+            "quote": "Correspondingly, our sample of recurrent networks comprises the following ones:\n• Recurrent neural network (RNN) [63]: RNN makes use of memory cells which keep track of the network’s\nimmediate past state during training, using it as one of the parameters that defines the next step in the\nnetwork’s parameter space.\n• Long short-term memory (LSTM) [64]: LSTMs are an extension of the RNN framework. However, they\naddress a weakness in the simple RNN setup. RNNs have difficulty incorporating long-term dependencies,\nas gradients of older states often either vanish (the most common case) or explode as they propagate. Under\nthe LSTM setup, the network is endowed with ‘input’, ‘output’ and ‘forget’ gates that allow it to control\ninformation flow, for example being able to ignore potential updates to its memory cells if the input is\ndeemed irrelevant, and being able to forget contents of its memory. As such it is less susceptible (though not\nimmune) to the vanishing/exploding gradients problem.\n• Gated recurrent unit (GRU) [65]: the GRU architecture adopts the information flow modulation idea from\nthe LSTM concept, but crucially GRU networks do not have an equivalent to the output gate, which modu-\nlates the contents of the memory cell that get exposed to the other components of the network. This makes\nthe network computationally simpler but potentially less able to detect long-distance correlations.\n4. Results",
+            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "excel_row_407",
+            "source": {
+              "asset_id": "sha256:42f673223481d673721efb0f21e9a24394ae47d2223b3ee574b33a02d931c293",
+              "source_version_id": "doi:10.1088/2632-2153/ad2972:local-layout-sha256-42f673223481",
+              "source_url": "https://doi.org/10.1088/2632-2153/ad2972"
+            },
+            "pdf_page": 7,
+            "quote": "For all of the networks we use the default architecture parameters provided by tsai, changing only the\nnumber of input and output channels to match the data and the number of parameters estimated,\nrespectively. The different networks have a rather large number of trainable parameters and, moreover, their\namounts vary noticeably among networks. This is displayed in figure 2 which shows that the number of\nparameters to train can be as low as 1.1 × 104 for the case of RNN and as high as 1.6 × 107 for xResNet1d\nwith 50 layers.\n4.1. Training and architecture comparison\nWe train each of our ten networks on the dataset built with the NRHybSur3dq8 approximant5 which belongs\nto the class of waveform models that yield the most accurate results for quasi-circular BBH systems with\naligned spins. We only show the comparison of the training of the different network architectures for this\napproximant as a similar behaviour is found for the datasets built with the other three approximants\nregarding the evolution of the loss function.\nWe prepare the data before passing it to the network, rescaling the M and dL values so that they fit in the\ninterval [0,1]. To evaluate the parameter values predicted by the network in comparison to the real injection\nparameters in the dataset we use a simple mean-square-error (MSE) loss function, given by",
+            "reviewed_at": "2026-12-11T18:08:10.332887+00:00"
+          }
+        ]
       }
     ],
-    "citation": {
-      "status": "matched",
-      "citation_count": 1,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4385984895",
-      "source_title": "Comparison of training methods for Convolutional Neural Network model for Gravitational-Wave detection from Neutron Star$-$Black Hole Binaries",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T06:19:45+00:00"
-    },
-    "bibtex": "@inproceedings{2023FreitasComparisonneuralnetwork,\n  title = {Comparison of Training Methods for Convolutional Neural Network Model for Gravitational-Wave Detection from Neutron Star-Black Hole Binaries},\n  author = {Suyog Garg and Seiya Sasaoka and Diego Sebastian Dominguez and Yilun Hou and Naoki Koyama and Kentaro Somiya and Hirotaka Takahashi and Masatake Ohashi},\n  year = {2023},\n  eprint = {2307.16668},\n  archivePrefix = {arXiv},\n  doi = {10.22323/1.444.1536},\n  booktitle = {Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)},\n  pages = {1536},\n  publisher = {Sissa Medialab},\n  url = {https://doi.org/10.22323/1.444.1536}\n}"
+    "bibtex": "@article{excel_row_407,\n  title = {Comparison of Neural Network Architectures for Feature Extraction from Binary Black Hole Merger Waveforms},\n  author = {Osvaldo Gramaxo, Juan Calderón Bustillo, José A. Font, Solange Nunes, Antonio Onofre, Freitas and Alejandro Torres-Forné.},\n  year = {2024},\n  eprint = {2307.16668},\n  archivePrefix = {arXiv},\n  doi = {10.1088/2632-2153/ad2972},\n  journal = {Machine Learning: Science and Technology},\n  volume = {5},\n  number = {1},\n  pages = {015036},\n  publisher = {IOP Publishing},\n  url = {https://doi.org/10.1088/2632-2153/ad2972}\n}"
   },
   {
     "entry_id": "2023SunDeeplearningforecasts",
@@ -270912,6 +270648,233 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@inproceedings{doi:10.22323/1.444.1570,\n  title = {Classifying Gravitational Waves with GMM and GLM techniques},\n  author = {Sourav Dutta and Reetanjali Moharana and Shwetabh Biswas},\n  year = {2023},\n  doi = {10.22323/1.444.1570},\n  booktitle = {Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)},\n  pages = {1570},\n  publisher = {Sissa Medialab},\n  url = {https://pos.sissa.it/444/1570/pdf}\n}"
+  },
+  {
+    "entry_id": "2023FreitasComparisonneuralnetwork",
+    "title": "Comparison of Training Methods for Convolutional Neural Network Model for Gravitational-Wave Detection from Neutron Star-Black Hole Binaries",
+    "authors": [
+      "Garg, Suyog",
+      "Sasaoka, Seiya",
+      "Dominguez, Diego Sebastian",
+      "Hou, Yilun",
+      "Koyama, Naoki",
+      "Somiya, Kentaro",
+      "Takahashi, Hirotaka",
+      "Ohashi, Masatake"
+    ],
+    "author_names": [
+      "Suyog Garg",
+      "Seiya Sasaoka",
+      "Diego Sebastian Dominguez",
+      "Yilun Hou",
+      "Naoki Koyama",
+      "Kentaro Somiya",
+      "Hirotaka Takahashi",
+      "Masatake Ohashi"
+    ],
+    "year": 2023,
+    "date": "",
+    "abstract": "The traditional method of Gravitational Wave (GW) detection is Matched Filtering that was used for the first GW detection by aLIGO in 2015. The method works by matching the observation data sample with a set of templates of known GW waveforms. Iterating through all the templates for relatively complex GW signals, for instance those from eccentric sources, increases the overall computational cost and time complexity. In recent years, Machine Learning techniques have been probed as a solution to this problem. In this short paper, we present a new Convolutional Neural Network model for detection of GW signals from Neutron Star−Black Hole (NSBH) binaries in Gaussian random noise. We use NSBH signals simulated using IMRPhenomNSBH LALsuite waveform approximant for training the model. We then compare the model detection sensitivities for three different training strategies obtained by combining Uniform and Non-uniform Signal-to-Noise distribution in the training dataset with the Curriculum Learning training methodology. We find that two of the training strategies perform considerably better than the other one for all test datasets considered.",
+    "arxiv_id": null,
+    "doi": "10.22323/1.444.1536",
+    "bibliographic_aliases": [],
+    "url": "https://doi.org/10.22323/1.444.1536",
+    "journal": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-11T01:19:26+00:00",
+      "date": "2023-08-18",
+      "dates": {
+        "published": "2023-08-18",
+        "published-print": "2023-08-18"
+      },
+      "doi": "10.22323/1.444.1536",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)",
+      "pages": "1536",
+      "publisher": "Sissa Medialab",
+      "source_url": "https://api.crossref.org/works/10.22323/1.444.1536",
+      "stage": "online_first",
+      "status": "proceedings",
+      "volume": null,
+      "year": 2023
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Compares curriculum-learning strategies for CNN detection of simulated neutron-star–black-hole gravitational-wave signals in Gaussian noise.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Trains a four-convolution-block signal/noise classifier and compares SNR-sampling and curriculum-learning strategies.",
+      "gw_connection": "IMRPhenomNSBH NSBH waveform injections into Gaussian noise with aLIGO design PSD for simulated H1/L1 channels.",
+      "limitations": [
+        "No recorded-detector-noise test is performed in this source; the threshold called FAR has no time-exposure denominator specified."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-11T18:39:02+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:c30193a5d86594248f98a4ad564628d331baf3a49011d3e3a89e9903951d5fbf",
+        "source_version_id": "sv:repository-snapshot-sha256-c30193a5d86594248f98",
+        "source_url": "https://pos.sissa.it/444/1536/pdf",
+        "pdf_pages": 8
+      },
+      "evidence": [
+        {
+          "purpose": "Actual NSBH convolutional classifier",
+          "pdf_page": 3,
+          "quote": "We use a simple Residual network architecture for our Convolutional Neural Network model\nfor detection of Gravitational Waves from Neutron Star–Black Hole binary sources. The network\nconsists of four Residual blocks, each of which contain one Convolutional layer and one Max\nPooling layer. The Residual blocks are followed by a flattening layer, which are then followed by\nthree dense layers. The input to the network is a GW time series (the input dimension 2 corresponds\nto the 2 detectors used to generate the training data). The output of the network is an array of length\ntwo, corresponding to the label: Signal or No-Signal. The network architecture of our model is\noutlined in Figure 1."
+        },
+        {
+          "purpose": "Actual synthetic training and SNR-specific test data, reported threshold",
+          "pdf_page": 6,
+          "quote": "We use identical training datasets for each of our training strategies. The datasets differ only in\nthe randomly generated noise profiles. The number of training samples is fixed at 50,000 samples,\nout which 25% samples only contain pure noise. The remaining samples have GW signal waveforms\nembedded in the Gaussian random noise. We train the model for a total of 10 training epochs with\na batch size of 50. For the learning rate 𝛼, we follow a schedule of 𝛼= 10−3 for epochs 1 −5 and\n𝛼= 𝛾× 10−3 for the remaining epochs, where 𝛾= 0.1 for epochs 5 −7 and 𝛾= 0.01 for epochs\n7 −10.\nOnce the model has finished training, we test the model on test datasets for signals at different\nSNRs. We generate the test datasets with test SNRs in the range 1 to 17 with a step-size of 0.5. The\nresults for testing the model training for each of our training strategies are presented in Figure 3,\nin the form of a SNR versus Sensitivity (and Accuracy) curves. To calculate the Sensitivity and\nAccuracy we use a fixed False Alarm Rate value (FAR) of FAR = 0.06, which is a reasonable\nthreshold for the detections.\nFigure 3 plots the model Sensitivity (left panel) and Accuracy (right panel) versus SNR\ncurves for the three training strategies considered in this study. It is clearly seen that both the\ntraining strategies with Curriculum Learning"
+        },
+        {
+          "purpose": "Recorded detector noise is future work",
+          "pdf_page": 7,
+          "quote": "Our future work will\nfocus on detection GW signals embedded in real detector noise. We shall continue to use the\nCurriculum Learning methodology for training the model."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "nsbh"
+      ],
+      "task_types": [
+        "signal_detection"
+      ],
+      "model_types": [
+        "cnn"
+      ]
+    },
+    "registered_models": {
+      "baselines": [],
+      "primary": "deep_learning.cnn",
+      "secondary": []
+    },
+    "summary": "Compares three curriculum-learning and SNR-sampling strategies for a convolutional NSBH signal classifier trained on simulated IMRPhenomNSBH waveforms in Gaussian noise. Sensitivity is evaluated on synthetic SNR-stratified test sets; real detector-noise testing is proposed as future work.",
+    "detector": [
+      "ligo"
+    ],
+    "signal_type": [
+      "nsbh"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "nsbh",
+        "source": "registered_signal_type",
+        "value": "nsbh"
+      },
+      {
+        "signal": "nsbh",
+        "source": "registered_research_object",
+        "value": "compact_binary.nsbh"
+      },
+      {
+        "signal": "nsbh",
+        "source": "explicit_title_target",
+        "value": "Comparison of Training Methods for Convolutional Neural Network Model for Gravitational-Wave Detection from Neutron Star-Black Hole Binaries"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "publication_status": "proceedings",
+    "publication_venue": "Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023), 1536",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "2023FreitasComparisonneuralnetwork",
+      "reviewed_at": "2026-12-11T18:39:02+00:00",
+      "source": {
+        "asset_id": "sha256:c30193a5d86594248f98a4ad564628d331baf3a49011d3e3a89e9903951d5fbf",
+        "source_version_id": "sv:repository-snapshot-sha256-c30193a5d86594248f98",
+        "source_url": "https://pos.sissa.it/444/1536/pdf",
+        "pdf_pages": 8
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2023,
+    "first_publication": {
+      "date": "2023",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2023-00-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "2023FreitasComparisonneuralnetwork",
+        "registered_value": "ligo"
+      }
+    ],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "catalogue_primary",
+        "registered_id": "deep_learning.cnn",
+        "review_status": "registered"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023FreitasComparisonneuralnetwork",
+            "source": {
+              "asset_id": "sha256:c30193a5d86594248f98a4ad564628d331baf3a49011d3e3a89e9903951d5fbf",
+              "source_version_id": "sv:repository-snapshot-sha256-c30193a5d86594248f98",
+              "source_url": "https://pos.sissa.it/444/1536/pdf",
+              "pdf_pages": 8
+            },
+            "pdf_page": 3,
+            "quote": "We use a simple Residual network architecture for our Convolutional Neural Network model\nfor detection of Gravitational Waves from Neutron Star–Black Hole binary sources. The network\nconsists of four Residual blocks, each of which contain one Convolutional layer and one Max\nPooling layer. The Residual blocks are followed by a flattening layer, which are then followed by\nthree dense layers. The input to the network is a GW time series (the input dimension 2 corresponds\nto the 2 detectors used to generate the training data). The output of the network is an array of length\ntwo, corresponding to the label: Signal or No-Signal. The network architecture of our model is\noutlined in Figure 1.",
+            "reviewed_at": "2026-12-11T18:25:36.821287+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023FreitasComparisonneuralnetwork",
+            "source": {
+              "asset_id": "sha256:c30193a5d86594248f98a4ad564628d331baf3a49011d3e3a89e9903951d5fbf",
+              "source_version_id": "sv:repository-snapshot-sha256-c30193a5d86594248f98",
+              "source_url": "https://pos.sissa.it/444/1536/pdf",
+              "pdf_pages": 8
+            },
+            "pdf_page": 6,
+            "quote": "We use identical training datasets for each of our training strategies. The datasets differ only in\nthe randomly generated noise profiles. The number of training samples is fixed at 50,000 samples,\nout which 25% samples only contain pure noise. The remaining samples have GW signal waveforms\nembedded in the Gaussian random noise. We train the model for a total of 10 training epochs with\na batch size of 50. For the learning rate 𝛼, we follow a schedule of 𝛼= 10−3 for epochs 1 −5 and\n𝛼= 𝛾× 10−3 for the remaining epochs, where 𝛾= 0.1 for epochs 5 −7 and 𝛾= 0.01 for epochs\n7 −10.\nOnce the model has finished training, we test the model on test datasets for signals at different\nSNRs. We generate the test datasets with test SNRs in the range 1 to 17 with a step-size of 0.5. The\nresults for testing the model training for each of our training strategies are presented in Figure 3,\nin the form of a SNR versus Sensitivity (and Accuracy) curves. To calculate the Sensitivity and\nAccuracy we use a fixed False Alarm Rate value (FAR) of FAR = 0.06, which is a reasonable\nthreshold for the detections.\nFigure 3 plots the model Sensitivity (left panel) and Accuracy (right panel) versus SNR\ncurves for the three training strategies considered in this study. It is clearly seen that both the\ntraining strategies with Curriculum Learning",
+            "reviewed_at": "2026-12-11T18:25:36.821287+00:00"
+          }
+        ]
+      }
+    ],
+    "bibtex": "@inproceedings{2023FreitasComparisonneuralnetwork,\n  title = {Comparison of Training Methods for Convolutional Neural Network Model for Gravitational-Wave Detection from Neutron Star-Black Hole Binaries},\n  author = {Suyog Garg and Seiya Sasaoka and Diego Sebastian Dominguez and Yilun Hou and Naoki Koyama and Kentaro Somiya and Hirotaka Takahashi and Masatake Ohashi},\n  year = {2023},\n  doi = {10.22323/1.444.1536},\n  booktitle = {Proceedings of 38th International Cosmic Ray Conference — PoS(ICRC2023)},\n  pages = {1536},\n  publisher = {Sissa Medialab},\n  url = {https://doi.org/10.22323/1.444.1536}\n}"
   },
   {
     "entry_id": "Dominguez:2023W/",
@@ -310967,328 +310930,6 @@
       "checked_at": "2026-12-10T06:19:45+00:00"
     },
     "bibtex": "@article{2022Boudartmachinelearningalgorithm,\n  title = {Machine Learning Algorithm for Minute-Long Burst Searches},\n  author = {Vincent Boudart and Maxime Fays},\n  year = {2022},\n  eprint = {2201.08727},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.105.083007},\n  journal = {Physical Review D},\n  volume = {105},\n  number = {8},\n  eid = {083007},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.105.083007.}\n}"
-  },
-  {
-    "entry_id": "2022Rocha-SolacheTimedomaindeeplearning",
-    "title": "Time-Domain Deep Learning Filtering of Structured Atmospheric Noise for Ground-Based Millimeter Astronomy",
-    "authors": [
-      "Rocha-Solache, Alejandra",
-      "Rodr\\'iguez-Montoya, Iv\\'an",
-      "S\\'anchez-Arg\\\"uelles, David",
-      "Aretxaga, Itziar"
-    ],
-    "author_names": [
-      "Alejandra Rocha-Solache",
-      "Iv\\'an Rodr\\'iguez-Montoya",
-      "David S\\'anchez-Arg\\\"uelles",
-      "Itziar Aretxaga"
-    ],
-    "year": 2022,
-    "date": "",
-    "abstract": "The complex physics involved in atmospheric turbulence makes it very difficult for ground-based astronomy to build accurate scintillation models and develop efficient methodologies to remove this highly structured noise from valuable astronomical observations. We argue that a Deep Learning approach can bring a significant advance to treat this problem because of deep neural networks' inherent ability to abstract non-linear patterns over a broad scale range. We propose an architecture composed of long-short term memory cells and an incremental training strategy inspired by transfer and curriculum learning. We develop a scintillation model and employ an empirical method to generate a vast catalog of atmospheric noise realizations and train the network with representative data. We face two complexity axes: the signal-to-noise ratio (SNR) and the degree of structure in the noise. Hence, we train our recurrent network to recognize simulated astrophysical point-like sources embedded in three structured noise levels, with a raw-data SNR ranging from 3 to 0.1. We find that a slow and repetitive increase in complexity is crucial during training to obtain a robust and stable learning rate that can transfer information through different data contexts. We probe our recurrent model with synthetic observational data, designing alongside a calibration methodology for flux measurements. Furthermore, we implement a traditional matched filtering (MF) to compare its performance with our neural network, finding that our final trained network can successfully clean structured noise and significantly enhance the SNR compared to raw data and in a more robust way than traditional MF.",
-    "arxiv_id": "2201.06672",
-    "doi": "10.3847/1538-4365/ac5259",
-    "bibliographic_aliases": [],
-    "url": "http://arxiv.org/abs/2201.06672.",
-    "journal": "The Astrophysical Journal Supplement Series",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": null,
-      "checked_at": "2026-12-11T01:18:52+00:00",
-      "date": "2022-05-01",
-      "dates": {
-        "published": "2022-05-01",
-        "published-online": "2022-05-05",
-        "published-print": "2022-05-01"
-      },
-      "doi": "10.3847/1538-4365/ac5259",
-      "identity_basis": "arxiv_doi_exact_title",
-      "issue": "1",
-      "journal": "The Astrophysical Journal Supplement Series",
-      "pages": "15",
-      "publisher": "American Astronomical Society",
-      "source_url": "https://api.crossref.org/works/10.3847/1538-4365/ac5259",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "260",
-      "year": 2022
-    },
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "This atmospheric-noise filtering study explicitly discusses neural networks recovering gravitational waves from structured noisy time series, connecting learned time-domain signal reconstruction to a concrete GW task.",
-      "eligibility_route": "discussion",
-      "document_role": "primary_research",
-      "ai_ml_role": "Actual bidirectional LSTM reconstruction trained with simulated and observation-informed millimeter noise; neural-network GW recovery discussed explicitly.",
-      "gw_connection": "The body identifies recovery of gravitational waves from structured noisy temporal series as a concrete prior neural-network application. Completed tests here concern millimeter point-source signals.",
-      "limitations": [
-        "Discussion-based eligibility; no completed GW experiment in this source.",
-        "No inference that the discussed GW architectures are LSTMs merely because the article’s own millimeter model uses LSTMs.",
-        "Bounded positive reading covers complete main body; remaining atmospheric appendix and bibliography not claimed read.",
-        "No numerical replication or endorsement of the matched-filter comparison."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "reviewed_at": "2026-12-05T18:11:59+00:00",
-      "direct_gw_experiment": false,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-        "source_version_id": "arxiv:2201.06672v1",
-        "source_url": "https://arxiv.org/pdf/2201.06672v1",
-        "pdf_pages": 26
-      },
-      "evidence": [
-        {
-          "purpose": "Establish the concrete discussed GW recovery task and structured noisy time-series input.",
-          "pdf_page": 3,
-          "quote": "Among a few\nexamples in astrophysics, neural network applications have been useful in optical astronomy to correct atmospheric-\nturbulence distorted images (G´omez et al. 2019), variable stars classiﬁcation (Jamal & Bloom 2020), and have even\nsucceeded in recovering gravitational waves from structured noisy temporal series (George & Huerta 2018; Marulanda\net al. 2020)."
-        },
-        {
-          "purpose": "Pin the implemented learned time-series reconstruction mechanism.",
-          "pdf_page": 7,
-          "quote": "Given that the astronomical data reduction process is performed oﬄine (i.e., after the observation time), we can\nmodify the LSTM structure to beneﬁt not only from past events but also from future information. Thus, we choose\na many-to-many input/output conﬁguration: a sliding window replaces each time segment in the series with a ﬁxed\nnumber of past and future neighbors. We feed every temporal window into the network with the aim to abstract the\nneighboring correlations."
-        },
-        {
-          "purpose": "Check the actual completed experiment and distinguish atmospheric cleaning from GW validation.",
-          "pdf_page": 17,
-          "quote": "We propose a bidirectional recurrent neural network model with the ability to abstract long- and short-term non-\nlinear features from sequential data. Our architecture consists of bidirectional LSTM cells that assemble a many-to-\nmany input/output conﬁguration. We utilize sliding windows of atmospheric noise with an embedded astrophysical\nsignal to feed and train the network to retrieve a clean version of the signal. This conﬁguration allows us to capture\nsome of the larger atmospheric ﬂuctuations while optimizing memory space and processing capabilities."
-        }
-      ]
-    },
-    "classification": {
-      "inference_methods": [],
-      "model_types": [
-        "neural_network",
-        "rnn_lstm"
-      ],
-      "research_objects": [
-        "gw_signals"
-      ],
-      "task_types": [
-        "denoising"
-      ]
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.rnn.lstm",
-      "secondary": []
-    },
-    "summary": "An LSTM denoises simulated astronomical time series with atmospheric noise, using incremental training.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "cw"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "cw",
-        "source": "registered_research_object",
-        "value": "continuous_signals.cw"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "arxiv_first_published": "2022-01-18",
-    "arxiv_date_source": "https://arxiv.org/abs/2201.06672v1",
-    "publication_status": "published",
-    "publication_venue": "The Astrophysical Journal Supplement Series, 260, 1, 15",
-    "p3_evidence": [
-      {
-        "kind": "method",
-        "note": "The proposed recurrent network uses a staged training strategy.",
-        "page": 1,
-        "source_url": "https://arxiv.org/pdf/2201.06672v1#page=1",
-        "source_version_id": "sv:arxiv-2201.06672v1",
-        "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a"
-      },
-      {
-        "kind": "simulation",
-        "note": "The evaluation uses synthetic series with different modeled noise conditions.",
-        "page": 6,
-        "source_url": "https://arxiv.org/pdf/2201.06672v1#page=6",
-        "source_version_id": "sv:arxiv-2201.06672v1",
-        "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a"
-      },
-      {
-        "kind": "scope",
-        "note": "The reported denoising validation is for atmospheric astronomical time series; independent GW validation is unverified.",
-        "page": 18,
-        "source_url": "https://arxiv.org/pdf/2201.06672v1#page=18",
-        "source_version_id": "sv:arxiv-2201.06672v1",
-        "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a"
-      }
-    ],
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "2022Rocha-SolacheTimedomaindeeplearning",
-      "reviewed_at": "2026-12-05T18:11:59+00:00",
-      "source": {
-        "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-        "source_version_id": "arxiv:2201.06672v1",
-        "source_url": "https://arxiv.org/pdf/2201.06672v1",
-        "pdf_pages": 26
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2022,
-    "first_publication": {
-      "date": "2022-01-18",
-      "precision": "day",
-      "source": "cached_arxiv_original_submission",
-      "sort_key": "2022-01-18"
-    },
-    "detector_provenance": [
-      {
-        "label": "generic",
-        "basis": "registered_detector",
-        "entry_id": "2022Rocha-SolacheTimedomaindeeplearning",
-        "registered_value": "generic"
-      }
-    ],
-    "model_review": {
-      "normalizing_flow": false,
-      "reason": "Bidirectional LSTM layers are actually trained for the target millimeter atmospheric-noise reconstruction experiment; this establishes the architecture used by the paper, not a performed GW experiment or the architecture of its cited GW studies.",
-      "basis": "registered_pdf",
-      "scope": "model_labels_only"
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "rnn_lstm",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "Among a few\nexamples in astrophysics, neural network applications have been useful in optical astronomy to correct atmospheric-\nturbulence distorted images (G´omez et al. 2019), variable stars classiﬁcation (Jamal & Bloom 2020), and have even\nsucceeded in recovering gravitational waves from structured noisy temporal series (George & Huerta 2018; Marulanda\net al. 2020).",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:12:46.016648+00:00",
-        "pdf_page": 3,
-        "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-        "source_version_id": "arxiv:2201.06672v1",
-        "source_url": "https://arxiv.org/pdf/2201.06672v1"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "Given that the astronomical data reduction process is performed oﬄine (i.e., after the observation time), we can\nmodify the LSTM structure to beneﬁt not only from past events but also from future information. Thus, we choose\na many-to-many input/output conﬁguration: a sliding window replaces each time segment in the series with a ﬁxed\nnumber of past and future neighbors. We feed every temporal window into the network with the aim to abstract the\nneighboring correlations.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:12:46.016648+00:00",
-        "pdf_page": 7,
-        "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-        "source_version_id": "arxiv:2201.06672v1",
-        "source_url": "https://arxiv.org/pdf/2201.06672v1"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "Our architecture consists of bidirectional LSTM cells that assemble a many-to-\nmany input/output conﬁguration. We utilize sliding windows of atmospheric noise with an embedded astrophysical\nsignal to feed and train the network to retrieve a clean version of the signal. This conﬁguration allows us to capture\nsome of the larger atmospheric ﬂuctuations while optimizing memory space and processing capabilities.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T18:12:46.016648+00:00",
-        "pdf_page": 17,
-        "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-        "source_version_id": "arxiv:2201.06672v1",
-        "source_url": "https://arxiv.org/pdf/2201.06672v1"
-      }
-    ],
-    "original_labels": {
-      "model_types": [
-        "neural_network"
-      ]
-    },
-    "model_usage": [
-      {
-        "model_type": "neural_network",
-        "usage_roles": [
-          "discussion"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "2022Rocha-SolacheTimedomaindeeplearning",
-            "source": {
-              "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-              "source_url": "https://arxiv.org/pdf/2201.06672v1",
-              "source_version_id": "arxiv:2201.06672v1"
-            },
-            "pdf_page": 3,
-            "quote": "Among a few\nexamples in astrophysics, neural network applications have been useful in optical astronomy to correct atmospheric-\nturbulence distorted images (G´omez et al. 2019), variable stars classiﬁcation (Jamal & Bloom 2020), and have even\nsucceeded in recovering gravitational waves from structured noisy temporal series (George & Huerta 2018; Marulanda\net al. 2020).",
-            "reviewed_at": "2026-12-05T18:08:16.304407+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "rnn_lstm",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2022Rocha-SolacheTimedomaindeeplearning",
-            "source": {
-              "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-              "source_version_id": "arxiv:2201.06672v1",
-              "source_url": "https://arxiv.org/pdf/2201.06672v1"
-            },
-            "pdf_page": 3,
-            "quote": "Among a few\nexamples in astrophysics, neural network applications have been useful in optical astronomy to correct atmospheric-\nturbulence distorted images (G´omez et al. 2019), variable stars classiﬁcation (Jamal & Bloom 2020), and have even\nsucceeded in recovering gravitational waves from structured noisy temporal series (George & Huerta 2018; Marulanda\net al. 2020).",
-            "reviewed_at": "2026-12-11T18:12:46.016648+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2022Rocha-SolacheTimedomaindeeplearning",
-            "source": {
-              "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-              "source_version_id": "arxiv:2201.06672v1",
-              "source_url": "https://arxiv.org/pdf/2201.06672v1"
-            },
-            "pdf_page": 7,
-            "quote": "Given that the astronomical data reduction process is performed oﬄine (i.e., after the observation time), we can\nmodify the LSTM structure to beneﬁt not only from past events but also from future information. Thus, we choose\na many-to-many input/output conﬁguration: a sliding window replaces each time segment in the series with a ﬁxed\nnumber of past and future neighbors. We feed every temporal window into the network with the aim to abstract the\nneighboring correlations.",
-            "reviewed_at": "2026-12-11T18:12:46.016648+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2022Rocha-SolacheTimedomaindeeplearning",
-            "source": {
-              "asset_id": "sha256:6f786fe4074ae843cc53d6a56fb46d300b218f2460a40239ef8dd476df86c24a",
-              "source_version_id": "arxiv:2201.06672v1",
-              "source_url": "https://arxiv.org/pdf/2201.06672v1"
-            },
-            "pdf_page": 17,
-            "quote": "Our architecture consists of bidirectional LSTM cells that assemble a many-to-\nmany input/output conﬁguration. We utilize sliding windows of atmospheric noise with an embedded astrophysical\nsignal to feed and train the network to retrieve a clean version of the signal. This conﬁguration allows us to capture\nsome of the larger atmospheric ﬂuctuations while optimizing memory space and processing capabilities.",
-            "reviewed_at": "2026-12-11T18:12:46.016648+00:00"
-          }
-        ]
-      }
-    ],
-    "citation": {
-      "status": "matched",
-      "citation_count": 2,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4226413015",
-      "source_title": "Time-domain Deep-learning Filtering of Structured Atmospheric Noise for Ground-based Millimeter Astronomy",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-07T17:16:04+00:00"
-    },
-    "bibtex": "@article{2022Rocha-SolacheTimedomaindeeplearning,\n  title = {Time-Domain Deep Learning Filtering of Structured Atmospheric Noise for Ground-Based Millimeter Astronomy},\n  author = {Alejandra Rocha-Solache and Iv\\'an Rodr\\'iguez-Montoya and David S\\'anchez-Arg\\\"uelles and Itziar Aretxaga},\n  year = {2022},\n  eprint = {2201.06672},\n  archivePrefix = {arXiv},\n  doi = {10.3847/1538-4365/ac5259},\n  journal = {The Astrophysical Journal Supplement Series},\n  volume = {260},\n  number = {1},\n  pages = {15},\n  publisher = {American Astronomical Society},\n  url = {http://arxiv.org/abs/2201.06672.}\n}"
   },
   {
     "entry_id": "2022WhittakerUsingmachinelearning",
