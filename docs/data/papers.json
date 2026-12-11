@@ -27381,7 +27381,6 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "ensemble",
         "neural_network"
       ],
       "confidence": 0.85
@@ -27482,16 +27481,19 @@
         "ligo",
         "virgo",
         "kagra"
+      ],
+      "model_types": [
+        "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The implemented surrogates use distinct ANN regressions for amplitude/phase or coefficients, reconstructing each waveform from its components. Multiple mode/component networks and separate BBH/BNS surrogate implementations are not an ensemble of alternative predictors for a common target.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
+    "model_provenance": [],
     "performance_review": {
       "additional_models": [
         "neural_network"
@@ -27604,14 +27606,6 @@
       "title": "Architecture Acceleration of Machine Learning Gravitational Waveform Surrogate Models"
     },
     "model_usage": [
-      {
-        "model_type": "ensemble",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
       {
         "model_type": "neural_network",
         "usage_roles": [
@@ -109909,7 +109903,6 @@
       "model_types": [
         "classical_ml",
         "cnn",
-        "ensemble",
         "rnn_lstm"
       ],
       "confidence": 0.75
@@ -109990,29 +109983,14 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The review discusses supervised/unsupervised learning, CNNs, RNNs and SVMs for GW analysis but establishes no ensemble mechanism or specific ensemble use. Its heterogeneous literature-performance table is not a combined predictor or an ensemble experiment.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
+    "model_provenance": [],
     "performance_review": {
       "additional_models": [],
       "admission_changed": false,
@@ -110241,14 +110219,6 @@
             "reviewed_at": "2026-12-11T09:40:36.779304+00:00"
           }
         ]
-      },
-      {
-        "model_type": "ensemble",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
       },
       {
         "model_type": "rnn_lstm",
@@ -112056,23 +112026,39 @@
       },
       "title": "Learning and Interpreting Gravitational-Wave Features from CNNs with a Random Forest Approach"
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The implemented RandomForestClassifier has 1000 decision trees and aggregates their outputs; ensemble describes this executed tree ensemble, not merely the sequential CNN–RF hybrid.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "3.2. RF Classifier\nMost hybrid models combine CNN with SVM (Support Vector Machine) or CNN with\nRF for classification tasks.\nIn our work, we chose RF as the classifier.\nThe most\nimportant reason for this choice is that RF can provide feature importance, which\nindicates the contribution of each feature in the decision-making process. This allows\nus to effectively evaluate the efficiency of our handcrafted features.\nThe RF is an ensemble learning algorithm that consists of multiple decision\ntrees.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:44:17.653137+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:7160bfcab119520ff17ea6f62eb61578a65593b25c1582f0abc42e8725a230d3",
+        "source_version_id": "sv:arxiv-2505.20357v2",
+        "source_url": "https://arxiv.org/pdf/2505.20357v2"
       },
       {
         "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "RF mitigates this issue by constructing an ensemble of decision\ntrees through a process called bagging. Each tree is trained on a random subset of\nthe data sampled with replacement (bootstrap sampling), and predictions are made\nby aggregating the outputs of individual trees—using majority voting for classification\ntasks or averaging for regression tasks—thereby improving generalization and reducing\nthe risk of overfitting [62]. A significant advantage of RF is its inherent capability to\nmeasure feature importance using permutation-based methods. Features with higher\nimportance scores have a greater impact on decision boundaries within the ensemble.\nWe employed the RandomForestClassifier from the scikit-learn library to build\nour RF model. The model was configured with 1000 decision trees, the criterion set\nto Gini impurity, the max depth of 10 and a fixed random state of 1.\nAll other\nhyperparameters were set to their default values as provided by scikit-learn.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:44:17.653137+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:7160bfcab119520ff17ea6f62eb61578a65593b25c1582f0abc42e8725a230d3",
+        "source_version_id": "sv:arxiv-2505.20357v2",
+        "source_url": "https://arxiv.org/pdf/2505.20357v2"
       }
     ],
     "performance_review": {
@@ -112238,10 +112224,35 @@
       {
         "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "tian2025Learning",
+            "source": {
+              "asset_id": "sha256:7160bfcab119520ff17ea6f62eb61578a65593b25c1582f0abc42e8725a230d3",
+              "source_version_id": "sv:arxiv-2505.20357v2",
+              "source_url": "https://arxiv.org/pdf/2505.20357v2"
+            },
+            "pdf_page": 7,
+            "quote": "3.2. RF Classifier\nMost hybrid models combine CNN with SVM (Support Vector Machine) or CNN with\nRF for classification tasks.\nIn our work, we chose RF as the classifier.\nThe most\nimportant reason for this choice is that RF can provide feature importance, which\nindicates the contribution of each feature in the decision-making process. This allows\nus to effectively evaluate the efficiency of our handcrafted features.\nThe RF is an ensemble learning algorithm that consists of multiple decision\ntrees.",
+            "reviewed_at": "2026-12-11T12:44:17.653137+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "tian2025Learning",
+            "source": {
+              "asset_id": "sha256:7160bfcab119520ff17ea6f62eb61578a65593b25c1582f0abc42e8725a230d3",
+              "source_version_id": "sv:arxiv-2505.20357v2",
+              "source_url": "https://arxiv.org/pdf/2505.20357v2"
+            },
+            "pdf_page": 8,
+            "quote": "RF mitigates this issue by constructing an ensemble of decision\ntrees through a process called bagging. Each tree is trained on a random subset of\nthe data sampled with replacement (bootstrap sampling), and predictions are made\nby aggregating the outputs of individual trees—using majority voting for classification\ntasks or averaging for regression tasks—thereby improving generalization and reducing\nthe risk of overfitting [62]. A significant advantage of RF is its inherent capability to\nmeasure feature importance using permutation-based methods. Features with higher\nimportance scores have a greater impact on decision boundaries within the ensemble.\nWe employed the RandomForestClassifier from the scikit-learn library to build\nour RF model. The model was configured with 1000 decision trees, the criterion set\nto Gini impurity, the max depth of 10 and a fixed random state of 1.\nAll other\nhyperparameters were set to their default values as provided by scikit-learn.",
+            "reviewed_at": "2026-12-11T12:44:17.653137+00:00"
+          }
+        ]
       },
       {
         "model_type": "random_forest",
@@ -123522,7 +123533,7 @@
         "generation"
       ],
       "model_types": [
-        "cnn",
+        "mlp",
         "neural_network"
       ],
       "confidence": 0.95
@@ -123595,14 +123606,122 @@
       "research_objects": [
         "gw_signals",
         "astrophysical_sources"
+      ],
+      "model_types": [
+        "cnn"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual parameter-input LearningMatch component is a Siamese dense/MLP network. The target’s reference identifies an MLP and the separately registered constructor specifies dense embedding/crunch layers; no convolutional implementation is established. The actually called LearningMatch network uses dense embedding and crunch layers. Bind the target call and its registered construction source rather than infer CNN from the name Siamese.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "A trained LearningMatch model is integrated into a\nstochastic template bank generation algorithm and then\nrun on GPUs. LearningMatch is a Siamese neural net-\nwork that predicts the match between two gravitational-\nwave templates given their mass and spin parameters\n[38].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:59:42.103461+00:00",
+        "method_dependencies": [
+          {
+            "evidence": [
+              {
+                "native_end_offset": 4705,
+                "native_page_text_sha256": "dc1dca44fb1034c1321786cc10966d39a8030253fdc608ed683105283a5996ec",
+                "native_start_offset": 3380,
+                "pdf_page": 5,
+                "purpose": "Dense embedding and crunch layers with explicit widths/depths.",
+                "quote": "B.\nThe Architecture\nSiamese neural networks consist of two subnetworks\nthat that get combined in a final output neural net-\nwork. In LearningMatch the subnetworks were called the\nEmbedding Layers because they were used to transform\nthe template parameters, see Figure 4 for more detail.\nWhilst the final output of the neural network was called\nthe Crunch Layers because this would be used to de-\ntermine the match.\nλ0, η and equal aligned spin (i.e.\nχ1=χ2) of both templates are used as the input to the\nEmbedding Layers. The output of the Embedding Layers\nis then combined with the difference between template\nparameters squared and the average of all the template\nparameters. The output of the Embedding Layers, the\ndifference squared, and the average is used as the input\nfor the Crunch Layers.\nThe reason for using the dif-\nference squared is to emphasise the fact that when the\ntemplate parameters are similar, the match is close to\n1. The average is used to enable the neural network to\nlearn the relative position of the templates on the match\nmanifold. The Embedding Layers consist of 4 layers of\n1024 neurons, and the Crunch Layers consist of 5 layers\nof 1024 neurons. Rectified Linear Unit (ReLU) activation\nfunctions are used between each layer of the Embedding\nLayers and Crunch Layers [64, 71]. ReLU was used be-"
+              },
+              {
+                "native_end_offset": 899,
+                "native_page_text_sha256": "caa5ee9e75166bad556c4e2602211177c62857233e4d3958890a020e9ce7f150",
+                "native_start_offset": 173,
+                "pdf_page": 6,
+                "purpose": "Linear output layers and the identified LearningMatch architecture.",
+                "quote": "A Linear layer is used for the final layer in both Em-\nbedding Layers and Crunch Layers. The architecture of\nLearningMatch was determined by trial and error. We\nfound that the depth of the Embedding Layers did not\nhave a significant impact on the accuracy of Learning-\nMatch, see Figure 5.\nWe also found that 5 layers in\nthe Crunch Layers was the best depth because Learning-\nMatch’s performance did not improve significantly with\n6 layers, see Figure 6. Additional layers in the Learning-\nMatch model results in an increased time to predict the\nmatch. Various experiments were conducted using differ-\nent neural network architectures and the one presented\nin this paper was determined to be the fastest and the\nmost accurate."
+              }
+            ],
+            "model_identifier": "LearningMatch",
+            "rationale": "Target actually calls LearningMatch; its registered constructor specifies the dense Siamese architecture.",
+            "source": {
+              "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+              "pdf_pages": 11,
+              "source_url": "https://arxiv.org/pdf/2502.01361v1",
+              "source_version_id": "arxiv:2502.01361v1"
+            },
+            "source_entry_id": "arxiv:2502.01361",
+            "target_evidence": {
+              "native_end_offset": 2813,
+              "native_page_text_sha256": "d6fbbdca12d0920ee888260851b77f95458463bf54550764e3750eb494483b8b",
+              "native_start_offset": 2542,
+              "pdf_page": 2,
+              "purpose": "The target actually executes the named parameter-input Siamese model.",
+              "quote": "A trained LearningMatch model is integrated into a\nstochastic template bank generation algorithm and then\nrun on GPUs. LearningMatch is a Siamese neural net-\nwork that predicts the match between two gravitational-\nwave templates given their mass and spin parameters\n[38]."
+            }
+          }
+        ],
+        "pdf_page": 2,
+        "asset_id": "sha256:9f07fdbf77f50234f6f0ed62310f14925ea843139f6a3c755578a7882126dd42",
+        "source_version_id": "arxiv:2502.15337v1",
+        "source_url": "https://arxiv.org/pdf/2502.15337v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "[38] S. Green, A. Lundgren, and X. Morice-Atkinson, Learn-\ningmatch:\nMulti-layered perceptron learns the match\nmanifold (2025).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:59:42.103461+00:00",
+        "method_dependencies": [
+          {
+            "evidence": [
+              {
+                "native_end_offset": 4705,
+                "native_page_text_sha256": "dc1dca44fb1034c1321786cc10966d39a8030253fdc608ed683105283a5996ec",
+                "native_start_offset": 3380,
+                "pdf_page": 5,
+                "purpose": "Dense embedding and crunch layers with explicit widths/depths.",
+                "quote": "B.\nThe Architecture\nSiamese neural networks consist of two subnetworks\nthat that get combined in a final output neural net-\nwork. In LearningMatch the subnetworks were called the\nEmbedding Layers because they were used to transform\nthe template parameters, see Figure 4 for more detail.\nWhilst the final output of the neural network was called\nthe Crunch Layers because this would be used to de-\ntermine the match.\nλ0, η and equal aligned spin (i.e.\nχ1=χ2) of both templates are used as the input to the\nEmbedding Layers. The output of the Embedding Layers\nis then combined with the difference between template\nparameters squared and the average of all the template\nparameters. The output of the Embedding Layers, the\ndifference squared, and the average is used as the input\nfor the Crunch Layers.\nThe reason for using the dif-\nference squared is to emphasise the fact that when the\ntemplate parameters are similar, the match is close to\n1. The average is used to enable the neural network to\nlearn the relative position of the templates on the match\nmanifold. The Embedding Layers consist of 4 layers of\n1024 neurons, and the Crunch Layers consist of 5 layers\nof 1024 neurons. Rectified Linear Unit (ReLU) activation\nfunctions are used between each layer of the Embedding\nLayers and Crunch Layers [64, 71]. ReLU was used be-"
+              },
+              {
+                "native_end_offset": 899,
+                "native_page_text_sha256": "caa5ee9e75166bad556c4e2602211177c62857233e4d3958890a020e9ce7f150",
+                "native_start_offset": 173,
+                "pdf_page": 6,
+                "purpose": "Linear output layers and the identified LearningMatch architecture.",
+                "quote": "A Linear layer is used for the final layer in both Em-\nbedding Layers and Crunch Layers. The architecture of\nLearningMatch was determined by trial and error. We\nfound that the depth of the Embedding Layers did not\nhave a significant impact on the accuracy of Learning-\nMatch, see Figure 5.\nWe also found that 5 layers in\nthe Crunch Layers was the best depth because Learning-\nMatch’s performance did not improve significantly with\n6 layers, see Figure 6. Additional layers in the Learning-\nMatch model results in an increased time to predict the\nmatch. Various experiments were conducted using differ-\nent neural network architectures and the one presented\nin this paper was determined to be the fastest and the\nmost accurate."
+              }
+            ],
+            "model_identifier": "LearningMatch",
+            "rationale": "Target actually calls LearningMatch; its registered constructor specifies the dense Siamese architecture.",
+            "source": {
+              "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+              "pdf_pages": 11,
+              "source_url": "https://arxiv.org/pdf/2502.01361v1",
+              "source_version_id": "arxiv:2502.01361v1"
+            },
+            "source_entry_id": "arxiv:2502.01361",
+            "target_evidence": {
+              "native_end_offset": 2813,
+              "native_page_text_sha256": "d6fbbdca12d0920ee888260851b77f95458463bf54550764e3750eb494483b8b",
+              "native_start_offset": 2542,
+              "pdf_page": 2,
+              "purpose": "The target actually executes the named parameter-input Siamese model.",
+              "quote": "A trained LearningMatch model is integrated into a\nstochastic template bank generation algorithm and then\nrun on GPUs. LearningMatch is a Siamese neural net-\nwork that predicts the match between two gravitational-\nwave templates given their mass and spin parameters\n[38]."
+            }
+          }
+        ],
+        "pdf_page": 7,
+        "asset_id": "sha256:9f07fdbf77f50234f6f0ed62310f14925ea843139f6a3c755578a7882126dd42",
+        "source_version_id": "arxiv:2502.15337v1",
+        "source_url": "https://arxiv.org/pdf/2502.15337v1"
       }
     ],
     "performance_review": {
@@ -123743,12 +123862,115 @@
     },
     "model_usage": [
       {
-        "model_type": "cnn",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2502.15337v1",
+            "source": {
+              "asset_id": "sha256:9f07fdbf77f50234f6f0ed62310f14925ea843139f6a3c755578a7882126dd42",
+              "source_version_id": "arxiv:2502.15337v1",
+              "source_url": "https://arxiv.org/pdf/2502.15337v1"
+            },
+            "pdf_page": 2,
+            "quote": "A trained LearningMatch model is integrated into a\nstochastic template bank generation algorithm and then\nrun on GPUs. LearningMatch is a Siamese neural net-\nwork that predicts the match between two gravitational-\nwave templates given their mass and spin parameters\n[38].",
+            "reviewed_at": "2026-12-11T12:59:42.103461+00:00",
+            "method_dependencies": [
+              {
+                "evidence": [
+                  {
+                    "native_end_offset": 4705,
+                    "native_page_text_sha256": "dc1dca44fb1034c1321786cc10966d39a8030253fdc608ed683105283a5996ec",
+                    "native_start_offset": 3380,
+                    "pdf_page": 5,
+                    "purpose": "Dense embedding and crunch layers with explicit widths/depths.",
+                    "quote": "B.\nThe Architecture\nSiamese neural networks consist of two subnetworks\nthat that get combined in a final output neural net-\nwork. In LearningMatch the subnetworks were called the\nEmbedding Layers because they were used to transform\nthe template parameters, see Figure 4 for more detail.\nWhilst the final output of the neural network was called\nthe Crunch Layers because this would be used to de-\ntermine the match.\nλ0, η and equal aligned spin (i.e.\nχ1=χ2) of both templates are used as the input to the\nEmbedding Layers. The output of the Embedding Layers\nis then combined with the difference between template\nparameters squared and the average of all the template\nparameters. The output of the Embedding Layers, the\ndifference squared, and the average is used as the input\nfor the Crunch Layers.\nThe reason for using the dif-\nference squared is to emphasise the fact that when the\ntemplate parameters are similar, the match is close to\n1. The average is used to enable the neural network to\nlearn the relative position of the templates on the match\nmanifold. The Embedding Layers consist of 4 layers of\n1024 neurons, and the Crunch Layers consist of 5 layers\nof 1024 neurons. Rectified Linear Unit (ReLU) activation\nfunctions are used between each layer of the Embedding\nLayers and Crunch Layers [64, 71]. ReLU was used be-"
+                  },
+                  {
+                    "native_end_offset": 899,
+                    "native_page_text_sha256": "caa5ee9e75166bad556c4e2602211177c62857233e4d3958890a020e9ce7f150",
+                    "native_start_offset": 173,
+                    "pdf_page": 6,
+                    "purpose": "Linear output layers and the identified LearningMatch architecture.",
+                    "quote": "A Linear layer is used for the final layer in both Em-\nbedding Layers and Crunch Layers. The architecture of\nLearningMatch was determined by trial and error. We\nfound that the depth of the Embedding Layers did not\nhave a significant impact on the accuracy of Learning-\nMatch, see Figure 5.\nWe also found that 5 layers in\nthe Crunch Layers was the best depth because Learning-\nMatch’s performance did not improve significantly with\n6 layers, see Figure 6. Additional layers in the Learning-\nMatch model results in an increased time to predict the\nmatch. Various experiments were conducted using differ-\nent neural network architectures and the one presented\nin this paper was determined to be the fastest and the\nmost accurate."
+                  }
+                ],
+                "model_identifier": "LearningMatch",
+                "rationale": "Target actually calls LearningMatch; its registered constructor specifies the dense Siamese architecture.",
+                "source": {
+                  "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+                  "pdf_pages": 11,
+                  "source_url": "https://arxiv.org/pdf/2502.01361v1",
+                  "source_version_id": "arxiv:2502.01361v1"
+                },
+                "source_entry_id": "arxiv:2502.01361",
+                "target_evidence": {
+                  "native_end_offset": 2813,
+                  "native_page_text_sha256": "d6fbbdca12d0920ee888260851b77f95458463bf54550764e3750eb494483b8b",
+                  "native_start_offset": 2542,
+                  "pdf_page": 2,
+                  "purpose": "The target actually executes the named parameter-input Siamese model.",
+                  "quote": "A trained LearningMatch model is integrated into a\nstochastic template bank generation algorithm and then\nrun on GPUs. LearningMatch is a Siamese neural net-\nwork that predicts the match between two gravitational-\nwave templates given their mass and spin parameters\n[38]."
+                }
+              }
+            ]
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2502.15337v1",
+            "source": {
+              "asset_id": "sha256:9f07fdbf77f50234f6f0ed62310f14925ea843139f6a3c755578a7882126dd42",
+              "source_version_id": "arxiv:2502.15337v1",
+              "source_url": "https://arxiv.org/pdf/2502.15337v1"
+            },
+            "pdf_page": 7,
+            "quote": "[38] S. Green, A. Lundgren, and X. Morice-Atkinson, Learn-\ningmatch:\nMulti-layered perceptron learns the match\nmanifold (2025).",
+            "reviewed_at": "2026-12-11T12:59:42.103461+00:00",
+            "method_dependencies": [
+              {
+                "evidence": [
+                  {
+                    "native_end_offset": 4705,
+                    "native_page_text_sha256": "dc1dca44fb1034c1321786cc10966d39a8030253fdc608ed683105283a5996ec",
+                    "native_start_offset": 3380,
+                    "pdf_page": 5,
+                    "purpose": "Dense embedding and crunch layers with explicit widths/depths.",
+                    "quote": "B.\nThe Architecture\nSiamese neural networks consist of two subnetworks\nthat that get combined in a final output neural net-\nwork. In LearningMatch the subnetworks were called the\nEmbedding Layers because they were used to transform\nthe template parameters, see Figure 4 for more detail.\nWhilst the final output of the neural network was called\nthe Crunch Layers because this would be used to de-\ntermine the match.\nλ0, η and equal aligned spin (i.e.\nχ1=χ2) of both templates are used as the input to the\nEmbedding Layers. The output of the Embedding Layers\nis then combined with the difference between template\nparameters squared and the average of all the template\nparameters. The output of the Embedding Layers, the\ndifference squared, and the average is used as the input\nfor the Crunch Layers.\nThe reason for using the dif-\nference squared is to emphasise the fact that when the\ntemplate parameters are similar, the match is close to\n1. The average is used to enable the neural network to\nlearn the relative position of the templates on the match\nmanifold. The Embedding Layers consist of 4 layers of\n1024 neurons, and the Crunch Layers consist of 5 layers\nof 1024 neurons. Rectified Linear Unit (ReLU) activation\nfunctions are used between each layer of the Embedding\nLayers and Crunch Layers [64, 71]. ReLU was used be-"
+                  },
+                  {
+                    "native_end_offset": 899,
+                    "native_page_text_sha256": "caa5ee9e75166bad556c4e2602211177c62857233e4d3958890a020e9ce7f150",
+                    "native_start_offset": 173,
+                    "pdf_page": 6,
+                    "purpose": "Linear output layers and the identified LearningMatch architecture.",
+                    "quote": "A Linear layer is used for the final layer in both Em-\nbedding Layers and Crunch Layers. The architecture of\nLearningMatch was determined by trial and error. We\nfound that the depth of the Embedding Layers did not\nhave a significant impact on the accuracy of Learning-\nMatch, see Figure 5.\nWe also found that 5 layers in\nthe Crunch Layers was the best depth because Learning-\nMatch’s performance did not improve significantly with\n6 layers, see Figure 6. Additional layers in the Learning-\nMatch model results in an increased time to predict the\nmatch. Various experiments were conducted using differ-\nent neural network architectures and the one presented\nin this paper was determined to be the fastest and the\nmost accurate."
+                  }
+                ],
+                "model_identifier": "LearningMatch",
+                "rationale": "Target actually calls LearningMatch; its registered constructor specifies the dense Siamese architecture.",
+                "source": {
+                  "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+                  "pdf_pages": 11,
+                  "source_url": "https://arxiv.org/pdf/2502.01361v1",
+                  "source_version_id": "arxiv:2502.01361v1"
+                },
+                "source_entry_id": "arxiv:2502.01361",
+                "target_evidence": {
+                  "native_end_offset": 2813,
+                  "native_page_text_sha256": "d6fbbdca12d0920ee888260851b77f95458463bf54550764e3750eb494483b8b",
+                  "native_start_offset": 2542,
+                  "pdf_page": 2,
+                  "purpose": "The target actually executes the named parameter-input Siamese model.",
+                  "quote": "A trained LearningMatch model is integrated into a\nstochastic template bank generation algorithm and then\nrun on GPUs. LearningMatch is a Siamese neural net-\nwork that predicts the match between two gravitational-\nwave templates given their mass and spin parameters\n[38]."
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "model_type": "neural_network",
@@ -137905,7 +138127,6 @@
         "detection"
       ],
       "model_types": [
-        "cnn",
         "rnn_lstm"
       ],
       "confidence": 0.85
@@ -138108,20 +138329,14 @@
         "cnn"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The executed GWAK search uses recurrent autoencoders, reconstruction/coherence features, a linear classifier and a four-neuron heuristic score. Convolutional methods occur in reference titles; the described method has no CNN branch.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "rnn_lstm",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.rnn.lstm",
-        "review_status": "registered"
-      }
-    ],
+    "model_provenance": [],
     "performance_review": {
       "additional_models": [],
       "admission_changed": false,
@@ -138251,14 +138466,6 @@
       "title": "A Neural Network-Based Search for Unmodeled Transients in LIGO-Virgo-KAGRA's Third Observing Run"
     },
     "model_usage": [
-      {
-        "model_type": "cnn",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
       {
         "model_type": "rnn_lstm",
         "usage_roles": [
@@ -154317,7 +154524,6 @@
         "detection"
       ],
       "model_types": [
-        "cnn",
         "neural_network"
       ],
       "confidence": 0.85
@@ -154411,20 +154617,14 @@
         "cnn"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The implemented SimpleMLP consists of Flatten/Linear/Dropout layers and explicitly uses an MLP. CNN appears only in a cited prior-work title, not as an implemented, compared or substantively discussed convolutional method in this study.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
-      }
-    ],
+    "model_provenance": [],
     "performance_review": {
       "additional_models": [],
       "admission_changed": false,
@@ -154554,14 +154754,6 @@
       "title": "Transfer Learning Adapts to Changing PSD in Gravitational Wave Data"
     },
     "model_usage": [
-      {
-        "model_type": "cnn",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
       {
         "model_type": "neural_network",
         "usage_roles": [
@@ -155853,12 +156045,26 @@
         "classification"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The authors explicitly reuse a WaveNet convolutional architecture for all three classifiers; this is the executed method, not the introductory CNN literature list.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "III.\nWAVENET\nOriginally designed for the generation of audio speech\nwaveforms, WaveNet is a convolutional neural network\n[25] architecture designed to learn sequential data char-\nacteristics [77]. The architecture achieves this by using\ncausal convolutions, which impose a canonical time di-\nrection on the data, and allow for better predictions to\nbe made. Such concepts are widely used in speech recog-\nnition, where recurrent neural networks have been shown\nto be highly effective [78] by directing the flow of infor-\nmation between layers. The WaveNet architecture uses\ndilation in its causal convolutions to capture this effect.\nDilations allow the network to have a wide receptive net\nreaching back through its layers at a limited cost, as in-\nformation is dilated by removing neurons from the feed-\nforward loop. The name of the dilations is derived from\nthe increasing number of neurons that are disregarded in\nevery subsequent layer.\nThe WaveNet architecture has previously seen success\nboth in the generation of triggers for intermediate-mass\nblack holes [26] and the classification problem of dis-\ntinguishing between cosmic string cusp signals and blip\nglitches [36]. In the current work the architecture from\n[36] is used, with only the dimensionality of the dense\nlayer being changed, as the throughput data will be\nof a lower sampling rate.\nThe architecture is there-\nfore adapted from waveform generation to binary clas-\nsification on datasets generated by current-generation\ngravitational-wave observatories.\nThe neural networks\nare implemented in PyTorch [79] and run on the LIGO\nData Grid, specifically on an NVIDIA A30 GPU.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:35:09.297800+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:4437f88e3eaf042c2531a8ba892ba72260c324edfe0d29b9017f9149c24ff65f",
+        "source_version_id": "arxiv:2410.07855v1",
+        "source_url": "https://arxiv.org/pdf/2410.07855v1"
       }
     ],
     "performance_review": {
@@ -155942,10 +156148,23 @@
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2410.07855v1",
+            "source": {
+              "asset_id": "sha256:4437f88e3eaf042c2531a8ba892ba72260c324edfe0d29b9017f9149c24ff65f",
+              "source_version_id": "arxiv:2410.07855v1",
+              "source_url": "https://arxiv.org/pdf/2410.07855v1"
+            },
+            "pdf_page": 3,
+            "quote": "III.\nWAVENET\nOriginally designed for the generation of audio speech\nwaveforms, WaveNet is a convolutional neural network\n[25] architecture designed to learn sequential data char-\nacteristics [77]. The architecture achieves this by using\ncausal convolutions, which impose a canonical time di-\nrection on the data, and allow for better predictions to\nbe made. Such concepts are widely used in speech recog-\nnition, where recurrent neural networks have been shown\nto be highly effective [78] by directing the flow of infor-\nmation between layers. The WaveNet architecture uses\ndilation in its causal convolutions to capture this effect.\nDilations allow the network to have a wide receptive net\nreaching back through its layers at a limited cost, as in-\nformation is dilated by removing neurons from the feed-\nforward loop. The name of the dilations is derived from\nthe increasing number of neurons that are disregarded in\nevery subsequent layer.\nThe WaveNet architecture has previously seen success\nboth in the generation of triggers for intermediate-mass\nblack holes [26] and the classification problem of dis-\ntinguishing between cosmic string cusp signals and blip\nglitches [36]. In the current work the architecture from\n[36] is used, with only the dimensionality of the dense\nlayer being changed, as the throughput data will be\nof a lower sampling rate.\nThe architecture is there-\nfore adapted from waveform generation to binary clas-\nsification on datasets generated by current-generation\ngravitational-wave observatories.\nThe neural networks\nare implemented in PyTorch [79] and run on the LIGO\nData Grid, specifically on an NVIDIA A30 GPU.",
+            "reviewed_at": "2026-12-11T12:35:09.297800+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -159136,28 +159355,39 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The comparison actually trains and evaluates a recurrent network with two SimpleRNN layers. The existing RNN/LSTM family tag denotes RNN here; the introductory LSTM citation is not the implemented architecture.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "rnn_lstm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "B.\nAlgorithms\nWe use two deep learning algorithms, Convolutional\nNeural Networks (CNN) and Recurrent Neural Networks\n(RNN), and six classical ML algorithms: Random For-\nest (RF), Support Vector Machines (SVM), Na¨ıve Bayes\n(NB), Logistic Regression (LR), k-Nearest Neighbors (k-\nNN), and eXtreme Gradient Boosting (XGB). Before the\nML analysis, all waveforms are normalized by dividing\nthem by their amplitudes D · ∆h. We train our models\nand optimize their hyperparameters using the GR data.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:44:46.562922+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:6a3fa6a0e050cb425cbfa6ecac7574428c0f31919f7783dd76abcb8333d685bd",
+        "source_version_id": "sv:arxiv-2409.14508v2",
+        "source_url": "https://arxiv.org/pdf/2409.14508v2"
       },
       {
         "model_type": "rnn_lstm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "TABLE II. Architecture of the RNN model employed in this study. The model consists of four layers: two SimpleRNN layers\nfollowed by two Dense layers. The SimpleRNN layers contain 64 and 128 units, respectively, while the Dense layers include 64\nunits with ReLU activation and 4 units with Softmax activation, facilitating the final classification output.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:44:46.562922+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:6a3fa6a0e050cb425cbfa6ecac7574428c0f31919f7783dd76abcb8333d685bd",
+        "source_version_id": "sv:arxiv-2409.14508v2",
+        "source_url": "https://arxiv.org/pdf/2409.14508v2"
       }
     ],
     "performance_review": {
@@ -159337,10 +159567,35 @@
       {
         "model_type": "rnn_lstm",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "abylkairov2024Evaluating",
+            "source": {
+              "asset_id": "sha256:6a3fa6a0e050cb425cbfa6ecac7574428c0f31919f7783dd76abcb8333d685bd",
+              "source_version_id": "sv:arxiv-2409.14508v2",
+              "source_url": "https://arxiv.org/pdf/2409.14508v2"
+            },
+            "pdf_page": 3,
+            "quote": "B.\nAlgorithms\nWe use two deep learning algorithms, Convolutional\nNeural Networks (CNN) and Recurrent Neural Networks\n(RNN), and six classical ML algorithms: Random For-\nest (RF), Support Vector Machines (SVM), Na¨ıve Bayes\n(NB), Logistic Regression (LR), k-Nearest Neighbors (k-\nNN), and eXtreme Gradient Boosting (XGB). Before the\nML analysis, all waveforms are normalized by dividing\nthem by their amplitudes D · ∆h. We train our models\nand optimize their hyperparameters using the GR data.",
+            "reviewed_at": "2026-12-11T12:44:46.562922+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "abylkairov2024Evaluating",
+            "source": {
+              "asset_id": "sha256:6a3fa6a0e050cb425cbfa6ecac7574428c0f31919f7783dd76abcb8333d685bd",
+              "source_version_id": "sv:arxiv-2409.14508v2",
+              "source_url": "https://arxiv.org/pdf/2409.14508v2"
+            },
+            "pdf_page": 4,
+            "quote": "TABLE II. Architecture of the RNN model employed in this study. The model consists of four layers: two SimpleRNN layers\nfollowed by two Dense layers. The SimpleRNN layers contain 64 and 128 units, respectively, while the Dense layers include 64\nunits with ReLU activation and 4 units with Softmax activation, facilitating the final classification output.",
+            "reviewed_at": "2026-12-11T12:44:46.562922+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -172254,8 +172509,8 @@
     },
     "model_review": {
       "normalizing_flow": true,
-      "reason": "Paper explicitly uses Masked Autoregressive Flows (a type of normalizing flow) to construct likelihood surrogates. PCA and autoencoders used for data compression preprocessing.",
-      "basis": "available_method_text",
+      "reason": "Sequential neural likelihood explicitly implements and trains a conditional MAF, rather than mentioning flows only as an SBI alternative. PCA is fitted on 50,000 simulated waveforms and used in the named PCA-SNL inference branch. It is also compared with nonlinear autoencoder compression; it does not independently establish collection eligibility.",
+      "basis": "registered_pdf",
       "scope": "model_labels_only"
     },
     "inference_methods": [
@@ -172270,7 +172525,8 @@
         "role": "primary",
         "source_field": "methodology",
         "quote": "Uses normalizing flows (Masked Autoregressive Flows) to construct neural network surrogates of the likelihood function",
-        "review_status": "text_supported"
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:45:31.498920+00:00"
       },
       {
         "model_type": "autoencoder",
@@ -172278,7 +172534,8 @@
         "role": "component",
         "source_field": "contributions",
         "quote": "Introduces modular pipeline with data compression via PCA and autoencoders",
-        "review_status": "text_supported"
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:45:31.498920+00:00"
       },
       {
         "model_type": "pca",
@@ -172286,7 +172543,60 @@
         "role": "component",
         "source_field": "methodology",
         "quote": "employs dimensionality reduction (PCA/autoencoders) to handle high-dimensional data",
-        "review_status": "text_supported"
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:45:31.498920+00:00"
+      },
+      {
+        "model_type": "normalizing_flow",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "expressible as the output of a neural network. There are several options in the literature [91].\nIn this work, we choose to implement Masked Autoregressive Flows (MAFs) [92]. These are\ndescribed as an element-wise set of affine transformations:",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:45:31.498920+00:00",
+        "pdf_page": 10,
+        "asset_id": "sha256:166e3961fda8832f79a1ab0c9b470c1426b8a7ac9c05c8bed8b52118facce295",
+        "source_version_id": "sv:arxiv-2406.00565v3",
+        "source_url": "https://arxiv.org/pdf/2406.00565v3"
+      },
+      {
+        "model_type": "normalizing_flow",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "This dataset is\nused to train our MAF and obtain a set of weights and biases φ1 and their corresponding\nlikelihood function pφ1(x | θ). This would conclude single-round NLE. SNL adds to this by\niterating this analysis over multiple rounds. We can draw Nsim new samples of θ from the\n(approximate) target posterior pφ1(θ | xo) ∝pφ1(xo | θ) p(θ) using MCMC. Those samples,\nand their corresponding simulated x, are then appended to the dataset {xi, θi}, and training\nis resumed to update φ1 into φ2 and obtain pφ2",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:45:31.498920+00:00",
+        "pdf_page": 11,
+        "asset_id": "sha256:166e3961fda8832f79a1ab0c9b470c1426b8a7ac9c05c8bed8b52118facce295",
+        "source_version_id": "sv:arxiv-2406.00565v3",
+        "source_url": "https://arxiv.org/pdf/2406.00565v3"
+      },
+      {
+        "model_type": "pca",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The most basic strategy to compress the data used in this work is Principal Component\nAnalysis (PCA) (see, e.g., [95]).\nThe procedure is as follows: first, a dataset of 50000\nwaveforms, with parameters drawn from our prior distributions (see Table 1), is produced.\nThe elements of this dataset are stacked into a 50000 × 14400 matrix onto which PCA is\nperformed.\nFrom this, we obtain a representation of this dataset in terms of the 14400\nprincipal components derived from it.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:45:31.498920+00:00",
+        "pdf_page": 14,
+        "asset_id": "sha256:166e3961fda8832f79a1ab0c9b470c1426b8a7ac9c05c8bed8b52118facce295",
+        "source_version_id": "sv:arxiv-2406.00565v3",
+        "source_url": "https://arxiv.org/pdf/2406.00565v3"
+      },
+      {
+        "model_type": "pca",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Figure 3: Reconstruction of the TDI A channel for PCA (above) and autoencoders (below).\nThe left figures show performance on noise-free data: the original data is shown in blue,\nand the reconstruction after compression in orange. The right figures show noisy data: the\ncolours are the same, but blue is now noisy data, with the added red showing the noise-free\nrealization for reference.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:45:31.498920+00:00",
+        "pdf_page": 19,
+        "asset_id": "sha256:166e3961fda8832f79a1ab0c9b470c1426b8a7ac9c05c8bed8b52118facce295",
+        "source_version_id": "sv:arxiv-2406.00565v3",
+        "source_url": "https://arxiv.org/pdf/2406.00565v3"
       }
     ],
     "performance_review": {
@@ -172437,18 +172747,68 @@
       {
         "model_type": "normalizing_flow",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "vílchez2024Efficient",
+            "source": {
+              "asset_id": "sha256:166e3961fda8832f79a1ab0c9b470c1426b8a7ac9c05c8bed8b52118facce295",
+              "source_version_id": "sv:arxiv-2406.00565v3",
+              "source_url": "https://arxiv.org/pdf/2406.00565v3"
+            },
+            "pdf_page": 10,
+            "quote": "expressible as the output of a neural network. There are several options in the literature [91].\nIn this work, we choose to implement Masked Autoregressive Flows (MAFs) [92]. These are\ndescribed as an element-wise set of affine transformations:",
+            "reviewed_at": "2026-12-11T12:45:31.498920+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "vílchez2024Efficient",
+            "source": {
+              "asset_id": "sha256:166e3961fda8832f79a1ab0c9b470c1426b8a7ac9c05c8bed8b52118facce295",
+              "source_version_id": "sv:arxiv-2406.00565v3",
+              "source_url": "https://arxiv.org/pdf/2406.00565v3"
+            },
+            "pdf_page": 11,
+            "quote": "This dataset is\nused to train our MAF and obtain a set of weights and biases φ1 and their corresponding\nlikelihood function pφ1(x | θ). This would conclude single-round NLE. SNL adds to this by\niterating this analysis over multiple rounds. We can draw Nsim new samples of θ from the\n(approximate) target posterior pφ1(θ | xo) ∝pφ1(xo | θ) p(θ) using MCMC. Those samples,\nand their corresponding simulated x, are then appended to the dataset {xi, θi}, and training\nis resumed to update φ1 into φ2 and obtain pφ2",
+            "reviewed_at": "2026-12-11T12:45:31.498920+00:00"
+          }
+        ]
       },
       {
         "model_type": "pca",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "vílchez2024Efficient",
+            "source": {
+              "asset_id": "sha256:166e3961fda8832f79a1ab0c9b470c1426b8a7ac9c05c8bed8b52118facce295",
+              "source_version_id": "sv:arxiv-2406.00565v3",
+              "source_url": "https://arxiv.org/pdf/2406.00565v3"
+            },
+            "pdf_page": 14,
+            "quote": "The most basic strategy to compress the data used in this work is Principal Component\nAnalysis (PCA) (see, e.g., [95]).\nThe procedure is as follows: first, a dataset of 50000\nwaveforms, with parameters drawn from our prior distributions (see Table 1), is produced.\nThe elements of this dataset are stacked into a 50000 × 14400 matrix onto which PCA is\nperformed.\nFrom this, we obtain a representation of this dataset in terms of the 14400\nprincipal components derived from it.",
+            "reviewed_at": "2026-12-11T12:45:31.498920+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "vílchez2024Efficient",
+            "source": {
+              "asset_id": "sha256:166e3961fda8832f79a1ab0c9b470c1426b8a7ac9c05c8bed8b52118facce295",
+              "source_version_id": "sv:arxiv-2406.00565v3",
+              "source_url": "https://arxiv.org/pdf/2406.00565v3"
+            },
+            "pdf_page": 19,
+            "quote": "Figure 3: Reconstruction of the TDI A channel for PCA (above) and autoencoders (below).\nThe left figures show performance on noise-free data: the original data is shown in blue,\nand the reconstruction after compression in orange. The right figures show noisy data: the\ncolours are the same, but blue is now noisy data, with the added red showing the noise-free\nrealization for reference.",
+            "reviewed_at": "2026-12-11T12:45:31.498920+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -175157,7 +175517,6 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "classical_ml",
         "physics_informed_neural_network"
       ],
       "confidence": 0.95
@@ -175214,14 +175573,19 @@
         "registered_value": "generic"
       }
     ],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual surrogate is an MLP trained with a TOV-equation and boundary-condition loss. The paper specifies additional neural EoS solvers, not a separate classical-ML algorithm; the generic legacy bucket duplicates and obscures the known PINN method.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
+    "model_provenance": [],
+    "original_labels": {
+      "model_types": [
+        "classical_ml"
+      ]
+    },
     "performance_review": {
       "additional_models": [
         "physics_informed_neural_network"
@@ -175320,14 +175684,6 @@
       "title": "Deep TOV to characterize Neutron Stars"
     },
     "model_usage": [
-      {
-        "model_type": "classical_ml",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
       {
         "model_type": "physics_informed_neural_network",
         "usage_roles": [
@@ -190562,7 +190918,6 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml",
         "evolutionary_algorithm"
       ],
       "confidence": 0.95
@@ -190630,16 +190985,19 @@
         "detector_data",
         "gw_signals",
         "detector_characterization"
+      ],
+      "model_types": [
+        "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual implementation is explicitly a particle-swarm numerical search for the matched-filter likelihood maximum. No separate trained classical classifier is specified; retain the already documented optimizer fact rather than adding a second generic ML model.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
+    "model_provenance": [],
     "performance_review": {
       "additional_models": [
         "evolutionary_algorithm"
@@ -190738,14 +191096,6 @@
       "title": "Glitch Veto Based on Unphysical Gravitational Wave Binary Inspiral Templates"
     },
     "model_usage": [
-      {
-        "model_type": "classical_ml",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
       {
         "model_type": "evolutionary_algorithm",
         "usage_roles": [
@@ -194960,8 +195310,7 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "cnn",
-        "ensemble"
+        "cnn"
       ],
       "confidence": 0.95
     },
@@ -195100,22 +195449,16 @@
       },
       "title": "Deep Learning for Parameter Estimation of Supermassive Binary Black Holes with Simulated LISA Data"
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "MCD, probabilistic-output and variational CNNs are evaluated separately. Repeated stochastic forward passes estimate each model’s uncertainty; the paper does not implement an aggregate prediction across separately trained models. The explicit ensemble title occurs only in the references.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
-    "model_provenance": [
-      {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
-      }
-    ],
+    "model_provenance": [],
     "performance_review": {
       "additional_models": [],
       "admission_changed": false,
@@ -195288,14 +195631,6 @@
             "reviewed_at": "2026-12-11T09:30:42.357917+00:00"
           }
         ]
-      },
-      {
-        "model_type": "ensemble",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
       }
     ],
     "citation": {
@@ -195949,7 +196284,8 @@
         "detection"
       ],
       "model_types": [
-        "synthetic_training_data"
+        "cnn",
+        "inception_v4"
       ]
     },
     "registered_models": {},
@@ -196043,14 +196379,59 @@
       "sort_key": "2024-00-00"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Synthetic training data is the study’s data-generation contribution, not a model architecture. The actual classifiers are explicitly named and tested; preserve the data-generation fact in this review rather than count it as a separate model. The paper implements and evaluates image CNN classifiers, selecting an Inception-v4 network for its best model. The chosen and trained best classifier is explicitly an Inception-v4 network from timm, with its hyperparameters and evaluation given.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "synthetic_training_data",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Index Terms— Continuous Gravitational Waves Detec-\ntion, Physics-Based Synthetic Data, SFTs, CNNs",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:47:15.388093+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:8e2b209b3fa5feb8606ca891c3840a84f038bd30b575d79bd732d462db4ced66",
+        "source_version_id": "doi:10.1109/icassp48485.2024.10445938",
+        "source_url": "https://doi.org/10.1109/icassp48485.2024.10445938"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "5. MODEL\nWe have tested multiple image classification models on our\ngenerated data, namely mobilenetv3 large 100, vgg,\nseresnext101 64x4d and inception v4.\nThe best model – an inception v4 network created by\ntimm [17] – was found by hyperparameter optimization us-\ning optuna [16]. The parameter ranges fed to optuna and\nthe chosen results are given in Table 4.\nTraining the model for the 17 epochs took 47 minutes on\nan NVIDIA A100 GPU. Inferencing 2473 files takes 3 min-\nutes 20 seconds on that same GPU. It achieved a maximum\naccuracy of 76% on the evaluation data. In order to ensure the\ntraining data was not biasing the evaluation, we performed a\ncross validation on our dataset, by randomly excluding 20%\nof data as the evaluation dataset. This showed no difference in\nmax accuracy, which means arbitrary data can be chosen as an\nevaluation dataset. We analyzed the network using saliency\nmaps as proposed by Simonyan et al. [18].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:47:15.388093+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:8e2b209b3fa5feb8606ca891c3840a84f038bd30b575d79bd732d462db4ced66",
+        "source_version_id": "doi:10.1109/icassp48485.2024.10445938",
+        "source_url": "https://doi.org/10.1109/icassp48485.2024.10445938"
+      },
+      {
+        "model_type": "inception_v4",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "5. MODEL\nWe have tested multiple image classification models on our\ngenerated data, namely mobilenetv3 large 100, vgg,\nseresnext101 64x4d and inception v4.\nThe best model – an inception v4 network created by\ntimm [17] – was found by hyperparameter optimization us-\ning optuna [16]. The parameter ranges fed to optuna and\nthe chosen results are given in Table 4.\nTraining the model for the 17 epochs took 47 minutes on\nan NVIDIA A100 GPU. Inferencing 2473 files takes 3 min-\nutes 20 seconds on that same GPU. It achieved a maximum\naccuracy of 76% on the evaluation data. In order to ensure the\ntraining data was not biasing the evaluation, we performed a\ncross validation on our dataset, by randomly excluding 20%\nof data as the evaluation dataset. This showed no difference in\nmax accuracy, which means arbitrary data can be chosen as an\nevaluation dataset. We analyzed the network using saliency\nmaps as proposed by Simonyan et al. [18].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:47:15.388093+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:8e2b209b3fa5feb8606ca891c3840a84f038bd30b575d79bd732d462db4ced66",
+        "source_version_id": "doi:10.1109/icassp48485.2024.10445938",
+        "source_url": "https://doi.org/10.1109/icassp48485.2024.10445938"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "synthetic_training_data"
+      ]
+    },
     "performance_review": {
       "additional_models": [],
       "admission_changed": false,
@@ -196130,12 +196511,58 @@
     },
     "model_usage": [
       {
-        "model_type": "synthetic_training_data",
+        "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1109/icassp48485.2024.10445938",
+            "source": {
+              "asset_id": "sha256:8e2b209b3fa5feb8606ca891c3840a84f038bd30b575d79bd732d462db4ced66",
+              "source_version_id": "doi:10.1109/icassp48485.2024.10445938",
+              "source_url": "https://doi.org/10.1109/icassp48485.2024.10445938"
+            },
+            "pdf_page": 1,
+            "quote": "Index Terms— Continuous Gravitational Waves Detec-\ntion, Physics-Based Synthetic Data, SFTs, CNNs",
+            "reviewed_at": "2026-12-11T12:47:15.388093+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1109/icassp48485.2024.10445938",
+            "source": {
+              "asset_id": "sha256:8e2b209b3fa5feb8606ca891c3840a84f038bd30b575d79bd732d462db4ced66",
+              "source_version_id": "doi:10.1109/icassp48485.2024.10445938",
+              "source_url": "https://doi.org/10.1109/icassp48485.2024.10445938"
+            },
+            "pdf_page": 4,
+            "quote": "5. MODEL\nWe have tested multiple image classification models on our\ngenerated data, namely mobilenetv3 large 100, vgg,\nseresnext101 64x4d and inception v4.\nThe best model – an inception v4 network created by\ntimm [17] – was found by hyperparameter optimization us-\ning optuna [16]. The parameter ranges fed to optuna and\nthe chosen results are given in Table 4.\nTraining the model for the 17 epochs took 47 minutes on\nan NVIDIA A100 GPU. Inferencing 2473 files takes 3 min-\nutes 20 seconds on that same GPU. It achieved a maximum\naccuracy of 76% on the evaluation data. In order to ensure the\ntraining data was not biasing the evaluation, we performed a\ncross validation on our dataset, by randomly excluding 20%\nof data as the evaluation dataset. This showed no difference in\nmax accuracy, which means arbitrary data can be chosen as an\nevaluation dataset. We analyzed the network using saliency\nmaps as proposed by Simonyan et al. [18].",
+            "reviewed_at": "2026-12-11T12:47:15.388093+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "inception_v4",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1109/icassp48485.2024.10445938",
+            "source": {
+              "asset_id": "sha256:8e2b209b3fa5feb8606ca891c3840a84f038bd30b575d79bd732d462db4ced66",
+              "source_version_id": "doi:10.1109/icassp48485.2024.10445938",
+              "source_url": "https://doi.org/10.1109/icassp48485.2024.10445938"
+            },
+            "pdf_page": 4,
+            "quote": "5. MODEL\nWe have tested multiple image classification models on our\ngenerated data, namely mobilenetv3 large 100, vgg,\nseresnext101 64x4d and inception v4.\nThe best model – an inception v4 network created by\ntimm [17] – was found by hyperparameter optimization us-\ning optuna [16]. The parameter ranges fed to optuna and\nthe chosen results are given in Table 4.\nTraining the model for the 17 epochs took 47 minutes on\nan NVIDIA A100 GPU. Inferencing 2473 files takes 3 min-\nutes 20 seconds on that same GPU. It achieved a maximum\naccuracy of 76% on the evaluation data. In order to ensure the\ntraining data was not biasing the evaluation, we performed a\ncross validation on our dataset, by randomly excluding 20%\nof data as the evaluation dataset. This showed no difference in\nmax accuracy, which means arbitrary data can be chosen as an\nevaluation dataset. We analyzed the network using saliency\nmaps as proposed by Simonyan et al. [18].",
+            "reviewed_at": "2026-12-11T12:47:15.388093+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -197334,8 +197761,8 @@
       ],
       "model_types": [
         "cnn",
-        "ensemble",
         "neural_network",
+        "rnn_lstm",
         "transformer"
       ],
       "confidence": 0.95
@@ -197471,28 +197898,65 @@
       },
       "title": "Gravitational Wave Search by Time-Scale-Recursive Denoising and Matched Filtering"
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The implemented denoiser contains convolutional/Inception modules and the waveform classifier has five convolutional layers. This broad family describes the actually trained convolutional/recurrent waveform classifier and hybrid denoising networks; it is not a separate additional method. The recursive pipeline selects the optimal denoising model and terminates or proceeds to a longer time scale. Multiple available networks and cited prior ensembles do not establish an ensemble prediction/aggregation method in this implementation. The implemented waveform classifier explicitly includes two LSTM layers after its convolutional blocks.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Inception modules, Transformer Encoders, and Resid-\nual blocks, whereas the up-sampling part is made up of In-\nception modules, Residual blocks, and Convolutional mod-\nules.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:47:52.031058+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:f0bedbfabb38f08ca0420bc811fcb711f9a5d6364ddc351a93ce703babab6aae",
+        "source_version_id": "doi:10.1007/s11433-024-2469-4:local-layout-sha256-f0bedbfabb38",
+        "source_url": "https://doi.org/10.1007/s11433-024-2469-4"
       },
       {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "transformer",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "revised by the model designed by Gabbard et al. [20], and\nthe network structure is shown in Table 2. The waveform\nclassiﬁcation model consists of ﬁve convolutional layers, two\nmax pooling layers and two long short term memory lay-\ners (LSTM). The nonlinear activation function Elu is used\nin all layers except for the last fully connected layer and two\nLSTMs.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:47:52.031058+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f0bedbfabb38f08ca0420bc811fcb711f9a5d6364ddc351a93ce703babab6aae",
+        "source_version_id": "doi:10.1007/s11433-024-2469-4:local-layout-sha256-f0bedbfabb38",
+        "source_url": "https://doi.org/10.1007/s11433-024-2469-4"
       },
       {
         "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.dnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "revised by the model designed by Gabbard et al. [20], and\nthe network structure is shown in Table 2. The waveform\nclassiﬁcation model consists of ﬁve convolutional layers, two\nmax pooling layers and two long short term memory lay-\ners (LSTM). The nonlinear activation function Elu is used\nin all layers except for the last fully connected layer and two\nLSTMs.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:47:52.031058+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f0bedbfabb38f08ca0420bc811fcb711f9a5d6364ddc351a93ce703babab6aae",
+        "source_version_id": "doi:10.1007/s11433-024-2469-4:local-layout-sha256-f0bedbfabb38",
+        "source_url": "https://doi.org/10.1007/s11433-024-2469-4"
+      },
+      {
+        "model_type": "rnn_lstm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "revised by the model designed by Gabbard et al. [20], and\nthe network structure is shown in Table 2. The waveform\nclassiﬁcation model consists of ﬁve convolutional layers, two\nmax pooling layers and two long short term memory lay-\ners (LSTM). The nonlinear activation function Elu is used\nin all layers except for the last fully connected layer and two\nLSTMs.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:47:52.031058+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f0bedbfabb38f08ca0420bc811fcb711f9a5d6364ddc351a93ce703babab6aae",
+        "source_version_id": "doi:10.1007/s11433-024-2469-4:local-layout-sha256-f0bedbfabb38",
+        "source_url": "https://doi.org/10.1007/s11433-024-2469-4"
       }
     ],
     "performance_review": {
@@ -197627,26 +198091,77 @@
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
-      {
-        "model_type": "ensemble",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "ma2024Gravitationala",
+            "source": {
+              "asset_id": "sha256:f0bedbfabb38f08ca0420bc811fcb711f9a5d6364ddc351a93ce703babab6aae",
+              "source_version_id": "doi:10.1007/s11433-024-2469-4:local-layout-sha256-f0bedbfabb38",
+              "source_url": "https://doi.org/10.1007/s11433-024-2469-4"
+            },
+            "pdf_page": 6,
+            "quote": "Inception modules, Transformer Encoders, and Resid-\nual blocks, whereas the up-sampling part is made up of In-\nception modules, Residual blocks, and Convolutional mod-\nules.",
+            "reviewed_at": "2026-12-11T12:47:52.031058+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "ma2024Gravitationala",
+            "source": {
+              "asset_id": "sha256:f0bedbfabb38f08ca0420bc811fcb711f9a5d6364ddc351a93ce703babab6aae",
+              "source_version_id": "doi:10.1007/s11433-024-2469-4:local-layout-sha256-f0bedbfabb38",
+              "source_url": "https://doi.org/10.1007/s11433-024-2469-4"
+            },
+            "pdf_page": 8,
+            "quote": "revised by the model designed by Gabbard et al. [20], and\nthe network structure is shown in Table 2. The waveform\nclassiﬁcation model consists of ﬁve convolutional layers, two\nmax pooling layers and two long short term memory lay-\ners (LSTM). The nonlinear activation function Elu is used\nin all layers except for the last fully connected layer and two\nLSTMs.",
+            "reviewed_at": "2026-12-11T12:47:52.031058+00:00"
+          }
+        ]
       },
       {
         "model_type": "neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "ma2024Gravitationala",
+            "source": {
+              "asset_id": "sha256:f0bedbfabb38f08ca0420bc811fcb711f9a5d6364ddc351a93ce703babab6aae",
+              "source_version_id": "doi:10.1007/s11433-024-2469-4:local-layout-sha256-f0bedbfabb38",
+              "source_url": "https://doi.org/10.1007/s11433-024-2469-4"
+            },
+            "pdf_page": 8,
+            "quote": "revised by the model designed by Gabbard et al. [20], and\nthe network structure is shown in Table 2. The waveform\nclassiﬁcation model consists of ﬁve convolutional layers, two\nmax pooling layers and two long short term memory lay-\ners (LSTM). The nonlinear activation function Elu is used\nin all layers except for the last fully connected layer and two\nLSTMs.",
+            "reviewed_at": "2026-12-11T12:47:52.031058+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "rnn_lstm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "ma2024Gravitationala",
+            "source": {
+              "asset_id": "sha256:f0bedbfabb38f08ca0420bc811fcb711f9a5d6364ddc351a93ce703babab6aae",
+              "source_version_id": "doi:10.1007/s11433-024-2469-4:local-layout-sha256-f0bedbfabb38",
+              "source_url": "https://doi.org/10.1007/s11433-024-2469-4"
+            },
+            "pdf_page": 8,
+            "quote": "revised by the model designed by Gabbard et al. [20], and\nthe network structure is shown in Table 2. The waveform\nclassiﬁcation model consists of ﬁve convolutional layers, two\nmax pooling layers and two long short term memory lay-\ners (LSTM). The nonlinear activation function Elu is used\nin all layers except for the last fully connected layer and two\nLSTMs.",
+            "reviewed_at": "2026-12-11T12:47:52.031058+00:00"
+          }
+        ]
       },
       {
         "model_type": "transformer",
@@ -201436,23 +201951,117 @@
         "classification"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target executes and retrains MSNRnet, retaining original subnetworks in a specified mass range. Its explicitly cited registered constructor confirms CNN-based U-Net denoising. The use and construction sources are separately bound; introductory CNN citations are not used as implementation evidence.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "gan",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Within the MSNRnet framework, we initially utilize\nthe envelope extraction network [34] to predict the sig-\nnificant time that needs to be analyzed. Subsequently, we\nemploy ten denoising networks to generate preliminary\ntemplates. Following this, we engage the astrophysical\norigin discrimination networks to select the templates.\nUltimately, the selected templates are used in matched\nfiltering. The framework’s output provides an explanation\nregarding the matched filtering signal-to-noise ratio.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:52:02.938996+00:00",
+        "method_dependencies": [
+          {
+            "evidence": [
+              {
+                "native_end_offset": 2577,
+                "native_page_text_sha256": "6e04cb15a6209e0bf31f67c627a3a0c73aaed6dcce74d4551f1911615652bd9b",
+                "native_start_offset": 2350,
+                "pdf_page": 3,
+                "purpose": "Original construction adopts a U-Net-like denoiser and specifies common structure.",
+                "quote": "The U-Net-like model for the envelope extraction task is\nquite effective [31]. We have also adopted the U-Net-like\nmodel for denoising, and its structure is shown in Fig. 2.\nWe use the same model structure for all the denoising"
+              },
+              {
+                "native_end_offset": 4669,
+                "native_page_text_sha256": "cc60746234feb832eb1e38c4c711a7cfab740065854e390c8ad440894e304de8",
+                "native_start_offset": 3755,
+                "pdf_page": 8,
+                "purpose": "The named constructor explicitly states the actual U-Net is CNN-based, rather than WaveNet.",
+                "quote": "The U-Net employed in the current study is based on\nconvolutional neural networks (CNNs). However, CNN-\nbased models exhibit a limitation in modeling long-range\ndependencies. Convolution operators are restricted to local\nreceptive fields. Only after traversing multiple convolu-\ntional layers does perceiving long-range dependencies\nbecome possible.\nDifferently from CNNs, the WaveNet tackles the limi-\ntation of local receptive fields by employing deeper models\nand using dilated convolutional layers [44]. In order to\navoid the huge neuron number of a denoising model which\nis too computationally expensive to us, we insist on using\nCNN rather than WaveNet in the current work. Since the\ndenoising models constitute just one component of our\ncomprehensive framework MSNRnet, it is straightforward to\nreplace WaveNet [44], LSTM [45], Waveformer [46],\nand other possibilities with CNN within the framework\nMSNRnet."
+              }
+            ],
+            "model_identifier": "MSNRnet",
+            "rationale": "The target names and retrains MSNRnet; its cited constructor explicitly gives CNN-based U-Net components. Keep the two PDF registrations separate.",
+            "source": {
+              "asset_id": "sha256:ce257186abb8671126646b2eb3d99466c4d8d8da75e6fc944a46da5021c3e146",
+              "pdf_pages": 22,
+              "source_url": "https://doi.org/10.1103/physrevd.109.043009",
+              "source_version_id": "doi:10.1103/physrevd.109.043009:local-layout-sha256-ce257186abb8"
+            },
+            "source_entry_id": "ma2024Usinga",
+            "target_evidence": {
+              "native_end_offset": 1484,
+              "native_page_text_sha256": "703f5b28051de8fa15613ee5bdd7decbeb012bb36fa00083d35308384b71e77f",
+              "native_start_offset": 986,
+              "pdf_page": 2,
+              "purpose": "The target actually executes the named denoising/discrimination network bank.",
+              "quote": "Within the MSNRnet framework, we initially utilize\nthe envelope extraction network [34] to predict the sig-\nnificant time that needs to be analyzed. Subsequently, we\nemploy ten denoising networks to generate preliminary\ntemplates. Following this, we engage the astrophysical\norigin discrimination networks to select the templates.\nUltimately, the selected templates are used in matched\nfiltering. The framework’s output provides an explanation\nregarding the matched filtering signal-to-noise ratio."
+            }
+          }
+        ],
+        "pdf_page": 2,
+        "asset_id": "sha256:cb934d30f9c39478f2b610ab775df97e73cd4649d7fcd0836f7d277c05f33900",
+        "source_version_id": "doi:10.1103/physrevd.110.063010",
+        "source_url": "https://doi.org/10.1103/physrevd.110.063010"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Given the impressively low false alarm rate for the mass\nrange ð5M⊙; 10M⊙Þ exhibited by the original MSNRnet,\nfor this parameter space, we use the models trained\nin the previous work [65]. For other mass ranges, we\ntrain both denoising networks and astrophysical discrimi-\nnation networks using the aforementioned methodology.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:52:02.938996+00:00",
+        "method_dependencies": [
+          {
+            "evidence": [
+              {
+                "native_end_offset": 2577,
+                "native_page_text_sha256": "6e04cb15a6209e0bf31f67c627a3a0c73aaed6dcce74d4551f1911615652bd9b",
+                "native_start_offset": 2350,
+                "pdf_page": 3,
+                "purpose": "Original construction adopts a U-Net-like denoiser and specifies common structure.",
+                "quote": "The U-Net-like model for the envelope extraction task is\nquite effective [31]. We have also adopted the U-Net-like\nmodel for denoising, and its structure is shown in Fig. 2.\nWe use the same model structure for all the denoising"
+              },
+              {
+                "native_end_offset": 4669,
+                "native_page_text_sha256": "cc60746234feb832eb1e38c4c711a7cfab740065854e390c8ad440894e304de8",
+                "native_start_offset": 3755,
+                "pdf_page": 8,
+                "purpose": "The named constructor explicitly states the actual U-Net is CNN-based, rather than WaveNet.",
+                "quote": "The U-Net employed in the current study is based on\nconvolutional neural networks (CNNs). However, CNN-\nbased models exhibit a limitation in modeling long-range\ndependencies. Convolution operators are restricted to local\nreceptive fields. Only after traversing multiple convolu-\ntional layers does perceiving long-range dependencies\nbecome possible.\nDifferently from CNNs, the WaveNet tackles the limi-\ntation of local receptive fields by employing deeper models\nand using dilated convolutional layers [44]. In order to\navoid the huge neuron number of a denoising model which\nis too computationally expensive to us, we insist on using\nCNN rather than WaveNet in the current work. Since the\ndenoising models constitute just one component of our\ncomprehensive framework MSNRnet, it is straightforward to\nreplace WaveNet [44], LSTM [45], Waveformer [46],\nand other possibilities with CNN within the framework\nMSNRnet."
+              }
+            ],
+            "model_identifier": "MSNRnet",
+            "rationale": "The target names and retrains MSNRnet; its cited constructor explicitly gives CNN-based U-Net components. Keep the two PDF registrations separate.",
+            "source": {
+              "asset_id": "sha256:ce257186abb8671126646b2eb3d99466c4d8d8da75e6fc944a46da5021c3e146",
+              "pdf_pages": 22,
+              "source_url": "https://doi.org/10.1103/physrevd.109.043009",
+              "source_version_id": "doi:10.1103/physrevd.109.043009:local-layout-sha256-ce257186abb8"
+            },
+            "source_entry_id": "ma2024Usinga",
+            "target_evidence": {
+              "native_end_offset": 1484,
+              "native_page_text_sha256": "703f5b28051de8fa15613ee5bdd7decbeb012bb36fa00083d35308384b71e77f",
+              "native_start_offset": 986,
+              "pdf_page": 2,
+              "purpose": "The target actually executes the named denoising/discrimination network bank.",
+              "quote": "Within the MSNRnet framework, we initially utilize\nthe envelope extraction network [34] to predict the sig-\nnificant time that needs to be analyzed. Subsequently, we\nemploy ten denoising networks to generate preliminary\ntemplates. Following this, we engage the astrophysical\norigin discrimination networks to select the templates.\nUltimately, the selected templates are used in matched\nfiltering. The framework’s output provides an explanation\nregarding the matched filtering signal-to-noise ratio."
+            }
+          }
+        ],
+        "pdf_page": 5,
+        "asset_id": "sha256:cb934d30f9c39478f2b610ab775df97e73cd4649d7fcd0836f7d277c05f33900",
+        "source_version_id": "doi:10.1103/physrevd.110.063010",
+        "source_url": "https://doi.org/10.1103/physrevd.110.063010"
       }
     ],
     "performance_review": {
@@ -201582,10 +202191,113 @@
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "ma2024Using",
+            "source": {
+              "asset_id": "sha256:cb934d30f9c39478f2b610ab775df97e73cd4649d7fcd0836f7d277c05f33900",
+              "source_version_id": "doi:10.1103/physrevd.110.063010",
+              "source_url": "https://doi.org/10.1103/physrevd.110.063010"
+            },
+            "pdf_page": 2,
+            "quote": "Within the MSNRnet framework, we initially utilize\nthe envelope extraction network [34] to predict the sig-\nnificant time that needs to be analyzed. Subsequently, we\nemploy ten denoising networks to generate preliminary\ntemplates. Following this, we engage the astrophysical\norigin discrimination networks to select the templates.\nUltimately, the selected templates are used in matched\nfiltering. The framework’s output provides an explanation\nregarding the matched filtering signal-to-noise ratio.",
+            "reviewed_at": "2026-12-11T12:52:02.938996+00:00",
+            "method_dependencies": [
+              {
+                "evidence": [
+                  {
+                    "native_end_offset": 2577,
+                    "native_page_text_sha256": "6e04cb15a6209e0bf31f67c627a3a0c73aaed6dcce74d4551f1911615652bd9b",
+                    "native_start_offset": 2350,
+                    "pdf_page": 3,
+                    "purpose": "Original construction adopts a U-Net-like denoiser and specifies common structure.",
+                    "quote": "The U-Net-like model for the envelope extraction task is\nquite effective [31]. We have also adopted the U-Net-like\nmodel for denoising, and its structure is shown in Fig. 2.\nWe use the same model structure for all the denoising"
+                  },
+                  {
+                    "native_end_offset": 4669,
+                    "native_page_text_sha256": "cc60746234feb832eb1e38c4c711a7cfab740065854e390c8ad440894e304de8",
+                    "native_start_offset": 3755,
+                    "pdf_page": 8,
+                    "purpose": "The named constructor explicitly states the actual U-Net is CNN-based, rather than WaveNet.",
+                    "quote": "The U-Net employed in the current study is based on\nconvolutional neural networks (CNNs). However, CNN-\nbased models exhibit a limitation in modeling long-range\ndependencies. Convolution operators are restricted to local\nreceptive fields. Only after traversing multiple convolu-\ntional layers does perceiving long-range dependencies\nbecome possible.\nDifferently from CNNs, the WaveNet tackles the limi-\ntation of local receptive fields by employing deeper models\nand using dilated convolutional layers [44]. In order to\navoid the huge neuron number of a denoising model which\nis too computationally expensive to us, we insist on using\nCNN rather than WaveNet in the current work. Since the\ndenoising models constitute just one component of our\ncomprehensive framework MSNRnet, it is straightforward to\nreplace WaveNet [44], LSTM [45], Waveformer [46],\nand other possibilities with CNN within the framework\nMSNRnet."
+                  }
+                ],
+                "model_identifier": "MSNRnet",
+                "rationale": "The target names and retrains MSNRnet; its cited constructor explicitly gives CNN-based U-Net components. Keep the two PDF registrations separate.",
+                "source": {
+                  "asset_id": "sha256:ce257186abb8671126646b2eb3d99466c4d8d8da75e6fc944a46da5021c3e146",
+                  "pdf_pages": 22,
+                  "source_url": "https://doi.org/10.1103/physrevd.109.043009",
+                  "source_version_id": "doi:10.1103/physrevd.109.043009:local-layout-sha256-ce257186abb8"
+                },
+                "source_entry_id": "ma2024Usinga",
+                "target_evidence": {
+                  "native_end_offset": 1484,
+                  "native_page_text_sha256": "703f5b28051de8fa15613ee5bdd7decbeb012bb36fa00083d35308384b71e77f",
+                  "native_start_offset": 986,
+                  "pdf_page": 2,
+                  "purpose": "The target actually executes the named denoising/discrimination network bank.",
+                  "quote": "Within the MSNRnet framework, we initially utilize\nthe envelope extraction network [34] to predict the sig-\nnificant time that needs to be analyzed. Subsequently, we\nemploy ten denoising networks to generate preliminary\ntemplates. Following this, we engage the astrophysical\norigin discrimination networks to select the templates.\nUltimately, the selected templates are used in matched\nfiltering. The framework’s output provides an explanation\nregarding the matched filtering signal-to-noise ratio."
+                }
+              }
+            ]
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "ma2024Using",
+            "source": {
+              "asset_id": "sha256:cb934d30f9c39478f2b610ab775df97e73cd4649d7fcd0836f7d277c05f33900",
+              "source_version_id": "doi:10.1103/physrevd.110.063010",
+              "source_url": "https://doi.org/10.1103/physrevd.110.063010"
+            },
+            "pdf_page": 5,
+            "quote": "Given the impressively low false alarm rate for the mass\nrange ð5M⊙; 10M⊙Þ exhibited by the original MSNRnet,\nfor this parameter space, we use the models trained\nin the previous work [65]. For other mass ranges, we\ntrain both denoising networks and astrophysical discrimi-\nnation networks using the aforementioned methodology.",
+            "reviewed_at": "2026-12-11T12:52:02.938996+00:00",
+            "method_dependencies": [
+              {
+                "evidence": [
+                  {
+                    "native_end_offset": 2577,
+                    "native_page_text_sha256": "6e04cb15a6209e0bf31f67c627a3a0c73aaed6dcce74d4551f1911615652bd9b",
+                    "native_start_offset": 2350,
+                    "pdf_page": 3,
+                    "purpose": "Original construction adopts a U-Net-like denoiser and specifies common structure.",
+                    "quote": "The U-Net-like model for the envelope extraction task is\nquite effective [31]. We have also adopted the U-Net-like\nmodel for denoising, and its structure is shown in Fig. 2.\nWe use the same model structure for all the denoising"
+                  },
+                  {
+                    "native_end_offset": 4669,
+                    "native_page_text_sha256": "cc60746234feb832eb1e38c4c711a7cfab740065854e390c8ad440894e304de8",
+                    "native_start_offset": 3755,
+                    "pdf_page": 8,
+                    "purpose": "The named constructor explicitly states the actual U-Net is CNN-based, rather than WaveNet.",
+                    "quote": "The U-Net employed in the current study is based on\nconvolutional neural networks (CNNs). However, CNN-\nbased models exhibit a limitation in modeling long-range\ndependencies. Convolution operators are restricted to local\nreceptive fields. Only after traversing multiple convolu-\ntional layers does perceiving long-range dependencies\nbecome possible.\nDifferently from CNNs, the WaveNet tackles the limi-\ntation of local receptive fields by employing deeper models\nand using dilated convolutional layers [44]. In order to\navoid the huge neuron number of a denoising model which\nis too computationally expensive to us, we insist on using\nCNN rather than WaveNet in the current work. Since the\ndenoising models constitute just one component of our\ncomprehensive framework MSNRnet, it is straightforward to\nreplace WaveNet [44], LSTM [45], Waveformer [46],\nand other possibilities with CNN within the framework\nMSNRnet."
+                  }
+                ],
+                "model_identifier": "MSNRnet",
+                "rationale": "The target names and retrains MSNRnet; its cited constructor explicitly gives CNN-based U-Net components. Keep the two PDF registrations separate.",
+                "source": {
+                  "asset_id": "sha256:ce257186abb8671126646b2eb3d99466c4d8d8da75e6fc944a46da5021c3e146",
+                  "pdf_pages": 22,
+                  "source_url": "https://doi.org/10.1103/physrevd.109.043009",
+                  "source_version_id": "doi:10.1103/physrevd.109.043009:local-layout-sha256-ce257186abb8"
+                },
+                "source_entry_id": "ma2024Usinga",
+                "target_evidence": {
+                  "native_end_offset": 1484,
+                  "native_page_text_sha256": "703f5b28051de8fa15613ee5bdd7decbeb012bb36fa00083d35308384b71e77f",
+                  "native_start_offset": 986,
+                  "pdf_page": 2,
+                  "purpose": "The target actually executes the named denoising/discrimination network bank.",
+                  "quote": "Within the MSNRnet framework, we initially utilize\nthe envelope extraction network [34] to predict the sig-\nnificant time that needs to be analyzed. Subsequently, we\nemploy ten denoising networks to generate preliminary\ntemplates. Following this, we engage the astrophysical\norigin discrimination networks to select the templates.\nUltimately, the selected templates are used in matched\nfiltering. The framework’s output provides an explanation\nregarding the matched filtering signal-to-noise ratio."
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "model_type": "gan",
@@ -205329,7 +206041,8 @@
       ],
       "model_types": [
         "cnn",
-        "unet"
+        "unet",
+        "vgg"
       ],
       "confidence": 0.95
     },
@@ -205471,18 +206184,39 @@
       },
       "title": "The Detection, Extraction and Parameter Estimation of Extreme-Mass-Ratio Inspirals with Deep Learning"
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The authors actually train a four-down/four-up U-Net with skip connections to extract EMRI signals from noisy time-frequency images, separate from the detection CNN. The parameter-estimation branch explicitly trains a VGG network on extracted EMRI signals. The paper does not establish a numbered VGG variant, so none is inferred.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "unet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "After\nsuccessfully\nrecognizing\nEMRI\nsig-\nnals,\nwe\nemploy\nthe\nUNet\nnetwork\nto\nextract\nthem [31].\nThe extraction process utilizes signal-\nwith-noise\nas\ninput\ndata\nand\npure\nsignals\nas\nthe\ntarget\n(https://github.com/milesial/Pytorch-\nUNet/tree/master/unet). This Unet network’s architec-\nture is illustrated in Fig. 3, which depicts the process\nof extracting the final time-frequency signal from the\noriginal image.\nUNet comprises an encoder and a decoder. The en-\ncoder is composed of four “Down” blocks, reducing the\ninput image’s resolution and extracting the crucial fea-\ntures. The decoder, composed of four “Up” blocks, per-\nforms upsampling to restore features to the input size,",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:53:02.534700+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:0620996062fe74fb28c442b6b497b62ce530969196b9b7cd3a49a4dffe2b06f2",
+        "source_version_id": "sv:arxiv-2311.18640v1",
+        "source_url": "https://arxiv.org/pdf/2311.18640v1"
       },
       {
-        "model_type": "unet",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn.unet",
-        "review_status": "registered"
+        "model_type": "vgg",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Fol-\nlowing this, we again use the previous UNet model to\nextract signals from the noise and input these extracted\nsignals to the VGG network. The true parameters of the\nsignals are the targets. The network undergoes 50 epochs\nof training.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:53:02.534700+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:0620996062fe74fb28c442b6b497b62ce530969196b9b7cd3a49a4dffe2b06f2",
+        "source_version_id": "sv:arxiv-2311.18640v1",
+        "source_url": "https://arxiv.org/pdf/2311.18640v1"
       },
       {
         "model_type": "cnn",
@@ -205619,10 +206353,44 @@
       {
         "model_type": "unet",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "qianyunyun2024detection",
+            "source": {
+              "asset_id": "sha256:0620996062fe74fb28c442b6b497b62ce530969196b9b7cd3a49a4dffe2b06f2",
+              "source_version_id": "sv:arxiv-2311.18640v1",
+              "source_url": "https://arxiv.org/pdf/2311.18640v1"
+            },
+            "pdf_page": 3,
+            "quote": "After\nsuccessfully\nrecognizing\nEMRI\nsig-\nnals,\nwe\nemploy\nthe\nUNet\nnetwork\nto\nextract\nthem [31].\nThe extraction process utilizes signal-\nwith-noise\nas\ninput\ndata\nand\npure\nsignals\nas\nthe\ntarget\n(https://github.com/milesial/Pytorch-\nUNet/tree/master/unet). This Unet network’s architec-\nture is illustrated in Fig. 3, which depicts the process\nof extracting the final time-frequency signal from the\noriginal image.\nUNet comprises an encoder and a decoder. The en-\ncoder is composed of four “Down” blocks, reducing the\ninput image’s resolution and extracting the crucial fea-\ntures. The decoder, composed of four “Up” blocks, per-\nforms upsampling to restore features to the input size,",
+            "reviewed_at": "2026-12-11T12:53:02.534700+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "vgg",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "qianyunyun2024detection",
+            "source": {
+              "asset_id": "sha256:0620996062fe74fb28c442b6b497b62ce530969196b9b7cd3a49a4dffe2b06f2",
+              "source_version_id": "sv:arxiv-2311.18640v1",
+              "source_url": "https://arxiv.org/pdf/2311.18640v1"
+            },
+            "pdf_page": 4,
+            "quote": "Fol-\nlowing this, we again use the previous UNet model to\nextract signals from the noise and input these extracted\nsignals to the VGG network. The true parameters of the\nsignals are the targets. The network undergoes 50 epochs\nof training.",
+            "reviewed_at": "2026-12-11T12:53:02.534700+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -214478,8 +215246,7 @@
       ],
       "model_types": [
         "autoencoder",
-        "classical_ml",
-        "vae"
+        "cnn"
       ],
       "confidence": 0.95
     },
@@ -214591,17 +215358,39 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The periodic-convolution autoencoder has a deterministic bottleneck and a mean-squared reconstruction loss, with no sampled variational latent posterior or KL objective. Ordinary autoencoding is not VAE. The learner is a deep convolutional autoencoder. Fractal-dimension encoding and deterministic channel selection do not establish a separate classical classifier. The implemented and trained encoder/decoder uses periodic, downsampling and upsampling convolutions.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The outline of the autoencoder’s structure is presented\nin Fig. 5. Periodic convolutions were implemented with\ntensorflow [88] and keras [89] using a custom approach:\ngiven input with c auxiliary channels and t time bins, the\ninput gets duplicated and concatenated along the channel\naxis, removing the last channel, as it is represented in\nFig 6. In this way, each cyclic permutation of channels\nis seen only once. Thus, the dimensionality of the input\nfed into the model is (c, t) + (c −1, t) = (2c −1, t), (see\nsecond block of Fig. 5 where the concatenation happens).\nTo maintain the time dimension, we convolve along the\nchannel dimension with a kernel size k = c × 1, stride\ns = 1, filters f = 120 and no padding.\nThis custom\napproach ensures that there is no specific spacial ordering\nin the vertical (channel) dimension and that the model\ncan capture correlations between all the channels.\nOnce the first convolutional layer has captured the\ndata patterns between arbitrary channels, the rest of the\nencoder architecture has the goal of constraining the data\ninto an embedded space. Thus, it consists of two con-\nventional downsampling convolutional layers with kernel\nsizes k = 5 × 1 and k = 2 × 1 with f = 150, respectively,\nrepresented in Fig. 5 in dark orange. The decoder struc-\nture is a mirror of the encoder, but with up-sampling\nconvolutional layers instead, coloured in blue in Fig. 5.\nThe resulting embedded space has a dimensionality of\n5 × 56 with f = 150, which we will use to detect anoma-\nlies.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:53:51.215306+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:ff5d3f0b416ec206bba7c8c5e495a2162b6143b4be790e8fbf3fe4ab50a081f1",
+        "source_version_id": "sv:arxiv-2310.03453v1",
+        "source_url": "https://arxiv.org/pdf/2310.03453v1"
       },
       {
-        "model_type": "vae",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "After each convolutional layer a ReLU activation func-\ntion is employed to introduce non-linearity in the model\n(see Fig. 5 in orange). The ReLU activation function\navoids vanishing gradients [90]. The model was trained\nfor 500 epochs and a batch size of 168, using the Adam\noptimizer [91], with a learning rate lr = 10−3. The loss\nfunction employed is the Mean Squared Error (MSE) loss,\nwhich represents the cumulative squared error between\nthe input and its reconstruction [92].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:53:51.215306+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:ff5d3f0b416ec206bba7c8c5e495a2162b6143b4be790e8fbf3fe4ab50a081f1",
+        "source_version_id": "sv:arxiv-2310.03453v1",
+        "source_url": "https://arxiv.org/pdf/2310.03453v1"
       }
     ],
     "performance_review": {
@@ -214745,20 +215534,37 @@
         ]
       },
       {
-        "model_type": "classical_ml",
+        "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
-      {
-        "model_type": "vae",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023LaguartaDetectionanomaliesamongst",
+            "source": {
+              "asset_id": "sha256:ff5d3f0b416ec206bba7c8c5e495a2162b6143b4be790e8fbf3fe4ab50a081f1",
+              "source_version_id": "sv:arxiv-2310.03453v1",
+              "source_url": "https://arxiv.org/pdf/2310.03453v1"
+            },
+            "pdf_page": 7,
+            "quote": "The outline of the autoencoder’s structure is presented\nin Fig. 5. Periodic convolutions were implemented with\ntensorflow [88] and keras [89] using a custom approach:\ngiven input with c auxiliary channels and t time bins, the\ninput gets duplicated and concatenated along the channel\naxis, removing the last channel, as it is represented in\nFig 6. In this way, each cyclic permutation of channels\nis seen only once. Thus, the dimensionality of the input\nfed into the model is (c, t) + (c −1, t) = (2c −1, t), (see\nsecond block of Fig. 5 where the concatenation happens).\nTo maintain the time dimension, we convolve along the\nchannel dimension with a kernel size k = c × 1, stride\ns = 1, filters f = 120 and no padding.\nThis custom\napproach ensures that there is no specific spacial ordering\nin the vertical (channel) dimension and that the model\ncan capture correlations between all the channels.\nOnce the first convolutional layer has captured the\ndata patterns between arbitrary channels, the rest of the\nencoder architecture has the goal of constraining the data\ninto an embedded space. Thus, it consists of two con-\nventional downsampling convolutional layers with kernel\nsizes k = 5 × 1 and k = 2 × 1 with f = 150, respectively,\nrepresented in Fig. 5 in dark orange. The decoder struc-\nture is a mirror of the encoder, but with up-sampling\nconvolutional layers instead, coloured in blue in Fig. 5.\nThe resulting embedded space has a dimensionality of\n5 × 56 with f = 150, which we will use to detect anoma-\nlies.",
+            "reviewed_at": "2026-12-11T12:53:51.215306+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023LaguartaDetectionanomaliesamongst",
+            "source": {
+              "asset_id": "sha256:ff5d3f0b416ec206bba7c8c5e495a2162b6143b4be790e8fbf3fe4ab50a081f1",
+              "source_version_id": "sv:arxiv-2310.03453v1",
+              "source_url": "https://arxiv.org/pdf/2310.03453v1"
+            },
+            "pdf_page": 7,
+            "quote": "After each convolutional layer a ReLU activation func-\ntion is employed to introduce non-linearity in the model\n(see Fig. 5 in orange). The ReLU activation function\navoids vanishing gradients [90]. The model was trained\nfor 500 epochs and a batch size of 168, using the Adam\noptimizer [91], with a learning rate lr = 10−3. The loss\nfunction employed is the Mean Squared Error (MSE) loss,\nwhich represents the cumulative squared error between\nthe input and its reconstruction [92].",
+            "reviewed_at": "2026-12-11T12:53:51.215306+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -221217,23 +222023,39 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Three separately trained stream-specific WaveNet classifiers are explicitly combined by the arithmetic mean of their prediction probabilities. This is an implemented prediction ensemble, not merely independent comparative models.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "C.\nDesign and Parameter Choices\nThe first major design choice is the use of an ensemble.\nInstead of training a single network on the three streams,\none network was trained for each, and the three final net-\nworks were combined into an ensemble. This has several\nadvantages. The first is the handling of different glitches\nbeing injected into the streams, therefore not allowing the\nensemble to resort to using coincidence for its classifica-\ntion and forcing it to consider morphologies. Second, the\nindependent networks can learn different characteristics\nduring their training phase, averaging out to a more well-\ninformed final decision by the ensemble. This average is\ntaken literally, as the probability P(x) output by the en-\nsemble for an example x = (x0, x1, x2) of strains is the\naverage of the components networks Pi for i ∈{0, 1, 2}:\nP(x) = P0(x0) + P1(x1) + P2(x2)\n3\n.\n(6)",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:54:47.019434+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:478f3400fbaba7f88eaa955d5e26208899a9a948b7ae839a9cf8130e473d7506",
+        "source_version_id": "sv:arxiv-2308.12323v2",
+        "source_url": "https://arxiv.org/pdf/2308.12323v2"
       },
       {
         "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "wavenet",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn.wavenet",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In the training phase, each separate network was\ntrained independently for 20 epochs, resulting in the\ntraining and validation cross-entropy losses shown in Fig.\n9. This phase was repeated multiple times to ensure the\noptimiser did not get stuck in an avoidable local min-\nimum.\nIt can be read from the validation losses that\nbecause of the small batch size, overfitting started be-\ntween the second and fourth epochs, marked by vertical\nlines.\nFrom here on, an ensemble is defined by the three or-\ndered epochs at which the training of the networks was\nhalted, denoting the ensemble so created as an [i, j, k]-\nensemble for i, j, k between the values of 0 and 19.\nChoosing weights according to the times where overfit-\nting started, the [2, 4, 2]-ensemble was established as the\ninitial candidate. Classifiers defined by nearby stopping\ntimes in the i, j, k lattice were checked by brute force iter-\nation but gave no improvement over the [2, 4, 2]-ensemble.\nThis ensemble was therefore chosen.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:54:47.019434+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:478f3400fbaba7f88eaa955d5e26208899a9a948b7ae839a9cf8130e473d7506",
+        "source_version_id": "sv:arxiv-2308.12323v2",
+        "source_url": "https://arxiv.org/pdf/2308.12323v2"
       },
       {
         "model_type": "cnn",
@@ -221405,10 +222227,35 @@
       {
         "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023MeijerGravitationalWaveSearchesCosmica",
+            "source": {
+              "asset_id": "sha256:478f3400fbaba7f88eaa955d5e26208899a9a948b7ae839a9cf8130e473d7506",
+              "source_version_id": "sv:arxiv-2308.12323v2",
+              "source_url": "https://arxiv.org/pdf/2308.12323v2"
+            },
+            "pdf_page": 6,
+            "quote": "C.\nDesign and Parameter Choices\nThe first major design choice is the use of an ensemble.\nInstead of training a single network on the three streams,\none network was trained for each, and the three final net-\nworks were combined into an ensemble. This has several\nadvantages. The first is the handling of different glitches\nbeing injected into the streams, therefore not allowing the\nensemble to resort to using coincidence for its classifica-\ntion and forcing it to consider morphologies. Second, the\nindependent networks can learn different characteristics\nduring their training phase, averaging out to a more well-\ninformed final decision by the ensemble. This average is\ntaken literally, as the probability P(x) output by the en-\nsemble for an example x = (x0, x1, x2) of strains is the\naverage of the components networks Pi for i ∈{0, 1, 2}:\nP(x) = P0(x0) + P1(x1) + P2(x2)\n3\n.\n(6)",
+            "reviewed_at": "2026-12-11T12:54:47.019434+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023MeijerGravitationalWaveSearchesCosmica",
+            "source": {
+              "asset_id": "sha256:478f3400fbaba7f88eaa955d5e26208899a9a948b7ae839a9cf8130e473d7506",
+              "source_version_id": "sv:arxiv-2308.12323v2",
+              "source_url": "https://arxiv.org/pdf/2308.12323v2"
+            },
+            "pdf_page": 6,
+            "quote": "In the training phase, each separate network was\ntrained independently for 20 epochs, resulting in the\ntraining and validation cross-entropy losses shown in Fig.\n9. This phase was repeated multiple times to ensure the\noptimiser did not get stuck in an avoidable local min-\nimum.\nIt can be read from the validation losses that\nbecause of the small batch size, overfitting started be-\ntween the second and fourth epochs, marked by vertical\nlines.\nFrom here on, an ensemble is defined by the three or-\ndered epochs at which the training of the networks was\nhalted, denoting the ensemble so created as an [i, j, k]-\nensemble for i, j, k between the values of 0 and 19.\nChoosing weights according to the times where overfit-\nting started, the [2, 4, 2]-ensemble was established as the\ninitial candidate. Classifiers defined by nearby stopping\ntimes in the i, j, k lattice were checked by brute force iter-\nation but gave no improvement over the [2, 4, 2]-ensemble.\nThis ensemble was therefore chosen.",
+            "reviewed_at": "2026-12-11T12:54:47.019434+00:00"
+          }
+        ]
       },
       {
         "model_type": "wavenet",
@@ -243114,7 +243961,8 @@
       ],
       "model_types": [
         "autoencoder",
-        "vae"
+        "cnn",
+        "xgboost"
       ],
       "confidence": 0.95
     },
@@ -243214,18 +244062,39 @@
         "vae"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The encoder and decoder minimize deterministic input/output MSE and are fixed for inference; no variational latent posterior or KL loss is defined. The source describes a convolutional autoencoder, not a VAE. The implemented Keras autoencoder explicitly contains multiple convolutional layers. The actual cWB search adds autoencoder MSE to the features used by XGBoost, and compares this combined configuration with XGBoost alone.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "vae",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We build the network using the deep-learning application programming interface Keras\n[55].\nThe autoencoder is made of multiple convolutional layers, one of the most\nrecognized machine-learning algorithm to extrapolate relevant features in time-series and\nimages. More details on the architecture of the network are reported in the Appendix\nB.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:54:24.042301+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:f79114875a0547e1903c4e166e11c412a9a52b2e20ea2e435e2f8ef8d46e83fa",
+        "source_version_id": "sv:arxiv-2303.05986v1",
+        "source_url": "https://arxiv.org/pdf/2303.05986v1"
       },
       {
-        "model_type": "autoencoder",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ae",
-        "review_status": "registered"
+        "model_type": "xgboost",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We include the obtained MSE in the list of\nsummary statistics used by XGBoost to perform the signal-noise separation in cWB.\nThis conﬁguration will be referred as XGBoost + AE model, while the conﬁguration\nwithout the autoencoder statistic will be referred simply as XGBoost model. The cWB\npipeline’s set up and the hyperparameters employed for the XGBoost tuning are equal\nfor the two conﬁgurations, and the same used for the generic GWT search performed",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:54:24.042301+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:f79114875a0547e1903c4e166e11c412a9a52b2e20ea2e435e2f8ef8d46e83fa",
+        "source_version_id": "sv:arxiv-2303.05986v1",
+        "source_url": "https://arxiv.org/pdf/2303.05986v1"
       }
     ],
     "performance_review": {
@@ -243356,12 +244225,46 @@
         ]
       },
       {
-        "model_type": "vae",
+        "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023Biniautoencoderneuralnetwork",
+            "source": {
+              "asset_id": "sha256:f79114875a0547e1903c4e166e11c412a9a52b2e20ea2e435e2f8ef8d46e83fa",
+              "source_version_id": "sv:arxiv-2303.05986v1",
+              "source_url": "https://arxiv.org/pdf/2303.05986v1"
+            },
+            "pdf_page": 7,
+            "quote": "We build the network using the deep-learning application programming interface Keras\n[55].\nThe autoencoder is made of multiple convolutional layers, one of the most\nrecognized machine-learning algorithm to extrapolate relevant features in time-series and\nimages. More details on the architecture of the network are reported in the Appendix\nB.",
+            "reviewed_at": "2026-12-11T12:54:24.042301+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "xgboost",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023Biniautoencoderneuralnetwork",
+            "source": {
+              "asset_id": "sha256:f79114875a0547e1903c4e166e11c412a9a52b2e20ea2e435e2f8ef8d46e83fa",
+              "source_version_id": "sv:arxiv-2303.05986v1",
+              "source_url": "https://arxiv.org/pdf/2303.05986v1"
+            },
+            "pdf_page": 9,
+            "quote": "We include the obtained MSE in the list of\nsummary statistics used by XGBoost to perform the signal-noise separation in cWB.\nThis conﬁguration will be referred as XGBoost + AE model, while the conﬁguration\nwithout the autoencoder statistic will be referred simply as XGBoost model. The cWB\npipeline’s set up and the hyperparameters employed for the XGBoost tuning are equal\nfor the two conﬁgurations, and the same used for the generic GWT search performed",
+            "reviewed_at": "2026-12-11T12:54:24.042301+00:00"
+          }
+        ]
       }
     ],
     "citation": {
@@ -267584,7 +268487,8 @@
       ],
       "model_types": [
         "cnn",
-        "ensemble"
+        "ensemble",
+        "xgboost"
       ],
       "confidence": 0.85
     },
@@ -267669,7 +268573,7 @@
     },
     "model_review": {
       "normalizing_flow": false,
-      "reason": "CNN submissions are explicitly evaluated. The legacy ensemble facet is retained as unreviewed, not upgraded by the paper’s admission or by generic challenge participation.",
+      "reason": "The actually evaluated cWB submission uses XGBoost boosted decision trees. This supports tree-ensemble use; the collection of independent submissions, best-model restarts and detector coincidence do not themselves establish a neural ensemble. The cWB challenge submission explicitly reuses and evaluates the ML-enhanced XGBoost model for signal/noise ranking.",
       "basis": "registered_pdf",
       "scope": "model_labels_only"
     },
@@ -267682,8 +268586,60 @@
         "source_field": "registered_pdf",
         "quote": "MFCNN is a semi-coherent\nsearch model.\nThe basic idea of the model is to use\nwaveform templates as learnable weights in neural net-\nwork layers.\nAnalogously to the standard coincident\nmatched-ﬁltering searches the output of each matched-\nﬁltering layer is maximized and normalized in the unit\nof matched-ﬁltering SNRs for each GW detector. How-\never, triggers are not generated on a single detector. The\nremaining part of the neural network is a usual convo-\nlutional neural network that is employed afterwards to\njointly analyze the output from all detectors.",
         "review_status": "text_supported",
-        "reviewed_at": "2026-12-10T08:37:47.470379+00:00",
+        "reviewed_at": "2026-12-11T12:55:57.075453+00:00",
         "pdf_page": 8,
+        "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+        "source_version_id": "sv:arxiv-2209.11146v1",
+        "source_url": "https://arxiv.org/pdf/2209.11146v1"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Recently, a boosted decision-tree algorithm, eXtreme-\nGradient Boost (XGBoost) [116], was adopted and im-\nplemented within the cWB framework to automate the\nsignal-noise classiﬁcation of the cWB events [54]. Two\ntypes of input data are used for the supervised training:\n8 The\ncorresponding\nauthors\nfor\nthe\ncWB\nsubmission\nare\nFrancesco Salemi, Gabriele Vedovato, Sergey Klimenko, Tan-\nmaya Mishra.\nsignal events (from simulations) and noise events (from\nbackground estimations).\nFor each of those, a subset\nof cWB summary statistics is fed to XGBoost as input\nfeatures to train a signal-noise model.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:55:57.075453+00:00",
+        "pdf_page": 11,
+        "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+        "source_version_id": "sv:arxiv-2209.11146v1",
+        "source_url": "https://arxiv.org/pdf/2209.11146v1"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For this study, we chose to use machine learning-\nenhanced cWB; however, cWB typically rejects weak\ncandidate triggers (i.e., with FAR ≫1 per year) at\nearly production stages. Moreover, the whole workﬂow\nis optimized for a trigger production which saturates at\nFAR ≈30 to 50 per month. Therefore, we modiﬁed cWB\nto increase the event production rate by almost 2 orders\nof magnitude: the result is a cWB with sub-threshold\ncapabilities, able to speed up computation and reduce\nmemory allocations.\nWhile trying to provide the most “generic” result for\nthis study, it was decided to re-use the XGBoost model\nwhich was developed for\n[56]: it should be noted that\nthe model was trained on noise and signal events sets\nthat diﬀer substantially from those adopted for the data",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:55:57.075453+00:00",
+        "pdf_page": 11,
+        "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+        "source_version_id": "sv:arxiv-2209.11146v1",
+        "source_url": "https://arxiv.org/pdf/2209.11146v1"
+      },
+      {
+        "model_type": "xgboost",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Recently, a boosted decision-tree algorithm, eXtreme-\nGradient Boost (XGBoost) [116], was adopted and im-\nplemented within the cWB framework to automate the\nsignal-noise classiﬁcation of the cWB events [54]. Two\ntypes of input data are used for the supervised training:\n8 The\ncorresponding\nauthors\nfor\nthe\ncWB\nsubmission\nare\nFrancesco Salemi, Gabriele Vedovato, Sergey Klimenko, Tan-\nmaya Mishra.\nsignal events (from simulations) and noise events (from\nbackground estimations).\nFor each of those, a subset\nof cWB summary statistics is fed to XGBoost as input\nfeatures to train a signal-noise model.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:55:57.075453+00:00",
+        "pdf_page": 11,
+        "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+        "source_version_id": "sv:arxiv-2209.11146v1",
+        "source_url": "https://arxiv.org/pdf/2209.11146v1"
+      },
+      {
+        "model_type": "xgboost",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For this study, we chose to use machine learning-\nenhanced cWB; however, cWB typically rejects weak\ncandidate triggers (i.e., with FAR ≫1 per year) at\nearly production stages. Moreover, the whole workﬂow\nis optimized for a trigger production which saturates at\nFAR ≈30 to 50 per month. Therefore, we modiﬁed cWB\nto increase the event production rate by almost 2 orders\nof magnitude: the result is a cWB with sub-threshold\ncapabilities, able to speed up computation and reduce\nmemory allocations.\nWhile trying to provide the most “generic” result for\nthis study, it was decided to re-use the XGBoost model\nwhich was developed for\n[56]: it should be noted that\nthe model was trained on noise and signal events sets\nthat diﬀer substantially from those adopted for the data",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T12:55:57.075453+00:00",
+        "pdf_page": 11,
         "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
         "source_version_id": "sv:arxiv-2209.11146v1",
         "source_url": "https://arxiv.org/pdf/2209.11146v1"
@@ -267817,10 +268773,68 @@
       {
         "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022SchäferMLGWSC1firstMachine",
+            "source": {
+              "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+              "source_version_id": "sv:arxiv-2209.11146v1",
+              "source_url": "https://arxiv.org/pdf/2209.11146v1"
+            },
+            "pdf_page": 11,
+            "quote": "Recently, a boosted decision-tree algorithm, eXtreme-\nGradient Boost (XGBoost) [116], was adopted and im-\nplemented within the cWB framework to automate the\nsignal-noise classiﬁcation of the cWB events [54]. Two\ntypes of input data are used for the supervised training:\n8 The\ncorresponding\nauthors\nfor\nthe\ncWB\nsubmission\nare\nFrancesco Salemi, Gabriele Vedovato, Sergey Klimenko, Tan-\nmaya Mishra.\nsignal events (from simulations) and noise events (from\nbackground estimations).\nFor each of those, a subset\nof cWB summary statistics is fed to XGBoost as input\nfeatures to train a signal-noise model.",
+            "reviewed_at": "2026-12-11T12:55:57.075453+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022SchäferMLGWSC1firstMachine",
+            "source": {
+              "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+              "source_version_id": "sv:arxiv-2209.11146v1",
+              "source_url": "https://arxiv.org/pdf/2209.11146v1"
+            },
+            "pdf_page": 11,
+            "quote": "For this study, we chose to use machine learning-\nenhanced cWB; however, cWB typically rejects weak\ncandidate triggers (i.e., with FAR ≫1 per year) at\nearly production stages. Moreover, the whole workﬂow\nis optimized for a trigger production which saturates at\nFAR ≈30 to 50 per month. Therefore, we modiﬁed cWB\nto increase the event production rate by almost 2 orders\nof magnitude: the result is a cWB with sub-threshold\ncapabilities, able to speed up computation and reduce\nmemory allocations.\nWhile trying to provide the most “generic” result for\nthis study, it was decided to re-use the XGBoost model\nwhich was developed for\n[56]: it should be noted that\nthe model was trained on noise and signal events sets\nthat diﬀer substantially from those adopted for the data",
+            "reviewed_at": "2026-12-11T12:55:57.075453+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "xgboost",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022SchäferMLGWSC1firstMachine",
+            "source": {
+              "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+              "source_version_id": "sv:arxiv-2209.11146v1",
+              "source_url": "https://arxiv.org/pdf/2209.11146v1"
+            },
+            "pdf_page": 11,
+            "quote": "Recently, a boosted decision-tree algorithm, eXtreme-\nGradient Boost (XGBoost) [116], was adopted and im-\nplemented within the cWB framework to automate the\nsignal-noise classiﬁcation of the cWB events [54]. Two\ntypes of input data are used for the supervised training:\n8 The\ncorresponding\nauthors\nfor\nthe\ncWB\nsubmission\nare\nFrancesco Salemi, Gabriele Vedovato, Sergey Klimenko, Tan-\nmaya Mishra.\nsignal events (from simulations) and noise events (from\nbackground estimations).\nFor each of those, a subset\nof cWB summary statistics is fed to XGBoost as input\nfeatures to train a signal-noise model.",
+            "reviewed_at": "2026-12-11T12:55:57.075453+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022SchäferMLGWSC1firstMachine",
+            "source": {
+              "asset_id": "sha256:aed859f9db4062b721ac89f6d44aaf0e69ba27ec397289e3d9288352d33d8e9d",
+              "source_version_id": "sv:arxiv-2209.11146v1",
+              "source_url": "https://arxiv.org/pdf/2209.11146v1"
+            },
+            "pdf_page": 11,
+            "quote": "For this study, we chose to use machine learning-\nenhanced cWB; however, cWB typically rejects weak\ncandidate triggers (i.e., with FAR ≫1 per year) at\nearly production stages. Moreover, the whole workﬂow\nis optimized for a trigger production which saturates at\nFAR ≈30 to 50 per month. Therefore, we modiﬁed cWB\nto increase the event production rate by almost 2 orders\nof magnitude: the result is a cWB with sub-threshold\ncapabilities, able to speed up computation and reduce\nmemory allocations.\nWhile trying to provide the most “generic” result for\nthis study, it was decided to re-use the XGBoost model\nwhich was developed for\n[56]: it should be noted that\nthe model was trained on noise and signal events sets\nthat diﬀer substantially from those adopted for the data",
+            "reviewed_at": "2026-12-11T12:55:57.075453+00:00"
+          }
+        ]
       }
     ],
     "citation": {
