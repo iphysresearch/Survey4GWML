@@ -473430,7 +473430,7 @@
     "bibliographic_aliases": [],
     "url": "",
     "journal": "",
-    "entry_type": null,
+    "entry_type": "inproceedings",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -473507,7 +473507,85 @@
         "value": "mixed"
       }
     ],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Proceedings of the 2019 International Conference on Artificial Intelligence (ICAI'19)",
+      "checked_at": "2026-12-12T21:36:53.243007+00:00",
+      "corroborating_author_bibliography": {
+        "asset_id": "sha256:46fa8bcbc4ebbd023ea5ac89034da257e57f40dccadaba5c181e48ffc645faa1",
+        "pdf_page": 8,
+        "source_url": "https://cs.bc.edu/yunmd/pdfs/MiraYun_cv.pdf"
+      },
+      "evidence": [
+        {
+          "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+          "native_end_offset": 4235,
+          "native_page_text_sha256": "9808abb3b314daea8a379886a983962a385a4b7b38a88bb94541fc51d71801de",
+          "native_start_offset": 4186,
+          "pdf_page": 1,
+          "quote": "Int'l Conf. Artificial Intelligence |  ICAI'19  |",
+          "source_role": "target_publisher_edition",
+          "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59"
+        },
+        {
+          "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+          "native_end_offset": 4270,
+          "native_page_text_sha256": "9808abb3b314daea8a379886a983962a385a4b7b38a88bb94541fc51d71801de",
+          "native_start_offset": 4236,
+          "pdf_page": 1,
+          "quote": "ISBN: 1-60132-501-0, CSREA Press ©",
+          "source_role": "target_publisher_edition",
+          "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59"
+        },
+        {
+          "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+          "native_end_offset": 3460,
+          "native_page_text_sha256": "c2fd06e9eaafb2edbfa0349e8c57dda0c2582a039cae6cd1a6d4ab1f5079a217",
+          "native_start_offset": 3452,
+          "pdf_page": 6,
+          "quote": "59\nISBN:",
+          "source_role": "target_publisher_edition",
+          "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59"
+        },
+        {
+          "asset_id": "sha256:46fa8bcbc4ebbd023ea5ac89034da257e57f40dccadaba5c181e48ffc645faa1",
+          "native_end_offset": 2868,
+          "native_page_text_sha256": "e1cf54ccf2b0ae91cef28a59eefdf84c2242503abf7f15f5494d986ad3e4acab",
+          "native_start_offset": 2801,
+          "pdf_page": 8,
+          "quote": "2019 International Conference on Artificial \nIntelligence (ICAI'19)",
+          "source_role": "corroborating_author_bibliography_not_target_edition",
+          "source_version_id": "author-CV:primary-bibliography:2026-12-12"
+        },
+        {
+          "asset_id": "sha256:46fa8bcbc4ebbd023ea5ac89034da257e57f40dccadaba5c181e48ffc645faa1",
+          "native_end_offset": 2878,
+          "native_page_text_sha256": "e1cf54ccf2b0ae91cef28a59eefdf84c2242503abf7f15f5494d986ad3e4acab",
+          "native_start_offset": 2870,
+          "pdf_page": 8,
+          "quote": "pp.54-59",
+          "source_role": "corroborating_author_bibliography_not_target_edition",
+          "source_version_id": "author-CV:primary-bibliography:2026-12-12"
+        }
+      ],
+      "isbn": "1-60132-501-0",
+      "pages": "54--59",
+      "publication_type": "conference_paper",
+      "publication_year": 2019,
+      "publisher": "CSREA Press",
+      "review_status": "source_confirmed_nonjournal",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "source": {
+        "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+        "pdf_pages": 6,
+        "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59"
+      },
+      "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349"
+    },
+    "booktitle": "Proceedings of the 2019 International Conference on Artificial Intelligence (ICAI'19)",
+    "publisher": "CSREA Press",
+    "pages": "54--59",
+    "isbn": "1-60132-501-0",
+    "bibliographic_year": 2019,
     "publication_status": "unverified",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
@@ -473527,7 +473605,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2019,
     "first_publication": {
       "date": "2019",
       "precision": "year",
@@ -473657,7 +473734,7 @@
       "source": "OpenAlex",
       "checked_at": "2026-12-05T12:23:28+00:00"
     },
-    "bibtex": "@article{deligiannidis2019case,\n  title = {Case Study: Skymap Data Analysis},\n  author = {Leonidas Deligiannidis and Chen-Hsiang Yu and Mira Yun and Hongsheng Wu},\n  year = {2019}\n}"
+    "bibtex": "@inproceedings{deligiannidis2019case,\n  title = {Case Study: Skymap Data Analysis},\n  author = {Leonidas Deligiannidis and Chen-Hsiang Yu and Mira Yun and Hongsheng Wu},\n  year = {2019},\n  booktitle = {Proceedings of the 2019 International Conference on Artificial Intelligence (ICAI'19)},\n  pages = {54--59},\n  publisher = {CSREA Press},\n  isbn = {1-60132-501-0}\n}"
   },
   {
     "entry_id": "doi:10.1007/978-3-030-29516-5_64",
