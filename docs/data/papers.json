@@ -333748,7 +333748,7 @@
     },
     "model_review": {
       "normalizing_flow": false,
-      "reason": "ALBUS actually trains a convolutional down/upscaling predictor for pixelwise localization of long-duration GW-like tracks on measured-background spectrograms. The target describes an adapted Xing2019down/upscaling skip-connected regression network but does not name U-Net;the exact constructor/family correspondence still requires its primary source or implementation.",
+      "reason": "The actual ALBUS architecture is a U-Net-style convolutional encoder–decoder with matching down/up paths and explicit skip concatenations, as described and drawn in target Figure7.",
       "basis": "registered_pdf",
       "scope": "model_labels_only"
     },
@@ -333775,6 +333775,32 @@
         "quote": "FIG. 7. Architecture of ALBUS, modiﬁed from [50]. The downscaling and upscaling parts are represented in blue and red\nrespectively. These two parts are coupled thanks to skipped connections, represented as concatenation lines. The numbers\nin black indicate the number of ﬁlters used at each stage of the network.",
         "review_status": "text_supported",
         "reviewed_at": "2026-12-11T22:26:24.541746+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:164a7f293d9c0a542d6710fce784bd2c1445c298e0c5527442dc7b3c37b5e60b",
+        "source_version_id": "sv:arxiv-2201.08727v1",
+        "source_url": "https://arxiv.org/pdf/2201.08727v1"
+      },
+      {
+        "model_type": "unet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The network, shown in Figure 7, is made up of two\nparts, a downscaling part that keeps the useful infor-\nmation through its diﬀerent layers, and an upscaling\npart that aims at localising precisely this information\nin a map with the same dimensions as the input of the\nnetwork.\nThe connections between the downscaling\nand upscaling parts help the network to learn how to\nprecisely position the signals. The number of ﬁlters at\nevery step, indicated below each layer in Figure 7, has\nbeen divided by 2 compared to [50], reducing both the\ntraining time and the memory usage.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T06:10:50.613939+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:164a7f293d9c0a542d6710fce784bd2c1445c298e0c5527442dc7b3c37b5e60b",
+        "source_version_id": "sv:arxiv-2201.08727v1",
+        "source_url": "https://arxiv.org/pdf/2201.08727v1"
+      },
+      {
+        "model_type": "unet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "FIG. 7. Architecture of ALBUS, modiﬁed from [50]. The downscaling and upscaling parts are represented in blue and red\nrespectively. These two parts are coupled thanks to skipped connections, represented as concatenation lines. The numbers\nin black indicate the number of ﬁlters used at each stage of the network.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T06:10:50.613939+00:00",
         "pdf_page": 7,
         "asset_id": "sha256:164a7f293d9c0a542d6710fce784bd2c1445c298e0c5527442dc7b3c37b5e60b",
         "source_version_id": "sv:arxiv-2201.08727v1",
@@ -333823,10 +333849,35 @@
       {
         "model_type": "unet",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022Boudartmachinelearningalgorithm",
+            "source": {
+              "asset_id": "sha256:164a7f293d9c0a542d6710fce784bd2c1445c298e0c5527442dc7b3c37b5e60b",
+              "source_version_id": "sv:arxiv-2201.08727v1",
+              "source_url": "https://arxiv.org/pdf/2201.08727v1"
+            },
+            "pdf_page": 6,
+            "quote": "The network, shown in Figure 7, is made up of two\nparts, a downscaling part that keeps the useful infor-\nmation through its diﬀerent layers, and an upscaling\npart that aims at localising precisely this information\nin a map with the same dimensions as the input of the\nnetwork.\nThe connections between the downscaling\nand upscaling parts help the network to learn how to\nprecisely position the signals. The number of ﬁlters at\nevery step, indicated below each layer in Figure 7, has\nbeen divided by 2 compared to [50], reducing both the\ntraining time and the memory usage.",
+            "reviewed_at": "2026-12-12T06:10:50.613939+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022Boudartmachinelearningalgorithm",
+            "source": {
+              "asset_id": "sha256:164a7f293d9c0a542d6710fce784bd2c1445c298e0c5527442dc7b3c37b5e60b",
+              "source_version_id": "sv:arxiv-2201.08727v1",
+              "source_url": "https://arxiv.org/pdf/2201.08727v1"
+            },
+            "pdf_page": 7,
+            "quote": "FIG. 7. Architecture of ALBUS, modiﬁed from [50]. The downscaling and upscaling parts are represented in blue and red\nrespectively. These two parts are coupled thanks to skipped connections, represented as concatenation lines. The numbers\nin black indicate the number of ﬁlters used at each stage of the network.",
+            "reviewed_at": "2026-12-12T06:10:50.613939+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
