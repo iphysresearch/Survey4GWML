@@ -447006,7 +447006,7 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml"
+        "gru"
       ],
       "confidence": 0.95
     },
@@ -447066,24 +447066,267 @@
     "original_labels": {
       "task_types": [
         "classification"
+      ],
+      "model_types": [
+        "classical_ml"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The generic classical bucket is replaced by the specifically bound recurrent neural classifier rather than an unidentified nonneural classification method. The actually used named14-class photometric classifier is bound to the GRU architecture by its registered construction paper and the matching archived14-output package models.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "gru",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For this purpose, we use astrorapid, which was de-\nveloped to distinguish between fourteen diﬀerent tem-\nplates: “Pre-explosion” (a template introduced in order\nto distinguish the targeted ﬂaring event from the mo-\nments preceding it (Muthukrishna et al. 2019)), “SNIa-\nnorm” (a subtype of Type Ia Supernovae), “SNIbc” (a\nsubtype of Core collapse Supernovae), “SNII” (a sub-\ntype of Core collapse Supernovae), “SNIa-91bg” (a sub-\ntype of Type Ia Supernovae), “SNIa-x” (a subtype of\nType Ia Supernovae (Silverman et al. 2012; Foley et al.\n2013))”, “point-Ia” (hypothetical supernova type (Shen\net al. 2010)), “Kilonova” (electromagnetic counterpart\nto either binary neutron star (BNS) or neutron star\n- black hole (NS-BH) mergers (Abbott et al. 2017)),\n“SLSN-I” (Type I Super-luminous supernovae (Quimby\net al. 2008)), “PISN” (Pair-instability Supernovae Ren\net al. (2012)), “ILOT” (Intermediate Luminosity Opti-\ncal Transients (Berger et al. 2009)), “CART” (Calcium-\nrich gap transients (Lunnan et al. 2017)), “TDE” (Tidal\ndisruption Events (Rees 1988)), and “AGN” (Active\ngalactic nuclei).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T06:45:04.544573+00:00",
+        "method_dependencies": [
+          {
+            "evidence": [
+              {
+                "native_end_offset": 4903,
+                "native_page_text_sha256": "e540d395e900258dd10140168fcb209b5e7c81b72bb821675fe91db85d964463",
+                "native_start_offset": 4630,
+                "pdf_page": 1,
+                "purpose": "Publisher identity, DOI and package software footnote",
+                "quote": "Publications of the Astronomical Society of the Paciﬁc, 131:118002 (25pp), 2019 November\nhttps://doi.org/10.1088/1538-3873/ab1609\n© 2019. The Astronomical Society of the Paciﬁc. All rights reserved. Printed in the U.S.A.\n7 Lasker Fellow.\n8\nhttps://astrorapid.readthedocs.io"
+              },
+              {
+                "native_end_offset": 4581,
+                "native_page_text_sha256": "7753a227ae1ea289446ea9013b48a5bb435719c92e908afb988ed2b0cec19909",
+                "native_start_offset": 3472,
+                "pdf_page": 11,
+                "purpose": "Specific two100-unit unidirectional GRU constructor",
+                "quote": "First GRU Layer.Gated recurrent units are an improved\nversion of a standard RNN and are a variation of the LSTM\n(see Chung et al. 2014 for a detailed comparison and\nexplanation). We have selected GRUs instead of LSTMs in\nthis work, as they provide appreciably shorter overall\ntraining time, without any signiﬁcant difference in classiﬁca-\ntion performance. Both are able to capture long-term\ndependencies in time-varying data with parameters that\ncontrol the information that should be remembered at each\nstep along the light curve. We use the ﬁrst GRU layer to read\nthe input sequence one timestep at a time and encode it into a\nhigher-dimensional representation. We set up this GRU layer\nwith 100 units such that the output is a vector of\nshape 1×100.\nSecond GRU Layer.The second GRU layer is conditioned\non the input sequence. It takes the output of the previous\nGRU and generates an output sequence. Again, we use 100\nunits in the GRU to maintain the n×100 output shape. We\nuse uni-directional GRUs that enable only information from\nprevious timesteps to be encoded and passed onto future\ntimesteps."
+              },
+              {
+                "native_end_offset": 1041,
+                "native_page_text_sha256": "bc0118b7400018932c56857d883d87d0cd3bc05d64ec63ded0b543443ead80f7",
+                "native_start_offset": 460,
+                "pdf_page": 12,
+                "purpose": "Time-distributed class output construction",
+                "quote": "Dense Layer. A dense (or fully-connected) layer is the\nsimplest type of neural network layer. It connects all 100\nneurons at each timestep in the previous layer, to the (m+1)\nneurons in the output layer simply using Equation (10). As\nthis is a classiﬁcation task, the output is a vector consisting of\nall m transient classes and the Pre-explosion class. However,\nas we are interested in time-varying classiﬁcations, we wrap\nthis Dense layer with a Time-Distributed layer, such that the\ndense layer is applied independently at each timestep, hence\ngiving an output matrix of shape"
+              }
+            ],
+            "model_identifier": "astrorapid",
+            "rationale": "The target explicitly executes the named astrorapid classifier and attributes it to Muthukrishna2019. The registered method paper binds its package URL to the two-GRU constructor. Newly read official November2019 package files additionally supply14-output GRU models and the exact target class list, closing the previously mismatched class-set basis for a family-role decision. No claim that these are the exact checkpoints used for the published target experiments is made.",
+            "source": {
+              "asset_id": "sha256:8b5e5ae12b5adb8166b1ef713a4ae55c65aea3366caa005075b96bb2bd889045",
+              "pdf_pages": 25,
+              "source_url": "https://iopscience.iop.org/article/10.1088/1538-3873/ab1609/pdf",
+              "source_version_id": "doi:10.1088/1538-3873/ab1609:publisher-snapshot-sha256-8b5e5ae12b5adb8166b1"
+            },
+            "source_entry_id": "doi:10.1088/1538-3873/ab1609",
+            "target_evidence": {
+              "native_end_offset": 3534,
+              "native_page_text_sha256": "b192445a45b05625a83665ac05f3d4726ef1cfba6c35efd8e7735e659b4d7d32",
+              "native_start_offset": 2444,
+              "pdf_page": 3,
+              "purpose": "Target actually uses the14-template named classifier",
+              "quote": "For this purpose, we use astrorapid, which was de-\nveloped to distinguish between fourteen diﬀerent tem-\nplates: “Pre-explosion” (a template introduced in order\nto distinguish the targeted ﬂaring event from the mo-\nments preceding it (Muthukrishna et al. 2019)), “SNIa-\nnorm” (a subtype of Type Ia Supernovae), “SNIbc” (a\nsubtype of Core collapse Supernovae), “SNII” (a sub-\ntype of Core collapse Supernovae), “SNIa-91bg” (a sub-\ntype of Type Ia Supernovae), “SNIa-x” (a subtype of\nType Ia Supernovae (Silverman et al. 2012; Foley et al.\n2013))”, “point-Ia” (hypothetical supernova type (Shen\net al. 2010)), “Kilonova” (electromagnetic counterpart\nto either binary neutron star (BNS) or neutron star\n- black hole (NS-BH) mergers (Abbott et al. 2017)),\n“SLSN-I” (Type I Super-luminous supernovae (Quimby\net al. 2008)), “PISN” (Pair-instability Supernovae Ren\net al. (2012)), “ILOT” (Intermediate Luminosity Opti-\ncal Transients (Berger et al. 2009)), “CART” (Calcium-\nrich gap transients (Lunnan et al. 2017)), “TDE” (Tidal\ndisruption Events (Rees 1988)), and “AGN” (Active\ngalactic nuclei)."
+            }
+          }
+        ],
+        "pdf_page": 3,
+        "asset_id": "sha256:4acd96101c20b9ccc678e5e10b7696d00f8a1411af3679c6dd7f05f814bf8432",
+        "source_version_id": "sv:arxiv-1912.06383v2",
+        "source_url": "https://arxiv.org/pdf/1912.06383v2"
+      },
+      {
+        "model_type": "gru",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The\ntool takes as input data the lightcurve of the transient,\nincluding the time of the exposure, apparent magnitude\nand associated error bar; the output consists of a time-\ndependent discrete probability distribution. It can take\neither a redshift (such as from a probable host galaxy)\nor not, and we will show results for both cases in the\nfollowing. This distribution provides the probability for\neach one of the 14 template types.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T06:45:04.544573+00:00",
+        "method_dependencies": [
+          {
+            "evidence": [
+              {
+                "native_end_offset": 4903,
+                "native_page_text_sha256": "e540d395e900258dd10140168fcb209b5e7c81b72bb821675fe91db85d964463",
+                "native_start_offset": 4630,
+                "pdf_page": 1,
+                "purpose": "Publisher identity, DOI and package software footnote",
+                "quote": "Publications of the Astronomical Society of the Paciﬁc, 131:118002 (25pp), 2019 November\nhttps://doi.org/10.1088/1538-3873/ab1609\n© 2019. The Astronomical Society of the Paciﬁc. All rights reserved. Printed in the U.S.A.\n7 Lasker Fellow.\n8\nhttps://astrorapid.readthedocs.io"
+              },
+              {
+                "native_end_offset": 4581,
+                "native_page_text_sha256": "7753a227ae1ea289446ea9013b48a5bb435719c92e908afb988ed2b0cec19909",
+                "native_start_offset": 3472,
+                "pdf_page": 11,
+                "purpose": "Specific two100-unit unidirectional GRU constructor",
+                "quote": "First GRU Layer.Gated recurrent units are an improved\nversion of a standard RNN and are a variation of the LSTM\n(see Chung et al. 2014 for a detailed comparison and\nexplanation). We have selected GRUs instead of LSTMs in\nthis work, as they provide appreciably shorter overall\ntraining time, without any signiﬁcant difference in classiﬁca-\ntion performance. Both are able to capture long-term\ndependencies in time-varying data with parameters that\ncontrol the information that should be remembered at each\nstep along the light curve. We use the ﬁrst GRU layer to read\nthe input sequence one timestep at a time and encode it into a\nhigher-dimensional representation. We set up this GRU layer\nwith 100 units such that the output is a vector of\nshape 1×100.\nSecond GRU Layer.The second GRU layer is conditioned\non the input sequence. It takes the output of the previous\nGRU and generates an output sequence. Again, we use 100\nunits in the GRU to maintain the n×100 output shape. We\nuse uni-directional GRUs that enable only information from\nprevious timesteps to be encoded and passed onto future\ntimesteps."
+              },
+              {
+                "native_end_offset": 1041,
+                "native_page_text_sha256": "bc0118b7400018932c56857d883d87d0cd3bc05d64ec63ded0b543443ead80f7",
+                "native_start_offset": 460,
+                "pdf_page": 12,
+                "purpose": "Time-distributed class output construction",
+                "quote": "Dense Layer. A dense (or fully-connected) layer is the\nsimplest type of neural network layer. It connects all 100\nneurons at each timestep in the previous layer, to the (m+1)\nneurons in the output layer simply using Equation (10). As\nthis is a classiﬁcation task, the output is a vector consisting of\nall m transient classes and the Pre-explosion class. However,\nas we are interested in time-varying classiﬁcations, we wrap\nthis Dense layer with a Time-Distributed layer, such that the\ndense layer is applied independently at each timestep, hence\ngiving an output matrix of shape"
+              }
+            ],
+            "model_identifier": "astrorapid",
+            "rationale": "The target explicitly executes the named astrorapid classifier and attributes it to Muthukrishna2019. The registered method paper binds its package URL to the two-GRU constructor. Newly read official November2019 package files additionally supply14-output GRU models and the exact target class list, closing the previously mismatched class-set basis for a family-role decision. No claim that these are the exact checkpoints used for the published target experiments is made.",
+            "source": {
+              "asset_id": "sha256:8b5e5ae12b5adb8166b1ef713a4ae55c65aea3366caa005075b96bb2bd889045",
+              "pdf_pages": 25,
+              "source_url": "https://iopscience.iop.org/article/10.1088/1538-3873/ab1609/pdf",
+              "source_version_id": "doi:10.1088/1538-3873/ab1609:publisher-snapshot-sha256-8b5e5ae12b5adb8166b1"
+            },
+            "source_entry_id": "doi:10.1088/1538-3873/ab1609",
+            "target_evidence": {
+              "native_end_offset": 3534,
+              "native_page_text_sha256": "b192445a45b05625a83665ac05f3d4726ef1cfba6c35efd8e7735e659b4d7d32",
+              "native_start_offset": 2444,
+              "pdf_page": 3,
+              "purpose": "Target actually uses the14-template named classifier",
+              "quote": "For this purpose, we use astrorapid, which was de-\nveloped to distinguish between fourteen diﬀerent tem-\nplates: “Pre-explosion” (a template introduced in order\nto distinguish the targeted ﬂaring event from the mo-\nments preceding it (Muthukrishna et al. 2019)), “SNIa-\nnorm” (a subtype of Type Ia Supernovae), “SNIbc” (a\nsubtype of Core collapse Supernovae), “SNII” (a sub-\ntype of Core collapse Supernovae), “SNIa-91bg” (a sub-\ntype of Type Ia Supernovae), “SNIa-x” (a subtype of\nType Ia Supernovae (Silverman et al. 2012; Foley et al.\n2013))”, “point-Ia” (hypothetical supernova type (Shen\net al. 2010)), “Kilonova” (electromagnetic counterpart\nto either binary neutron star (BNS) or neutron star\n- black hole (NS-BH) mergers (Abbott et al. 2017)),\n“SLSN-I” (Type I Super-luminous supernovae (Quimby\net al. 2008)), “PISN” (Pair-instability Supernovae Ren\net al. (2012)), “ILOT” (Intermediate Luminosity Opti-\ncal Transients (Berger et al. 2009)), “CART” (Calcium-\nrich gap transients (Lunnan et al. 2017)), “TDE” (Tidal\ndisruption Events (Rees 1988)), and “AGN” (Active\ngalactic nuclei)."
+            }
+          }
+        ],
+        "pdf_page": 3,
+        "asset_id": "sha256:4acd96101c20b9ccc678e5e10b7696d00f8a1411af3679c6dd7f05f814bf8432",
+        "source_version_id": "sv:arxiv-1912.06383v2",
+        "source_url": "https://arxiv.org/pdf/1912.06383v2"
       }
     ],
     "model_usage": [
       {
-        "model_type": "classical_ml",
+        "model_type": "gru",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "stachie2020using",
+            "source": {
+              "asset_id": "sha256:4acd96101c20b9ccc678e5e10b7696d00f8a1411af3679c6dd7f05f814bf8432",
+              "source_version_id": "sv:arxiv-1912.06383v2",
+              "source_url": "https://arxiv.org/pdf/1912.06383v2"
+            },
+            "pdf_page": 3,
+            "quote": "For this purpose, we use astrorapid, which was de-\nveloped to distinguish between fourteen diﬀerent tem-\nplates: “Pre-explosion” (a template introduced in order\nto distinguish the targeted ﬂaring event from the mo-\nments preceding it (Muthukrishna et al. 2019)), “SNIa-\nnorm” (a subtype of Type Ia Supernovae), “SNIbc” (a\nsubtype of Core collapse Supernovae), “SNII” (a sub-\ntype of Core collapse Supernovae), “SNIa-91bg” (a sub-\ntype of Type Ia Supernovae), “SNIa-x” (a subtype of\nType Ia Supernovae (Silverman et al. 2012; Foley et al.\n2013))”, “point-Ia” (hypothetical supernova type (Shen\net al. 2010)), “Kilonova” (electromagnetic counterpart\nto either binary neutron star (BNS) or neutron star\n- black hole (NS-BH) mergers (Abbott et al. 2017)),\n“SLSN-I” (Type I Super-luminous supernovae (Quimby\net al. 2008)), “PISN” (Pair-instability Supernovae Ren\net al. (2012)), “ILOT” (Intermediate Luminosity Opti-\ncal Transients (Berger et al. 2009)), “CART” (Calcium-\nrich gap transients (Lunnan et al. 2017)), “TDE” (Tidal\ndisruption Events (Rees 1988)), and “AGN” (Active\ngalactic nuclei).",
+            "reviewed_at": "2026-12-12T06:45:04.544573+00:00",
+            "method_dependencies": [
+              {
+                "evidence": [
+                  {
+                    "native_end_offset": 4903,
+                    "native_page_text_sha256": "e540d395e900258dd10140168fcb209b5e7c81b72bb821675fe91db85d964463",
+                    "native_start_offset": 4630,
+                    "pdf_page": 1,
+                    "purpose": "Publisher identity, DOI and package software footnote",
+                    "quote": "Publications of the Astronomical Society of the Paciﬁc, 131:118002 (25pp), 2019 November\nhttps://doi.org/10.1088/1538-3873/ab1609\n© 2019. The Astronomical Society of the Paciﬁc. All rights reserved. Printed in the U.S.A.\n7 Lasker Fellow.\n8\nhttps://astrorapid.readthedocs.io"
+                  },
+                  {
+                    "native_end_offset": 4581,
+                    "native_page_text_sha256": "7753a227ae1ea289446ea9013b48a5bb435719c92e908afb988ed2b0cec19909",
+                    "native_start_offset": 3472,
+                    "pdf_page": 11,
+                    "purpose": "Specific two100-unit unidirectional GRU constructor",
+                    "quote": "First GRU Layer.Gated recurrent units are an improved\nversion of a standard RNN and are a variation of the LSTM\n(see Chung et al. 2014 for a detailed comparison and\nexplanation). We have selected GRUs instead of LSTMs in\nthis work, as they provide appreciably shorter overall\ntraining time, without any signiﬁcant difference in classiﬁca-\ntion performance. Both are able to capture long-term\ndependencies in time-varying data with parameters that\ncontrol the information that should be remembered at each\nstep along the light curve. We use the ﬁrst GRU layer to read\nthe input sequence one timestep at a time and encode it into a\nhigher-dimensional representation. We set up this GRU layer\nwith 100 units such that the output is a vector of\nshape 1×100.\nSecond GRU Layer.The second GRU layer is conditioned\non the input sequence. It takes the output of the previous\nGRU and generates an output sequence. Again, we use 100\nunits in the GRU to maintain the n×100 output shape. We\nuse uni-directional GRUs that enable only information from\nprevious timesteps to be encoded and passed onto future\ntimesteps."
+                  },
+                  {
+                    "native_end_offset": 1041,
+                    "native_page_text_sha256": "bc0118b7400018932c56857d883d87d0cd3bc05d64ec63ded0b543443ead80f7",
+                    "native_start_offset": 460,
+                    "pdf_page": 12,
+                    "purpose": "Time-distributed class output construction",
+                    "quote": "Dense Layer. A dense (or fully-connected) layer is the\nsimplest type of neural network layer. It connects all 100\nneurons at each timestep in the previous layer, to the (m+1)\nneurons in the output layer simply using Equation (10). As\nthis is a classiﬁcation task, the output is a vector consisting of\nall m transient classes and the Pre-explosion class. However,\nas we are interested in time-varying classiﬁcations, we wrap\nthis Dense layer with a Time-Distributed layer, such that the\ndense layer is applied independently at each timestep, hence\ngiving an output matrix of shape"
+                  }
+                ],
+                "model_identifier": "astrorapid",
+                "rationale": "The target explicitly executes the named astrorapid classifier and attributes it to Muthukrishna2019. The registered method paper binds its package URL to the two-GRU constructor. Newly read official November2019 package files additionally supply14-output GRU models and the exact target class list, closing the previously mismatched class-set basis for a family-role decision. No claim that these are the exact checkpoints used for the published target experiments is made.",
+                "source": {
+                  "asset_id": "sha256:8b5e5ae12b5adb8166b1ef713a4ae55c65aea3366caa005075b96bb2bd889045",
+                  "pdf_pages": 25,
+                  "source_url": "https://iopscience.iop.org/article/10.1088/1538-3873/ab1609/pdf",
+                  "source_version_id": "doi:10.1088/1538-3873/ab1609:publisher-snapshot-sha256-8b5e5ae12b5adb8166b1"
+                },
+                "source_entry_id": "doi:10.1088/1538-3873/ab1609",
+                "target_evidence": {
+                  "native_end_offset": 3534,
+                  "native_page_text_sha256": "b192445a45b05625a83665ac05f3d4726ef1cfba6c35efd8e7735e659b4d7d32",
+                  "native_start_offset": 2444,
+                  "pdf_page": 3,
+                  "purpose": "Target actually uses the14-template named classifier",
+                  "quote": "For this purpose, we use astrorapid, which was de-\nveloped to distinguish between fourteen diﬀerent tem-\nplates: “Pre-explosion” (a template introduced in order\nto distinguish the targeted ﬂaring event from the mo-\nments preceding it (Muthukrishna et al. 2019)), “SNIa-\nnorm” (a subtype of Type Ia Supernovae), “SNIbc” (a\nsubtype of Core collapse Supernovae), “SNII” (a sub-\ntype of Core collapse Supernovae), “SNIa-91bg” (a sub-\ntype of Type Ia Supernovae), “SNIa-x” (a subtype of\nType Ia Supernovae (Silverman et al. 2012; Foley et al.\n2013))”, “point-Ia” (hypothetical supernova type (Shen\net al. 2010)), “Kilonova” (electromagnetic counterpart\nto either binary neutron star (BNS) or neutron star\n- black hole (NS-BH) mergers (Abbott et al. 2017)),\n“SLSN-I” (Type I Super-luminous supernovae (Quimby\net al. 2008)), “PISN” (Pair-instability Supernovae Ren\net al. (2012)), “ILOT” (Intermediate Luminosity Opti-\ncal Transients (Berger et al. 2009)), “CART” (Calcium-\nrich gap transients (Lunnan et al. 2017)), “TDE” (Tidal\ndisruption Events (Rees 1988)), and “AGN” (Active\ngalactic nuclei)."
+                }
+              }
+            ]
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "stachie2020using",
+            "source": {
+              "asset_id": "sha256:4acd96101c20b9ccc678e5e10b7696d00f8a1411af3679c6dd7f05f814bf8432",
+              "source_version_id": "sv:arxiv-1912.06383v2",
+              "source_url": "https://arxiv.org/pdf/1912.06383v2"
+            },
+            "pdf_page": 3,
+            "quote": "The\ntool takes as input data the lightcurve of the transient,\nincluding the time of the exposure, apparent magnitude\nand associated error bar; the output consists of a time-\ndependent discrete probability distribution. It can take\neither a redshift (such as from a probable host galaxy)\nor not, and we will show results for both cases in the\nfollowing. This distribution provides the probability for\neach one of the 14 template types.",
+            "reviewed_at": "2026-12-12T06:45:04.544573+00:00",
+            "method_dependencies": [
+              {
+                "evidence": [
+                  {
+                    "native_end_offset": 4903,
+                    "native_page_text_sha256": "e540d395e900258dd10140168fcb209b5e7c81b72bb821675fe91db85d964463",
+                    "native_start_offset": 4630,
+                    "pdf_page": 1,
+                    "purpose": "Publisher identity, DOI and package software footnote",
+                    "quote": "Publications of the Astronomical Society of the Paciﬁc, 131:118002 (25pp), 2019 November\nhttps://doi.org/10.1088/1538-3873/ab1609\n© 2019. The Astronomical Society of the Paciﬁc. All rights reserved. Printed in the U.S.A.\n7 Lasker Fellow.\n8\nhttps://astrorapid.readthedocs.io"
+                  },
+                  {
+                    "native_end_offset": 4581,
+                    "native_page_text_sha256": "7753a227ae1ea289446ea9013b48a5bb435719c92e908afb988ed2b0cec19909",
+                    "native_start_offset": 3472,
+                    "pdf_page": 11,
+                    "purpose": "Specific two100-unit unidirectional GRU constructor",
+                    "quote": "First GRU Layer.Gated recurrent units are an improved\nversion of a standard RNN and are a variation of the LSTM\n(see Chung et al. 2014 for a detailed comparison and\nexplanation). We have selected GRUs instead of LSTMs in\nthis work, as they provide appreciably shorter overall\ntraining time, without any signiﬁcant difference in classiﬁca-\ntion performance. Both are able to capture long-term\ndependencies in time-varying data with parameters that\ncontrol the information that should be remembered at each\nstep along the light curve. We use the ﬁrst GRU layer to read\nthe input sequence one timestep at a time and encode it into a\nhigher-dimensional representation. We set up this GRU layer\nwith 100 units such that the output is a vector of\nshape 1×100.\nSecond GRU Layer.The second GRU layer is conditioned\non the input sequence. It takes the output of the previous\nGRU and generates an output sequence. Again, we use 100\nunits in the GRU to maintain the n×100 output shape. We\nuse uni-directional GRUs that enable only information from\nprevious timesteps to be encoded and passed onto future\ntimesteps."
+                  },
+                  {
+                    "native_end_offset": 1041,
+                    "native_page_text_sha256": "bc0118b7400018932c56857d883d87d0cd3bc05d64ec63ded0b543443ead80f7",
+                    "native_start_offset": 460,
+                    "pdf_page": 12,
+                    "purpose": "Time-distributed class output construction",
+                    "quote": "Dense Layer. A dense (or fully-connected) layer is the\nsimplest type of neural network layer. It connects all 100\nneurons at each timestep in the previous layer, to the (m+1)\nneurons in the output layer simply using Equation (10). As\nthis is a classiﬁcation task, the output is a vector consisting of\nall m transient classes and the Pre-explosion class. However,\nas we are interested in time-varying classiﬁcations, we wrap\nthis Dense layer with a Time-Distributed layer, such that the\ndense layer is applied independently at each timestep, hence\ngiving an output matrix of shape"
+                  }
+                ],
+                "model_identifier": "astrorapid",
+                "rationale": "The target explicitly executes the named astrorapid classifier and attributes it to Muthukrishna2019. The registered method paper binds its package URL to the two-GRU constructor. Newly read official November2019 package files additionally supply14-output GRU models and the exact target class list, closing the previously mismatched class-set basis for a family-role decision. No claim that these are the exact checkpoints used for the published target experiments is made.",
+                "source": {
+                  "asset_id": "sha256:8b5e5ae12b5adb8166b1ef713a4ae55c65aea3366caa005075b96bb2bd889045",
+                  "pdf_pages": 25,
+                  "source_url": "https://iopscience.iop.org/article/10.1088/1538-3873/ab1609/pdf",
+                  "source_version_id": "doi:10.1088/1538-3873/ab1609:publisher-snapshot-sha256-8b5e5ae12b5adb8166b1"
+                },
+                "source_entry_id": "doi:10.1088/1538-3873/ab1609",
+                "target_evidence": {
+                  "native_end_offset": 3534,
+                  "native_page_text_sha256": "b192445a45b05625a83665ac05f3d4726ef1cfba6c35efd8e7735e659b4d7d32",
+                  "native_start_offset": 2444,
+                  "pdf_page": 3,
+                  "purpose": "Target actually uses the14-template named classifier",
+                  "quote": "For this purpose, we use astrorapid, which was de-\nveloped to distinguish between fourteen diﬀerent tem-\nplates: “Pre-explosion” (a template introduced in order\nto distinguish the targeted ﬂaring event from the mo-\nments preceding it (Muthukrishna et al. 2019)), “SNIa-\nnorm” (a subtype of Type Ia Supernovae), “SNIbc” (a\nsubtype of Core collapse Supernovae), “SNII” (a sub-\ntype of Core collapse Supernovae), “SNIa-91bg” (a sub-\ntype of Type Ia Supernovae), “SNIa-x” (a subtype of\nType Ia Supernovae (Silverman et al. 2012; Foley et al.\n2013))”, “point-Ia” (hypothetical supernova type (Shen\net al. 2010)), “Kilonova” (electromagnetic counterpart\nto either binary neutron star (BNS) or neutron star\n- black hole (NS-BH) mergers (Abbott et al. 2017)),\n“SLSN-I” (Type I Super-luminous supernovae (Quimby\net al. 2008)), “PISN” (Pair-instability Supernovae Ren\net al. (2012)), “ILOT” (Intermediate Luminosity Opti-\ncal Transients (Berger et al. 2009)), “CART” (Calcium-\nrich gap transients (Lunnan et al. 2017)), “TDE” (Tidal\ndisruption Events (Rees 1988)), and “AGN” (Active\ngalactic nuclei)."
+                }
+              }
+            ]
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
