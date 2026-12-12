@@ -55575,7 +55575,7 @@
         "population_inference"
       ],
       "model_types": [
-        "transdimensional_mixture"
+        "skew_t_mixture"
       ]
     },
     "registered_models": {},
@@ -55626,14 +55626,48 @@
       "sort_key": "2026-05-25"
     },
     "detector_provenance": [],
-    "inference_methods": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Trans-dimensional inference names the component-count/model-comparison procedure; the actual default component distribution is a specifically identified skew-t mixture. The target actually fits a mixture of skew-t mass components with data-inferred component number and parameters; the constructor is not a GMM or a neural network.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
+    "inference_methods": [
+      "transdimensional_population_inference"
+    ],
     "model_provenance": [
       {
-        "model_type": "transdimensional_mixture",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "skew_t_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "That is, for a mix-\nture model of n suitably flexible subpopulations, RJ MCMC finds the best n along\nwith the features of each subpopulation. Because our model still consists of a mix-\nture of physical model components, rather than a purely descriptive representation of\nthe data, we retain the advantage of interpretability over non-parametric methods. In\nshort, this is a data-driven method with the clarity of a parametric approach.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.255125+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:05847a2af255727ca79f795bf0c2e98cd9c88cd822a3b396d13bd5cb0af9f213",
+        "source_version_id": "arxiv:2605.25980v1",
+        "source_url": "https://arxiv.org/pdf/2605.25980v1"
+      },
+      {
+        "model_type": "skew_t_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In our default population model (skewt), we model the pri-\nmary mass distribution of each subpopulation as a skew-t distribution, which is a\nflexible, 4-parameter distribution that can accommodate both asymptotic power-law\nand Gaussian behavior, and can broadly capture the features of most smooth, uni-\nmodal distributions.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.255125+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:05847a2af255727ca79f795bf0c2e98cd9c88cd822a3b396d13bd5cb0af9f213",
+        "source_version_id": "arxiv:2605.25980v1",
+        "source_url": "https://arxiv.org/pdf/2605.25980v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "transdimensional_mixture"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -55643,12 +55677,37 @@
     },
     "model_usage": [
       {
-        "model_type": "transdimensional_mixture",
+        "model_type": "skew_t_mixture",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2605.25980",
+            "source": {
+              "asset_id": "sha256:05847a2af255727ca79f795bf0c2e98cd9c88cd822a3b396d13bd5cb0af9f213",
+              "source_version_id": "arxiv:2605.25980v1",
+              "source_url": "https://arxiv.org/pdf/2605.25980v1"
+            },
+            "pdf_page": 3,
+            "quote": "That is, for a mix-\nture model of n suitably flexible subpopulations, RJ MCMC finds the best n along\nwith the features of each subpopulation. Because our model still consists of a mix-\nture of physical model components, rather than a purely descriptive representation of\nthe data, we retain the advantage of interpretability over non-parametric methods. In\nshort, this is a data-driven method with the clarity of a parametric approach.",
+            "reviewed_at": "2026-12-12T05:33:47.255125+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2605.25980",
+            "source": {
+              "asset_id": "sha256:05847a2af255727ca79f795bf0c2e98cd9c88cd822a3b396d13bd5cb0af9f213",
+              "source_version_id": "arxiv:2605.25980v1",
+              "source_url": "https://arxiv.org/pdf/2605.25980v1"
+            },
+            "pdf_page": 4,
+            "quote": "In our default population model (skewt), we model the pri-\nmary mass distribution of each subpopulation as a skew-t distribution, which is a\nflexible, 4-parameter distribution that can accommodate both asymptotic power-law\nand Gaussian behavior, and can broadly capture the features of most smooth, uni-\nmodal distributions.",
+            "reviewed_at": "2026-12-12T05:33:47.255125+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -102492,22 +102551,74 @@
         "inference"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually uses Vamana multivariate Gaussian density components for the joint BBH mass and aligned-spin distribution, with a separate power-law redshift component.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "gaussian_mixture",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We use the mixture model framework, Vamana (V. Tiwari 2021), to infer the population properties of the BBHs.\nIn the previous version of Vamana, the chirp mass and mass ratio were used as the mass parameters. In the current\nversion, we use the primary and secondary masses instead. In addition to masses, Vamana also infers the aligned spin\n(the component of spin aligned with the orbital angular momentum) and the redshift evolution of the merger rate, i.e.\nRz = R0 (1 + z)κ. The components in the mixture model are multivariate Gaussians used to infer the mass and spin\ndistributions. They also include a power law to characterise the redshift evolution of the merger rate. Together, these\nprovide a four-dimensional inference about the population. Appendix A provides a detailed description of the model.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.692513+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:73d78d9ef2939fd956ee989820f59c53ae4610fae548c87556c56cd042333343",
+        "source_version_id": "arxiv:2510.25579v3",
+        "source_url": "https://arxiv.org/pdf/2510.25579v3"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The introduction of a correlation term improves its flexibility for inferring\nnarrow and complex features in the component mass plane. This combined flexibility enables the presented version\nof Vamana to infer the chirp mass distribution as flexibly as previous versions that inferred it directly. We have\ndemonstrated this in Appendix B.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.692513+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:73d78d9ef2939fd956ee989820f59c53ae4610fae548c87556c56cd042333343",
+        "source_version_id": "arxiv:2510.25579v3",
+        "source_url": "https://arxiv.org/pdf/2510.25579v3"
       }
     ],
     "model_usage": [
       {
         "model_type": "gaussian_mixture",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.25579",
+            "source": {
+              "asset_id": "sha256:73d78d9ef2939fd956ee989820f59c53ae4610fae548c87556c56cd042333343",
+              "source_version_id": "arxiv:2510.25579v3",
+              "source_url": "https://arxiv.org/pdf/2510.25579v3"
+            },
+            "pdf_page": 3,
+            "quote": "We use the mixture model framework, Vamana (V. Tiwari 2021), to infer the population properties of the BBHs.\nIn the previous version of Vamana, the chirp mass and mass ratio were used as the mass parameters. In the current\nversion, we use the primary and secondary masses instead. In addition to masses, Vamana also infers the aligned spin\n(the component of spin aligned with the orbital angular momentum) and the redshift evolution of the merger rate, i.e.\nRz = R0 (1 + z)κ. The components in the mixture model are multivariate Gaussians used to infer the mass and spin\ndistributions. They also include a power law to characterise the redshift evolution of the merger rate. Together, these\nprovide a four-dimensional inference about the population. Appendix A provides a detailed description of the model.",
+            "reviewed_at": "2026-12-12T05:33:47.692513+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.25579",
+            "source": {
+              "asset_id": "sha256:73d78d9ef2939fd956ee989820f59c53ae4610fae548c87556c56cd042333343",
+              "source_version_id": "arxiv:2510.25579v3",
+              "source_url": "https://arxiv.org/pdf/2510.25579v3"
+            },
+            "pdf_page": 3,
+            "quote": "The introduction of a correlation term improves its flexibility for inferring\nnarrow and complex features in the component mass plane. This combined flexibility enables the presented version\nof Vamana to infer the chirp mass distribution as flexibly as previous versions that inferred it directly. We have\ndemonstrated this in Appendix B.",
+            "reviewed_at": "2026-12-12T05:33:47.692513+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -128234,12 +128345,39 @@
       "sort_key": "2025-06-02"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual BBH population estimator is multidimensional iterative KDE with independently optimized per-dimension bandwidths and density-adaptive local scales, used to study spin correlations.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "adaptive_kde",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For our non-parametric population reconstruction, we\nemploy a recently developed generalized iterative KDE\nmethod [56] which extends our previous work [50, 53] us-\ning previous versions of the method to investigate the\nLVK detected catalog, and also to demonstrate pop-\nulation estimation for “light seed” BH in mock LISA\ndata [74]. The key development in the most recent ver-\nsion is to replace spherical (isotropic) kernels by elliptical\nor ellipsoidal, in other words allowing for independent\nchoice or optimization of bandwidth along different di-\nmensions of parameter space.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.841646+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:1a5b600b72fc9425e2499889784ab2dd9b788589ce079932cb8a540772349a04",
+        "source_version_id": "arxiv:2506.02250v2",
+        "source_url": "https://arxiv.org/pdf/2506.02250v2"
+      },
+      {
+        "model_type": "adaptive_kde",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We choose the multi-dimensional\nbandwidth ⃗h ≡(h1, h2 . . .)T by maximizing the expected\nlikelihood of the data set, evaluated by k-fold cross-\nvalidation (technically, the sum of log likelihoods over\nthe k folds).2\nThe same optimization determines the\nadaptive parameter α, which controls the scaling of the\nlocal bandwidth with the (pilot) density at the data\npoints.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.841646+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:1a5b600b72fc9425e2499889784ab2dd9b788589ce079932cb8a540772349a04",
+        "source_version_id": "arxiv:2506.02250v2",
+        "source_url": "https://arxiv.org/pdf/2506.02250v2"
       }
     ],
     "translations": {
@@ -128253,10 +128391,35 @@
       {
         "model_type": "adaptive_kde",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2506.02250",
+            "source": {
+              "asset_id": "sha256:1a5b600b72fc9425e2499889784ab2dd9b788589ce079932cb8a540772349a04",
+              "source_version_id": "arxiv:2506.02250v2",
+              "source_url": "https://arxiv.org/pdf/2506.02250v2"
+            },
+            "pdf_page": 3,
+            "quote": "For our non-parametric population reconstruction, we\nemploy a recently developed generalized iterative KDE\nmethod [56] which extends our previous work [50, 53] us-\ning previous versions of the method to investigate the\nLVK detected catalog, and also to demonstrate pop-\nulation estimation for “light seed” BH in mock LISA\ndata [74]. The key development in the most recent ver-\nsion is to replace spherical (isotropic) kernels by elliptical\nor ellipsoidal, in other words allowing for independent\nchoice or optimization of bandwidth along different di-\nmensions of parameter space.",
+            "reviewed_at": "2026-12-12T05:33:47.841646+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2506.02250",
+            "source": {
+              "asset_id": "sha256:1a5b600b72fc9425e2499889784ab2dd9b788589ce079932cb8a540772349a04",
+              "source_version_id": "arxiv:2506.02250v2",
+              "source_url": "https://arxiv.org/pdf/2506.02250v2"
+            },
+            "pdf_page": 3,
+            "quote": "We choose the multi-dimensional\nbandwidth ⃗h ≡(h1, h2 . . .)T by maximizing the expected\nlikelihood of the data set, evaluated by k-fold cross-\nvalidation (technically, the sum of log likelihoods over\nthe k folds).2\nThe same optimization determines the\nadaptive parameter α, which controls the scaling of the\nlocal bandwidth with the (pilot) density at the data\npoints.",
+            "reviewed_at": "2026-12-12T05:33:47.841646+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -170966,7 +171129,8 @@
         "population_inference"
       ],
       "model_types": [
-        "nonparametric_density"
+        "dirichlet_process",
+        "gaussian_mixture"
       ]
     },
     "registered_models": {},
@@ -171012,14 +171176,74 @@
       "sort_key": "2024-10-31"
     },
     "detector_provenance": [],
-    "inference_methods": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Nonparametric density is the inferred population quantity; the source explicitly identifies a hierarchical DPGMM constructor for this first stage. The first stage actually reconstructs the observed detector-frame mass density with hierarchical Dirichlet-process mixture weights, separately from the physical cosmology remapping. The target actually runs FIGARO hierarchical Gaussian-mixture density reconstruction on event posterior samples; the normal components are the fitted population learner, not a GP prior.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
+    "inference_methods": [
+      "detector_frame_population_inference"
+    ],
     "model_provenance": [
       {
-        "model_type": "nonparametric_density",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "dirichlet_process",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "With the posterior probability distribution\nsamples obtained from the PE of each GW\nevent, we reconstruct the observed detector-frame\nprimary mass population distribution. We use\nthe (H)DPGMM developed in [30] as a non-\nparametric model to reconstruct the observed\nmz\n1 population distribution p(mz\n1|Θ). In a nut-\nshell, (H)DPGMM approximates the underlying\nprobability density with a (potentially infinite)\nGaussian mixture model,\np(mz\n1) ≃\n∞\nX\nj\nwjN(mz\n1|µj, σj) ,\n(1)\nwhere the relative weights of the components are\ninferred using a Dirichlet process.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.994191+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:e7356c10e95b464cd657a7433e6f01fb21c7cfc04261c4b1870e4a99e70f8906",
+        "source_version_id": "arxiv:2410.23541v2",
+        "source_url": "https://arxiv.org/pdf/2410.23541v2"
+      },
+      {
+        "model_type": "dirichlet_process",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To perform the\nreconstruction, we use the package figaro1 [44].\nPerforming the reconstruction once will give a dis-\ntribution p(mz\n1|Θi) that is consistent with Y with\na given set of hyperparameters Θi. To account\nfor the uncertainty in the reconstruction, we need\nto perform the reconstruction multiple times to\nobtain a set of distributions",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.994191+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:e7356c10e95b464cd657a7433e6f01fb21c7cfc04261c4b1870e4a99e70f8906",
+        "source_version_id": "arxiv:2410.23541v2",
+        "source_url": "https://arxiv.org/pdf/2410.23541v2"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "With the posterior probability distribution\nsamples obtained from the PE of each GW\nevent, we reconstruct the observed detector-frame\nprimary mass population distribution. We use\nthe (H)DPGMM developed in [30] as a non-\nparametric model to reconstruct the observed\nmz\n1 population distribution p(mz\n1|Θ). In a nut-\nshell, (H)DPGMM approximates the underlying\nprobability density with a (potentially infinite)\nGaussian mixture model,\np(mz\n1) ≃\n∞\nX\nj\nwjN(mz\n1|µj, σj) ,\n(1)\nwhere the relative weights of the components are\ninferred using a Dirichlet process.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.994191+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:e7356c10e95b464cd657a7433e6f01fb21c7cfc04261c4b1870e4a99e70f8906",
+        "source_version_id": "arxiv:2410.23541v2",
+        "source_url": "https://arxiv.org/pdf/2410.23541v2"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To perform the\nreconstruction, we use the package figaro1 [44].\nPerforming the reconstruction once will give a dis-\ntribution p(mz\n1|Θi) that is consistent with Y with\na given set of hyperparameters Θi. To account\nfor the uncertainty in the reconstruction, we need\nto perform the reconstruction multiple times to\nobtain a set of distributions",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:33:47.994191+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:e7356c10e95b464cd657a7433e6f01fb21c7cfc04261c4b1870e4a99e70f8906",
+        "source_version_id": "arxiv:2410.23541v2",
+        "source_url": "https://arxiv.org/pdf/2410.23541v2"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "nonparametric_density"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -171029,12 +171253,70 @@
     },
     "model_usage": [
       {
-        "model_type": "nonparametric_density",
+        "model_type": "dirichlet_process",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2410.23541",
+            "source": {
+              "asset_id": "sha256:e7356c10e95b464cd657a7433e6f01fb21c7cfc04261c4b1870e4a99e70f8906",
+              "source_version_id": "arxiv:2410.23541v2",
+              "source_url": "https://arxiv.org/pdf/2410.23541v2"
+            },
+            "pdf_page": 3,
+            "quote": "With the posterior probability distribution\nsamples obtained from the PE of each GW\nevent, we reconstruct the observed detector-frame\nprimary mass population distribution. We use\nthe (H)DPGMM developed in [30] as a non-\nparametric model to reconstruct the observed\nmz\n1 population distribution p(mz\n1|Θ). In a nut-\nshell, (H)DPGMM approximates the underlying\nprobability density with a (potentially infinite)\nGaussian mixture model,\np(mz\n1) ≃\n∞\nX\nj\nwjN(mz\n1|µj, σj) ,\n(1)\nwhere the relative weights of the components are\ninferred using a Dirichlet process.",
+            "reviewed_at": "2026-12-12T05:33:47.994191+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2410.23541",
+            "source": {
+              "asset_id": "sha256:e7356c10e95b464cd657a7433e6f01fb21c7cfc04261c4b1870e4a99e70f8906",
+              "source_version_id": "arxiv:2410.23541v2",
+              "source_url": "https://arxiv.org/pdf/2410.23541v2"
+            },
+            "pdf_page": 3,
+            "quote": "To perform the\nreconstruction, we use the package figaro1 [44].\nPerforming the reconstruction once will give a dis-\ntribution p(mz\n1|Θi) that is consistent with Y with\na given set of hyperparameters Θi. To account\nfor the uncertainty in the reconstruction, we need\nto perform the reconstruction multiple times to\nobtain a set of distributions",
+            "reviewed_at": "2026-12-12T05:33:47.994191+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2410.23541",
+            "source": {
+              "asset_id": "sha256:e7356c10e95b464cd657a7433e6f01fb21c7cfc04261c4b1870e4a99e70f8906",
+              "source_version_id": "arxiv:2410.23541v2",
+              "source_url": "https://arxiv.org/pdf/2410.23541v2"
+            },
+            "pdf_page": 3,
+            "quote": "With the posterior probability distribution\nsamples obtained from the PE of each GW\nevent, we reconstruct the observed detector-frame\nprimary mass population distribution. We use\nthe (H)DPGMM developed in [30] as a non-\nparametric model to reconstruct the observed\nmz\n1 population distribution p(mz\n1|Θ). In a nut-\nshell, (H)DPGMM approximates the underlying\nprobability density with a (potentially infinite)\nGaussian mixture model,\np(mz\n1) ≃\n∞\nX\nj\nwjN(mz\n1|µj, σj) ,\n(1)\nwhere the relative weights of the components are\ninferred using a Dirichlet process.",
+            "reviewed_at": "2026-12-12T05:33:47.994191+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2410.23541",
+            "source": {
+              "asset_id": "sha256:e7356c10e95b464cd657a7433e6f01fb21c7cfc04261c4b1870e4a99e70f8906",
+              "source_version_id": "arxiv:2410.23541v2",
+              "source_url": "https://arxiv.org/pdf/2410.23541v2"
+            },
+            "pdf_page": 3,
+            "quote": "To perform the\nreconstruction, we use the package figaro1 [44].\nPerforming the reconstruction once will give a dis-\ntribution p(mz\n1|Θi) that is consistent with Y with\na given set of hyperparameters Θi. To account\nfor the uncertainty in the reconstruction, we need\nto perform the reconstruction multiple times to\nobtain a set of distributions",
+            "reviewed_at": "2026-12-12T05:33:47.994191+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -189425,7 +189707,8 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "dirichlet_process"
+        "dirichlet_process",
+        "gaussian_mixture"
       ]
     },
     "registered_models": {},
@@ -189464,14 +189747,72 @@
       "sort_key": "2024-07-18"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "SKYFAST actually updates FIGARO DPGMM components from posterior samples, learning component number and weights under a Dirichlet process for online localization and host inference. The explicitly implemented analytic sky-distance-inclination posterior learner is a multivariate Gaussian mixture with inferred means, covariances and weights.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "dirichlet_process",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The posterior is modelled as a\nweighted sum of multivariate Gaussians, whose weights,\nmeans, and covariance matrices are outcomes of a Dirich-\nlet Process Gaussian Mixture Model (DPGMM) [37, 38].\nSpecifically, we use the DPGMM implementation FIGARO\n[30, 39]. In SKYFAST, the Gaussian mixture is progres-\nsively updated as new samples are produced by the PE\nalgorithm until the information entropy [40] reaches a\nplateau, indicating that the addition of more samples\nwould not improve the quality of the reconstructed pos-\nterior.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:34:15.147120+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:56efdd54b849bbfbdff774e6e4c3dfb4c2814641c61fada8a9f9dd745c1b4613",
+        "source_version_id": "arxiv:2407.13695v1",
+        "source_url": "https://arxiv.org/pdf/2407.13695v1"
+      },
+      {
+        "model_type": "dirichlet_process",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The mixture is updated continuously as new samples\nfrom the PE run are added, until adding further samples\nno longer provides additional information. We quantita-\ntively estimate the information encoded in the posterior\nusing the information entropy, defined as [40]\nS(N) = −\nX\nk\npN\nk log pN\nk ,\n(2)\nwhere pN\nk is the posterior obtained with N samples, eval-\nuated at the kth element of a discrete grid. Convergence\nis achieved when S(N) reaches a plateau, and conse-\nquently, its derivative begins oscillating around zero. We\nassume, as in [30], that the reconstruction has converged\nto its target distribution when the derivative dS(N)/dN\nundergoes a given number of zero crossings. Empirical\nanalysis shows that three zero crossings are an effective\nindicator of convergence. At this point, SKYFAST is ready\nto release an intermediate reconstructed posterior distri-\nbution that already contains the same amount of infor-\nmation as the posterior obtained using all samples.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:34:15.147120+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:56efdd54b849bbfbdff774e6e4c3dfb4c2814641c61fada8a9f9dd745c1b4613",
+        "source_version_id": "arxiv:2407.13695v1",
+        "source_url": "https://arxiv.org/pdf/2407.13695v1"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The posterior is modelled as a\nweighted sum of multivariate Gaussians, whose weights,\nmeans, and covariance matrices are outcomes of a Dirich-\nlet Process Gaussian Mixture Model (DPGMM) [37, 38].\nSpecifically, we use the DPGMM implementation FIGARO\n[30, 39]. In SKYFAST, the Gaussian mixture is progres-\nsively updated as new samples are produced by the PE\nalgorithm until the information entropy [40] reaches a\nplateau, indicating that the addition of more samples\nwould not improve the quality of the reconstructed pos-\nterior.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:34:15.147120+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:56efdd54b849bbfbdff774e6e4c3dfb4c2814641c61fada8a9f9dd745c1b4613",
+        "source_version_id": "arxiv:2407.13695v1",
+        "source_url": "https://arxiv.org/pdf/2407.13695v1"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The mixture is updated continuously as new samples\nfrom the PE run are added, until adding further samples\nno longer provides additional information. We quantita-\ntively estimate the information encoded in the posterior\nusing the information entropy, defined as [40]\nS(N) = −\nX\nk\npN\nk log pN\nk ,\n(2)\nwhere pN\nk is the posterior obtained with N samples, eval-\nuated at the kth element of a discrete grid. Convergence\nis achieved when S(N) reaches a plateau, and conse-\nquently, its derivative begins oscillating around zero. We\nassume, as in [30], that the reconstruction has converged\nto its target distribution when the derivative dS(N)/dN\nundergoes a given number of zero crossings. Empirical\nanalysis shows that three zero crossings are an effective\nindicator of convergence. At this point, SKYFAST is ready\nto release an intermediate reconstructed posterior distri-\nbution that already contains the same amount of infor-\nmation as the posterior obtained using all samples.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:34:15.147120+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:56efdd54b849bbfbdff774e6e4c3dfb4c2814641c61fada8a9f9dd745c1b4613",
+        "source_version_id": "arxiv:2407.13695v1",
+        "source_url": "https://arxiv.org/pdf/2407.13695v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "dirichlet_process"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -189483,10 +189824,68 @@
       {
         "model_type": "dirichlet_process",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2407.13695",
+            "source": {
+              "asset_id": "sha256:56efdd54b849bbfbdff774e6e4c3dfb4c2814641c61fada8a9f9dd745c1b4613",
+              "source_version_id": "arxiv:2407.13695v1",
+              "source_url": "https://arxiv.org/pdf/2407.13695v1"
+            },
+            "pdf_page": 2,
+            "quote": "The posterior is modelled as a\nweighted sum of multivariate Gaussians, whose weights,\nmeans, and covariance matrices are outcomes of a Dirich-\nlet Process Gaussian Mixture Model (DPGMM) [37, 38].\nSpecifically, we use the DPGMM implementation FIGARO\n[30, 39]. In SKYFAST, the Gaussian mixture is progres-\nsively updated as new samples are produced by the PE\nalgorithm until the information entropy [40] reaches a\nplateau, indicating that the addition of more samples\nwould not improve the quality of the reconstructed pos-\nterior.",
+            "reviewed_at": "2026-12-12T05:34:15.147120+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2407.13695",
+            "source": {
+              "asset_id": "sha256:56efdd54b849bbfbdff774e6e4c3dfb4c2814641c61fada8a9f9dd745c1b4613",
+              "source_version_id": "arxiv:2407.13695v1",
+              "source_url": "https://arxiv.org/pdf/2407.13695v1"
+            },
+            "pdf_page": 3,
+            "quote": "The mixture is updated continuously as new samples\nfrom the PE run are added, until adding further samples\nno longer provides additional information. We quantita-\ntively estimate the information encoded in the posterior\nusing the information entropy, defined as [40]\nS(N) = −\nX\nk\npN\nk log pN\nk ,\n(2)\nwhere pN\nk is the posterior obtained with N samples, eval-\nuated at the kth element of a discrete grid. Convergence\nis achieved when S(N) reaches a plateau, and conse-\nquently, its derivative begins oscillating around zero. We\nassume, as in [30], that the reconstruction has converged\nto its target distribution when the derivative dS(N)/dN\nundergoes a given number of zero crossings. Empirical\nanalysis shows that three zero crossings are an effective\nindicator of convergence. At this point, SKYFAST is ready\nto release an intermediate reconstructed posterior distri-\nbution that already contains the same amount of infor-\nmation as the posterior obtained using all samples.",
+            "reviewed_at": "2026-12-12T05:34:15.147120+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2407.13695",
+            "source": {
+              "asset_id": "sha256:56efdd54b849bbfbdff774e6e4c3dfb4c2814641c61fada8a9f9dd745c1b4613",
+              "source_version_id": "arxiv:2407.13695v1",
+              "source_url": "https://arxiv.org/pdf/2407.13695v1"
+            },
+            "pdf_page": 2,
+            "quote": "The posterior is modelled as a\nweighted sum of multivariate Gaussians, whose weights,\nmeans, and covariance matrices are outcomes of a Dirich-\nlet Process Gaussian Mixture Model (DPGMM) [37, 38].\nSpecifically, we use the DPGMM implementation FIGARO\n[30, 39]. In SKYFAST, the Gaussian mixture is progres-\nsively updated as new samples are produced by the PE\nalgorithm until the information entropy [40] reaches a\nplateau, indicating that the addition of more samples\nwould not improve the quality of the reconstructed pos-\nterior.",
+            "reviewed_at": "2026-12-12T05:34:15.147120+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2407.13695",
+            "source": {
+              "asset_id": "sha256:56efdd54b849bbfbdff774e6e4c3dfb4c2814641c61fada8a9f9dd745c1b4613",
+              "source_version_id": "arxiv:2407.13695v1",
+              "source_url": "https://arxiv.org/pdf/2407.13695v1"
+            },
+            "pdf_page": 3,
+            "quote": "The mixture is updated continuously as new samples\nfrom the PE run are added, until adding further samples\nno longer provides additional information. We quantita-\ntively estimate the information encoded in the posterior\nusing the information entropy, defined as [40]\nS(N) = −\nX\nk\npN\nk log pN\nk ,\n(2)\nwhere pN\nk is the posterior obtained with N samples, eval-\nuated at the kth element of a discrete grid. Convergence\nis achieved when S(N) reaches a plateau, and conse-\nquently, its derivative begins oscillating around zero. We\nassume, as in [30], that the reconstruction has converged\nto its target distribution when the derivative dS(N)/dN\nundergoes a given number of zero crossings. Empirical\nanalysis shows that three zero crossings are an effective\nindicator of convergence. At this point, SKYFAST is ready\nto release an intermediate reconstructed posterior distri-\nbution that already contains the same amount of infor-\nmation as the posterior obtained using all samples.",
+            "reviewed_at": "2026-12-12T05:34:15.147120+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -194229,272 +194628,6 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.1073/pnas.2513161123,\n  title = {Connected network model for the mechanical loss of amorphous materials},\n  author = {S. Blaber and Daniel Bruns and J. Rottler},\n  year = {2026},\n  eprint = {2406.17978},\n  archivePrefix = {arXiv},\n  doi = {10.1073/pnas.2513161123},\n  journal = {Proceedings of the National Academy of Sciences},\n  volume = {123},\n  number = {8},\n  eid = {e2513161123},\n  publisher = {National Academy of Sciences},\n  url = {https://arxiv.org/pdf/2406.17978v3}\n}"
-  },
-  {
-    "entry_id": "arxiv:2406.16844",
-    "title": "Nonparametric analysis of correlations in the binary black hole population with LIGO-Virgo-KAGRA data",
-    "authors": [
-      "J. Heinzel",
-      "M. Mould",
-      "S. Vitale"
-    ],
-    "author_names": [
-      "J. Heinzel",
-      "M. Mould",
-      "S. Vitale"
-    ],
-    "year": 2024,
-    "date": "",
-    "abstract": "Formation channels of merging compact binaries imprint themselves on the distributions and correlations of their source parameters, but current understanding of this population is hindered by simplified parametric models. We overcome such limitations using PixelPop [Heinzel et al. (2025)]-our Bayesian nonparametric multidimensional population model. We analyze data from the first three LIGO-Virgo-KAGRA observing runs and make high resolution, minimally modeled measurements of the pairwise distributions of binary black hole masses, redshifts, and spins. We find no evidence that the mass spectrum evolves over redshift and show that such measurements are fundamentally limited by the detector horizon. We find support for correlations of the spin distribution with binary mass ratio and redshift, but at reduced significance compared to overly constraining parametric models. Confident data-driven conclusions about population-level correlations with flexible models like PixelPop will require more informative gravitational-wave catalogs.",
-    "arxiv_id": "2406.16844",
-    "doi": "10.1103/physrevd.111.l061305",
-    "bibliographic_aliases": [],
-    "url": "https://arxiv.org/abs/2406.16844",
-    "journal": "Physical Review D",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": "L061305",
-      "checked_at": "2026-12-12T03:45:11+00:00",
-      "date": "2025-03-17",
-      "dates": {
-        "published": "2025-03-17",
-        "published-online": "2025-03-17"
-      },
-      "doi": "10.1103/physrevd.111.l061305",
-      "identity_basis": "arxiv_doi_exact_title",
-      "issue": "6",
-      "journal": "Physical Review D",
-      "pages": null,
-      "publisher": "American Physical Society (APS)",
-      "source_url": "https://api.crossref.org/works/10.1103/physrevd.111.l061305",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "111",
-      "year": 2025
-    },
-    "is_relevant": true,
-    "relevance_confidence": 0.96,
-    "document_role": "application",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 1,
-      "status": "scope_source_reviewed",
-      "explanation": "Included because PixelPop learns a nonparametric compact-binary population density using a conditional-autoregressive smoothing prior and applies it to observed gravitational-wave events. This is an eligible application of an established statistical-learning model.",
-      "eligibility_route": "research_application",
-      "document_role": "application",
-      "ai_ml_role": "The conditional-autoregressive prior couples neighboring population bins. Gaussian processes are a cited comparison, not the model fitted here.",
-      "gw_connection": "Inference of black-hole mass, redshift and spin correlations from the GWTC-3 population.",
-      "limitations": [
-        "Catalog posterior fitting and model comparison are not independent predictive testing. Weak population correlations do not establish a formation channel."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T05:28:17+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading",
-      "source": {
-        "asset_id": "sha256:dce95c6b9a79bb53630fde2a56dc51fcfd40f4fb9dcdbe01e2cdced0ea4cb4b3",
-        "source_version_id": "arxiv:2406.16844v3",
-        "source_url": "https://arxiv.org/pdf/2406.16844v3",
-        "pdf_pages": 10
-      },
-      "evidence": [
-        {
-          "purpose": "AI/ML method or discussion",
-          "pdf_page": 1,
-          "quote": "The only assumption made is a weak smoothing prior that couples each bin to its nearest neighbors—the conditional autoregressive (CAR) prior."
-        },
-        {
-          "purpose": "GW connection",
-          "pdf_page": 1,
-          "quote": "including the 69 binary BH events with false-alarm rates < 1 yr−1 in the third GW transient catalog"
-        },
-        {
-          "purpose": "Scope or limitation passage",
-          "pdf_page": 4,
-          "quote": "with PixelPop we cannot make a definitive statement about the underlying nature of the population without more informative data."
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "bbh",
-        "population"
-      ],
-      "task_types": [
-        "parameter_estimation"
-      ],
-      "model_types": [
-        "autoregressive"
-      ]
-    },
-    "registered_models": {},
-    "summary": "Applies a conditional-autoregressive nonparametric population model to investigate black-hole mass, redshift and spin correlations in the observed gravitational-wave catalog.",
-    "detector": [
-      "kagra",
-      "ligo",
-      "virgo"
-    ],
-    "signal_type": [
-      "bbh"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "bbh",
-        "source": "registered_research_object",
-        "value": "bbh"
-      },
-      {
-        "signal": "bbh",
-        "source": "explicit_title_target",
-        "value": "Nonparametric analysis of correlations in the binary black hole population with LIGO-Virgo-KAGRA data"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "arxiv_first_published": "2024-06-24",
-    "arxiv_date_source": "https://arxiv.org/abs/2406.16844",
-    "publication_status": "published",
-    "publication_venue": "Physical Review D, 111, 6, L061305",
-    "validation_type": "observed_catalog_inference",
-    "experiment_type": [
-      "observed_catalog_inference"
-    ],
-    "independence": {
-      "event": "unverified",
-      "noise_period": "unverified",
-      "waveform_family": "unverified",
-      "tuning_data": "unverified"
-    },
-    "validation_source": {
-      "version": "arxiv:2406.16844v3",
-      "url": "https://arxiv.org/pdf/2406.16844v3"
-    },
-    "validation_experiments": [
-      {
-        "experiment_type": "observed_catalog_inference",
-        "name": "Observed population correlation inference",
-        "evaluation_data": "LVK GWTC-3 parameter samples and sensitivity estimates",
-        "metrics": "Joint merger-rate posteriors and Spearman correlations",
-        "denominator": "69 BBH events with FAR below one per year; parametric population comparisons",
-        "independence": {
-          "event": "unverified",
-          "noise_period": "unverified",
-          "waveform_family": "unverified",
-          "tuning_data": "unverified"
-        },
-        "pdf_pages": [
-          1,
-          4
-        ]
-      }
-    ],
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "arxiv:2406.16844",
-      "reviewed_at": "2026-12-04T05:28:17+00:00",
-      "source": {
-        "asset_id": "sha256:dce95c6b9a79bb53630fde2a56dc51fcfd40f4fb9dcdbe01e2cdced0ea4cb4b3",
-        "source_version_id": "arxiv:2406.16844v3",
-        "source_url": "https://arxiv.org/pdf/2406.16844v3",
-        "pdf_pages": 10
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [
-        {
-          "entry_id": "arxiv:2406.16844",
-          "field": "analysis.document_role",
-          "value": "application"
-        },
-        {
-          "entry_id": "arxiv:2406.16844",
-          "field": "analysis.curation.document_role",
-          "value": "application"
-        },
-        {
-          "entry_id": "arxiv:2406.16844",
-          "field": "raw.metadata.document_role",
-          "value": "application"
-        },
-        {
-          "entry_id": "arxiv:2406.16844",
-          "field": "document_role",
-          "value": "application"
-        }
-      ],
-      "legacy_evidence_statuses": [
-        {
-          "entry_id": "arxiv:2406.16844",
-          "value": "fulltext_scope_reviewed"
-        }
-      ]
-    },
-    "bibliographic_year": 2025,
-    "first_publication": {
-      "date": "2024-06-24",
-      "precision": "day",
-      "source": "cached_arxiv_original_submission",
-      "sort_key": "2024-06-24"
-    },
-    "detector_provenance": [
-      {
-        "label": "kagra",
-        "basis": "explicit_title_target",
-        "entry_id": "arxiv:2406.16844",
-        "title": "Nonparametric analysis of correlations in the binary black hole population with LIGO-Virgo-KAGRA data"
-      },
-      {
-        "label": "ligo",
-        "basis": "explicit_title_target",
-        "entry_id": "arxiv:2406.16844",
-        "title": "Nonparametric analysis of correlations in the binary black hole population with LIGO-Virgo-KAGRA data"
-      },
-      {
-        "label": "virgo",
-        "basis": "explicit_title_target",
-        "entry_id": "arxiv:2406.16844",
-        "title": "Nonparametric analysis of correlations in the binary black hole population with LIGO-Virgo-KAGRA data"
-      }
-    ],
-    "original_labels": {
-      "task_types": [
-        "inference"
-      ]
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "autoregressive",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "autoregressive",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 62,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4408519095",
-      "source_title": "Nonparametric analysis of correlations in the binary black hole population with LIGO-Virgo-KAGRA data",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T22:51:42+00:00"
-    },
-    "bibtex": "@article{arxiv:2406.16844,\n  title = {Nonparametric analysis of correlations in the binary black hole population with LIGO-Virgo-KAGRA data},\n  author = {J. Heinzel and M. Mould and S. Vitale},\n  year = {2025},\n  eprint = {2406.16844},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.111.l061305},\n  journal = {Physical Review D},\n  volume = {111},\n  number = {6},\n  eid = {L061305},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2406.16844}\n}"
   },
   {
     "entry_id": "arxiv:2406.15813",
@@ -202298,7 +202431,8 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "dirichlet_process"
+        "dirichlet_process",
+        "gaussian_mixture"
       ]
     },
     "registered_models": {},
@@ -202336,14 +202470,72 @@
       "sort_key": "2024-05-13"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually fits FIGARO hierarchical Dirichlet-process Gaussian mixtures to posterior samples for evidence inference and evaluates the method on GW150914. Both the inner posterior approximants and outer distribution are explicitly modeled with fitted Gaussian mixture densities in the target hierarchical learner.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "dirichlet_process",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Both DPGMM and (H)DPGMM\ncan be efficiently explored using the collapsed Gibbs sampling scheme [19]: in particular,\nin this paper we make use of figaro [29], a Python implementation2 designed to\nreconstruct arbitrary probability densities using either the DPGMM or (H)DPGMM.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.024964+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:1fb883f86dfb0b8f9137e18033750c07373556989cac0bb0ee9c7f020ae55113",
+        "source_version_id": "arxiv:2405.07504v1",
+        "source_url": "https://arxiv.org/pdf/2405.07504v1"
+      },
+      {
+        "model_type": "dirichlet_process",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Figure 6: Evidence posterior probability density for GW150914 (Section 3.4) obtained\nusing samples from Bilby-MCMC (orange line) and from Dynesty (NS) algorithm (blue\nline). The dashed black line marks the numerical value for log Z computed with the NS\nalgorithm.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.024964+00:00",
+        "pdf_page": 11,
+        "asset_id": "sha256:1fb883f86dfb0b8f9137e18033750c07373556989cac0bb0ee9c7f020ae55113",
+        "source_version_id": "arxiv:2405.07504v1",
+        "source_url": "https://arxiv.org/pdf/2405.07504v1"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Both DPGMM and (H)DPGMM\ncan be efficiently explored using the collapsed Gibbs sampling scheme [19]: in particular,\nin this paper we make use of figaro [29], a Python implementation2 designed to\nreconstruct arbitrary probability densities using either the DPGMM or (H)DPGMM.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.024964+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:1fb883f86dfb0b8f9137e18033750c07373556989cac0bb0ee9c7f020ae55113",
+        "source_version_id": "arxiv:2405.07504v1",
+        "source_url": "https://arxiv.org/pdf/2405.07504v1"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Figure 6: Evidence posterior probability density for GW150914 (Section 3.4) obtained\nusing samples from Bilby-MCMC (orange line) and from Dynesty (NS) algorithm (blue\nline). The dashed black line marks the numerical value for log Z computed with the NS\nalgorithm.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.024964+00:00",
+        "pdf_page": 11,
+        "asset_id": "sha256:1fb883f86dfb0b8f9137e18033750c07373556989cac0bb0ee9c7f020ae55113",
+        "source_version_id": "arxiv:2405.07504v1",
+        "source_url": "https://arxiv.org/pdf/2405.07504v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "dirichlet_process"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -202355,10 +202547,68 @@
       {
         "model_type": "dirichlet_process",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2405.07504",
+            "source": {
+              "asset_id": "sha256:1fb883f86dfb0b8f9137e18033750c07373556989cac0bb0ee9c7f020ae55113",
+              "source_version_id": "arxiv:2405.07504v1",
+              "source_url": "https://arxiv.org/pdf/2405.07504v1"
+            },
+            "pdf_page": 4,
+            "quote": "Both DPGMM and (H)DPGMM\ncan be efficiently explored using the collapsed Gibbs sampling scheme [19]: in particular,\nin this paper we make use of figaro [29], a Python implementation2 designed to\nreconstruct arbitrary probability densities using either the DPGMM or (H)DPGMM.",
+            "reviewed_at": "2026-12-12T05:35:26.024964+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2405.07504",
+            "source": {
+              "asset_id": "sha256:1fb883f86dfb0b8f9137e18033750c07373556989cac0bb0ee9c7f020ae55113",
+              "source_version_id": "arxiv:2405.07504v1",
+              "source_url": "https://arxiv.org/pdf/2405.07504v1"
+            },
+            "pdf_page": 11,
+            "quote": "Figure 6: Evidence posterior probability density for GW150914 (Section 3.4) obtained\nusing samples from Bilby-MCMC (orange line) and from Dynesty (NS) algorithm (blue\nline). The dashed black line marks the numerical value for log Z computed with the NS\nalgorithm.",
+            "reviewed_at": "2026-12-12T05:35:26.024964+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2405.07504",
+            "source": {
+              "asset_id": "sha256:1fb883f86dfb0b8f9137e18033750c07373556989cac0bb0ee9c7f020ae55113",
+              "source_version_id": "arxiv:2405.07504v1",
+              "source_url": "https://arxiv.org/pdf/2405.07504v1"
+            },
+            "pdf_page": 4,
+            "quote": "Both DPGMM and (H)DPGMM\ncan be efficiently explored using the collapsed Gibbs sampling scheme [19]: in particular,\nin this paper we make use of figaro [29], a Python implementation2 designed to\nreconstruct arbitrary probability densities using either the DPGMM or (H)DPGMM.",
+            "reviewed_at": "2026-12-12T05:35:26.024964+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2405.07504",
+            "source": {
+              "asset_id": "sha256:1fb883f86dfb0b8f9137e18033750c07373556989cac0bb0ee9c7f020ae55113",
+              "source_version_id": "arxiv:2405.07504v1",
+              "source_url": "https://arxiv.org/pdf/2405.07504v1"
+            },
+            "pdf_page": 11,
+            "quote": "Figure 6: Evidence posterior probability density for GW150914 (Section 3.4) obtained\nusing samples from Bilby-MCMC (orange line) and from Dynesty (NS) algorithm (blue\nline). The dashed black line marks the numerical value for log Z computed with the NS\nalgorithm.",
+            "reviewed_at": "2026-12-12T05:35:26.024964+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -210134,215 +210384,6 @@
     "bibtex": "@article{arxiv:2404.01395,\n  title = {Numerical relativity surrogate waveform models for exotic compact objects: The case of head-on mergers of equal-mass Proca stars},\n  author = {R. Luna and M. Llorens-Monteagudo and A. Lorenzo-Medina and J. Calderón Bustillo and N. Sanchis-Gual and A. Torres-Forné and J. Font and C. Herdeiro and E. Radu},\n  year = {2024},\n  eprint = {2404.01395},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.110.024004},\n  journal = {Physical Review D},\n  volume = {110},\n  number = {2},\n  eid = {024004},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2404.01395}\n}"
   },
   {
-    "entry_id": "arxiv:2403.19162",
-    "title": "Fast and faithful interpolation of numerical relativity surrogate waveforms using a meshfree approximation",
-    "authors": [
-      "L. Pathak",
-      "Amit Reza",
-      "A. S. Sengupta"
-    ],
-    "author_names": [
-      "L. Pathak",
-      "Amit Reza",
-      "A. S. Sengupta"
-    ],
-    "year": 2024,
-    "date": "",
-    "abstract": "Several theoretical waveform models have been developed over the years to capture the gravitational wave emission from the dynamical evolution of compact binary systems of neutron stars and black holes. As ground-based detectors improve their sensitivity at low frequencies, the real-time computation of these waveforms can become computationally expensive, exacerbating the steep cost of rapidly reconstructing source parameters using Bayesian methods. This paper describes an efficient numerical algorithm for generating high-fidelity interpolated compact binary waveforms at an arbitrary point in the signal manifold by leveraging computational linear algebra techniques such as singular value decomposition and meshfree approximation. The results are presented for the time-domain \\texttt{NRHybSur3dq8} inspiral-merger-ringdown (IMR) waveform model that is fine tuned to numerical relativity simulations and parameterized by the two component-masses and two aligned spins. For demonstration, we target a specific region of the intrinsic parameter space inspired by the previously inferred parameters of the \\texttt{GW200311\\_115853} event -- a binary black hole system whose merger was recorded by the network of advanced-LIGO and Virgo detectors during the third observation run. We show that the meshfree interpolated waveforms can be evaluated in $\\sim 2.3$ ms, which is about $\\times 38$ faster than its brute-force (frequency-domain tapered) implementation in the \\textsc{PyCBC} software package at a median accuracy of $\\sim \\mathcal{O}(10^{-5})$. The algorithm is computationally efficient and scales favourably with an increasing number of dimensions of the parameter space. This technique may find use in rapid parameter estimation and source reconstruction studies.",
-    "arxiv_id": "2403.19162",
-    "doi": "10.1103/physrevd.110.064022",
-    "bibliographic_aliases": [],
-    "url": "https://arxiv.org/abs/2403.19162",
-    "journal": "Physical Review D",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": "064022",
-      "checked_at": "2026-12-12T03:32:00+00:00",
-      "date": "2024-09-10",
-      "dates": {
-        "published": "2024-09-10",
-        "published-online": "2024-09-10"
-      },
-      "doi": "10.1103/physrevd.110.064022",
-      "identity_basis": "arxiv_doi_exact_title",
-      "issue": "6",
-      "journal": "Physical Review D",
-      "pages": null,
-      "publisher": "American Physical Society (APS)",
-      "source_url": "https://api.crossref.org/works/10.1103/physrevd.110.064022",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "110",
-      "year": 2024
-    },
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "Explains neural-network regression from binary parameters to reduced waveform coefficients as an alternative gravitational-wave surrogate method.",
-      "eligibility_route": "discussion",
-      "document_role": "primary_research",
-      "ai_ml_role": "The source describes training inputs and coefficient outputs of prior neural surrogates; its own SVD and RBF method is not relabelled neural.",
-      "gw_connection": "The surrogate models are built for the NRHybSur3dq8 gravitational waveform and demonstrated on a simulated binary black hole event similar to GW200311_115853, achieving parameter estimation approximately 38 times faster than direct waveform evaluation.",
-      "limitations": [
-        "Focus limited to aligned-spin systems and the dominant quadrupole mode; subdominant modes and precession not included",
-        "Method tested on a specific parameter space patch around one event rather than the full intrinsic parameter space",
-        "Computational cost increases with waveform duration due to basis vector multiplication",
-        "Uses Euclidean distance in inherently non-Euclidean parameter space"
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-08-independent-basis-excluding-gp-pca",
-      "reviewed_at": "2026-12-08T03:42:27.913905+00:00",
-      "direct_gw_experiment": false,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:24153eab25a32896b2f9ee44cb9f92ebd31d6ed83649d68914fd1077ff64360b",
-        "source_version_id": "arxiv:2403.19162v2",
-        "source_url": "https://arxiv.org/pdf/2403.19162v2",
-        "pdf_pages": 15
-      },
-      "evidence": [
-        {
-          "purpose": "Independent qualifying AI/ML use or concrete discussion",
-          "pdf_page": 2,
-          "quote": "eterized by the two-component masses and the\ntwo aligned spins. In their approach, the waveforms are\nrepresented as the weighted sums over the reduced basis\nvectors. The ANNs are then trained to accurately map the\nGW source parameters into the basis coefficients. Other\nstudies related to building NR surrogate models utilized\nANNs [15], Gaussian Process Regression (GPR) [16], and\ndeep learning [17] architectures.\nIn this work, we aim to significantly reduce the\ncomputational cost of generating frequency-domain\nNRHybSur3dq8 waveforms by using a combination of the\nSVD-decomposition and meshfree approximation. We\nfocus on illustrating our approach by concentrating on a\nregion of the four-dimensional (two component masses and\ntwo aligned spins) parameter space around the inferred\nsource parameters of the GW200311 115853 [18] event\ndet"
-        },
-        {
-          "purpose": "SVD and meshfree interpolation methodology",
-          "pdf_page": 1,
-          "quote": "the dynamical evolution of compact binary systems of neutron stars and\nblack holes. As ground-based detectors improve their sensitivity at low frequencies, the real-time\ncomputation of these waveforms can become computationally expensive, exacerbating the steep\ncost of rapidly reconstructing source parameters using Bayesian methods. This paper describes an\nefficient numerical algorithm for generating high-fidelity interpolated compact binary waveforms\nat an arbitrary point in the signal"
-        },
-        {
-          "purpose": "Application to GW parameter estimation with NRHybSur3dq8",
-          "pdf_page": 2,
-          "quote": "approach by concentrating on a\nregion of the four-dimensional (two component masses and\ntwo aligned spins) parameter space around the inferred\nsource parameters of the GW200311 115853 [18] event\ndetected during the third observing run of the LVK\ncollaboration [19]. We construct meshfree interpolants\nfor both the amplitude and phase of these waveforms\nseparately. These interpolants are then used to rapidly\nevaluate the amplitude and"
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "gw_signals"
-      ],
-      "task_types": [
-        "waveform_modeling"
-      ],
-      "model_types": [
-        "neural_network",
-        "radial_basis_interpolation"
-      ]
-    },
-    "registered_models": {},
-    "summary": "Construct fast local data-driven surrogate using SVD and meshfree radial basis interpolation fitted from waveform nodes. Query point mismatch and simulated BBH parameter estimation benchmarks.",
-    "detector": [],
-    "signal_type": [],
-    "signal_type_provenance": [],
-    "bibliographic_metadata": null,
-    "arxiv_first_published": "2024-03-28",
-    "arxiv_date_source": "https://arxiv.org/abs/2403.19162v2",
-    "publication_status": "published",
-    "publication_venue": "Physical Review D, 110, 6, 064022",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "arxiv:2403.19162",
-      "reviewed_at": "2026-12-08T03:42:27.913905+00:00",
-      "source": {
-        "asset_id": "sha256:24153eab25a32896b2f9ee44cb9f92ebd31d6ed83649d68914fd1077ff64360b",
-        "source_version_id": "arxiv:2403.19162v2",
-        "source_url": "https://arxiv.org/pdf/2403.19162v2",
-        "pdf_pages": 15
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-08-independent-basis-excluding-gp-pca",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2024,
-    "first_publication": {
-      "date": "2024-03-28",
-      "precision": "day",
-      "source": "cached_arxiv_original_submission",
-      "sort_key": "2024-03-28"
-    },
-    "detector_provenance": [],
-    "original_labels": {
-      "model_types": [
-        "radial_basis_interpolation",
-        "neural_network"
-      ]
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "radial_basis_interpolation",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
-    "translations": {
-      "summary": {
-        "language": "en",
-        "operation": "translation_only",
-        "source_sha256": "3632ebff66c091d0cdd2571f16932012d3de82ede881c5253f4059d2acccd685"
-      }
-    },
-    "model_usage": [
-      {
-        "model_type": "neural_network",
-        "usage_roles": [
-          "discussion"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "arxiv:2403.19162",
-            "source": {
-              "asset_id": "sha256:24153eab25a32896b2f9ee44cb9f92ebd31d6ed83649d68914fd1077ff64360b",
-              "source_version_id": "arxiv:2403.19162v2",
-              "source_url": "https://arxiv.org/pdf/2403.19162v2",
-              "pdf_pages": 15
-            },
-            "pdf_page": 2,
-            "quote": "eterized by the two-component masses and the\ntwo aligned spins. In their approach, the waveforms are\nrepresented as the weighted sums over the reduced basis\nvectors. The ANNs are then trained to accurately map the\nGW source parameters into the basis coefficients. Other\nstudies related to building NR surrogate models utilized\nANNs [15], Gaussian Process Regression (GPR) [16], and\ndeep learning [17] architectures.\nIn this work, we aim to significantly reduce the\ncomputational cost of generating frequency-domain\nNRHybSur3dq8 waveforms by using a combination of the\nSVD-decomposition and meshfree approximation. We\nfocus on illustrating our approach by concentrating on a\nregion of the four-dimensional (two component masses and\ntwo aligned spins) parameter space around the inferred\nsource parameters of the GW200311 115853 [18] event\ndet",
-            "reviewed_at": "2026-12-08T03:42:27.913905+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "radial_basis_interpolation",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 9,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4402392728",
-      "source_title": "Fast and faithful interpolation of numerical relativity surrogate waveforms using a meshfree approximation",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T06:19:45+00:00"
-    },
-    "bibtex": "@article{arxiv:2403.19162,\n  title = {Fast and faithful interpolation of numerical relativity surrogate waveforms using a meshfree approximation},\n  author = {L. Pathak and Amit Reza and A. S. Sengupta},\n  year = {2024},\n  eprint = {2403.19162},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.110.064022},\n  journal = {Physical Review D},\n  volume = {110},\n  number = {6},\n  eid = {064022},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2403.19162}\n}"
-  },
-  {
     "entry_id": "2024Marxmachinelearningpipelinerealtime",
     "title": "Machine-Learning Pipeline for Real-Time Detection of Gravitational Waves from Compact Binary Coalescences",
     "authors": [
@@ -212687,22 +212728,99 @@
         "title": "Optimized search for a binary black hole merger population in LIGO-Virgo O3 data"
       }
     ],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually fits adaptive signal/template densities from GW event parameters and template-bank points, then uses their ratio to form an evaluated search-ranking statistic.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "adaptive_kde",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To evaluate dS,T (log M, η, χeff), we use adap-\ntive width KDE (awKDE) in preference over the\nfixed global bandwidth KDE",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.175007+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:bbd96b792eedf3b91ec6c2dbfe721443fa26de48649e43a881ffd9d01d59865a",
+        "source_version_id": "arxiv:2403.10439v3",
+        "source_url": "https://arxiv.org/pdf/2403.10439v3"
+      },
+      {
+        "model_type": "adaptive_kde",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The method requires\nthe initial global bandwidth h and sensitiv-\nity parameter α values to be set: we assigned\nthese using a 2-d grid search, with the figure\nof merit to be maximized being the total like-\nlihood of the training samples evaluated via\ncross-validation [39].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.175007+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:bbd96b792eedf3b91ec6c2dbfe721443fa26de48649e43a881ffd9d01d59865a",
+        "source_version_id": "arxiv:2403.10439v3",
+        "source_url": "https://arxiv.org/pdf/2403.10439v3"
+      },
+      {
+        "model_type": "adaptive_kde",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For the signal case, we use events from\nthe 4-OGC analysis of data up to the end\nof O3 [42], deriving our training points from\nthe median parameter estimation (PE) source\nmasses and applying a factor (1 + z) based on\nthe PE median redshifts.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.175007+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:bbd96b792eedf3b91ec6c2dbfe721443fa26de48649e43a881ffd9d01d59865a",
+        "source_version_id": "arxiv:2403.10439v3",
+        "source_url": "https://arxiv.org/pdf/2403.10439v3"
       }
     ],
     "model_usage": [
       {
         "model_type": "adaptive_kde",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2403.10439",
+            "source": {
+              "asset_id": "sha256:bbd96b792eedf3b91ec6c2dbfe721443fa26de48649e43a881ffd9d01d59865a",
+              "source_version_id": "arxiv:2403.10439v3",
+              "source_url": "https://arxiv.org/pdf/2403.10439v3"
+            },
+            "pdf_page": 6,
+            "quote": "To evaluate dS,T (log M, η, χeff), we use adap-\ntive width KDE (awKDE) in preference over the\nfixed global bandwidth KDE",
+            "reviewed_at": "2026-12-12T05:35:26.175007+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2403.10439",
+            "source": {
+              "asset_id": "sha256:bbd96b792eedf3b91ec6c2dbfe721443fa26de48649e43a881ffd9d01d59865a",
+              "source_version_id": "arxiv:2403.10439v3",
+              "source_url": "https://arxiv.org/pdf/2403.10439v3"
+            },
+            "pdf_page": 6,
+            "quote": "The method requires\nthe initial global bandwidth h and sensitiv-\nity parameter α values to be set: we assigned\nthese using a 2-d grid search, with the figure\nof merit to be maximized being the total like-\nlihood of the training samples evaluated via\ncross-validation [39].",
+            "reviewed_at": "2026-12-12T05:35:26.175007+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2403.10439",
+            "source": {
+              "asset_id": "sha256:bbd96b792eedf3b91ec6c2dbfe721443fa26de48649e43a881ffd9d01d59865a",
+              "source_version_id": "arxiv:2403.10439v3",
+              "source_url": "https://arxiv.org/pdf/2403.10439v3"
+            },
+            "pdf_page": 7,
+            "quote": "For the signal case, we use events from\nthe 4-OGC analysis of data up to the end\nof O3 [42], deriving our training points from\nthe median parameter estimation (PE) source\nmasses and applying a factor (1 + z) based on\nthe PE median redshifts.",
+            "reviewed_at": "2026-12-12T05:35:26.175007+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -352046,7 +352164,7 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml"
+        "nearest_neighbors"
       ],
       "confidence": 0.95
     },
@@ -352137,24 +352255,79 @@
         "anomaly_detection",
         "detection",
         "data_quality"
+      ],
+      "model_types": [
+        "classical_ml"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The generic label is replaced by the explicitly implemented nearest-neighbor Temporal Outlier Factor, rather than an unidentified classifier. UniMAP actually performs k-nearest-neighbor temporal anomaly scoring in time-delay embedded LIGO–Virgo strain windows with empirically selected parameters.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "nearest_neighbors",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The\nTOF calculations were performed with a spatial clustering of k = 9 nearest neighbors\nand a maximum detectable event length of M = 1024.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:54:24.870329+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:6c8eab7b891811cdd437bbaf41c64d1139fa4459dfc9400aa5904e57a8ae06cb",
+        "source_version_id": "sv:arxiv-2111.09465v2",
+        "source_url": "https://arxiv.org/pdf/2111.09465v2"
+      },
+      {
+        "model_type": "nearest_neighbors",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We found the parameters for optimal TOF detection characteristics to be k = 9 and\nM = 1450 when considering all three glitch classes.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:54:24.870329+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:6c8eab7b891811cdd437bbaf41c64d1139fa4459dfc9400aa5904e57a8ae06cb",
+        "source_version_id": "sv:arxiv-2111.09465v2",
+        "source_url": "https://arxiv.org/pdf/2111.09465v2"
       }
     ],
     "model_usage": [
       {
-        "model_type": "classical_ml",
+        "model_type": "nearest_neighbors",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021DingUnimapModelfree",
+            "source": {
+              "asset_id": "sha256:6c8eab7b891811cdd437bbaf41c64d1139fa4459dfc9400aa5904e57a8ae06cb",
+              "source_version_id": "sv:arxiv-2111.09465v2",
+              "source_url": "https://arxiv.org/pdf/2111.09465v2"
+            },
+            "pdf_page": 4,
+            "quote": "The\nTOF calculations were performed with a spatial clustering of k = 9 nearest neighbors\nand a maximum detectable event length of M = 1024.",
+            "reviewed_at": "2026-12-12T05:54:24.870329+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021DingUnimapModelfree",
+            "source": {
+              "asset_id": "sha256:6c8eab7b891811cdd437bbaf41c64d1139fa4459dfc9400aa5904e57a8ae06cb",
+              "source_version_id": "sv:arxiv-2111.09465v2",
+              "source_url": "https://arxiv.org/pdf/2111.09465v2"
+            },
+            "pdf_page": 7,
+            "quote": "We found the parameters for optimal TOF detection characteristics to be k = 9 and\nM = 1450 when considering all three glitch classes.",
+            "reviewed_at": "2026-12-12T05:54:24.870329+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -479047,12 +479220,52 @@
       "sort_key": "2018-10-08"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually learns which polynomial/rational basis terms to retain using forward/backward greedy model selection, and applies the selected models to GW QNM frequencies and harmonic mixing coefficients.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "greedy_regression",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To consider these two approaches in a largely automated way\n(i.e. where the set of possible basis functions is known, but\nthe select basis functions ultimately used are learned), we will\nmake use of the greedy algorithm approach",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.406486+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:8f1a4405473a82a35511c726700f3b9d202011950d1b6e0dd3a4f069baa4913e",
+        "source_version_id": "arxiv:1810.03550v2",
+        "source_url": "https://arxiv.org/pdf/1810.03550v2"
+      },
+      {
+        "model_type": "greedy_regression",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The process begins by ﬁnding the single\nsymbol (basis vector) that yields the most accurate model in\nthe sense of minimizing the least-squares error. That encom-\npasses the ﬁrst iteration of a process in which we will greed-\nily add symbols to our model. In each subsequent iteration,\nremaining symbols are added to the model one at a time, re-\nsulting in many trial models, each with its own representation\nerror. The trial model with smallest representation error is\nkept for the next greedy iteration. In this way, a list of opti-\nmal model symbols is learned.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.406486+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:8f1a4405473a82a35511c726700f3b9d202011950d1b6e0dd3a4f069baa4913e",
+        "source_version_id": "arxiv:1810.03550v2",
+        "source_url": "https://arxiv.org/pdf/1810.03550v2"
+      },
+      {
+        "model_type": "greedy_regression",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We ﬁrst con-\nsider the application of GMVP to the modeling of QNM fre-\nquencies. We then consider the application of GMVR to the\nmodeling of spherical-spheroidal mixing coeﬃcients. Quan-\ntitative comparisons are made between our models and those\npresented in Refs. [5, 6].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.406486+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:8f1a4405473a82a35511c726700f3b9d202011950d1b6e0dd3a4f069baa4913e",
+        "source_version_id": "arxiv:1810.03550v2",
+        "source_url": "https://arxiv.org/pdf/1810.03550v2"
       }
     ],
     "translations": {
@@ -479066,10 +479279,47 @@
       {
         "model_type": "greedy_regression",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1810.03550",
+            "source": {
+              "asset_id": "sha256:8f1a4405473a82a35511c726700f3b9d202011950d1b6e0dd3a4f069baa4913e",
+              "source_version_id": "arxiv:1810.03550v2",
+              "source_url": "https://arxiv.org/pdf/1810.03550v2"
+            },
+            "pdf_page": 3,
+            "quote": "To consider these two approaches in a largely automated way\n(i.e. where the set of possible basis functions is known, but\nthe select basis functions ultimately used are learned), we will\nmake use of the greedy algorithm approach",
+            "reviewed_at": "2026-12-12T05:35:26.406486+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1810.03550",
+            "source": {
+              "asset_id": "sha256:8f1a4405473a82a35511c726700f3b9d202011950d1b6e0dd3a4f069baa4913e",
+              "source_version_id": "arxiv:1810.03550v2",
+              "source_url": "https://arxiv.org/pdf/1810.03550v2"
+            },
+            "pdf_page": 3,
+            "quote": "The process begins by ﬁnding the single\nsymbol (basis vector) that yields the most accurate model in\nthe sense of minimizing the least-squares error. That encom-\npasses the ﬁrst iteration of a process in which we will greed-\nily add symbols to our model. In each subsequent iteration,\nremaining symbols are added to the model one at a time, re-\nsulting in many trial models, each with its own representation\nerror. The trial model with smallest representation error is\nkept for the next greedy iteration. In this way, a list of opti-\nmal model symbols is learned.",
+            "reviewed_at": "2026-12-12T05:35:26.406486+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1810.03550",
+            "source": {
+              "asset_id": "sha256:8f1a4405473a82a35511c726700f3b9d202011950d1b6e0dd3a4f069baa4913e",
+              "source_version_id": "arxiv:1810.03550v2",
+              "source_url": "https://arxiv.org/pdf/1810.03550v2"
+            },
+            "pdf_page": 2,
+            "quote": "We ﬁrst con-\nsider the application of GMVP to the modeling of QNM fre-\nquencies. We then consider the application of GMVR to the\nmodeling of spherical-spheroidal mixing coeﬃcients. Quan-\ntitative comparisons are made between our models and those\npresented in Refs. [5, 6].",
+            "reviewed_at": "2026-12-12T05:35:26.406486+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -489178,22 +489428,74 @@
         "inference"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The dissertation actually fits Gaussian mixtures via EM/extreme deconvolution and selects component count with BIC to reconstruct noisy compact-binary population samples.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "gaussian_mixture",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Instead, we take a simple\nfrequentist/maximum likelihood approach using the well established expectation maximization\nalgorithm (EM algorithm) [109, 107].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.798429+00:00",
+        "pdf_page": 73,
+        "asset_id": "sha256:fc712f7ac7e43fa8f439c9480de03df18e1d2d682a9b47e48057c01e884508ae",
+        "source_version_id": "arxiv:1712.02643v1",
+        "source_url": "https://arxiv.org/pdf/1712.02643v1"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We then estimated the underlying Gaussian parameters from the observed samples, using\nthe extreme deconvolution method [105]. We repeated this with 1, 2, . . . , 10 Gaussians, and\nevaluated the Bayesian information criterion (Equation 4.5) for each of these models, as shown\nin Figure 4.4. The BIC is smallest for the model with two components, which is the correct\nnumber.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:26.798429+00:00",
+        "pdf_page": 81,
+        "asset_id": "sha256:fc712f7ac7e43fa8f439c9480de03df18e1d2d682a9b47e48057c01e884508ae",
+        "source_version_id": "arxiv:1712.02643v1",
+        "source_url": "https://arxiv.org/pdf/1712.02643v1"
       }
     ],
     "model_usage": [
       {
         "model_type": "gaussian_mixture",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1712.02643",
+            "source": {
+              "asset_id": "sha256:fc712f7ac7e43fa8f439c9480de03df18e1d2d682a9b47e48057c01e884508ae",
+              "source_version_id": "arxiv:1712.02643v1",
+              "source_url": "https://arxiv.org/pdf/1712.02643v1"
+            },
+            "pdf_page": 73,
+            "quote": "Instead, we take a simple\nfrequentist/maximum likelihood approach using the well established expectation maximization\nalgorithm (EM algorithm) [109, 107].",
+            "reviewed_at": "2026-12-12T05:35:26.798429+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1712.02643",
+            "source": {
+              "asset_id": "sha256:fc712f7ac7e43fa8f439c9480de03df18e1d2d682a9b47e48057c01e884508ae",
+              "source_version_id": "arxiv:1712.02643v1",
+              "source_url": "https://arxiv.org/pdf/1712.02643v1"
+            },
+            "pdf_page": 81,
+            "quote": "We then estimated the underlying Gaussian parameters from the observed samples, using\nthe extreme deconvolution method [105]. We repeated this with 1, 2, . . . , 10 Gaussians, and\nevaluated the Bayesian information criterion (Equation 4.5) for each of these models, as shown\nin Figure 4.4. The BIC is smallest for the model with two components, which is the correct\nnumber.",
+            "reviewed_at": "2026-12-12T05:35:26.798429+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -505077,8 +505379,9 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml",
-        "ensemble"
+        "ensemble",
+        "ordered_veto_list",
+        "random_forest"
       ],
       "confidence": 0.95
     },
@@ -505180,35 +505483,192 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The generic classical-ML facet is replaced by the actual named RF classifier and separately trained ordered-veto list rather than inventing a neural model. The actual Random Forest is the ensemble classifier. This confirmation refers to the forest family, not an unreported fusion or voting ensemble of the separate OVL and RF outputs. The source explicitly trains and executes a Random Forest on AuxMVC auxiliary-trigger features in the low-latency ER3 pipeline. The source actually constructs and applies trained OVL veto configurations alongside RF; the ordered rules are a separate pipeline classifier.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "It is based on the two analysis methods, ordered-veto-list (OVL) and\nRandom Forest (RF), which were thoroughly tested with the data from\nS4 and S6 LIGO runs[1, 2]. The methods demonstrated robust per-\nformance, achieving as high as 60% efﬁciency at a very moderate 1%\nprobability of false alarm. The iDQ pipeline is implementation of these\nmethods suitable for the low-latency data classiﬁcation.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:27.155465+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
       },
       {
         "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The iDQ pipeline maintains a periodic online job to\n• Query online SCIENCE segments.\n• Process online GW and AUX single-detector triggers.\n• Form clean samples as a random Poisson process.\n• Build AuxMVC feature vectors for glitches and clean samples.\n• Construct OVL veto segments and apply them by assigning rank to\nGW triggers and clean samples.\n• Use RF to classify and rank GW triggers and clean samples.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:27.155465+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+      },
+      {
+        "model_type": "random_forest",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "It is based on the two analysis methods, ordered-veto-list (OVL) and\nRandom Forest (RF), which were thoroughly tested with the data from\nS4 and S6 LIGO runs[1, 2]. The methods demonstrated robust per-\nformance, achieving as high as 60% efﬁciency at a very moderate 1%\nprobability of false alarm. The iDQ pipeline is implementation of these\nmethods suitable for the low-latency data classiﬁcation.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:27.155465+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+      },
+      {
+        "model_type": "random_forest",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The iDQ pipeline maintains a periodic online job to\n• Query online SCIENCE segments.\n• Process online GW and AUX single-detector triggers.\n• Form clean samples as a random Poisson process.\n• Build AuxMVC feature vectors for glitches and clean samples.\n• Construct OVL veto segments and apply them by assigning rank to\nGW triggers and clean samples.\n• Use RF to classify and rank GW triggers and clean samples.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:27.155465+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+      },
+      {
+        "model_type": "ordered_veto_list",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "It is based on the two analysis methods, ordered-veto-list (OVL) and\nRandom Forest (RF), which were thoroughly tested with the data from\nS4 and S6 LIGO runs[1, 2]. The methods demonstrated robust per-\nformance, achieving as high as 60% efﬁciency at a very moderate 1%\nprobability of false alarm. The iDQ pipeline is implementation of these\nmethods suitable for the low-latency data classiﬁcation.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:27.155465+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+      },
+      {
+        "model_type": "ordered_veto_list",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The iDQ pipeline maintains a periodic online job to\n• Query online SCIENCE segments.\n• Process online GW and AUX single-detector triggers.\n• Form clean samples as a random Poisson process.\n• Build AuxMVC feature vectors for glitches and clean samples.\n• Construct OVL veto segments and apply them by assigning rank to\nGW triggers and clean samples.\n• Use RF to classify and rank GW triggers and clean samples.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T05:35:27.155465+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+        "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
       }
     ],
     "model_usage": [
       {
-        "model_type": "classical_ml",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
-      {
         "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2013RuslanVauliniDQRealTime",
+            "source": {
+              "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+            },
+            "pdf_page": 1,
+            "quote": "It is based on the two analysis methods, ordered-veto-list (OVL) and\nRandom Forest (RF), which were thoroughly tested with the data from\nS4 and S6 LIGO runs[1, 2]. The methods demonstrated robust per-\nformance, achieving as high as 60% efﬁciency at a very moderate 1%\nprobability of false alarm. The iDQ pipeline is implementation of these\nmethods suitable for the low-latency data classiﬁcation.",
+            "reviewed_at": "2026-12-12T05:35:27.155465+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2013RuslanVauliniDQRealTime",
+            "source": {
+              "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+            },
+            "pdf_page": 1,
+            "quote": "The iDQ pipeline maintains a periodic online job to\n• Query online SCIENCE segments.\n• Process online GW and AUX single-detector triggers.\n• Form clean samples as a random Poisson process.\n• Build AuxMVC feature vectors for glitches and clean samples.\n• Construct OVL veto segments and apply them by assigning rank to\nGW triggers and clean samples.\n• Use RF to classify and rank GW triggers and clean samples.",
+            "reviewed_at": "2026-12-12T05:35:27.155465+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "ordered_veto_list",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2013RuslanVauliniDQRealTime",
+            "source": {
+              "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+            },
+            "pdf_page": 1,
+            "quote": "It is based on the two analysis methods, ordered-veto-list (OVL) and\nRandom Forest (RF), which were thoroughly tested with the data from\nS4 and S6 LIGO runs[1, 2]. The methods demonstrated robust per-\nformance, achieving as high as 60% efﬁciency at a very moderate 1%\nprobability of false alarm. The iDQ pipeline is implementation of these\nmethods suitable for the low-latency data classiﬁcation.",
+            "reviewed_at": "2026-12-12T05:35:27.155465+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2013RuslanVauliniDQRealTime",
+            "source": {
+              "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+            },
+            "pdf_page": 1,
+            "quote": "The iDQ pipeline maintains a periodic online job to\n• Query online SCIENCE segments.\n• Process online GW and AUX single-detector triggers.\n• Form clean samples as a random Poisson process.\n• Build AuxMVC feature vectors for glitches and clean samples.\n• Construct OVL veto segments and apply them by assigning rank to\nGW triggers and clean samples.\n• Use RF to classify and rank GW triggers and clean samples.",
+            "reviewed_at": "2026-12-12T05:35:27.155465+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "random_forest",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2013RuslanVauliniDQRealTime",
+            "source": {
+              "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+            },
+            "pdf_page": 1,
+            "quote": "It is based on the two analysis methods, ordered-veto-list (OVL) and\nRandom Forest (RF), which were thoroughly tested with the data from\nS4 and S6 LIGO runs[1, 2]. The methods demonstrated robust per-\nformance, achieving as high as 60% efﬁciency at a very moderate 1%\nprobability of false alarm. The iDQ pipeline is implementation of these\nmethods suitable for the low-latency data classiﬁcation.",
+            "reviewed_at": "2026-12-12T05:35:27.155465+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2013RuslanVauliniDQRealTime",
+            "source": {
+              "asset_id": "sha256:ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_version_id": "sv:dcc-G1300253:local-sha256-ac598e6ba69308c928e904d998d589ca6a67b280c9bf15274236c4830a2d4287",
+              "source_url": "https://dcc.ligo.org/LIGO-G1300253/public"
+            },
+            "pdf_page": 1,
+            "quote": "The iDQ pipeline maintains a periodic online job to\n• Query online SCIENCE segments.\n• Process online GW and AUX single-detector triggers.\n• Form clean samples as a random Poisson process.\n• Build AuxMVC feature vectors for glitches and clean samples.\n• Construct OVL veto segments and apply them by assigning rank to\nGW triggers and clean samples.\n• Use RF to classify and rank GW triggers and clean samples.",
+            "reviewed_at": "2026-12-12T05:35:27.155465+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
