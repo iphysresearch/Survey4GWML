@@ -237693,7 +237693,7 @@
       "confidence": 0.95
     },
     "registered_models": {},
-    "summary": "This paper uses a neural network to mitigate noise in LIGO data and confirms that the gravitational wave event GW200129 still shows evidence of spin-induced orbital precession, validating earlier claims despite concerns about noise contamination.",
+    "summary": "Dense neural regression mitigates radio-frequency noise around GW200129. A reanalysis with the cleaned data retains precession evidence under the tested waveform, prior and PSD settings.",
     "detector": [
       "kagra",
       "ligo",
@@ -237827,6 +237827,213 @@
         "source_url": "https://arxiv.org/pdf/2311.09921v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Replace unqualified confirms/validating with a source-attributed single-event reanalysis under specified cleaning,waveform,prior and PSD choices;separate noise-quality tests and posterior fitting.",
+      "entry_id": "2023MacasRevisitingGW200129machine",
+      "evidence": [
+        {
+          "native_end_offset": 339,
+          "native_page_text_sha256": "51d119aebf37c9e8d39cba2543902e345820555e0f9a232eb28ab754af974af7",
+          "native_start_offset": 2,
+          "pdf_page": 3,
+          "purpose": "Actual complete Flatten/Dense/Dropout/Dense output architecture table",
+          "quote": "Layer\nOutput Shape (length, dimensions)\nInput\n(1024, 3)\nFlatten\n(3072, 1)\nDense\n(1024, 1)\nDropout\n(1024, 1)\nDense\n(1024, 1)\nOutput\n(1, 1)\nTABLE I: Dense neural network architecture. We use\n2 s of data with fNyquist = 256 Hz from each RF\nchannel to predict a single data point, i.e.\n1\n512 s, in the\ngravitational-wave strain channel h(t)."
+        },
+        {
+          "native_end_offset": 1784,
+          "native_page_text_sha256": "51d119aebf37c9e8d39cba2543902e345820555e0f9a232eb28ab754af974af7",
+          "native_start_offset": 643,
+          "pdf_page": 3,
+          "purpose": "Explicit actual fully connected nonlinear two-hidden-layer construction and training",
+          "quote": "We use a Dense Neural Network (DNN) to model\nthe excess noise witnessed by the RF channels. DNNs\nare well known for their ability to generalize even ex-\ntremely complicated relationships in data, including the\nnon-linear coupling which can happen among multiple\nnoise witness channels.\nIn addition, a DNN does not\nrely on the assumption that the data needs to be Gaus-\nsian and stationary like the linear subtraction method\ngwsubtract.\nWe found that a relatively simple fully connected\nDNN with just two hidden layers and a dropout layer\nin between is enough to model the RF noise around\nGW200129 (see Table I for full network architecture). To\npredict a single noise point, i.e.\n1\n512 s, in h(t), we use 2 s\nof data from each RF channel.\nIn order to reduce the overfitting and increase the\nlearning efficiency, we use L2 kernel regularization of\n10−4 and ReLu activation function. The dataset from\n§II A is split with 9:1 ratio for testing and validating the\nalgorithm.\nThe network is trained for 500 epochs us-\ning Adam optimizer [21] with inverse time decay learn-\ning function, learning rate of 10−3 and Mean Squared\nError loss function."
+        },
+        {
+          "native_end_offset": 2498,
+          "native_page_text_sha256": "51d119aebf37c9e8d39cba2543902e345820555e0f9a232eb28ab754af974af7",
+          "native_start_offset": 1883,
+          "pdf_page": 3,
+          "purpose": "Actual witness-to-strain prediction and application to the event data",
+          "quote": "After the training is performed, the model can be ap-\nplied to mitigate the noise around GW200129.\nTo do\nthat, we perform the same steps as in §II A for 4096 s\naround GW200129, i.e. the data is firstly whitened and\nresampled. After that, the three RF channels are used as\ninput to get the RF noise contribution in h(t) estimated\nby the DNN. Once that is done, the data is upsampled\nto 4096 Hz, de-whitened and subtracted from the origi-\nnal 4096 s LIGO Livingston frame. This is the data frame\nwhich has RF noise mitigated using our machine learn-\ning algorithm. The data frame is publicly available on\nZenodo [23]."
+        },
+        {
+          "native_end_offset": 2942,
+          "native_page_text_sha256": "51d119aebf37c9e8d39cba2543902e345820555e0f9a232eb28ab754af974af7",
+          "native_start_offset": 2710,
+          "pdf_page": 3,
+          "purpose": "Actual frame length,selected noisy time and selection threshold",
+          "quote": "To do that, we firstly identify time\nintervals when the RF noise is present in the data around\nGW200129. Using the Z-score of 6 for the RF45-I chan-\nnel, we select 366 s out of 4096 s considered to contain\nthe radio frequency noise."
+        },
+        {
+          "native_end_offset": 3370,
+          "native_page_text_sha256": "51d119aebf37c9e8d39cba2543902e345820555e0f9a232eb28ab754af974af7",
+          "native_start_offset": 2943,
+          "pdf_page": 3,
+          "purpose": "Tile-power and fractional-power definitions and compared datasets",
+          "quote": "We convert this data into the normalised time-\nfrequency tiles with quality factor Q = 8 which allows us\nto estimate the average tile power. Then, using Bayesian\nstatistical modelling, we calculate the amount of power\nin the non-Gaussian data versus the total power, defined\nas fractional power. We repeat the same procedure for\nthe original Livingston data, as well as the data that has\nthe RF noise mitigated with gwsubtract."
+        },
+        {
+          "native_end_offset": 2579,
+          "native_page_text_sha256": "864e7b030a898aa68a930506a4e78ef1b939164bdd488db6723f4de92ad8b1de",
+          "native_start_offset": 1622,
+          "pdf_page": 4,
+          "purpose": "Actual frequency-dependent noise-quality comparison,not astrophysical sensitivity",
+          "quote": "The average tile power plot (Fig. 4a) shows that both\ngwsubtract and ML algorithms significantly reduce the\nexcess power. For Gaussian data, the average tile power\nis 1, while the original data frame has as much as twice\nthe amount of power than Gaussian data around 40 Hz.\nML\nalgorithm\nremoves\nmore\nexcess\npower\nthan\ngwsubtract across all frequency ranges, and the differ-\nence becomes much higher at frequencies above ∼50 Hz.\nFrom ∼85 Hz, gwsubtract does not remove any excess\nnoise any more. This happens because gwsubtract uses\nonly a single witness channel that does not contain any\ncorrelation with h(t) at those frequencies.\nThe fractional power plot (Fig. 4b) shows similar con-\nclusions. ML algorithm is better at removing the excess\nnoise across all frequencies, reducing up to 10% more\nof the fractional power at frequencies below 50 Hz. At\nhigher frequencies, the difference in fractional power be-\ntween gwsubtract and ML can be as high as 20%."
+        },
+        {
+          "native_end_offset": 4157,
+          "native_page_text_sha256": "51d119aebf37c9e8d39cba2543902e345820555e0f9a232eb28ab754af974af7",
+          "native_start_offset": 3433,
+          "pdf_page": 3,
+          "purpose": "Actual single-event waveform,prior,PSD and sampling choices",
+          "quote": "We finally apply the bilby Bayesian inference pack-\nage [25, 26] to estimate the posterior probability density\nusing our new cleaned Livingston data and the original\ndata from Hanford and Virgo.\nWe follow the configu-\nration of the initial LVK GWTC-3 analysis [4], but use\nthe NRSur7dq4 waveform approximant [13] with a suit-\nably modified prior following Hannam et al. [10].\nWe\nalso marginalise over the calibration uncertainty. How-\never, the PSD used by the GWTC-3 analysis, used an\non-source estimate which depends on the analysis data\nitself. Since we have cleaned the Livingston data, we opt\ninstead to use a Welch PSD estimate for all three detec-\ntors. Finally, we perform sampling using the bilby-MCMC\nsampler [25]."
+        },
+        {
+          "native_end_offset": 1257,
+          "native_page_text_sha256": "7ee62ad81b78be13c98d8463b8600a879fa4d423d478c7f84b346658c132c463",
+          "native_start_offset": 410,
+          "pdf_page": 5,
+          "purpose": "Source-attributed conditional posterior comparison and parameter peaks",
+          "quote": "et al. [10] which used the gwsubtract cleaned frame, we\nsee similar results within the expected sampling error\n(any subtle changes would most likely be caused by the\ndifference in PSD construction). From this figure, we can\nconfirm that the identification of evidence for precession,\ni.e. that the primary spin is constrained to be close to\nunity and highly misaligned, and is robust to our new\nde-glitching routine.\nIn Fig.6, we demonstrate the two-dimensional mass ra-\ntio q and precession parameter χp results using our noise\nmitigation routine.\nWe see that the mass ratio peaks\naround 0.5 and that χp peaks around 0.95 indicating a\nFIG. 5: A spin-disk plot showing the two-dimensional\nposterior distribution of the spin magnitude and tilt of\nthe primary (right-hand panel) and secondary\n(left-hand panel) of GW200129.\nhighly precessing system."
+        },
+        {
+          "native_end_offset": 644,
+          "native_page_text_sha256": "627677ab13bb3c16286c9dfe1effc32585f8db6dc02696edfd7837b966009655",
+          "native_start_offset": 329,
+          "pdf_page": 6,
+          "purpose": "Final source-attributed reanalysis conclusion with residual noise context",
+          "quote": "The re-analysis of GW200129 with the improved data\nquality finds a similar evidence of the spin-induced pre-\ncession as reported by Hannam et al. [10]. However, we\nnote that while our method is able to remove more RF\nnoise from the data than gwsubtract, we also show that\nthere is still some noise left unmitigated."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "The fractional-power axis is non-Gaussian power divided by total power;differences on that axis are not a relative improvement of astrophysical sensitivity. Original, gwsubtract and neural-cleaned versions use the same selected frame intervals.",
+          "evaluation_data": "Livingston4096-second frame around GW200129;366seconds selected by RF45-I Z-score6;Q=8normalized time-frequency tiles",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Average tile power and estimated fractional non-Gaussian power decrease relative to gwsubtract;source-reported fractional-power differences reach about0.10below50Hz and0.20at higher frequencies",
+          "name": "Radio-frequency noise-mitigation comparison",
+          "scope": "This evaluates RF-noise quality in selected data around one event. The quantitative comparison omits the shorter BayesWave-cleaned data;its visual comparison is a separate context. It is not a population-injection efficiency or a search FAR."
+        },
+        {
+          "denominator_or_baseline": "One known-event posterior under stated waveform/prior/noise settings;reference is the earlier gwsubtract-conditioned analysis. Parameter-density peaks are not an event-population detection rate or calibrated coverage.",
+          "evaluation_data": "Neural-cleaned Livingston plus original Hanford/Virgo;NRSur7dq4,modified priors,Welch PSD and calibration-uncertainty marginalization",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "The source reports posterior peaks near mass ratio0.5and precession parameter0.95,and evidence for precession similar to the compared earlier analysis",
+          "name": "GW200129 parameter reanalysis",
+          "scope": "This is a conditional single-event reanalysis. It supports the authors reported robustness to this alternative cleaning procedure without independently confirming the physical precession claim or all possible noise models."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper uses a neural network to mitigate noise in LIGO data and confirms that the gravitational wave event GW200129 still shows evidence of spin-induced orbital precession, validating earlier claims despite concerns about noise contamination.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 3,
+              "quote": "Layer\nOutput Shape (length, dimensions)\nInput\n(1024, 3)\nFlatten\n(3072, 1)\nDense\n(1024, 1)\nDropout\n(1024, 1)\nDense\n(1024, 1)\nOutput\n(1, 1)\nTABLE I: Dense neural network architecture. We use\n2 s of data with fNyquist = 256 Hz from each RF\nchannel to predict a single data point, i.e.\n1\n512 s, in the\ngravitational-wave strain channel h(t).",
+              "reviewed_at": "2026-12-11T22:14:53.644379+00:00",
+              "source": {
+                "asset_id": "sha256:8c402284954ddf3f6185f2d20d5d0cee957174e51695c52e2ff95ef4414d2c12",
+                "source_url": "https://arxiv.org/pdf/2311.09921v2",
+                "source_version_id": "sv:arxiv-2311.09921v2"
+              },
+              "source_entry_id": "2023MacasRevisitingGW200129machine",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "We use a Dense Neural Network (DNN) to model\nthe excess noise witnessed by the RF channels. DNNs\nare well known for their ability to generalize even ex-\ntremely complicated relationships in data, including the\nnon-linear coupling which can happen among multiple\nnoise witness channels.\nIn addition, a DNN does not\nrely on the assumption that the data needs to be Gaus-\nsian and stationary like the linear subtraction method\ngwsubtract.\nWe found that a relatively simple fully connected\nDNN with just two hidden layers and a dropout layer\nin between is enough to model the RF noise around\nGW200129 (see Table I for full network architecture). To\npredict a single noise point, i.e.\n1\n512 s, in h(t), we use 2 s\nof data from each RF channel.\nIn order to reduce the overfitting and increase the\nlearning efficiency, we use L2 kernel regularization of\n10−4 and ReLu activation function. The dataset from\n§II A is split with 9:1 ratio for testing and validating the\nalgorithm.\nThe network is trained for 500 epochs us-\ning Adam optimizer [21] with inverse time decay learn-\ning function, learning rate of 10−3 and Mean Squared\nError loss function.",
+              "reviewed_at": "2026-12-11T22:14:53.644379+00:00",
+              "source": {
+                "asset_id": "sha256:8c402284954ddf3f6185f2d20d5d0cee957174e51695c52e2ff95ef4414d2c12",
+                "source_url": "https://arxiv.org/pdf/2311.09921v2",
+                "source_version_id": "sv:arxiv-2311.09921v2"
+              },
+              "source_entry_id": "2023MacasRevisitingGW200129machine",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 3,
+              "quote": "After the training is performed, the model can be ap-\nplied to mitigate the noise around GW200129.\nTo do\nthat, we perform the same steps as in §II A for 4096 s\naround GW200129, i.e. the data is firstly whitened and\nresampled. After that, the three RF channels are used as\ninput to get the RF noise contribution in h(t) estimated\nby the DNN. Once that is done, the data is upsampled\nto 4096 Hz, de-whitened and subtracted from the origi-\nnal 4096 s LIGO Livingston frame. This is the data frame\nwhich has RF noise mitigated using our machine learn-\ning algorithm. The data frame is publicly available on\nZenodo [23].",
+              "reviewed_at": "2026-12-11T22:14:53.644379+00:00",
+              "source": {
+                "asset_id": "sha256:8c402284954ddf3f6185f2d20d5d0cee957174e51695c52e2ff95ef4414d2c12",
+                "source_url": "https://arxiv.org/pdf/2311.09921v2",
+                "source_version_id": "sv:arxiv-2311.09921v2"
+              },
+              "source_entry_id": "2023MacasRevisitingGW200129machine",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "mlp",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "C05",
+      "previous_role_card_path": "data/curation/modelroles20cnn-fourth-20261211/cards/C05.json",
+      "previous_role_card_sha256": "ac8554043a05432fe387cb28686c6e88b936cb156526c1991c761d4540382d8b",
+      "replacement_summary": "Dense neural regression mitigates radio-frequency noise around GW200129. A reanalysis with the cleaned data retains precession evidence under the tested waveform, prior and PSD settings.",
+      "review_id": "CLAIMS3-S01E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-12T00:19:13.071416+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:8c402284954ddf3f6185f2d20d5d0cee957174e51695c52e2ff95ef4414d2c12",
+        "pdf_pages": 8,
+        "source_url": "https://arxiv.org/pdf/2311.09921v2",
+        "source_version_id": "sv:arxiv-2311.09921v2"
+      },
+      "summary_source_sha256": "93c09226c67c31fe62df3f6c0211a6090a098ed960779213550a3ed1501ce86a",
+      "target_pages_read": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "title": "Revisiting GW200129 with Machine Learning Noise Mitigation: It Is (Still) Precessing"
+    },
     "model_usage": [
       {
         "model_type": "mlp",
@@ -244424,7 +244631,7 @@
       "primary": "deep_learning.ann",
       "secondary": []
     },
-    "summary": "This paper presents a calibration method using neural networks and autoencoders to correct approximate Bayesian credible intervals in gravitational-wave parameter inference, ensuring proper coverage when using fast but inaccurate waveform models.",
+    "summary": "Combines neural coverage estimation, an autoencoder and a calibration curve to adjust approximate GW credible regions. Demonstrations use toy signals and a simulated five-parameter LISA massive-black-hole binary.",
     "detector": [
       "lisa"
     ],
@@ -244620,6 +244827,258 @@
         "source_url": "https://arxiv.org/pdf/2310.06321v2"
       }
     ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Scope coverage claims to the one-parameter and three-parameter toy studies and the five-parameter simulated LISA MBHBexample;distinguish nominal credible level,reference posterior coverage and learned calibration.",
+      "entry_id": "2023Maousecalibrationtechniques",
+      "evidence": [
+        {
+          "native_end_offset": 3510,
+          "native_page_text_sha256": "3c0b475492a0faf1e3882205288b330120edb6ee73a8cc67ace6b42a46d38272",
+          "native_start_offset": 2793,
+          "pdf_page": 8,
+          "purpose": "The calibration estimator is a learned classification model",
+          "quote": "As often the case within\ngravitational-wave data analysis, this assumption is\nviolated when the length of d(j) is larger than the\ntraining data set size J. In this paper, we use an\nartificial neural network (ANN) with the sigmoid ac-\ntivation function to fit the binary classification for\npracticality. To enhance the efficiency of the arti-\nficial neural network (ANN) [77, 78], we utilize an\nautoencoder to project d(j) into a lower-dimensional\nsubspace while capturing the main features of the\ndata [79].\nThe autoencoder comprises two neural\nnetworks: an encoder network that maps the input\ndata into a lower-dimensional latent space, and a\ndecoder network that recreates the input from the\nencoded representation."
+        },
+        {
+          "native_end_offset": 2843,
+          "native_page_text_sha256": "69bc06b5de2743ca28b0afbed231c274e76a27f16e1c650a07c036195b5f2892",
+          "native_start_offset": 1522,
+          "pdf_page": 14,
+          "purpose": "Own simulated MBHB calibration setup,encoder/decoder,classifier and separate exact-posterior sampling",
+          "quote": "B.\nCalibration Procedure\nAs a proof of principle, we will apply our calibra-\ntion procedure on a five-dimensional space. We will\nchoose the five parameter set θ = {M, q, χ1, χ2, tc}.\nFor this study, tight uniform priors are set for the\nfive parameters as follows:\nM ∼U[M0 −5 × 104, M0 + 5 × 104]\nq ∼U[q0 −2.5 × 10−3, q0 + 2.5 × 10−3]\nχ1 ∼U[χ1,0 −5 × 10−4, χ1,0 + 5 × 10−4]\nχ2 ∼U[χ2,0 −5 × 10−4, χ2,0 + 5 × 10−4]\ntc ∼U[tc,0 −0.25, tc,0 + 0.25].\nFollowing a similar procedure outlined in IV B, the\ndata stream is d = ˆhe(θ)+ˆn and the test waveform is\ndo = ˆhe(θ0). The training data {S(d(j)), cj, αj}105\nj=1\nwhere S(d(j)) = Re(d(j)) is generated to get a practi-\ncal operational coverage estimator. We also consid-\nered |d(j)|2 and did not gain any significant improve-\nments in the results and, the corresponding result is\nnot included in the paper. We reduce the input fea-\nture size of N = 212 to N = 28 using a three-layer\nfully-connected encoder and decoder network. For\nclassification, an ANN using three fully-connected\nhidden layers and an output layer with a sigmoid\nactivation function are used. For the realized opera-\ntional coverage estimation br, we used 26,880 exact\nposterior samples, using the complete IMR wave-\nform with full harmonic structure He, with 32 par-\nallel chains with a thinning factor of 5."
+        },
+        {
+          "native_end_offset": 307,
+          "native_page_text_sha256": "1d20886440d2df6fe4e03a8fbd95f038d245a615eb2fee2485cf207edb686aa0",
+          "native_start_offset": 216,
+          "pdf_page": 7,
+          "purpose": "The ensemble phrase refers to the emcee MCMC sampler,not a learned predictor ensemble",
+          "quote": "In this work, we use the MCMC en-\nsemble sampler emcee [67] to obtain samples from\np(θ|do)."
+        },
+        {
+          "native_end_offset": 1059,
+          "native_page_text_sha256": "4e08f58cd3eef489157e8da6be3b625c5e58c457dd31d441cc91e65f1ee2b693",
+          "native_start_offset": 628,
+          "pdf_page": 10,
+          "purpose": "Actual calibration curve maps estimated operational coverage to nominal level",
+          "quote": "FIG. 2: The flow chart describes the overall procedure of the calibration curve. After the procedure given\nin Figure 1 is completed, for a nominal level sample αj ∼p(α) the operational coverage is predicted ¯br,j(do)\nusing the estimator, j = 1, ..., M. Taking ¯br,j(do) as a predictor and αj as a response, polynomial regression\nis fitted then the calibrated nominal level bα is predicted at the desired operational coverage b(do)."
+        },
+        {
+          "native_end_offset": 3246,
+          "native_page_text_sha256": "3acd5af7f4d10f214ad72c84256e3f6f08d410f3f5082bf92d7893ee56d5bad8",
+          "native_start_offset": 2874,
+          "pdf_page": 11,
+          "purpose": "Actual one-dimensional parameter choice,prior and5000training simulations",
+          "quote": "For a single-parameter study, ˙f is unknown and\nthe true values for a, f are used. i.e., θ = ˙f. The\nuniform prior is assigned for ˙f,\n˙f ∼U[ ˙f0 −10−13, ˙f0 + 10−13] Hz/s .\n(34)\nThe training data {S(d(j)), cj, αj}5000\nj=1 is generated\nto obtain a practical operational coverage estimator.\nFor j = 1, ..., 5000, θ(j) is generated from the prior\n(34) and αj ∼U[0.78, 0.97]."
+        },
+        {
+          "native_end_offset": 269,
+          "native_page_text_sha256": "7d314b4ff14d3eb10a41e413ed46570fc9b660335355e4b942e85f96ad422bc3",
+          "native_start_offset": 3,
+          "pdf_page": 12,
+          "purpose": "The toy classifier differs from the later MBHBclassifier",
+          "quote": "with one fully-connect layer is trained using the cross\nentropy loss function. The calibration curve is ob-\ntained from the feed-forward ANN inversion.\nWe\ntried multiple layers for the ANN but found no real\ngain from using more than one layer for this toy ex-\nample."
+        },
+        {
+          "native_end_offset": 1597,
+          "native_page_text_sha256": "7d314b4ff14d3eb10a41e413ed46570fc9b660335355e4b942e85f96ad422bc3",
+          "native_start_offset": 270,
+          "pdf_page": 12,
+          "purpose": "Actual30signal assessment and nominal-level/reference-mass distinction",
+          "quote": "The left panel of Figure 3 presents the perfor-\nmance of the operational coverage estimator (with\nsummary of the procedure given in Figure 1) us-\ning 30 approximate signals with noise and on aver-\nage absolute errors are relatively small. The right\npanel of Figure 3 compares the operational cover-\nage estimates using the practical estimator ¯br(S(do))\n(Section III B and the realised operational coverage\nbr(do) (29) for the test signal. At a given nominal\nlevel α, the practical operational coverage and the\nrealised operational coverage agree to excellent pre-\ncision. Absolute errors tend to be less than 0.06 in\ngeneral and, for the test data, the coverage of pos-\nterior density over the 0.9 approximate credible set\nis 0.76.\nExact and approximate inferences on the true sig-\nnal (31) are compared in Figure 4. It is observed\nthat the exact and approximate posterior densities\ndo not overlap completely and some deviation be-\ntween them. The calibration curve shows how the\ncalibrated level changes with the desired operational\ncoverage and the calibrated level bα is higher than\nb(do). i.e., ¯br(S(do)) is smaller than α (right panel\nof Figure 3). The main conclusion of this study is\nthat we have calibrated an approximate credible set\n(arising from an approximate posterior) to achieve\n0.76 coverage of the posterior."
+        },
+        {
+          "native_end_offset": 3065,
+          "native_page_text_sha256": "7d314b4ff14d3eb10a41e413ed46570fc9b660335355e4b942e85f96ad422bc3",
+          "native_start_offset": 1598,
+          "pdf_page": 12,
+          "purpose": "Actual three-dimensional training,compression and reference-coverage comparison",
+          "quote": "We now consider the full model with three param-\neters. i.e., θ = {a0, f0, ˙f0}. Tight priors are assigned\non these three parameters\na ∼U[a0 −10−22, a0 + 10−22]\nf ∼U[f0 −10−7, f0 + 10−7] Hz\n˙f ∼U[ ˙f0 −10−13, ˙f0 + 10−13] Hz/s.\nWe increase the size of the training data to 10,000,\n{S(d(j)), cj, αj}10000\nj=1\nwhere S(d(j)) = Re(d(j)) and\nit is generated similarly. For approximate posterior\ndensity, the multivariate Gaussian form of density\napproximation for logged parameter values was im-\nposed.\nWe used three fully connected layers with\none dropout layer in both the encoder and decoder\nto reduce the dimension of S(d(j)) from 216 to 26. A\n1-layer ANN classifier with the l1 penalty on weights\nof neurons is fitted.\nThe performance of the operational coverage es-\ntimator using 30 approximate signals with noise is\nshown in the left penal of Figure 5 and absolute er-\nrors are less than ≈0.075 in general. The right pe-\nnal of Figure 5 compares ¯br(S(do)) and br(do) for\nthe test signal.\nThe practical and realised opera-\ntional coverage agree relatively well at a given α.\nExact and approximate posterior densities for the\ntest data do are compared in Figure 6. Calibration\ncurve for the test waveform do is shown in Figure\n7 and the calibrated nominal level bα is higher than\nthe desired operational coverage value, i.e., br(do)\nis smaller than α.\nFor do, the coverage of poste-\nrior density over the approximate credible set with\na nominal level of 0.89 is 0.8."
+        },
+        {
+          "native_end_offset": 1332,
+          "native_page_text_sha256": "46546f091f15cb7038c1c3b7025cf0564fb1f463aa2b1fe408f5e3f016a799d6",
+          "native_start_offset": 678,
+          "pdf_page": 15,
+          "purpose": "Actual MBHBcoverage-estimator errors and degree-seven calibration curve",
+          "quote": "In general, the operational coverage estimator ¯br\nexhibits generally small absolute errors in Figure 8.\nAlthough the absolute errors tend to increase with\nα, relative errors are likely to be less variable. The\nabsolute error is small as 0.013 and large as 0.065.\ni.e., the smallest and largest relative absolute errors\nare 0.013/0.6 = 0.0217 and 0.065/0.99 = 0.0657 re-\nspectively. For the test waveform do, the estimate\n¯br(S(do)) from the practical operational estimator is\ncompared to the realistic operational coverage br(do)\nin the top plot of Figure 9. The calibration curve\nin Figure 9 was modelled by a polynomial regres-\nsion with the degree 7."
+        },
+        {
+          "native_end_offset": 693,
+          "native_page_text_sha256": "f325541df66c0c51b13e17e86bf1735f6cc136a25bbdb5556913d6c266e4543d",
+          "native_start_offset": 278,
+          "pdf_page": 16,
+          "purpose": "Actual nominal0.967/reference-mass0.35case rather than a general coverage guarantee",
+          "quote": "For example, the posterior coverage of the 0.967\ncredible set of an approximate posterior distribution\nis 0.35 and this is also confirmed from the calibra-\ntion curve that the calibrated level is 0.97 for the\ntarget operational coverage of 0.35. As result, the\ncalibrated credible set of an approximate posterior\n(red contour) is larger in order to achieve the target\n0.35 operational coverage, which is about 1.8σ."
+        },
+        {
+          "native_end_offset": 1512,
+          "native_page_text_sha256": "f325541df66c0c51b13e17e86bf1735f6cc136a25bbdb5556913d6c266e4543d",
+          "native_start_offset": 725,
+          "pdf_page": 16,
+          "purpose": "The source explicitly calibrates Fisher-based approximations relative to its more accurate reference",
+          "quote": "In this paper, we have presented a Bayesian cali-\nbration procedure for the operational coverage of an\napproximate family of GW posteriors and applied\nthe method to both a toy model and a more realis-\ntic analysis of MBHB signals for LISA. Specifically,\nthe posteriors that are calibrated in our work are\nFisher-information-based approximations (i.e., nor-\nmal approximations) to the posteriors that are ob-\ntained by using an approximate waveform model in\nthe GW likelihood.\nSuch approximations are fre-\nquently used in GW astronomy to perform bulk cal-\nculations in exploratory data analysis studies; our\nproposed method then allows users to rapidly ob-\ntain corrected credible sets that correspond to some\ndesired coverage level (“correct” relative to a more\naccurate waveform model)."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Operational coverage is mass of an approximate credible set under the specified reference posterior for a data stream. It is not a universal frequentist repeated-event coverage guarantee.",
+          "evaluation_data": "Synthetic sinusoidal signal with frequency evolution;only frequency derivative varies,other parameters fixed;LISA-like stationary Gaussian noise without TDI response;5000training cases",
+          "evidence_indices": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Learned coverage predictions are compared on30noisy signals;for the illustrated test waveform,a nominal0.90approximate credible set contains0.76reference-posterior mass",
+          "name": "One-parameter toy operational coverage",
+          "scope": "The simple toy classifier uses one fully connected layer;this experiment does not borrow the deeper classifier or autoencoder architecture from the separate MBHBexample."
+        },
+        {
+          "denominator_or_baseline": "Same operational posterior-mass definition;the calibration curve maps desired reference coverage0.80to nominal approximate level0.89for this test waveform.",
+          "evaluation_data": "Synthetic signal amplitude,frequency and frequency derivative with tight priors;10000training cases;autoencoder reduces65536real features to64",
+          "evidence_indices": [
+            3,
+            5,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Predictions are evaluated on30noisy signals;the illustrated nominal0.89approximate credible set has reference-posterior coverage0.80",
+          "name": "Three-parameter toy operational coverage",
+          "scope": "The encoder/decoder has three fully connected layers and the toy classifier one layer. This is a three-parameter experiment,not a two-parameter study inferred from pairwise corner plots."
+        },
+        {
+          "denominator_or_baseline": "Reference sampling uses26880posterior samples from32parallel chains with thinning5;these are not asserted independent draws. Exact means the assumed complete-harmonic reference model,not all physical waveform effects.",
+          "evaluation_data": "Simulated spin-aligned IMRsignal and LISA response;approximate model omits the(4,3)harmonic;five tightly bounded parameters;100000training cases;4096→256feature compression",
+          "evidence_indices": [
+            1,
+            8,
+            9,
+            10
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "The source compares learned coverage against a reference posterior and reports coverage0.35for an approximate credible set at nominal0.967in the illustrated test case",
+          "name": "Five-parameter simulated LISA MBHB coverage",
+          "scope": "A three-hidden-layer neural classifier and dense autoencoder are used in this separate example. Learned calibration is local to the stated waveform,noise and parameter setting;no observed-event or arbitrary-posterior guarantee is established."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "This paper presents a calibration method using neural networks and autoencoders to correct approximate Bayesian credible intervals in gravitational-wave parameter inference, ensuring proper coverage when using fast but inaccurate waveform models.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 14,
+              "quote": "B.\nCalibration Procedure\nAs a proof of principle, we will apply our calibra-\ntion procedure on a five-dimensional space. We will\nchoose the five parameter set θ = {M, q, χ1, χ2, tc}.\nFor this study, tight uniform priors are set for the\nfive parameters as follows:\nM ∼U[M0 −5 × 104, M0 + 5 × 104]\nq ∼U[q0 −2.5 × 10−3, q0 + 2.5 × 10−3]\nχ1 ∼U[χ1,0 −5 × 10−4, χ1,0 + 5 × 10−4]\nχ2 ∼U[χ2,0 −5 × 10−4, χ2,0 + 5 × 10−4]\ntc ∼U[tc,0 −0.25, tc,0 + 0.25].\nFollowing a similar procedure outlined in IV B, the\ndata stream is d = ˆhe(θ)+ˆn and the test waveform is\ndo = ˆhe(θ0). The training data {S(d(j)), cj, αj}105\nj=1\nwhere S(d(j)) = Re(d(j)) is generated to get a practi-\ncal operational coverage estimator. We also consid-\nered |d(j)|2 and did not gain any significant improve-\nments in the results and, the corresponding result is\nnot included in the paper. We reduce the input fea-\nture size of N = 212 to N = 28 using a three-layer\nfully-connected encoder and decoder network. For\nclassification, an ANN using three fully-connected\nhidden layers and an output layer with a sigmoid\nactivation function are used. For the realized opera-\ntional coverage estimation br, we used 26,880 exact\nposterior samples, using the complete IMR wave-\nform with full harmonic structure He, with 32 par-\nallel chains with a thinning factor of 5.",
+              "reviewed_at": "2026-12-11T23:30:28.581277+00:00",
+              "source": {
+                "asset_id": "sha256:77aeb8ec979ca99a91db3d8f64dc4157abf142c71460ff1e72c37cd837bf270c",
+                "source_url": "https://arxiv.org/pdf/2310.06321v2",
+                "source_version_id": "sv:arxiv-2310.06321v2"
+              },
+              "source_entry_id": "2023Maousecalibrationtechniques",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "autoencoder",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 8,
+              "quote": "As often the case within\ngravitational-wave data analysis, this assumption is\nviolated when the length of d(j) is larger than the\ntraining data set size J. In this paper, we use an\nartificial neural network (ANN) with the sigmoid ac-\ntivation function to fit the binary classification for\npracticality. To enhance the efficiency of the arti-\nficial neural network (ANN) [77, 78], we utilize an\nautoencoder to project d(j) into a lower-dimensional\nsubspace while capturing the main features of the\ndata [79].\nThe autoencoder comprises two neural\nnetworks: an encoder network that maps the input\ndata into a lower-dimensional latent space, and a\ndecoder network that recreates the input from the\nencoded representation.",
+              "reviewed_at": "2026-12-11T23:30:28.581277+00:00",
+              "source": {
+                "asset_id": "sha256:77aeb8ec979ca99a91db3d8f64dc4157abf142c71460ff1e72c37cd837bf270c",
+                "source_url": "https://arxiv.org/pdf/2310.06321v2",
+                "source_version_id": "sv:arxiv-2310.06321v2"
+              },
+              "source_entry_id": "2023Maousecalibrationtechniques",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 14,
+              "quote": "B.\nCalibration Procedure\nAs a proof of principle, we will apply our calibra-\ntion procedure on a five-dimensional space. We will\nchoose the five parameter set θ = {M, q, χ1, χ2, tc}.\nFor this study, tight uniform priors are set for the\nfive parameters as follows:\nM ∼U[M0 −5 × 104, M0 + 5 × 104]\nq ∼U[q0 −2.5 × 10−3, q0 + 2.5 × 10−3]\nχ1 ∼U[χ1,0 −5 × 10−4, χ1,0 + 5 × 10−4]\nχ2 ∼U[χ2,0 −5 × 10−4, χ2,0 + 5 × 10−4]\ntc ∼U[tc,0 −0.25, tc,0 + 0.25].\nFollowing a similar procedure outlined in IV B, the\ndata stream is d = ˆhe(θ)+ˆn and the test waveform is\ndo = ˆhe(θ0). The training data {S(d(j)), cj, αj}105\nj=1\nwhere S(d(j)) = Re(d(j)) is generated to get a practi-\ncal operational coverage estimator. We also consid-\nered |d(j)|2 and did not gain any significant improve-\nments in the results and, the corresponding result is\nnot included in the paper. We reduce the input fea-\nture size of N = 212 to N = 28 using a three-layer\nfully-connected encoder and decoder network. For\nclassification, an ANN using three fully-connected\nhidden layers and an output layer with a sigmoid\nactivation function are used. For the realized opera-\ntional coverage estimation br, we used 26,880 exact\nposterior samples, using the complete IMR wave-\nform with full harmonic structure He, with 32 par-\nallel chains with a thinning factor of 5.",
+              "reviewed_at": "2026-12-11T23:30:28.581277+00:00",
+              "source": {
+                "asset_id": "sha256:77aeb8ec979ca99a91db3d8f64dc4157abf142c71460ff1e72c37cd837bf270c",
+                "source_url": "https://arxiv.org/pdf/2310.06321v2",
+                "source_version_id": "sv:arxiv-2310.06321v2"
+              },
+              "source_entry_id": "2023Maousecalibrationtechniques",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "mlp",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "M16",
+      "previous_role_card_path": "data/curation/modelroles20neural-next-20261211/cards/M16.json",
+      "previous_role_card_sha256": "da373daf44bd6887687042153f72b4db1180af457cf59df15922ddb8ee0f6641",
+      "replacement_summary": "Combines neural coverage estimation, an autoencoder and a calibration curve to adjust approximate GW credible regions. Demonstrations use toy signals and a simulated five-parameter LISA massive-black-hole binary.",
+      "review_id": "CLAIMS3-S02E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-12T00:19:13.193326+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:77aeb8ec979ca99a91db3d8f64dc4157abf142c71460ff1e72c37cd837bf270c",
+        "pdf_pages": 25,
+        "source_url": "https://arxiv.org/pdf/2310.06321v2",
+        "source_version_id": "sv:arxiv-2310.06321v2"
+      },
+      "summary_source_sha256": "f6f873c4f95e7b81a1152e10c5d09085136c3d8282d7d676ad86a7a53caddd18",
+      "target_pages_read": [
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16
+      ],
+      "title": "Calibrating approximate Bayesian credible intervals of gravitational-wave parameters"
+    },
     "model_usage": [
       {
         "model_type": "autoencoder",
@@ -278074,7 +278533,7 @@
       "primary": "deep_learning.dnn",
       "secondary": []
     },
-    "summary": "Researchers developed a deep learning-based state estimator combined with a simple controller to solve the non-linear lock acquisition problem in LIGO gravitational-wave interferometers, achieving real-time performance on a single CPU core.",
+    "summary": "Demonstrates simulated interferometer lock acquisition using GRU state estimates, Kalman-inspired fusion and feedback control; benchmarks a C implementation against single-CPU inference timing requirements.",
     "detector": [
       "ligo"
     ],
@@ -278180,6 +278639,224 @@
       "model_types": [
         "bayesian"
       ]
+    },
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "correction_reason": "Separate simulated GRU state estimation,one-CPU C inference tests and simulated power-recycled-Michelson lock acquisition;do not imply a deployed full-LIGO controller.",
+      "entry_id": "2023MaDeepLearningTechnique",
+      "evidence": [
+        {
+          "native_end_offset": 4307,
+          "native_page_text_sha256": "31948954db47c38707714511bc6d9e706328c69aaa0d330281c0b913cf940c67",
+          "native_start_offset": 3108,
+          "pdf_page": 4,
+          "purpose": "Own GRU estimator and separate Kalman-inspired state-fusion workflow",
+          "quote": "Using this wrapped data we train a\nGated Recurrent Unit (GRU) to learn the non-linear mappings\nbetween the optical signals and the states. We chose GRU\nnetworks ﬁrstly for their recurrent architecture and their ability\nto deal efﬁciently with time series. Secondly, we chose the\nGRU for its superior performance over classical Recurrent\nNeural Networks on long time series data. Finally, we trained\na model on the wrapped positions, however this introduces\nartiﬁcial discontinuities in the data which need to be ﬁxed to\nreﬂect the true motion of the mirrors. Thus we need to unwrap\nthe data using techniques like the Kalman Filter to provide the\nbest state estimate to ensure continuity in trajectories. Here the\nKalman ﬁlter is a method to help combine information from\ndifferent sources to provide the best optimal estimation, using\nsensor data and knowledge of the systems dynamics. For our\nuse case we would need position and velocity estimates from\nthe trained GRU network as sensors. It will be sufﬁcient to\nuse\na simpliﬁed model of the mirror’s dynamics (constant\nvelocity). To utilize the Kalman Filter we need predictions on\nboth the position and the velocity along with their uncertainties"
+        },
+        {
+          "native_end_offset": 2641,
+          "native_page_text_sha256": "5e3de71a01e77f1bf9dc209062d93ff7411c96fee9e21d114626e04311722295",
+          "native_start_offset": 1983,
+          "pdf_page": 6,
+          "purpose": "Concrete recurrent-plus-dense architectures of both learned estimators",
+          "quote": "For the POSITION model, it contains 2 GRU layers [26]\nfollowed by a Dropout Layer [27] then 3 fully connected dense\nlayers with Leaky ReLU activations [28]. Lastly it splits to two\nseparate layers with linear activation for the mean and softplus\nactivation [29] for the standard deviation model. See table I for\nspeciﬁc hyperparameters. This gave a total of 67,827 trainable\nparameters.\nFor the VELOCITY model, the design is identical to the\nPOSITION model except with different hyperparameters. For\nspeciﬁcs see table II. This gave a total of 77,895 trainable\nparameters.\nFor a visual representation as to how data ﬂows through the\nmodel please see ﬁgure 3."
+        },
+        {
+          "native_end_offset": 5014,
+          "native_page_text_sha256": "5cc2061d4e88df273716a49fc744a3bb7bb30cb975453369c1db12ba9bf81cbf",
+          "native_start_offset": 4108,
+          "pdf_page": 5,
+          "purpose": "VAE inspiration removes the sampling layer and is not an implemented variational autoencoder",
+          "quote": "As mentioned in section II-A we need a means to esti-\nmating uncertainties in our model predictions. To do so, we\ntake inspiration from Variational Autoencoders [25] in our\ndesign. Consider a classical feed-forward neural network for a\nregression problem. Now consider that the last layer splits into\ntwo layers, see ﬁgure 3. Recall that we are trying to model a\nprobability distribution. We chose to model it with a Gaussian.\nThus we denote one layer as the mean µ and the other as\nthe standard deviation σ, where the µ,σ are the parameters\nof a Gaussian distribution. Notice that this is effectively the\nencoder model of a Variational Autoencoder with the sampling\nlayer removed. Then when optimizing the model, we compute\nthe probability using\nP(y|µ,σ2) =\n1\n√\n2πσ2 e\n1\n2σ2 (−(y−µ)2)\n(11)\nwhich checks how well the target agrees with our predicted\nprobability distribution. We try to maximize this value."
+        },
+        {
+          "native_end_offset": 2397,
+          "native_page_text_sha256": "43a183b55b8dc212ebf8a33e3868686b86baa3e9157a58436f4105cac503559e",
+          "native_start_offset": 1608,
+          "pdf_page": 12,
+          "purpose": "Simulation lock-acquisition demonstration is distinct from proposed future hardware deployment",
+          "quote": "Then we proved that this technique is accurate enough to\nallow acquiring the lock of the Power Recycled Michelson\ninterferometer in a simulation, by using a two stage dampening\nlocking scheme. We believe this is a superior approach to the\nclassical locking scheme currently deployed because it does\nnot rely on expert knowledge about the system. Due to this\nadvancement this opens up possibilities to generalize to many\nkinds of GW detector conﬁgurations for faster development.\nFurthermore, perhaps most importantly, this technique allows\nus to lock the motions of the mirrors faster and with more\nreliability than relying on random motions as in the classical\nlocking scheme.\nOur next step is to implement this on real hardware to verify\nthat this work can translate to the real setting."
+        },
+        {
+          "native_end_offset": 2976,
+          "native_page_text_sha256": "e5c015bc489bebe8817bd75c2fc7d44b5e5f264518060bc5ea1aa5172ad1bd4b",
+          "native_start_offset": 2487,
+          "pdf_page": 7,
+          "purpose": "Actual new-simulation state-estimation test and ten-second target trajectory",
+          "quote": "We now test the performance of the models by running a\nnew simulation of the mirror motions and optical signals, and\nrunning the model with continuous inputs of signals to produce\na 10 seconds worth of predicted wrapped trajectory.\nThe\nPOSITION model appears to produce reliable predictions in that\npredictions match the targets closely whereas the VELOCITY\nmodel produces less accurate results. We will show that this\nperformance is sufﬁcient in acquiring the lock in subsequent\nsections."
+        },
+        {
+          "native_end_offset": 1982,
+          "native_page_text_sha256": "5e3de71a01e77f1bf9dc209062d93ff7411c96fee9e21d114626e04311722295",
+          "native_start_offset": 1518,
+          "pdf_page": 6,
+          "purpose": "Actual single-core Cimplementation/model-size timing comparison",
+          "quote": "Firstly we know that from testing our existing hardware on a\nsingle core of an AMD EPYC 7763 64-CORE PROCESSOR\nthat a pure C implementation of our neural network has an\nupper limit of ≈70,000 parameters for each model (both\nmodels run on a the same CPU core). We know that this\nis around the upper limit since, we found that models with\n80,000 parameters were too slow while models with 60,000\nparameters (all with the same architecture) were faster than\nrequired."
+        },
+        {
+          "native_end_offset": 837,
+          "native_page_text_sha256": "43a183b55b8dc212ebf8a33e3868686b86baa3e9157a58436f4105cac503559e",
+          "native_start_offset": 148,
+          "pdf_page": 12,
+          "purpose": "Perfect-state controller comparison in simulation",
+          "quote": "Fig. 10.\nHere we see three panels depicting a successful lock acquisition\nusing perfect state estimates. Firstly in panel (a) we see that the motions of\nthe mirrors are driven down to close to 0. Secondly, we show in panel (b) that\nthe force needed to acquire the lock is low. Finally, we see in panel (c) that\nwhere the power in the power recycling cavity is still ﬂuctuating, but remains\nhigh most of the time. This is a good sign since this means the cavities are\nmaintained near. Note that the red shaded region shows the time interval when\nwe ramp up the velocity-damping controller, and the green shaded region\nshows the time interval when we ramp up the integrator feedback control."
+        },
+        {
+          "native_end_offset": 1416,
+          "native_page_text_sha256": "43a183b55b8dc212ebf8a33e3868686b86baa3e9157a58436f4105cac503559e",
+          "native_start_offset": 964,
+          "pdf_page": 12,
+          "purpose": "Actual learned-state acquisition traces and comparison in simulation",
+          "quote": "Fig. 11.\nHere we see three panels depicting a successful lock acquisition\nusing our neural network + Kalman ﬁlter state estimates. Firstly in panel\n(a) we see that the motions of the mirrors are driven down to close to 0.\nSecondly we see panel (c) where the power in the power recycling cavity\nis still ﬂuctuating, but remains high most of the time. This is similar to\nthe locking scheme using perfect knowledge of the state thus demonstrating\nsuccess."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Known trajectories of the simulated physical system are the state-estimation reference. This is not measured LIGO mirror motion or a signal-search ROC.",
+          "evaluation_data": "New simulated mirror-motion and optical-signal trajectory;continuous inputs generate ten seconds of predicted wrapped position and velocity",
+          "evidence_indices": [
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Source compares predictions to simulated targets;position predictions are closer than velocity predictions,and velocity performance is considered sufficient for the illustrated locking tests",
+          "name": "Learned position and velocity estimation",
+          "scope": "The paper states a new simulation,but source-generator reuse and training/validation descriptions do not alone prove episode-wise or tuning independence."
+        },
+        {
+          "denominator_or_baseline": "These are source-reported inference-compute constraints and parameter-count comparisons,not a measured distribution of full acquisition-loop latency or an observatory deployment result.",
+          "evaluation_data": "Pure-C implementation on one AMD EPYC7763CPUcore;POSITION and VELOCITY networks with source-reported67827and77895trainable parameters",
+          "evidence_indices": [
+            1,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Exploratory same-architecture models around60000parameters ran faster than required and80000were too slow;the paper uses this to motivate a roughly70000parameter/model design scale",
+          "name": "Single-CPU C-inference constraint test",
+          "scope": "The hardware exercise evaluates computational feasibility of learned state estimation. It is distinct from the simulation-only controller demonstration and does not certify operation in the LIGO real-time system."
+        },
+        {
+          "denominator_or_baseline": "The perfect-state simulation is the comparison. These displayed trajectories are not a measured hardware success rate,observation-time noise reduction or multi-run robustness denominator.",
+          "evaluation_data": "Two-stage velocity damping then feedback in a simulated interferometer;learned GRUplus Kalman-inspired state estimates compared with a perfect-state controller",
+          "evidence_indices": [
+            3,
+            6,
+            7
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {
+            "scope": "This summary correction does not newly certify independence. Prior scientific records remain unchanged."
+          },
+          "metric_and_value": "Figures10and11show successful acquisition traces with perfect and learned states,including mirror displacements,control forces and recycling-cavity power",
+          "name": "Simulated power-recycled Michelson lock acquisition",
+          "scope": "The conclusion identifies implementation on real hardware as the next step. The completed result is simulated locking,while C-inference timing is a separate experiment."
+        }
+      ],
+      "model_usage": [],
+      "old_public_summary": "Researchers developed a deep learning-based state estimator combined with a simple controller to solve the non-linear lock acquisition problem in LIGO gravitational-wave interferometers, achieving real-time performance on a single CPU core.",
+      "original_analysis_and_P3_preserved": true,
+      "preserved_existing_model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "For the POSITION model, it contains 2 GRU layers [26]\nfollowed by a Dropout Layer [27] then 3 fully connected dense\nlayers with Leaky ReLU activations [28]. Lastly it splits to two\nseparate layers with linear activation for the mean and softplus\nactivation [29] for the standard deviation model. See table I for\nspeciﬁc hyperparameters. This gave a total of 67,827 trainable\nparameters.\nFor the VELOCITY model, the design is identical to the\nPOSITION model except with different hyperparameters. For\nspeciﬁcs see table II. This gave a total of 77,895 trainable\nparameters.\nFor a visual representation as to how data ﬂows through the\nmodel please see ﬁgure 3.",
+              "reviewed_at": "2026-12-11T23:33:46.815657+00:00",
+              "source": {
+                "asset_id": "sha256:d9487bad29b8862bf602f8099af4e3e6f6f78b28a7a9fb614955e31ba22f6452",
+                "source_url": "https://arxiv.org/pdf/2302.07921v1",
+                "source_version_id": "sv:arxiv-2302.07921v1"
+              },
+              "source_entry_id": "2023MaDeepLearningTechnique",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "mlp",
+          "usage_roles": [
+            "actual_use"
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "Using this wrapped data we train a\nGated Recurrent Unit (GRU) to learn the non-linear mappings\nbetween the optical signals and the states. We chose GRU\nnetworks ﬁrstly for their recurrent architecture and their ability\nto deal efﬁciently with time series. Secondly, we chose the\nGRU for its superior performance over classical Recurrent\nNeural Networks on long time series data. Finally, we trained\na model on the wrapped positions, however this introduces\nartiﬁcial discontinuities in the data which need to be ﬁxed to\nreﬂect the true motion of the mirrors. Thus we need to unwrap\nthe data using techniques like the Kalman Filter to provide the\nbest state estimate to ensure continuity in trajectories. Here the\nKalman ﬁlter is a method to help combine information from\ndifferent sources to provide the best optimal estimation, using\nsensor data and knowledge of the systems dynamics. For our\nuse case we would need position and velocity estimates from\nthe trained GRU network as sensors. It will be sufﬁcient to\nuse\na simpliﬁed model of the mirror’s dynamics (constant\nvelocity). To utilize the Kalman Filter we need predictions on\nboth the position and the velocity along with their uncertainties",
+              "reviewed_at": "2026-12-11T23:33:46.815657+00:00",
+              "source": {
+                "asset_id": "sha256:d9487bad29b8862bf602f8099af4e3e6f6f78b28a7a9fb614955e31ba22f6452",
+                "source_url": "https://arxiv.org/pdf/2302.07921v1",
+                "source_version_id": "sv:arxiv-2302.07921v1"
+              },
+              "source_entry_id": "2023MaDeepLearningTechnique",
+              "usage_role": "actual_use"
+            },
+            {
+              "pdf_page": 6,
+              "quote": "For the POSITION model, it contains 2 GRU layers [26]\nfollowed by a Dropout Layer [27] then 3 fully connected dense\nlayers with Leaky ReLU activations [28]. Lastly it splits to two\nseparate layers with linear activation for the mean and softplus\nactivation [29] for the standard deviation model. See table I for\nspeciﬁc hyperparameters. This gave a total of 67,827 trainable\nparameters.\nFor the VELOCITY model, the design is identical to the\nPOSITION model except with different hyperparameters. For\nspeciﬁcs see table II. This gave a total of 77,895 trainable\nparameters.\nFor a visual representation as to how data ﬂows through the\nmodel please see ﬁgure 3.",
+              "reviewed_at": "2026-12-11T23:33:46.815657+00:00",
+              "source": {
+                "asset_id": "sha256:d9487bad29b8862bf602f8099af4e3e6f6f78b28a7a9fb614955e31ba22f6452",
+                "source_url": "https://arxiv.org/pdf/2302.07921v1",
+                "source_version_id": "sv:arxiv-2302.07921v1"
+              },
+              "source_entry_id": "2023MaDeepLearningTechnique",
+              "usage_role": "actual_use"
+            }
+          ],
+          "evidence_status": "source_reviewed",
+          "model_type": "rnn_lstm",
+          "usage_roles": [
+            "actual_use"
+          ]
+        }
+      ],
+      "previous_role_card": "M17",
+      "previous_role_card_path": "data/curation/modelroles20neural-next-20261211/cards/M17.json",
+      "previous_role_card_sha256": "8683e6bbefe58096d97cc9ddc57e40560377812cc21ef7ed1d74e35a95cbd8bb",
+      "replacement_summary": "Demonstrates simulated interferometer lock acquisition using GRU state estimates, Kalman-inspired fusion and feedback control; benchmarks a C implementation against single-CPU inference timing requirements.",
+      "review_id": "CLAIMS3-S03E1",
+      "review_scope": "Source-bound correction of the named public AI summary and its experiment/timing boundary; not numerical reproduction, whole-paper acceptance or new model-role certification.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-12T00:19:13.376106+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:d9487bad29b8862bf602f8099af4e3e6f6f78b28a7a9fb614955e31ba22f6452",
+        "pdf_pages": 13,
+        "source_url": "https://arxiv.org/pdf/2302.07921v1",
+        "source_version_id": "sv:arxiv-2302.07921v1"
+      },
+      "summary_source_sha256": "aab9abcd9eee64378ad3e7a860ceef7377e523990c9e4f37fd01899ea10461b2",
+      "target_pages_read": [
+        4,
+        5,
+        6,
+        7,
+        12
+      ],
+      "title": "A Deep Learning Technique to Control the Non-Linear Dynamics of a Gravitational-Wave Interferometer"
     },
     "model_usage": [
       {
