@@ -107444,7 +107444,28 @@
     "abstract": "Flexible and accurate noise characterization is crucial for the precise estimation of gravitational-wave parameters. We introduce a Bayesian method for estimating the power spectral density (PSD) of long, stationary time series, explicitly tailored for LISA data analysis. Our approach models the PSD as the geometric mean of a parametric and a nonparametric component, combining the knowledge from parametric models with the flexibility to capture deviations from theoretical expectations. The nonparametric component is expressed by a mixture of penalized B-splines. Adaptive, data-driven knot placement, performed once at initialization, removes the need for reversible-jump Markov chain Monte Carlo, while hierarchical roughness-penalty priors prevent overfitting. Validation on simulated autoregressive AR(4) data demonstrates estimator consistency and shows that well-matched parametric components reduce the integrated absolute error compared to an uninformative baseline, requiring fewer spline knots to achieve comparable accuracy. Applied to one year of simulated LISA X-channel (univariate) noise, our method achieves relative integrated absolute errors of $\\mathcal{O}(10^{-2})$, making it suitable for iterative analysis pipelines and multi-year mission data sets.",
     "arxiv_id": "2510.00533",
     "doi": "10.1103/dcb6-1jsl",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2510.00533",
+        "asset_id": "sha256:bb47293f61136584f4574ba630fb458c360f51d764b0807a77feb4e1667bb9e8",
+        "authors": [
+          "Nazeela Aimen",
+          "Patricio Maturana-Russel",
+          "A. Vajpeyi",
+          "N. Christensen",
+          "Renate Meyer"
+        ],
+        "doi": "10.1103/dcb6-1jsl",
+        "entry_id": "s2:d772c87e1b2955420a9528396a5a8e49a7121284",
+        "identity_basis": "Actual same arXiv work in institutional v2 and registered v3, matching native five-author bylines; explicit H07472/H11437 source proof.",
+        "identity_receipt": "data/curation/source-LISA-pspline-recovery-20261212/source-proof/H07472-H11437.json",
+        "identity_receipt_sha256": "dd60c4cdd7648a9c1a1931204fbd28c1aa9e5facf16204a27480c525a1c29de3",
+        "identity_verified": true,
+        "source": "https://openrepository.aut.ac.nz/server/api/core/bitstreams/1be789ee-ebaa-46cf-b917-cd7ab30e40b8/content",
+        "source_version_id": "arxiv:2510.00533v2",
+        "title": "Bayesian power spectral density estimation for LISA noise based on P-splines with a parametric boost"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2510.00533v3",
     "journal": "Physical Review D",
     "entry_type": null,
