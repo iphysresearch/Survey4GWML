@@ -445252,7 +445252,7 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_network"
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -445333,23 +445333,74 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The remnant predictor is a specifically described dense feedforward regressor with four hidden ReLU layers. The trained remnant-mass/spin regressor uses4096-256-64-8ReLU hidden units and two linear outputs.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Motivated by those features, we train a DNN to estimate the remnant\nproperties in precessing BBHs systems with the goal of comparing the pre-\ndictions with the ﬁts available in the LIGO software library used by the\nLIGO-Virgo collaboration. They include ﬁts for precessing conﬁgurations\nbased on aligned-spin conﬁgurations augmented by the in-plane spin com-\nponent, as well as ﬁts in non-precessing conﬁgurations for which we train a\nsecond DNN for comparison.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.212129+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:43472db141ec1ed850920efb3b4f95a977b505183a6258d28498d9950f069f42",
+        "source_version_id": "sv:arxiv-1911.01496v2",
+        "source_url": "https://arxiv.org/pdf/1911.01496v2"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "All DNN contains an input layer followed by four hidden layers with re-\nspectively 4096, 256, 64, 8 nodes, activated by a rectiﬁed linear unit (ReLU)\nfunction. The last output layer ends with a linear activation function on two\nnodes resulting in the prediction of the output values Mf and χf. The loss\nfunction is the mean absolute error, minimized using the adaptative stochas-\ntic gradient optimizer Adam [50] with learning rate of 10−3 and decay of\n10−4. The validation sample is not only used to select the best hyperpa-\nrameters but also to avoid overﬁtting during the training phase, that is\ncharacterized by a decreasing loss on the training sample",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.212129+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:43472db141ec1ed850920efb3b4f95a977b505183a6258d28498d9950f069f42",
+        "source_version_id": "sv:arxiv-1911.01496v2",
+        "source_url": "https://arxiv.org/pdf/1911.01496v2"
       }
     ],
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "haegel2020predicting",
+            "source": {
+              "asset_id": "sha256:43472db141ec1ed850920efb3b4f95a977b505183a6258d28498d9950f069f42",
+              "source_version_id": "sv:arxiv-1911.01496v2",
+              "source_url": "https://arxiv.org/pdf/1911.01496v2"
+            },
+            "pdf_page": 2,
+            "quote": "Motivated by those features, we train a DNN to estimate the remnant\nproperties in precessing BBHs systems with the goal of comparing the pre-\ndictions with the ﬁts available in the LIGO software library used by the\nLIGO-Virgo collaboration. They include ﬁts for precessing conﬁgurations\nbased on aligned-spin conﬁgurations augmented by the in-plane spin com-\nponent, as well as ﬁts in non-precessing conﬁgurations for which we train a\nsecond DNN for comparison.",
+            "reviewed_at": "2026-12-12T00:48:58.212129+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "haegel2020predicting",
+            "source": {
+              "asset_id": "sha256:43472db141ec1ed850920efb3b4f95a977b505183a6258d28498d9950f069f42",
+              "source_version_id": "sv:arxiv-1911.01496v2",
+              "source_url": "https://arxiv.org/pdf/1911.01496v2"
+            },
+            "pdf_page": 6,
+            "quote": "All DNN contains an input layer followed by four hidden layers with re-\nspectively 4096, 256, 64, 8 nodes, activated by a rectiﬁed linear unit (ReLU)\nfunction. The last output layer ends with a linear activation function on two\nnodes resulting in the prediction of the output values Mf and χf. The loss\nfunction is the mean absolute error, minimized using the adaptative stochas-\ntic gradient optimizer Adam [50] with learning rate of 10−3 and decay of\n10−4. The validation sample is not only used to select the best hyperpa-\nrameters but also to avoid overﬁtting during the training phase, that is\ncharacterized by a decreasing loss on the training sample",
+            "reviewed_at": "2026-12-12T00:48:58.212129+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -450729,7 +450780,8 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_network"
+        "gaussian_mixture",
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -450800,25 +450852,110 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual posterior estimators are explicitly multilayer perceptrons with parametric Gaussian or histogram output representations. Percival uses eight1024unit LeakyReLUhidden layers to map noisy reduced coefficients into posterior representation parameters. A trained Percival variant outputs the parameters and weights of a three-component bivariate Gaussian mixture.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this Letter, we show how one- or two-dimensional\nprojections of Bayesian posteriors may be produced us-\ning deep neural networks [11] trained on large ensembles\nof signal + noise data streams. (Speciﬁcally, we adopt\nmultilayer perceptrons [12], although other architectures\nare likely to be viable.) The network for each source pa-\nrameter or parameter pair takes as input a noisy signal,\nand instantly outputs an approximate posterior, repre-\nsented either as a histogram or parametrically (e.g., as a\nGaussian mixture). We dub such networks Percival:1\nPosterior Estimation Results Computed Instantaneously\nVia Artiﬁcial Learning.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.349807+00:00",
+        "pdf_page": 1,
+        "asset_id": "sha256:8eff986162537a7466ef61c44b9b62510eac9d79a70174c6ead26f3052495b3e",
+        "source_version_id": "sv:arxiv-1909.05966v3",
+        "source_url": "https://arxiv.org/pdf/1909.05966v3"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Our\nPercival network takes as input signal + noise coeﬃ-\ncients β, processes them through eight hidden layers of\nwidth 1024 (with the leaky ReLU activation function [42]\napplied to each), and outputs (with linear activation) a\nvector of ﬁve quantities that specify a single bivariate\nGaussian.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.349807+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:8eff986162537a7466ef61c44b9b62510eac9d79a70174c6ead26f3052495b3e",
+        "source_version_id": "sv:arxiv-1909.05966v3",
+        "source_url": "https://arxiv.org/pdf/1909.05966v3"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "This network is identical to the ﬁrst, except that\nit outputs 18 quantities specifying a three-component bi-\nvariate Gaussian mixture (ﬁve for each component, plus\nthree weights).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.349807+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:8eff986162537a7466ef61c44b9b62510eac9d79a70174c6ead26f3052495b3e",
+        "source_version_id": "sv:arxiv-1909.05966v3",
+        "source_url": "https://arxiv.org/pdf/1909.05966v3"
       }
     ],
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "gaussian_mixture",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "chua2020Learning",
+            "source": {
+              "asset_id": "sha256:8eff986162537a7466ef61c44b9b62510eac9d79a70174c6ead26f3052495b3e",
+              "source_version_id": "sv:arxiv-1909.05966v3",
+              "source_url": "https://arxiv.org/pdf/1909.05966v3"
+            },
+            "pdf_page": 4,
+            "quote": "This network is identical to the ﬁrst, except that\nit outputs 18 quantities specifying a three-component bi-\nvariate Gaussian mixture (ﬁve for each component, plus\nthree weights).",
+            "reviewed_at": "2026-12-12T00:48:58.349807+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "chua2020Learning",
+            "source": {
+              "asset_id": "sha256:8eff986162537a7466ef61c44b9b62510eac9d79a70174c6ead26f3052495b3e",
+              "source_version_id": "sv:arxiv-1909.05966v3",
+              "source_url": "https://arxiv.org/pdf/1909.05966v3"
+            },
+            "pdf_page": 1,
+            "quote": "In this Letter, we show how one- or two-dimensional\nprojections of Bayesian posteriors may be produced us-\ning deep neural networks [11] trained on large ensembles\nof signal + noise data streams. (Speciﬁcally, we adopt\nmultilayer perceptrons [12], although other architectures\nare likely to be viable.) The network for each source pa-\nrameter or parameter pair takes as input a noisy signal,\nand instantly outputs an approximate posterior, repre-\nsented either as a histogram or parametrically (e.g., as a\nGaussian mixture). We dub such networks Percival:1\nPosterior Estimation Results Computed Instantaneously\nVia Artiﬁcial Learning.",
+            "reviewed_at": "2026-12-12T00:48:58.349807+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "chua2020Learning",
+            "source": {
+              "asset_id": "sha256:8eff986162537a7466ef61c44b9b62510eac9d79a70174c6ead26f3052495b3e",
+              "source_version_id": "sv:arxiv-1909.05966v3",
+              "source_url": "https://arxiv.org/pdf/1909.05966v3"
+            },
+            "pdf_page": 3,
+            "quote": "Our\nPercival network takes as input signal + noise coeﬃ-\ncients β, processes them through eight hidden layers of\nwidth 1024 (with the leaky ReLU activation function [42]\napplied to each), and outputs (with linear activation) a\nvector of ﬁve quantities that specify a single bivariate\nGaussian.",
+            "reviewed_at": "2026-12-12T00:48:58.349807+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -451616,270 +451753,6 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.1088/1361-6382/ab745f,\n  title = {Analytic waveforms for eccentric gravitational wave bursts},\n  author = {N. Loutrel},\n  year = {2020},\n  eprint = {1909.02143},\n  archivePrefix = {arXiv},\n  doi = {10.1088/1361-6382/ab745f},\n  journal = {Classical and Quantum Gravity},\n  volume = {37},\n  number = {7},\n  pages = {075008},\n  publisher = {IOP Publishing},\n  url = {https://arxiv.org/pdf/1909.02143v2}\n}"
-  },
-  {
-    "entry_id": "Wei2019voi",
-    "title": "Deep Transfer Learning for Star Cluster Classification: I. Application to the PHANGS--HST Survey",
-    "authors": [
-      "Wei, Wei",
-      "Huerta, E A",
-      "Whitmore, Bradley C",
-      "Lee, Janice C",
-      "Hannon, Stephen",
-      "Chandar, Rupali",
-      "Dale, Daniel A",
-      "Larson, Kirsten L",
-      "Thilker, David A",
-      "Ubeda, Leonardo",
-      "Boquien, M\\'ed\\'eric",
-      "Chevance, M\\'elanie",
-      "Kruijssen, J M Diederik",
-      "Schruba, Andreas",
-      "Blanc, Guillermo A",
-      "Congiu, Enrico"
-    ],
-    "author_names": [
-      "Wei Wei",
-      "E A Huerta",
-      "Bradley C Whitmore",
-      "Janice C Lee",
-      "Stephen Hannon",
-      "Rupali Chandar",
-      "Daniel A Dale",
-      "Kirsten L Larson",
-      "David A Thilker",
-      "Leonardo Ubeda",
-      "M\\'ed\\'eric Boquien",
-      "M\\'elanie Chevance",
-      "J M Diederik Kruijssen",
-      "Andreas Schruba",
-      "Guillermo A Blanc",
-      "Enrico Congiu"
-    ],
-    "year": 2019,
-    "date": "",
-    "abstract": "We present the results of a proof-of-concept experiment that demonstrates that deep learning can successfully be used for production-scale classification of compact star clusters detected in Hubble Space Telescope(HST) ultraviolet-optical imaging of nearby spiral galaxies ($Dlesssim 20, textrmMpc$) in the Physics at High Angular Resolution in Nearby GalaxieS (PHANGS)--HST survey. Given the relatively small nature of existing, human-labelled star cluster samples, we transfer the knowledge of state-of-the-art neural network models for real-object recognition to classify star clusters candidates into four morphological classes. We perform a series of experiments to determine the dependence of classification performance on neural network architecture (ResNet18 and VGG19-BN), training data sets curated by either a single expert or three astronomers, and the size of the images used for training. We find that the overall classification accuracies are not significantly affected by these choices. The networks are used to classify star cluster candidates in the PHANGS--HST galaxy NGC 1559, which was not included in the training samples. The resulting prediction accuracies are 70\\,per\\,cent, 40\\,per\\,cent, 40--50\\,per\\,cent, and 50--70\\,per\\,cent for class 1, 2, 3 star clusters, and class 4 non-clusters, respectively. This performance is competitive with consistency achieved in previously published human and automated quantitative classification of star cluster candidate samples (70--80\\,per\\,cent, 40--50\\,per\\,cent, 40--50\\,per\\,cent, and 60--70\\,per\\,cent). The methods introduced herein lay the foundations to automate classification for star clusters at scale, and exhibit the need to prepare a standardized data set of human-labelled star cluster classifications, agreed upon by a full range of experts in the field, to further improve the performance of the networks introduced in this study.",
-    "arxiv_id": "1909.02024",
-    "doi": "10.1093/mnras/staa325",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "Monthly Notices of the Royal Astronomical Society",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": null,
-      "checked_at": "2026-12-11T01:21:08+00:00",
-      "date": "2020-02-04",
-      "dates": {
-        "published": "2020-02-04",
-        "published-online": "2020-02-04",
-        "published-print": "2020-04-11"
-      },
-      "doi": "10.1093/mnras/staa325",
-      "identity_basis": "arxiv_doi_exact_title",
-      "issue": "3",
-      "journal": "Monthly Notices of the Royal Astronomical Society",
-      "pages": "3178-3193",
-      "publisher": "Oxford University Press (OUP)",
-      "source_url": "https://api.crossref.org/works/10.1093/mnras/staa325",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "493",
-      "year": 2020
-    },
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "This star-cluster research explains how transfer learning reuses an ImageNet-pretrained neural network to classify small, otherwise dissimilar datasets of noise-anomaly images in gravitational-wave data. That concrete learned-image classification precedent supports its methodological argument. Its own experiments classify HST star clusters, so GW model usage is discussion rather than a completed target GW experiment.",
-      "eligibility_route": "discussion",
-      "document_role": "primary_research",
-      "ai_ml_role": "Actual target experiments fine-tune image networks for stellar-cluster morphology. The GW-qualified claim is a substantive explanation of deep transfer learning: ImageNet-trained network features are reused for small, dissimilar noise-anomaly image datasets in GW data. General ANN usage for that GW claim is discussion.",
-      "gw_connection": "Physical page two identifies the pretrained model source, target GW image classification task and small/dissimilar-data setting, and explains its role as the methodological precedent for the star-cluster study. The paper does not run a new GW classification experiment.",
-      "limitations": [
-        "All seventeen physical pages were read, including complete data/methods, HST results, conclusion and transfer-learning/classifier appendices.",
-        "The actual experiments are HST star-cluster classifications; no target GW data evaluation is performed here.",
-        "Only the source-supported general neural-network/transfer-learning claim is labeled for GW discussion; named architectures from the stellar experiments are not transferred as independently verified GW model uses.",
-        "The cited GW study's numerical performance, training split and independence were not independently verified or reproduced."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "reviewed_at": "2026-12-05T19:15:52+00:00",
-      "direct_gw_experiment": false,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:5058cb44b9221c9de54cee0cdc3665eecce46c0607e765f6be8fa5d113e55de4",
-        "source_version_id": "arxiv:1909.02024v2",
-        "source_url": "https://arxiv.org/pdf/1909.02024v2",
-        "pdf_pages": 17
-      },
-      "evidence": [
-        {
-          "purpose": "Concrete GW learned task, pretrained component and small-data reason",
-          "pdf_page": 2,
-          "quote": "While deep transfer learning was initially explored to\nclassify datasets that were of similar nature to those used\nto train state-of-the-art neural network models, the ﬁrst ap-\nplication of deep transfer learning of a pre-trained ImageNet\nneural network model to classify small datasets of entirely\ndiﬀerent nature was presented in George et al. (2018, 2017),\nwhere a variety of neural network models were used to re-\nport state-of-the-art image classiﬁcation accuracy of noise\nanomalies in gravitational wave data."
-        },
-        {
-          "purpose": "Actual target experiment is distinct",
-          "pdf_page": 8,
-          "quote": "Thus, we\nuse two neural network models, VGG19 (Simonyan & Zis-\nserman 2014a) with batch normalization (VGG19-BN) and\nResNet18 (He et al. 2016), pre-trained with the ImageNet\ndataset (see Section 1), and then use deep transfer learn-\ning9 to leverage the knowledge of these models to classify\nreal-object images to our task at hand, namely, the morpho-\nlogical classiﬁcation of star clusters."
-        },
-        {
-          "purpose": "Source explanation of transferred learned features",
-          "pdf_page": 17,
-          "quote": "In other words, layers that are close to the input\nlearn lower-level features, such as diﬀerent shapes and curves\nin the image, and layers that are close to the ﬁnal output\nlayer learn higher-level features, such as the type of the in-\nput image."
-        }
-      ]
-    },
-    "classification": {
-      "inference_methods": [],
-      "model_types": [
-        "ann",
-        "neural_network"
-      ],
-      "research_objects": [
-        "glitch"
-      ],
-      "task_types": [
-        "data_analysis"
-      ]
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.ann",
-      "secondary": []
-    },
-    "summary": "ImageNet pretraining is adapted to classify Hubble star cluster images with human morphological labels. The paper explains transfer learning for gravitational wave noise images as a methodological precedent and evaluates its own stellar classifiers across training choices and galaxies.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "mixed"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "mixed",
-        "source": "registered_signal_type",
-        "value": "mixed"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "arxiv_first_published": "2019-09-04",
-    "arxiv_date_source": "https://arxiv.org/abs/1909.02024v2",
-    "publication_status": "published",
-    "publication_venue": "Monthly Notices of the Royal Astronomical Society, 493, 3, 3178-3193",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "Wei2019voi",
-      "reviewed_at": "2026-12-05T19:15:52+00:00",
-      "source": {
-        "asset_id": "sha256:5058cb44b9221c9de54cee0cdc3665eecce46c0607e765f6be8fa5d113e55de4",
-        "source_version_id": "arxiv:1909.02024v2",
-        "source_url": "https://arxiv.org/pdf/1909.02024v2",
-        "pdf_pages": 17
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2020,
-    "first_publication": {
-      "date": "2019-09-04",
-      "precision": "day",
-      "source": "cached_arxiv_original_submission",
-      "sort_key": "2019-09-04"
-    },
-    "detector_provenance": [
-      {
-        "label": "generic",
-        "basis": "registered_detector",
-        "entry_id": "Wei2019voi",
-        "registered_value": "generic"
-      }
-    ],
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "ann",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
-      }
-    ],
-    "original_labels": {
-      "model_types": [
-        "ann"
-      ]
-    },
-    "model_usage": [
-      {
-        "model_type": "ann",
-        "usage_roles": [
-          "discussion"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "Wei2019voi",
-            "source": {
-              "asset_id": "sha256:5058cb44b9221c9de54cee0cdc3665eecce46c0607e765f6be8fa5d113e55de4",
-              "pdf_pages": 17,
-              "source_url": "https://arxiv.org/pdf/1909.02024v2",
-              "source_version_id": "arxiv:1909.02024v2"
-            },
-            "pdf_page": 2,
-            "quote": "While deep transfer learning was initially explored to\nclassify datasets that were of similar nature to those used\nto train state-of-the-art neural network models, the ﬁrst ap-\nplication of deep transfer learning of a pre-trained ImageNet\nneural network model to classify small datasets of entirely\ndiﬀerent nature was presented in George et al. (2018, 2017),\nwhere a variety of neural network models were used to re-\nport state-of-the-art image classiﬁcation accuracy of noise\nanomalies in gravitational wave data.",
-            "reviewed_at": "2026-12-05T19:05:50.145403+00:00"
-          },
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "Wei2019voi",
-            "source": {
-              "asset_id": "sha256:5058cb44b9221c9de54cee0cdc3665eecce46c0607e765f6be8fa5d113e55de4",
-              "pdf_pages": 17,
-              "source_url": "https://arxiv.org/pdf/1909.02024v2",
-              "source_version_id": "arxiv:1909.02024v2"
-            },
-            "pdf_page": 17,
-            "quote": "So, instead of\ntraining the second model from scratch, we can initialize the\nweights of the second model to those of the ﬁrst model that\nwe trained in a diﬀerent setting (e.g., distribution f1\nXY ), and\nutilize the common features we have already learned in the\nprevious setting.",
-            "reviewed_at": "2026-12-05T19:05:50.145403+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "neural_network",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 65,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W3004517575",
-      "source_title": "Deep transfer learning for star cluster classification: I. application to the PHANGS–HST survey",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-07T17:16:04+00:00"
-    },
-    "bibtex": "@article{Wei2019voi,\n  title = {Deep Transfer Learning for Star Cluster Classification: I. Application to the PHANGS--HST Survey},\n  author = {Wei Wei and E A Huerta and Bradley C Whitmore and Janice C Lee and Stephen Hannon and Rupali Chandar and Daniel A Dale and Kirsten L Larson and David A Thilker and Leonardo Ubeda and M\\'ed\\'eric Boquien and M\\'elanie Chevance and J M Diederik Kruijssen and Andreas Schruba and Guillermo A Blanc and Enrico Congiu},\n  year = {2020},\n  eprint = {1909.02024},\n  archivePrefix = {arXiv},\n  doi = {10.1093/mnras/staa325},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  volume = {493},\n  number = {3},\n  pages = {3178-3193},\n  publisher = {Oxford University Press (OUP)}\n}"
   },
   {
     "entry_id": "arxiv:1908.03013",
@@ -463713,7 +463586,8 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_network"
+        "ensemble",
+        "mlp"
       ]
     },
     "registered_models": {},
@@ -463752,14 +463626,72 @@
       "sort_key": "2019-03-08"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual EOS estimator is a specified56-60-40-40-5dense feedforward network rather than an unspecified neural architecture. The EOS estimator uses ReLUhidden layers of60,40and40nodes and five tanh speed-of-sound outputs. Ten separately trained EOSnetworks provide a dispersion-based uncertainty ensemble for the same observations.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The design of our feedforward neural\nnetwork is summarized in Tab. I. Our objective is to construct a network that can convert\nthe neutron star data to the EoS parameters, so the input and the output layers have 56 and\n5 neurons, respectively. These correspond to 56 parameters of observed 14 neutron stars,\n(Mi, Ri, σM,i, σR,i) (i = 1, 2, . . . , 14), and 5 parameters of the EoS, c2\ns,i (i = 1, 2, . . . , 5).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.479027+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:b624afcd60a88587a4270c18ff1f7cdd84c7bd8fb22947e024954262015ee4e4",
+        "source_version_id": "arxiv:1903.03400v3",
+        "source_url": "https://arxiv.org/pdf/1903.03400v3"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Layer\nNumber of neurons Activation function\n0 (Input)\n56\nN/A\n1\n60\nReLU\n2, 3\n40\nReLU\n4 (Output)\n5\ntanh\nTABLE I. Our neural network architecture in this work. In the input layer 56 neurons correspond\nto parameters of 14 points of the mass, the radius, and their variances. In the output layer 5\nneurons correspond to 5 parameters of the EoS.\nWe chose the activation function at the output layer as σ(4)(x) = tanh(x), so that the\nsound velocity automatically satisﬁes the causal bound. For hidden layers the activation\nfunction is the ReLU, i.e., σ(k)(x) = max{0, x} (k = 1, 2, 3), which is known to evade the\nvanishing gradient problem and a standard choice in deep learning [34]. We implement the\nloss function by the mean square logarithmic errors (msle). The optimization method of\nour choice is Adam [35] with the batch size 1000. We initialized neural network parameters\nwith the Glorot uniform distribution [36].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.479027+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:b624afcd60a88587a4270c18ff1f7cdd84c7bd8fb22947e024954262015ee4e4",
+        "source_version_id": "arxiv:1903.03400v3",
+        "source_url": "https://arxiv.org/pdf/1903.03400v3"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Here, we employ an alternative practical way to quantify the credibility of the deduced\nEoS with less eﬀorts. We generate 10 independent training datasets to prepare 10 indepen-\ndent neural network models. For the same real experimental data, those 10 neural network\nmodels output 10 deduced EoSs. If a part of the EoS is insensitive to the M-R observation,\ndiﬀerent neural network models would lead to diﬀerent EoSs in such an unconstrained re-\ngion. From the dispersion over 10 deduced EoSs, therefore, we can estimate the credibility\nof our results.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.479027+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:b624afcd60a88587a4270c18ff1f7cdd84c7bd8fb22947e024954262015ee4e4",
+        "source_version_id": "arxiv:1903.03400v3",
+        "source_url": "https://arxiv.org/pdf/1903.03400v3"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Finally, we shall conﬁrm that our deduced EoS is consistent with the recent gravita-\ntional wave experiment, speciﬁcally the tidal deformability Λ. Once the EoS is given, the\ntidal deformability can be calculated following the method outlined in the Ref. [49]. The\nexperimentally determined bound, Λ(1.4M⊙) = 190+390\n−120 [50], is indicated by a red bar in\nFig. 5. Our deduced EoS leads to Λ(1.4M⊙) = 320 ± 120 which is entirely consistent with\nthe GW170817 measurement within the error bar as it should be. For the moment we utilize\nthe tidal deformability as a benchmark test, but in the future the neural network should be\nbetter designed to implement what is called the multi-messenger observation, inclusive of\ngravitational waves as well as electromagnetic waves.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.479027+00:00",
+        "pdf_page": 10,
+        "asset_id": "sha256:b624afcd60a88587a4270c18ff1f7cdd84c7bd8fb22947e024954262015ee4e4",
+        "source_version_id": "arxiv:1903.03400v3",
+        "source_url": "https://arxiv.org/pdf/1903.03400v3"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "neural_network"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -463769,12 +463701,70 @@
     },
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1903.03400",
+            "source": {
+              "asset_id": "sha256:b624afcd60a88587a4270c18ff1f7cdd84c7bd8fb22947e024954262015ee4e4",
+              "source_version_id": "arxiv:1903.03400v3",
+              "source_url": "https://arxiv.org/pdf/1903.03400v3"
+            },
+            "pdf_page": 6,
+            "quote": "Here, we employ an alternative practical way to quantify the credibility of the deduced\nEoS with less eﬀorts. We generate 10 independent training datasets to prepare 10 indepen-\ndent neural network models. For the same real experimental data, those 10 neural network\nmodels output 10 deduced EoSs. If a part of the EoS is insensitive to the M-R observation,\ndiﬀerent neural network models would lead to diﬀerent EoSs in such an unconstrained re-\ngion. From the dispersion over 10 deduced EoSs, therefore, we can estimate the credibility\nof our results.",
+            "reviewed_at": "2026-12-12T00:48:58.479027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1903.03400",
+            "source": {
+              "asset_id": "sha256:b624afcd60a88587a4270c18ff1f7cdd84c7bd8fb22947e024954262015ee4e4",
+              "source_version_id": "arxiv:1903.03400v3",
+              "source_url": "https://arxiv.org/pdf/1903.03400v3"
+            },
+            "pdf_page": 10,
+            "quote": "Finally, we shall conﬁrm that our deduced EoS is consistent with the recent gravita-\ntional wave experiment, speciﬁcally the tidal deformability Λ. Once the EoS is given, the\ntidal deformability can be calculated following the method outlined in the Ref. [49]. The\nexperimentally determined bound, Λ(1.4M⊙) = 190+390\n−120 [50], is indicated by a red bar in\nFig. 5. Our deduced EoS leads to Λ(1.4M⊙) = 320 ± 120 which is entirely consistent with\nthe GW170817 measurement within the error bar as it should be. For the moment we utilize\nthe tidal deformability as a benchmark test, but in the future the neural network should be\nbetter designed to implement what is called the multi-messenger observation, inclusive of\ngravitational waves as well as electromagnetic waves.",
+            "reviewed_at": "2026-12-12T00:48:58.479027+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1903.03400",
+            "source": {
+              "asset_id": "sha256:b624afcd60a88587a4270c18ff1f7cdd84c7bd8fb22947e024954262015ee4e4",
+              "source_version_id": "arxiv:1903.03400v3",
+              "source_url": "https://arxiv.org/pdf/1903.03400v3"
+            },
+            "pdf_page": 5,
+            "quote": "The design of our feedforward neural\nnetwork is summarized in Tab. I. Our objective is to construct a network that can convert\nthe neutron star data to the EoS parameters, so the input and the output layers have 56 and\n5 neurons, respectively. These correspond to 56 parameters of observed 14 neutron stars,\n(Mi, Ri, σM,i, σR,i) (i = 1, 2, . . . , 14), and 5 parameters of the EoS, c2\ns,i (i = 1, 2, . . . , 5).",
+            "reviewed_at": "2026-12-12T00:48:58.479027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:1903.03400",
+            "source": {
+              "asset_id": "sha256:b624afcd60a88587a4270c18ff1f7cdd84c7bd8fb22947e024954262015ee4e4",
+              "source_version_id": "arxiv:1903.03400v3",
+              "source_url": "https://arxiv.org/pdf/1903.03400v3"
+            },
+            "pdf_page": 6,
+            "quote": "Layer\nNumber of neurons Activation function\n0 (Input)\n56\nN/A\n1\n60\nReLU\n2, 3\n40\nReLU\n4 (Output)\n5\ntanh\nTABLE I. Our neural network architecture in this work. In the input layer 56 neurons correspond\nto parameters of 14 points of the mass, the radius, and their variances. In the output layer 5\nneurons correspond to 5 parameters of the EoS.\nWe chose the activation function at the output layer as σ(4)(x) = tanh(x), so that the\nsound velocity automatically satisﬁes the causal bound. For hidden layers the activation\nfunction is the ReLU, i.e., σ(k)(x) = max{0, x} (k = 1, 2, 3), which is known to evade the\nvanishing gradient problem and a standard choice in deep learning [34]. We implement the\nloss function by the mean square logarithmic errors (msle). The optimization method of\nour choice is Adam [35] with the batch size 1000. We initialized neural network parameters\nwith the Glorot uniform distribution [36].",
+            "reviewed_at": "2026-12-12T00:48:58.479027+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -470945,7 +470935,7 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_network"
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -471006,13 +470996,39 @@
         "registered_value": "generic"
       }
     ],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source explicitly chooses fully connected multilayer perceptrons for learned reduced-basis waveform coefficients. The actual ROMcoefficient interpolant uses25hidden MLP layers with LeakyReLUand linear outputs in its four-dimensional example.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In our multilayer perceptron networks, the input layer\nθ and output layer ˆα are connected by a sequence of “hid-\nden” layers, each parametrized by a matrix of weights w\nand a vector of biases b. The ℓ-th hidden layer takes an\ninput aℓ−1 from the previous layer, and outputs to the\nnext layer the value aℓ= a(wℓaℓ−1 +bℓ) of a closed-form,\nnonlinear “activation” function a. Values of the weights\nand biases that minimize a suitably deﬁned loss of ﬁ-\ndelity L in the output are learnt during the training stage,\nwhere the loss gradient ∂L/∂(w, b) is obtained through\na backpropagation algorithm [35] and used iteratively in\ngradient descent optimization. ANNs can also be used to\ncompute the analytic derivatives ∂nˆα/∂θn as functions\nof (w, b) (for n −1 up to the diﬀerentiability class of a);\nthese converge to the target derivatives ∂nα/∂θn with no\nadded computational expense as the network is trained.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.646020+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:208e4cbe5d1c73cc2f7954d7717084f6d8953f0e78fde3c5ce6ed07aa26fc17c",
+        "source_version_id": "sv:arxiv-1811.05491v2",
+        "source_url": "https://arxiv.org/pdf/1811.05491v2"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Instead of interpolating α(θ) ∈Cd ∼= R2d with a single\nnetwork, it is more practical to train two independent\nANNs on its real and imaginary parts; this allows the\nlayer width to be kept small, and it is straightforward to\ncombine the two network outputs post hoc. We imple-\nment our ANNs using the standard TensorFlow software\nlibrary [40]. Our network for the four-dimensional model\ncontains 25 hidden layers aℓ, where the ﬁrst ﬁve comprise\n2ℓ+2 nodes and the remaining layers have 256 nodes each.\nThis choice of architecture is arrived at heuristically, with\nthe maximal layer width determined by that of the out-\nput layer, and with 256-node layers being appended to a\nsmaller initial network until a satisfactory level of accu-\nracy is achieved (without overﬁtting).\nWhile the ROM training set is far too sparse for in-\nterpolation purposes, it captures much of the underlying\nstructure and might be used to inform the distribution\nof a larger ANN training set. However, a uniform grid\nof training examples over an extended domain can also\nyield good accuracy in the domain of interest. For the\nfour-dimensional model, 6 × 105 training examples are\nneeded to prevent overﬁtting, which we deﬁne as a dif-\nference of > 0.1% in median accuracy on the training\nand test sets. To enforce this, small validation sets of\n5,000 examples are randomly generated throughout the\ntraining stage, and are used to inform the regularization\nmethod of early stopping [41]. Early stopping turns out\nto be unnecessary for the ﬁnal network and full training\nset, since underﬁtting is present instead; this is indicated\nby a leveling-oﬀin performance on both the training and\nvalidation sets as the network is trained.\nThe “leaky RELU” activation function [42] is applied\non all hidden layers of the four-dimensional network,\nwhile linear activation (with a being the identity) is used\non the output layer.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.646020+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:208e4cbe5d1c73cc2f7954d7717084f6d8953f0e78fde3c5ce6ed07aa26fc17c",
+        "source_version_id": "sv:arxiv-1811.05491v2",
+        "source_url": "https://arxiv.org/pdf/1811.05491v2"
       }
     ],
     "original_labels": {
@@ -471022,12 +471038,37 @@
     },
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "Chua2018woh",
+            "source": {
+              "asset_id": "sha256:208e4cbe5d1c73cc2f7954d7717084f6d8953f0e78fde3c5ce6ed07aa26fc17c",
+              "source_version_id": "sv:arxiv-1811.05491v2",
+              "source_url": "https://arxiv.org/pdf/1811.05491v2"
+            },
+            "pdf_page": 2,
+            "quote": "In our multilayer perceptron networks, the input layer\nθ and output layer ˆα are connected by a sequence of “hid-\nden” layers, each parametrized by a matrix of weights w\nand a vector of biases b. The ℓ-th hidden layer takes an\ninput aℓ−1 from the previous layer, and outputs to the\nnext layer the value aℓ= a(wℓaℓ−1 +bℓ) of a closed-form,\nnonlinear “activation” function a. Values of the weights\nand biases that minimize a suitably deﬁned loss of ﬁ-\ndelity L in the output are learnt during the training stage,\nwhere the loss gradient ∂L/∂(w, b) is obtained through\na backpropagation algorithm [35] and used iteratively in\ngradient descent optimization. ANNs can also be used to\ncompute the analytic derivatives ∂nˆα/∂θn as functions\nof (w, b) (for n −1 up to the diﬀerentiability class of a);\nthese converge to the target derivatives ∂nα/∂θn with no\nadded computational expense as the network is trained.",
+            "reviewed_at": "2026-12-12T00:48:58.646020+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "Chua2018woh",
+            "source": {
+              "asset_id": "sha256:208e4cbe5d1c73cc2f7954d7717084f6d8953f0e78fde3c5ce6ed07aa26fc17c",
+              "source_version_id": "sv:arxiv-1811.05491v2",
+              "source_url": "https://arxiv.org/pdf/1811.05491v2"
+            },
+            "pdf_page": 3,
+            "quote": "Instead of interpolating α(θ) ∈Cd ∼= R2d with a single\nnetwork, it is more practical to train two independent\nANNs on its real and imaginary parts; this allows the\nlayer width to be kept small, and it is straightforward to\ncombine the two network outputs post hoc. We imple-\nment our ANNs using the standard TensorFlow software\nlibrary [40]. Our network for the four-dimensional model\ncontains 25 hidden layers aℓ, where the ﬁrst ﬁve comprise\n2ℓ+2 nodes and the remaining layers have 256 nodes each.\nThis choice of architecture is arrived at heuristically, with\nthe maximal layer width determined by that of the out-\nput layer, and with 256-node layers being appended to a\nsmaller initial network until a satisfactory level of accu-\nracy is achieved (without overﬁtting).\nWhile the ROM training set is far too sparse for in-\nterpolation purposes, it captures much of the underlying\nstructure and might be used to inform the distribution\nof a larger ANN training set. However, a uniform grid\nof training examples over an extended domain can also\nyield good accuracy in the domain of interest. For the\nfour-dimensional model, 6 × 105 training examples are\nneeded to prevent overﬁtting, which we deﬁne as a dif-\nference of > 0.1% in median accuracy on the training\nand test sets. To enforce this, small validation sets of\n5,000 examples are randomly generated throughout the\ntraining stage, and are used to inform the regularization\nmethod of early stopping [41]. Early stopping turns out\nto be unnecessary for the ﬁnal network and full training\nset, since underﬁtting is present instead; this is indicated\nby a leveling-oﬀin performance on both the training and\nvalidation sets as the network is trained.\nThe “leaky RELU” activation function [42] is applied\non all hidden layers of the four-dimensional network,\nwhile linear activation (with a being the identity) is used\non the output layer.",
+            "reviewed_at": "2026-12-12T00:48:58.646020+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -475787,7 +475828,7 @@
         "denoising"
       ],
       "model_types": [
-        "neural_network"
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -475870,23 +475911,99 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The automatic regularization module is an explicitly trained dense neural regressor with40hidden neurons. The learned regularization regressor maps512sample signal windows through40ReLUhidden units to the TVregularization parameter.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For our case, we implement a\nnon-linear regressor which maps for each input window of the\nsignal the optimal value of µ required to achieve the best de-\nnoising results. A more comprehensive analysis with different\nconﬁgurations of neural networks will be presented elsewhere.\nWe set up a very simple conﬁguration with 40 neurons in",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.749516+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:de4b467274a450ef77657ebc0dade8df9069b44adce0ef873f723e404d2d0613",
+        "source_version_id": "sv:arxiv-1806.07329v1",
+        "source_url": "https://arxiv.org/pdf/1806.07329v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "one layer. The detailed structure of the network is shown in\nFig. 5. Each neuron performs a linear calculation,\nzi = wl\niXi + bl\ni,\n(5.1)\nwhere wl\ni are the weights, bl\ni is the bias parameter, Xi is the\ninput data, and zi is the output of neuron i at layer l. Non-\nlinearity is achieved using the so-called activation function\n(see [23] for details). In this case we use the well-known Relu\nactivation, which is given by\nf(x) = max(0, x).\n(5.2)\nThe best values of the weight matrix of each layer is achieved\nduring the training step, where for each input example the net-\nwork computes the output and compares the result with the\ninput value µopt using the Mean Squared Error (MSE) as er-\nror quantiﬁer. The network changes the weights iteratively to\nreduce the MSE. To perform this optimization procedure we\nuse the Adam optimizer [37].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.749516+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:de4b467274a450ef77657ebc0dade8df9069b44adce0ef873f723e404d2d0613",
+        "source_version_id": "sv:arxiv-1806.07329v1",
+        "source_url": "https://arxiv.org/pdf/1806.07329v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We ﬁrst consider the CCSN catalog employed in Sec-\ntion IV. For the training we use 104 random examples of the\nset of 30 CCSN signals. The length of each signal example\nis 512 samples. The top panel of Fig 6 displays the results\nof applying the regularization parameter determined by the\nregressor to the CCSN signal 60 of [34] at 10 kpc. As the\nﬁgure shows, the results achieved with the optimal value of µ\nand with the one given by the regressor are very similar (both\ncurves almost completely overlap). In addition, Table III re-\nports the values of the SSIM index after applying the regres-\nsion procedure to three CCSN signals at three different dis-\ntances, and the values for µopt for reference. The results are\ndifferent to the ones shown in Table I because of the different\nwindow used. Here we use a sliding window to denoise the\nentire signal and thus the windows are not exactly the same.\nFor most cases the values of the SSIM index given by the re-\ngressor are similar to the optimals.\nFinally, we train the regressor with signals from the BBH\ncatalog and we repeat the analysis done in Section V B.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:48:58.749516+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:de4b467274a450ef77657ebc0dade8df9069b44adce0ef873f723e404d2d0613",
+        "source_version_id": "sv:arxiv-1806.07329v1",
+        "source_url": "https://arxiv.org/pdf/1806.07329v1"
       }
     ],
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "torres-forné2018Totalvariation",
+            "source": {
+              "asset_id": "sha256:de4b467274a450ef77657ebc0dade8df9069b44adce0ef873f723e404d2d0613",
+              "source_version_id": "sv:arxiv-1806.07329v1",
+              "source_url": "https://arxiv.org/pdf/1806.07329v1"
+            },
+            "pdf_page": 6,
+            "quote": "For our case, we implement a\nnon-linear regressor which maps for each input window of the\nsignal the optimal value of µ required to achieve the best de-\nnoising results. A more comprehensive analysis with different\nconﬁgurations of neural networks will be presented elsewhere.\nWe set up a very simple conﬁguration with 40 neurons in",
+            "reviewed_at": "2026-12-12T00:48:58.749516+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "torres-forné2018Totalvariation",
+            "source": {
+              "asset_id": "sha256:de4b467274a450ef77657ebc0dade8df9069b44adce0ef873f723e404d2d0613",
+              "source_version_id": "sv:arxiv-1806.07329v1",
+              "source_url": "https://arxiv.org/pdf/1806.07329v1"
+            },
+            "pdf_page": 7,
+            "quote": "one layer. The detailed structure of the network is shown in\nFig. 5. Each neuron performs a linear calculation,\nzi = wl\niXi + bl\ni,\n(5.1)\nwhere wl\ni are the weights, bl\ni is the bias parameter, Xi is the\ninput data, and zi is the output of neuron i at layer l. Non-\nlinearity is achieved using the so-called activation function\n(see [23] for details). In this case we use the well-known Relu\nactivation, which is given by\nf(x) = max(0, x).\n(5.2)\nThe best values of the weight matrix of each layer is achieved\nduring the training step, where for each input example the net-\nwork computes the output and compares the result with the\ninput value µopt using the Mean Squared Error (MSE) as er-\nror quantiﬁer. The network changes the weights iteratively to\nreduce the MSE. To perform this optimization procedure we\nuse the Adam optimizer [37].",
+            "reviewed_at": "2026-12-12T00:48:58.749516+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "torres-forné2018Totalvariation",
+            "source": {
+              "asset_id": "sha256:de4b467274a450ef77657ebc0dade8df9069b44adce0ef873f723e404d2d0613",
+              "source_version_id": "sv:arxiv-1806.07329v1",
+              "source_url": "https://arxiv.org/pdf/1806.07329v1"
+            },
+            "pdf_page": 7,
+            "quote": "We ﬁrst consider the CCSN catalog employed in Sec-\ntion IV. For the training we use 104 random examples of the\nset of 30 CCSN signals. The length of each signal example\nis 512 samples. The top panel of Fig 6 displays the results\nof applying the regularization parameter determined by the\nregressor to the CCSN signal 60 of [34] at 10 kpc. As the\nﬁgure shows, the results achieved with the optimal value of µ\nand with the one given by the regressor are very similar (both\ncurves almost completely overlap). In addition, Table III re-\nports the values of the SSIM index after applying the regres-\nsion procedure to three CCSN signals at three different dis-\ntances, and the values for µopt for reference. The results are\ndifferent to the ones shown in Table I because of the different\nwindow used. Here we use a sliding window to denoise the\nentire signal and thus the windows are not exactly the same.\nFor most cases the values of the SSIM index given by the re-\ngressor are similar to the optimals.\nFinally, we train the regressor with signals from the BBH\ncatalog and we repeat the analysis done in Section V B.",
+            "reviewed_at": "2026-12-12T00:48:58.749516+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -488427,7 +488544,8 @@
         "detection"
       ],
       "model_types": [
-        "neural_network"
+        "ensemble",
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -488521,23 +488639,108 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The signal classifiers are explicitly ROOTmultilayer perceptrons with a concrete three-hidden-layer dense topology. The actual chirping-signal classifier maps64time-frequency pixels through16-32-16hidden units to one output. The classifier actually averages outputs of four independently trained perceptrons for its main ANNstatistic.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The ANNs adopted for this study are mul-\ntilayer perceptrons deﬁned within ROOT [27] (the object oriented framework developed\nat CERN). Every ANN is composed of an input layer, fed by the 8 × 8 frame, and of 3\nhidden layers, requiring the deﬁnition of about 2 × 103 synapses.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:30.800395+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:0191eb651da38e82b3f9dad8da240b2bc60c15bf5e0f2ba91b7172301f29cea5",
+        "source_version_id": "sv:arxiv-1702.03208v1",
+        "source_url": "https://arxiv.org/pdf/1702.03208v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Architecture\nIN: 64; H: 16/32/16; OUT: 1\nLearning method\nConjugate Gradients with F.R. updating formula\nTable B2. The training set includes the examples used for the preliminary tests. The\narchitecture describes the input (IN), the hidden (H) and the output (OUT) layers\nthrough their numbers of neurons.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:30.800395+00:00",
+        "pdf_page": 19,
+        "asset_id": "sha256:0191eb651da38e82b3f9dad8da240b2bc60c15bf5e0f2ba91b7172301f29cea5",
+        "source_version_id": "sv:arxiv-1702.03208v1",
+        "source_url": "https://arxiv.org/pdf/1702.03208v1"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We mitigate the impact of the statistical ﬂuctuations intrinsic to the ANN response\nby averaging the output of 4 (unless otherwise speciﬁed) independently trained ANNs\nand so introducing the ANN average, as shown in Fig.\n2.\nEvery considered ANN\nis built with the same ﬁxed training procedure, but each of them is trained over an\nindependent set of events sampled from the same distributions.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:30.800395+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:0191eb651da38e82b3f9dad8da240b2bc60c15bf5e0f2ba91b7172301f29cea5",
+        "source_version_id": "sv:arxiv-1702.03208v1",
+        "source_url": "https://arxiv.org/pdf/1702.03208v1"
       }
     ],
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "vinciguerra2017enhancing",
+            "source": {
+              "asset_id": "sha256:0191eb651da38e82b3f9dad8da240b2bc60c15bf5e0f2ba91b7172301f29cea5",
+              "source_version_id": "sv:arxiv-1702.03208v1",
+              "source_url": "https://arxiv.org/pdf/1702.03208v1"
+            },
+            "pdf_page": 5,
+            "quote": "We mitigate the impact of the statistical ﬂuctuations intrinsic to the ANN response\nby averaging the output of 4 (unless otherwise speciﬁed) independently trained ANNs\nand so introducing the ANN average, as shown in Fig.\n2.\nEvery considered ANN\nis built with the same ﬁxed training procedure, but each of them is trained over an\nindependent set of events sampled from the same distributions.",
+            "reviewed_at": "2026-12-12T00:50:30.800395+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "vinciguerra2017enhancing",
+            "source": {
+              "asset_id": "sha256:0191eb651da38e82b3f9dad8da240b2bc60c15bf5e0f2ba91b7172301f29cea5",
+              "source_version_id": "sv:arxiv-1702.03208v1",
+              "source_url": "https://arxiv.org/pdf/1702.03208v1"
+            },
+            "pdf_page": 4,
+            "quote": "The ANNs adopted for this study are mul-\ntilayer perceptrons deﬁned within ROOT [27] (the object oriented framework developed\nat CERN). Every ANN is composed of an input layer, fed by the 8 × 8 frame, and of 3\nhidden layers, requiring the deﬁnition of about 2 × 103 synapses.",
+            "reviewed_at": "2026-12-12T00:50:30.800395+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "vinciguerra2017enhancing",
+            "source": {
+              "asset_id": "sha256:0191eb651da38e82b3f9dad8da240b2bc60c15bf5e0f2ba91b7172301f29cea5",
+              "source_version_id": "sv:arxiv-1702.03208v1",
+              "source_url": "https://arxiv.org/pdf/1702.03208v1"
+            },
+            "pdf_page": 19,
+            "quote": "Architecture\nIN: 64; H: 16/32/16; OUT: 1\nLearning method\nConjugate Gradients with F.R. updating formula\nTable B2. The training set includes the examples used for the preliminary tests. The\narchitecture describes the input (IN), the hidden (H) and the output (OUT) layers\nthrough their numbers of neurons.",
+            "reviewed_at": "2026-12-12T00:50:30.800395+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -491621,7 +491824,6 @@
         "detection"
       ],
       "model_types": [
-        "ensemble",
         "neural_network"
       ],
       "confidence": 0.95
@@ -491756,36 +491958,74 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actually trained DBNNuses class-conditional feature bins and incrementally learned feature weights in a supervised Bayesian classifier. Its gradient-difference boosting updates one Bayesian classifier feature-weight rule rather than aggregating separately trained weak learners.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Here we use a hybrid classiﬁer, a\nsupervised Bayesian [10] one called Diﬀerence Boosting\nNeural Network (DBNN) [16, 17], to classify the burst\nsignals.\nThe DBNN can impose conditional independence on\ndata without loss of accuracy in the posterior compu-\ntations. It does this by associating a threshold window\nwith each of the attribute values of the examples [18].\nThe network is designed to work with discrete value in-\nput features while GW data features are continuous. A\nsimple method to deal with continuous feature value is to\nrecast it into a suitable number of bins. There is no ﬁxed\ncriteria for the number of bins each feature may take.\nIt might be argued that smaller the bin size, conditions\ncan be imposed with better accuracy. However, in most\npractical situations, the optimal bin size is close to the\nsquare root of N, where N represents the number of dis-\ncrete values present in the data for that variable. Once\nthe bins are deﬁned, for each feature bin and the given\nclasses, the allowed ranges for all the remaining features\nare registered.\nThe DBNN, being a supervised neural network, re-\nquires a training data to conﬁgure the network before it\ncan be used for classiﬁcation of unseen data. The learn-\ning takes place by highlighting the diﬀerence between the\nfeatures in two or more classes [18] by using Bayesian\nprobability as its central rule for decision making. The\nconﬁdence in a prediction [19] is the value of the posterior\nBayesian probability for a given set of input features.\nThe working of DBNN can be divided into three\nunits: Bayesian Probability Estimator, Gradient Descent\nBoosting Algorithm, and a Discriminant Function Esti-\nmator [18].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:31.032005+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:7086d7392911ec74205fc72b5bb03f6985a9875700c05fd9c6209e8686efa720",
+        "source_version_id": "sv:arxiv-1609.07259v3",
+        "source_url": "https://arxiv.org/pdf/1609.07259v3"
       },
       {
         "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In the second unit (executed by option 1 in the\nimplementation), the DBNN estimates prior based on it’s\nexperience with the given training data. The DBNN does\nnot make any change in the prior for correctly classiﬁed\nexamples. In the case of failed examples, it attaches an\nadditional weight to the attributes so that, it may also get\ncorrectly classiﬁed. To avoid random ﬂuctuations due to\nthe introduction of arbitrary priers, this is done by mod-\nifying the ﬂat prior incrementally by ∆Wm = α(1 −Pk\nPk∗)\nthrough a set of repeated rounds on the training data\nuntil the example gets correctly classiﬁed. That is, un-\ntil P(U|Ck) = ΠmP(Um|C) goes to a maximum for the\ntrue class represented by the data. Here Pk and Pk∗re-\nspectively represent the calculated Bayesian probability\nfor the true class and the wrongly estimated class and\nα is a fraction called the learning rate [19]. Since ratio\nof the probabilities are taken, this is much like the way\nhumans arrive at their priers based on their cumulative\nexperiences in the past. This process is called training,\nand after training, the estimated likelihoods and prior are\nsaved for future use.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:31.032005+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:7086d7392911ec74205fc72b5bb03f6985a9875700c05fd9c6209e8686efa720",
+        "source_version_id": "sv:arxiv-1609.07259v3",
+        "source_url": "https://arxiv.org/pdf/1609.07259v3"
       }
     ],
     "model_usage": [
       {
-        "model_type": "ensemble",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      },
-      {
         "model_type": "neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "mukund2017transient",
+            "source": {
+              "asset_id": "sha256:7086d7392911ec74205fc72b5bb03f6985a9875700c05fd9c6209e8686efa720",
+              "source_version_id": "sv:arxiv-1609.07259v3",
+              "source_url": "https://arxiv.org/pdf/1609.07259v3"
+            },
+            "pdf_page": 2,
+            "quote": "Here we use a hybrid classiﬁer, a\nsupervised Bayesian [10] one called Diﬀerence Boosting\nNeural Network (DBNN) [16, 17], to classify the burst\nsignals.\nThe DBNN can impose conditional independence on\ndata without loss of accuracy in the posterior compu-\ntations. It does this by associating a threshold window\nwith each of the attribute values of the examples [18].\nThe network is designed to work with discrete value in-\nput features while GW data features are continuous. A\nsimple method to deal with continuous feature value is to\nrecast it into a suitable number of bins. There is no ﬁxed\ncriteria for the number of bins each feature may take.\nIt might be argued that smaller the bin size, conditions\ncan be imposed with better accuracy. However, in most\npractical situations, the optimal bin size is close to the\nsquare root of N, where N represents the number of dis-\ncrete values present in the data for that variable. Once\nthe bins are deﬁned, for each feature bin and the given\nclasses, the allowed ranges for all the remaining features\nare registered.\nThe DBNN, being a supervised neural network, re-\nquires a training data to conﬁgure the network before it\ncan be used for classiﬁcation of unseen data. The learn-\ning takes place by highlighting the diﬀerence between the\nfeatures in two or more classes [18] by using Bayesian\nprobability as its central rule for decision making. The\nconﬁdence in a prediction [19] is the value of the posterior\nBayesian probability for a given set of input features.\nThe working of DBNN can be divided into three\nunits: Bayesian Probability Estimator, Gradient Descent\nBoosting Algorithm, and a Discriminant Function Esti-\nmator [18].",
+            "reviewed_at": "2026-12-12T00:50:31.032005+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "mukund2017transient",
+            "source": {
+              "asset_id": "sha256:7086d7392911ec74205fc72b5bb03f6985a9875700c05fd9c6209e8686efa720",
+              "source_version_id": "sv:arxiv-1609.07259v3",
+              "source_url": "https://arxiv.org/pdf/1609.07259v3"
+            },
+            "pdf_page": 2,
+            "quote": "In the second unit (executed by option 1 in the\nimplementation), the DBNN estimates prior based on it’s\nexperience with the given training data. The DBNN does\nnot make any change in the prior for correctly classiﬁed\nexamples. In the case of failed examples, it attaches an\nadditional weight to the attributes so that, it may also get\ncorrectly classiﬁed. To avoid random ﬂuctuations due to\nthe introduction of arbitrary priers, this is done by mod-\nifying the ﬂat prior incrementally by ∆Wm = α(1 −Pk\nPk∗)\nthrough a set of repeated rounds on the training data\nuntil the example gets correctly classiﬁed. That is, un-\ntil P(U|Ck) = ΠmP(Um|C) goes to a maximum for the\ntrue class represented by the data. Here Pk and Pk∗re-\nspectively represent the calculated Bayesian probability\nfor the true class and the wrongly estimated class and\nα is a fraction called the learning rate [19]. Since ratio\nof the probabilities are taken, this is much like the way\nhumans arrive at their priers based on their cumulative\nexperiences in the past. This process is called training,\nand after training, the estimated likelihoods and prior are\nsaved for future use.",
+            "reviewed_at": "2026-12-12T00:50:31.032005+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -493140,7 +493380,8 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_network"
+        "ensemble",
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -493224,23 +493465,108 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The mass-ratio regressors use explicit three-layer fully connected feedforward networks with one tanh hidden layer. The trained model maps130post-peak strain samples through10to100tanh hidden units to one mass-ratio output. For each topology the source actually averages predictions from ten networks initialized and trained separately.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In order to illustrate the operation of a neural network, consider a 3 layer feedforward\nnetwork with n inputs, m hidden neurons and l outputs as illustrated in Fig. 2, where\nwe have n∗m+m∗l weights.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:51:13.451708+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:a31a181751d55dbb9e2e12f10f266750867e486df2d77d0c77a9ccbe52f8184b",
+        "source_version_id": "doi:10.1007/s10714-016-2136-0:local-layout-sha256-a31a181751d5",
+        "source_url": "https://doi.org/10.1007/s10714-016-2136-0"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The h+ signals are rescaled to the range (−1, 1), using as reference the maximum\nand minimum of the strain within the training set. As the rule of thumb suggests,\nthe neural network is initialized on each neuron with random weight values between\n(−1/\n√\nd, 1/\n√\nd), with d the number of income connections for that neuron. Each\nhidden neuron is set to an hyperbolic tangent activation function instead of the standard\nlogistic function [26], whereas the output neuron is set with a linear function restricted\nonly to positive values. This selection was found to provide the smallest error during\nthe training phase.\nAbout the structure of the neural network. Since there is no rule about the number\nof hidden neurons, we perform the process with different numbers of hidden neurons\nranging from 10 to 100. The number of output neurons is one, corresponding to the\nunique parameter we want to predict, the mass ratio.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:51:13.451708+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:a31a181751d55dbb9e2e12f10f266750867e486df2d77d0c77a9ccbe52f8184b",
+        "source_version_id": "doi:10.1007/s10714-016-2136-0:local-layout-sha256-a31a181751d5",
+        "source_url": "https://doi.org/10.1007/s10714-016-2136-0"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Another important ingredient for the prediction is how the network is initialized.\nIn our approach, we do not simply use a single ANN but use a set of 10 networks\nwith the same topology and different initial weights chosen randomly and in the end\ncalculating an average of the prediction among them.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:51:13.451708+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:a31a181751d55dbb9e2e12f10f266750867e486df2d77d0c77a9ccbe52f8184b",
+        "source_version_id": "doi:10.1007/s10714-016-2136-0:local-layout-sha256-a31a181751d5",
+        "source_url": "https://doi.org/10.1007/s10714-016-2136-0"
       }
     ],
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "carrillo2016parameter",
+            "source": {
+              "asset_id": "sha256:a31a181751d55dbb9e2e12f10f266750867e486df2d77d0c77a9ccbe52f8184b",
+              "source_version_id": "doi:10.1007/s10714-016-2136-0:local-layout-sha256-a31a181751d5",
+              "source_url": "https://doi.org/10.1007/s10714-016-2136-0"
+            },
+            "pdf_page": 7,
+            "quote": "Another important ingredient for the prediction is how the network is initialized.\nIn our approach, we do not simply use a single ANN but use a set of 10 networks\nwith the same topology and different initial weights chosen randomly and in the end\ncalculating an average of the prediction among them.",
+            "reviewed_at": "2026-12-12T00:51:13.451708+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "carrillo2016parameter",
+            "source": {
+              "asset_id": "sha256:a31a181751d55dbb9e2e12f10f266750867e486df2d77d0c77a9ccbe52f8184b",
+              "source_version_id": "doi:10.1007/s10714-016-2136-0:local-layout-sha256-a31a181751d5",
+              "source_url": "https://doi.org/10.1007/s10714-016-2136-0"
+            },
+            "pdf_page": 5,
+            "quote": "In order to illustrate the operation of a neural network, consider a 3 layer feedforward\nnetwork with n inputs, m hidden neurons and l outputs as illustrated in Fig. 2, where\nwe have n∗m+m∗l weights.",
+            "reviewed_at": "2026-12-12T00:51:13.451708+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "carrillo2016parameter",
+            "source": {
+              "asset_id": "sha256:a31a181751d55dbb9e2e12f10f266750867e486df2d77d0c77a9ccbe52f8184b",
+              "source_version_id": "doi:10.1007/s10714-016-2136-0:local-layout-sha256-a31a181751d5",
+              "source_url": "https://doi.org/10.1007/s10714-016-2136-0"
+            },
+            "pdf_page": 7,
+            "quote": "The h+ signals are rescaled to the range (−1, 1), using as reference the maximum\nand minimum of the strain within the training set. As the rule of thumb suggests,\nthe neural network is initialized on each neuron with random weight values between\n(−1/\n√\nd, 1/\n√\nd), with d the number of income connections for that neuron. Each\nhidden neuron is set to an hyperbolic tangent activation function instead of the standard\nlogistic function [26], whereas the output neuron is set with a linear function restricted\nonly to positive values. This selection was found to provide the smallest error during\nthe training phase.\nAbout the structure of the neural network. Since there is no rule about the number\nof hidden neurons, we perform the process with different numbers of hidden neurons\nranging from 10 to 100. The number of output neurons is one, corresponding to the\nunique parameter we want to predict, the mass ratio.",
+            "reviewed_at": "2026-12-12T00:51:13.451708+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -493813,7 +494139,9 @@
         "detection"
       ],
       "model_types": [
-        "neural_network"
+        "cnn",
+        "mlp",
+        "svm"
       ],
       "confidence": 0.95
     },
@@ -493887,23 +494215,117 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual r-mode classifier has a specifically described550-50-2feedforward topology with sigmoid and softmax layers. The implemented classifier uses550time-frequency inputs,one50unit logistic hidden layer and two softmax outputs. The study actually trains an RBFkernel support-vector classifier with LIBSVMto separate noise maps from r-mode injections. The future-work section proposes a deep convolutional classifier but does not present that as the completed experiment.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The data matrix we used is a 2N × d matrix where N =\n11350 is the number of data (ft-maps) with simulated detector\nnoise. This is equal to the number (N = 11350) of simulated\ndata (ft-maps) with noise plus injected signals. According to\nApppendix D, the number of columns of the data matrix is\nchosen to be d = 550 and this is equal to the dimensionality\nof the input layer d = 550. The dimensionality of the hidden\nlayer is K = 50 and the dimensionality of the output layer is\nL = 2. The ‘hidden’ layer used ‘neurons’ with the logistic\nsigmoid function A1 while the output layer used neurons with\nthe soft-max activation function A5 which is typically used\nin classiﬁcation problems to achieve a 1-to-n output encoding",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:31.343776+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:f7f1b2861f9f11f2bcf94d31f2bf987a8117ea90f2d4db3ca6175f561b9dc5b5",
+        "source_version_id": "sv:arxiv-1508.02064v2",
+        "source_url": "https://arxiv.org/pdf/1508.02064v2"
+      },
+      {
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The second MLA we trained is a support vector machine\n(SVM). This method is based on a well formulated and math-\nematically sound theory [40]. The mathematical formulation\nof this algorithm is described in detail in Appendix B. In the\nSVM formulation we treat the noise ft-maps, as rows of a\nN × d matrix X′\n1 and ft-maps with r-mode injections as rows\nof a N × d matrix X′\n2 as points in a d-dimensional space. The\nsolution to the SVM optimization problem is to ﬁnd the opti-\nmal hypersurface that would separate (and hence classify) the\nnoise points from the injection points.\nThe above problem is a convex optimization problem and is\nformulated in Appendix B. It is solved using a state of the art\nsequential minimal optimization solver, LIBSVM. In our case\nwe assumed that the classiﬁcation problem is a non-linear one\nhence we introduced the radial basis (kernel) function (RBF).\nThe constant γ was taken to be the default (by LIBSVM) value\nand equal to 1/d. For the other parameter C was estimated to\nhave an optimal value in the range of 103 to 105.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:31.343776+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:f7f1b2861f9f11f2bcf94d31f2bf987a8117ea90f2d4db3ca6175f561b9dc5b5",
+        "source_version_id": "sv:arxiv-1508.02064v2",
+        "source_url": "https://arxiv.org/pdf/1508.02064v2"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "With respect to the ANN, we plan to train a\ndeep convolutional neural network [43] which appears to be\nvery promising for image classiﬁcation.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:31.343776+00:00",
+        "pdf_page": 12,
+        "asset_id": "sha256:f7f1b2861f9f11f2bcf94d31f2bf987a8117ea90f2d4db3ca6175f561b9dc5b5",
+        "source_version_id": "sv:arxiv-1508.02064v2",
+        "source_url": "https://arxiv.org/pdf/1508.02064v2"
       }
     ],
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "discussion"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "2019MytidisSensitivityStudyUsing",
+            "source": {
+              "asset_id": "sha256:f7f1b2861f9f11f2bcf94d31f2bf987a8117ea90f2d4db3ca6175f561b9dc5b5",
+              "source_version_id": "sv:arxiv-1508.02064v2",
+              "source_url": "https://arxiv.org/pdf/1508.02064v2"
+            },
+            "pdf_page": 12,
+            "quote": "With respect to the ANN, we plan to train a\ndeep convolutional neural network [43] which appears to be\nvery promising for image classiﬁcation.",
+            "reviewed_at": "2026-12-12T00:50:31.343776+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2019MytidisSensitivityStudyUsing",
+            "source": {
+              "asset_id": "sha256:f7f1b2861f9f11f2bcf94d31f2bf987a8117ea90f2d4db3ca6175f561b9dc5b5",
+              "source_version_id": "sv:arxiv-1508.02064v2",
+              "source_url": "https://arxiv.org/pdf/1508.02064v2"
+            },
+            "pdf_page": 5,
+            "quote": "The data matrix we used is a 2N × d matrix where N =\n11350 is the number of data (ft-maps) with simulated detector\nnoise. This is equal to the number (N = 11350) of simulated\ndata (ft-maps) with noise plus injected signals. According to\nApppendix D, the number of columns of the data matrix is\nchosen to be d = 550 and this is equal to the dimensionality\nof the input layer d = 550. The dimensionality of the hidden\nlayer is K = 50 and the dimensionality of the output layer is\nL = 2. The ‘hidden’ layer used ‘neurons’ with the logistic\nsigmoid function A1 while the output layer used neurons with\nthe soft-max activation function A5 which is typically used\nin classiﬁcation problems to achieve a 1-to-n output encoding",
+            "reviewed_at": "2026-12-12T00:50:31.343776+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "svm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2019MytidisSensitivityStudyUsing",
+            "source": {
+              "asset_id": "sha256:f7f1b2861f9f11f2bcf94d31f2bf987a8117ea90f2d4db3ca6175f561b9dc5b5",
+              "source_version_id": "sv:arxiv-1508.02064v2",
+              "source_url": "https://arxiv.org/pdf/1508.02064v2"
+            },
+            "pdf_page": 5,
+            "quote": "The second MLA we trained is a support vector machine\n(SVM). This method is based on a well formulated and math-\nematically sound theory [40]. The mathematical formulation\nof this algorithm is described in detail in Appendix B. In the\nSVM formulation we treat the noise ft-maps, as rows of a\nN × d matrix X′\n1 and ft-maps with r-mode injections as rows\nof a N × d matrix X′\n2 as points in a d-dimensional space. The\nsolution to the SVM optimization problem is to ﬁnd the opti-\nmal hypersurface that would separate (and hence classify) the\nnoise points from the injection points.\nThe above problem is a convex optimization problem and is\nformulated in Appendix B. It is solved using a state of the art\nsequential minimal optimization solver, LIBSVM. In our case\nwe assumed that the classiﬁcation problem is a non-linear one\nhence we introduced the radial basis (kernel) function (RBF).\nThe constant γ was taken to be the default (by LIBSVM) value\nand equal to 1/d. For the other parameter C was estimated to\nhave an optimal value in the range of 103 to 105.",
+            "reviewed_at": "2026-12-12T00:50:31.343776+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -494952,7 +495374,8 @@
         "detection"
       ],
       "model_types": [
-        "neural_network"
+        "ensemble",
+        "mlp"
       ],
       "confidence": 0.95
     },
@@ -495038,23 +495461,108 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The implemented FANNclassifier has a specifically stated10-10-1dense topology with sigmoid activation and trained connection weights. The actual CBC-GRBtrigger ranker uses ten search-pipeline inputs,ten hidden sigmoid nodes and one output. The combined ranking statistic uses maximum likelihood ratios across the outputs of100separately initialized trained ANNtrials.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We choose the Fast Artiﬁcial Neural Network (FANN) library package (Nissen n.d.) for\nmachine learning and ﬁnd optimal connection weights by controlling parameters such\nas the number of layers, the number of nodes in each layer, and so on, which are given\nin the library.\nWe construct a simple network topology with one input layer, one hidden layer,\nand one output layer. For our feature space of 10 input variables, we let 10 nodes be\nplaced in the input layer and put the same number of nodes in the hidden layer. In\nthe output layer, we have only 1 output node. Bias nodes in the input and the hidden\nlayers are systematically placed with a value of 1.0 in our model. For the steepness s\nof the sigmoid activation function, we simply set it to be 0.5. These parameters are\nempirically determined by considering the computational expenses and the eﬃciency of\nthe classiﬁcation performance which will be described in Sec. 3.2.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:31.624776+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:81a86b586811f3d65ab41efe7fce9cef9efd61347f8f6987b2c23bc2bbbb7ecd",
+        "source_version_id": "sv:arxiv-1410.6878v2",
+        "source_url": "https://arxiv.org/pdf/1410.6878v2"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Figure 4.\n(Color online) The ROC curves drawn via ranks of NS-BH model for\nGRB070714B. This ﬁgure is obtained from 100 trials of training and evaluation, using\nthe same data and ﬁxing the training parameters (except for the random seed) for all\ntrials.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:31.624776+00:00",
+        "pdf_page": 12,
+        "asset_id": "sha256:81a86b586811f3d65ab41efe7fce9cef9efd61347f8f6987b2c23bc2bbbb7ecd",
+        "source_version_id": "sv:arxiv-1410.6878v2",
+        "source_url": "https://arxiv.org/pdf/1410.6878v2"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "for the given samples as shown in Fig.\n5.\nTherefore, in this work, we adopt the\nmaximum likelihood ratio (MLR) which is shown to be an optimal method in obtaining\na representative quantity for GW data (Biswas et al. 2012, Biswas et al. 2013).\nThe MLR for an n-th sample can be calculated by\nλ(rn) = max\nrα\nn\n(R 1\nrα\nn p(rα′\nn |1)drα′\nn\nR 1\nrα\nn p(rα′\nn |0)drα′\nn\n)\n= max\nrα\nn\n\u001aP1(rα\nn)\nP0(rα\nn)\n\u001b\n,\n(11)\nwhere α denotes the trial (α = 1, 2, . . . , 100) and rα\ni indicates the rank of i-th sample\nin a trial α.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:31.624776+00:00",
+        "pdf_page": 13,
+        "asset_id": "sha256:81a86b586811f3d65ab41efe7fce9cef9efd61347f8f6987b2c23bc2bbbb7ecd",
+        "source_version_id": "sv:arxiv-1410.6878v2",
+        "source_url": "https://arxiv.org/pdf/1410.6878v2"
       }
     ],
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2015KimApplicationartificialneural",
+            "source": {
+              "asset_id": "sha256:81a86b586811f3d65ab41efe7fce9cef9efd61347f8f6987b2c23bc2bbbb7ecd",
+              "source_version_id": "sv:arxiv-1410.6878v2",
+              "source_url": "https://arxiv.org/pdf/1410.6878v2"
+            },
+            "pdf_page": 12,
+            "quote": "Figure 4.\n(Color online) The ROC curves drawn via ranks of NS-BH model for\nGRB070714B. This ﬁgure is obtained from 100 trials of training and evaluation, using\nthe same data and ﬁxing the training parameters (except for the random seed) for all\ntrials.",
+            "reviewed_at": "2026-12-12T00:50:31.624776+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2015KimApplicationartificialneural",
+            "source": {
+              "asset_id": "sha256:81a86b586811f3d65ab41efe7fce9cef9efd61347f8f6987b2c23bc2bbbb7ecd",
+              "source_version_id": "sv:arxiv-1410.6878v2",
+              "source_url": "https://arxiv.org/pdf/1410.6878v2"
+            },
+            "pdf_page": 13,
+            "quote": "for the given samples as shown in Fig.\n5.\nTherefore, in this work, we adopt the\nmaximum likelihood ratio (MLR) which is shown to be an optimal method in obtaining\na representative quantity for GW data (Biswas et al. 2012, Biswas et al. 2013).\nThe MLR for an n-th sample can be calculated by\nλ(rn) = max\nrα\nn\n(R 1\nrα\nn p(rα′\nn |1)drα′\nn\nR 1\nrα\nn p(rα′\nn |0)drα′\nn\n)\n= max\nrα\nn\n\u001aP1(rα\nn)\nP0(rα\nn)\n\u001b\n,\n(11)\nwhere α denotes the trial (α = 1, 2, . . . , 100) and rα\ni indicates the rank of i-th sample\nin a trial α.",
+            "reviewed_at": "2026-12-12T00:50:31.624776+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2015KimApplicationartificialneural",
+            "source": {
+              "asset_id": "sha256:81a86b586811f3d65ab41efe7fce9cef9efd61347f8f6987b2c23bc2bbbb7ecd",
+              "source_version_id": "sv:arxiv-1410.6878v2",
+              "source_url": "https://arxiv.org/pdf/1410.6878v2"
+            },
+            "pdf_page": 9,
+            "quote": "We choose the Fast Artiﬁcial Neural Network (FANN) library package (Nissen n.d.) for\nmachine learning and ﬁnd optimal connection weights by controlling parameters such\nas the number of layers, the number of nodes in each layer, and so on, which are given\nin the library.\nWe construct a simple network topology with one input layer, one hidden layer,\nand one output layer. For our feature space of 10 input variables, we let 10 nodes be\nplaced in the input layer and put the same number of nodes in the hidden layer. In\nthe output layer, we have only 1 output node. Bias nodes in the input and the hidden\nlayers are systematically placed with a value of 1.0 in our model. For the steepness s\nof the sigmoid activation function, we simply set it to be 0.5. These parameters are\nempirically determined by considering the computational expenses and the eﬃciency of\nthe classiﬁcation performance which will be described in Sec. 3.2.",
+            "reviewed_at": "2026-12-12T00:50:31.624776+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -497218,7 +497726,7 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_network"
+        "mlp"
       ],
       "inference_methods": [
         "bayesian_inference",
@@ -497384,6 +497892,9 @@
         "ligo",
         "virgo",
         "lisa"
+      ],
+      "model_types": [
+        "neural_network"
       ]
     },
     "detector_scope_review": {
@@ -497412,31 +497923,102 @@
       },
       "title": "Bayesian Methods for Gravitational Waves and Neural Networks"
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The thesis describes and actually trains a concrete sigmoid feedforward multilayer-perceptron family used by its regression framework. The thesis implements dense sigmoid-hidden/linear-output regression networks and incorporates them into the BAMBIlog-likelihood approximation framework.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference",
       "nested_sampling"
     ],
     "model_provenance": [
       {
-        "model_type": "neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "A multilayer perceptron artiﬁcial neural network (NN) is the simplest type of network\nand consists of ordered layers of perceptron nodes that pass scalar values from one\nlayer to the next. The perceptron is the simplest kind of node, and maps an input\nvector x ∈ℜn to a scalar output f(x;w,θ) via\nf(x;w,θ) = θ +\nn\n∑\ni=1\nwixi,\n(5.1)\nwhere w = {wi} and θ are the parameters of the perceptron, called the “weights” and\n“bias”, respectively. For a 3-layer NN, which consists of an input layer, a hidden layer,\nand an output layer as shown in Figure 5.1, the outputs of the nodes in the hidden and\noutput layers are given by the following equations:\nhidden layer: hj = g(1)(f (1)\nj ); f (1)\nj\n= θ (1)\nj\n+∑\nl\nw(1)\njl xl,\n(5.2)\noutput layer: yi = g(2)(f (2)\ni\n); f (2)\ni\n= θ (2)\ni\n+∑\nj\nw(2)\ni j h j,\n(5.3)\nwhere l runs over input nodes, j runs over hidden nodes, and i runs over output\nnodes. The functions g(1) and g(2) are called activation functions and must be bounded,\nsmooth, and monotonic for our purposes. We use g(1)(x) = 1\n\u000e\n(1+e−x) = sig(x) (sig-\nmoid) and g(2)(x) = x; the non-linearity of g(1) is essential to allowing the network to\nmodel non-linear functions.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:32.049456+00:00",
+        "pdf_page": 120,
+        "asset_id": "sha256:ebd319dc7f19756f6c71cc290b910691b4f31a60002cb86d7e7c28a071dd82c6",
+        "source_version_id": "repository:1810/244270:thesis-final-2012-06-25",
+        "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/558de450-9ad0-4da5-8390-5c343ec05241/content"
       },
       {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The Blind Accelerated Multimodal Bayesian Inference (BAMBI) algorithm combines\nnested sampling and neural networks. After a speciﬁed number of new samples from\nMULTINEST have been obtained (speciﬁed by the updInt run parameter), BAMBI\nuses these to train a regression network on the log-likelihood function. Approximately\n80% of the samples are used for training and the remaining 20% are used for the val-\nidation set. These values are slightly different from the previous chapter to give more\ninformation for training on the likelihood, but at the sacriﬁce of a smaller validation\nset. After convergence to the optimal NN weights, we test that the network is able to\npredict likelihood values to within a speciﬁed tolerance level. If not, sampling con-\ntinues using the original log-likelihood until enough new samples have been made for\ntraining to be resumed. Once a network is trained that is sufﬁciently accurate, its pre-\ndictions are used in place of the original log-likelihood function for future samples in\nMULTINEST. Consistency checks are made to ensure the NN is not making predic-\ntions outside the range of data on which it was trained. Using the network reduces the\nlog-likelihood evaluation time from seconds to microseconds, allowing MULTINEST\nto complete analysis much more rapidly. As a bonus, the user also obtains a network\nor set of networks that are trained to easily and quickly provide more log-likelihood\nevaluations near the peak if needed, or in subsequent analyses.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:32.049456+00:00",
+        "pdf_page": 150,
+        "asset_id": "sha256:ebd319dc7f19756f6c71cc290b910691b4f31a60002cb86d7e7c28a071dd82c6",
+        "source_version_id": "repository:1810/244270:thesis-final-2012-06-25",
+        "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/558de450-9ad0-4da5-8390-5c343ec05241/content"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Neural networks and the BAMBI algorithm can play a large role in these projects.\nNNs can be applied to computing very difﬁcult gravitational waveforms in order to\nmore rapidly model systems. BAMBI will greatly increase the speed at which Bayesian\nanalysis may be performed on GW signals, providing sky location and other parameter\nestimates with signiﬁcantly less lag time from the initial trigger. We are always look-\ning to improve our NN training and BAMBI and will continue to develop these two\nalgorithms to add more functionality and improve the quality and speed of results.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T00:50:32.049456+00:00",
+        "pdf_page": 184,
+        "asset_id": "sha256:ebd319dc7f19756f6c71cc290b910691b4f31a60002cb86d7e7c28a071dd82c6",
+        "source_version_id": "repository:1810/244270:thesis-final-2012-06-25",
+        "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/558de450-9ad0-4da5-8390-5c343ec05241/content"
       }
     ],
     "model_usage": [
       {
-        "model_type": "neural_network",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "graff2012bayesian",
+            "source": {
+              "asset_id": "sha256:ebd319dc7f19756f6c71cc290b910691b4f31a60002cb86d7e7c28a071dd82c6",
+              "source_version_id": "repository:1810/244270:thesis-final-2012-06-25",
+              "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/558de450-9ad0-4da5-8390-5c343ec05241/content"
+            },
+            "pdf_page": 120,
+            "quote": "A multilayer perceptron artiﬁcial neural network (NN) is the simplest type of network\nand consists of ordered layers of perceptron nodes that pass scalar values from one\nlayer to the next. The perceptron is the simplest kind of node, and maps an input\nvector x ∈ℜn to a scalar output f(x;w,θ) via\nf(x;w,θ) = θ +\nn\n∑\ni=1\nwixi,\n(5.1)\nwhere w = {wi} and θ are the parameters of the perceptron, called the “weights” and\n“bias”, respectively. For a 3-layer NN, which consists of an input layer, a hidden layer,\nand an output layer as shown in Figure 5.1, the outputs of the nodes in the hidden and\noutput layers are given by the following equations:\nhidden layer: hj = g(1)(f (1)\nj ); f (1)\nj\n= θ (1)\nj\n+∑\nl\nw(1)\njl xl,\n(5.2)\noutput layer: yi = g(2)(f (2)\ni\n); f (2)\ni\n= θ (2)\ni\n+∑\nj\nw(2)\ni j h j,\n(5.3)\nwhere l runs over input nodes, j runs over hidden nodes, and i runs over output\nnodes. The functions g(1) and g(2) are called activation functions and must be bounded,\nsmooth, and monotonic for our purposes. We use g(1)(x) = 1\n\u000e\n(1+e−x) = sig(x) (sig-\nmoid) and g(2)(x) = x; the non-linearity of g(1) is essential to allowing the network to\nmodel non-linear functions.",
+            "reviewed_at": "2026-12-12T00:50:32.049456+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "graff2012bayesian",
+            "source": {
+              "asset_id": "sha256:ebd319dc7f19756f6c71cc290b910691b4f31a60002cb86d7e7c28a071dd82c6",
+              "source_version_id": "repository:1810/244270:thesis-final-2012-06-25",
+              "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/558de450-9ad0-4da5-8390-5c343ec05241/content"
+            },
+            "pdf_page": 150,
+            "quote": "The Blind Accelerated Multimodal Bayesian Inference (BAMBI) algorithm combines\nnested sampling and neural networks. After a speciﬁed number of new samples from\nMULTINEST have been obtained (speciﬁed by the updInt run parameter), BAMBI\nuses these to train a regression network on the log-likelihood function. Approximately\n80% of the samples are used for training and the remaining 20% are used for the val-\nidation set. These values are slightly different from the previous chapter to give more\ninformation for training on the likelihood, but at the sacriﬁce of a smaller validation\nset. After convergence to the optimal NN weights, we test that the network is able to\npredict likelihood values to within a speciﬁed tolerance level. If not, sampling con-\ntinues using the original log-likelihood until enough new samples have been made for\ntraining to be resumed. Once a network is trained that is sufﬁciently accurate, its pre-\ndictions are used in place of the original log-likelihood function for future samples in\nMULTINEST. Consistency checks are made to ensure the NN is not making predic-\ntions outside the range of data on which it was trained. Using the network reduces the\nlog-likelihood evaluation time from seconds to microseconds, allowing MULTINEST\nto complete analysis much more rapidly. As a bonus, the user also obtains a network\nor set of networks that are trained to easily and quickly provide more log-likelihood\nevaluations near the peak if needed, or in subsequent analyses.",
+            "reviewed_at": "2026-12-12T00:50:32.049456+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "graff2012bayesian",
+            "source": {
+              "asset_id": "sha256:ebd319dc7f19756f6c71cc290b910691b4f31a60002cb86d7e7c28a071dd82c6",
+              "source_version_id": "repository:1810/244270:thesis-final-2012-06-25",
+              "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/558de450-9ad0-4da5-8390-5c343ec05241/content"
+            },
+            "pdf_page": 184,
+            "quote": "Neural networks and the BAMBI algorithm can play a large role in these projects.\nNNs can be applied to computing very difﬁcult gravitational waveforms in order to\nmore rapidly model systems. BAMBI will greatly increase the speed at which Bayesian\nanalysis may be performed on GW signals, providing sky location and other parameter\nestimates with signiﬁcantly less lag time from the initial trigger. We are always look-\ning to improve our NN training and BAMBI and will continue to develop these two\nalgorithms to add more functionality and improve the quality and speed of results.",
+            "reviewed_at": "2026-12-12T00:50:32.049456+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -499438,216 +500020,6 @@
       "checked_at": "2026-12-10T06:19:45+00:00"
     },
     "bibtex": "@article{lightman2006prospects,\n  title = {Prospects of Gravitational Wave Data Mining and Exploration via Evolutionary Computing},\n  author = {M Lightman and J Thurakal and J Dwyer and R Grossman and P Kalmus and L Matone and J Rollins and S Zairis and S M\\'arka},\n  year = {2006},\n  doi = {10.1088/1742-6596/32/1/010},\n  journal = {Journal of Physics: Conference Series},\n  volume = {32},\n  pages = {58-65},\n  publisher = {IOP Publishing}\n}"
-  },
-  {
-    "entry_id": "cuoco2001line",
-    "title": "On-Line Power Spectra Identification and Whitening for the Noise in Interferometric Gravitational Wave Detectors",
-    "authors": [
-      "Cuoco, Elena",
-      "Calamai, Giovanni",
-      "Fabbroni, Leonardo",
-      "Losurdo, Giovanni",
-      "Mazzoni, Massimo",
-      "Stanga, Ruggero",
-      "Vetrano, Flavio"
-    ],
-    "author_names": [
-      "Elena Cuoco",
-      "Giovanni Calamai",
-      "Leonardo Fabbroni",
-      "Giovanni Losurdo",
-      "Massimo Mazzoni",
-      "Ruggero Stanga",
-      "Flavio Vetrano"
-    ],
-    "year": 2001,
-    "date": "",
-    "abstract": "The knowledge of the noise power spectral density of an interferometric detector of gravitational waves is fundamental for detection algorithms and for the analysis of the data. In this paper we address both the problem of identifying the noise power spectral density of interferometric detectors by parametric techniques and the problem of the whitening procedure of the sequence of data. We will concentrate the study on a power spectral density like that of the Italian-French detector VIRGO and we show that with a reasonable number of parameters we succeed in modelling a spectrum like the theoretical one of VIRGO, reproducing all of its features. We also propose the use of adaptive techniques to identify and to whiten the data of interferometric detectors on-line. We analyse the behaviour of the adaptive techniques in the field of stochastic gradient and in the least-squares filters. As a result, we find that the least-squares lattice filter is the best among those we have analysed. It succeeds optimally in following all the peaks of the noise power spectrum, and one of its outputs is the whitened part of the spectrum. Besides, the fast convergence of this algorithm, it lets us follow the slow non-stationarity of the noise. These procedures could be used to whiten the overall power spectrum or only some region of it. The advantage of the techniques we propose is that they do not require a~priori knowledge of the noise power spectrum to be analysed. Moreover, the adaptive techniques let us identify and remove the spectral line, without building any physical model of the source that produced it.",
-    "arxiv_id": null,
-    "doi": "10.1088/0264-9381/18/9/309",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.1088/0264-9381/18/9/309.",
-    "journal": "Classical and Quantum Gravity",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": null,
-      "checked_at": "2026-12-11T01:27:48+00:00",
-      "date": "2001-04-11",
-      "dates": {
-        "published": "2001-04-11",
-        "published-online": "2001-04-11",
-        "published-print": "2001-05-07"
-      },
-      "doi": "10.1088/0264-9381/18/9/309",
-      "identity_basis": "doi_title_author",
-      "issue": "9",
-      "journal": "Classical and Quantum Gravity",
-      "pages": "1727-1751",
-      "publisher": "IOP Publishing",
-      "source_url": "https://api.crossref.org/works/10.1088/0264-9381/18/9/309",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "18",
-      "year": 2001
-    },
-    "is_relevant": true,
-    "relevance_confidence": 0.85,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "Included because adaptive autoregressive predictors learn filter weights directly from data to whiten GW detector noise. The paper applies these online statistical-learning methods to simulated VIRGO-like noise.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "GAL, RLS and LSL update predictive filter coefficients from data through error-feedback optimization; the qualifying component is adaptive autoregressive learning, not the static PSD fit alone.",
-      "gw_connection": "The learned predictors identify noise spectra and produce whitened sequences in simulated interferometric GW-detector noise, addressing GW data conditioning.",
-      "limitations": [
-        "The reported experiments use stationary AR or ARMA simulations shaped by theoretical VIRGO noise; they are not new observed-interferometer validation.",
-        "Claims about tracking nonstationarity rely on convergence relative to expected timescales rather than a demonstrated broad measured-noise deployment.",
-        "Adaptive filters can learn periodic signals as well as noise; injected-GW signal-preservation tests are deferred to another paper.",
-        "No independent waveform-family, event or tuning validation is established by the whitening simulations.",
-        "Source identity uses observed IOP layout/title/authors/year; the DOI is a registered work locator, not asserted download provenance or VOR status."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:39:16+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:fcdf3c7f7148251c9900ef2129a9e6024e7ff96b451d097586ce68dd8a8e83e6",
-        "source_version_id": "sv:local-publisher-article-2001-sha256-fcdf3c7f7148251c9900",
-        "source_url": "https://doi.org/10.1088/0264-9381/18/9/309",
-        "pdf_pages": 26
-      },
-      "evidence": [
-        {
-          "purpose": "Actual adaptive learning from data and prediction-error feedback",
-          "pdf_page": 15,
-          "quote": "We have shown ﬁlters which estimate the parameters to be used in the whitening ﬁlter from the\nautocorrelation function or PSD, i.e. these ﬁlters use a priori information about the statistics\nof the data to be analysed. Now we want to investigate the behaviour of ﬁlters which are\nself-designing [31,39]. These ﬁlters estimate the parameters directly from the data, adjusting\nthemselves by using as feedback the signal obtained by the minimization of a cost function of\nthe error signal."
-        },
-        {
-          "purpose": "Implemented algorithms and simulated GW-detector application",
-          "pdf_page": 16,
-          "quote": "In order to be able to obtain the ﬁt to the PSD on-line, we will use only the recursive\nkind. We used the gradient adaptive lattice (GAL), the recursive least squares (RLS) and the\nleast-squares lattice (LSL) algorithms. The technical details of these algorithms are described\nin [31,32].\nThe next sections of this paper are organized into two parts: in the ﬁrst part we make\na comparison of the GAL, RLS and LSL methods to ﬁt a VIRGO-like noise PSD. For this\nwe simulated the data as an autoregressive process; we consider the parameters we use in\nthe simulation as the true values and we check the capability of the algorithm to converge\ntowards these values. In the second part, we will report the application of the LSL methods\nas whitening ﬁlters on data simulated as an ARMA process, to show that even in the case of\na process which is not an autoregressive one, we succeed in ﬁtting it with an AR with a low\nnumber of parameters and in obtaining a whitened PSD."
-        },
-        {
-          "purpose": "Adaptive whitening signal-learning caveat and deferred GW tests",
-          "pdf_page": 25,
-          "quote": "Instead when we use the adaptive algorithms we could in principle let the algorithm also\nlearn the signal buried in the noise, and whiten all the information about it, but the learning\ntime of the algorithm we described is such that only a periodic signal can be captured by this\nalgorithm. In a forthcoming paper we will report the tests we have made on the whitening\nprocedure when applied to sequences of data containing gravitational signals [41]."
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "detector_characterization",
-        "detector_data"
-      ],
-      "task_types": [
-        "data_quality",
-        "denoising"
-      ],
-      "model_types": [
-        "neural_network"
-      ],
-      "confidence": 0.95
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.ann",
-      "secondary": []
-    },
-    "summary": "This paper presents adaptive parametric techniques for on-line identification and whitening of colored, non-stationary noise in interferometric gravitational wave detectors like VIRGO, finding that least-squares lattice filters optimally model the noise power spectral density and produce whitened output without requiring prior knowledge of the spectrum.",
-    "detector": [
-      "virgo"
-    ],
-    "signal_type": [
-      "stochastic"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "stochastic",
-        "source": "registered_signal_type",
-        "value": "stochastic"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "published",
-    "publication_venue": "Classical and Quantum Gravity, 18, 9, 1727-1751",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "cuoco2001line",
-      "reviewed_at": "2026-12-04T17:39:16+00:00",
-      "source": {
-        "asset_id": "sha256:fcdf3c7f7148251c9900ef2129a9e6024e7ff96b451d097586ce68dd8a8e83e6",
-        "source_version_id": "sv:local-publisher-article-2001-sha256-fcdf3c7f7148251c9900",
-        "source_url": "https://doi.org/10.1088/0264-9381/18/9/309",
-        "pdf_pages": 26
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2001,
-    "first_publication": {
-      "date": "2001",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2001-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "virgo",
-        "basis": "registered_detector",
-        "entry_id": "cuoco2001line",
-        "registered_value": "virgo"
-      }
-    ],
-    "original_labels": {
-      "task_types": [
-        "denoising",
-        "data_quality"
-      ],
-      "model_types": [
-        "classical_ml"
-      ]
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "neural_network",
-        "usage_roles": [
-          "unreviewed"
-        ],
-        "evidence_status": "unreviewed",
-        "evidence": []
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 69,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W2018824891",
-      "source_title": "On-line power spectra identification and whitening for the noise in interferometric gravitational wave detectors",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T06:19:45+00:00"
-    },
-    "bibtex": "@article{cuoco2001line,\n  title = {On-Line Power Spectra Identification and Whitening for the Noise in Interferometric Gravitational Wave Detectors},\n  author = {Elena Cuoco and Giovanni Calamai and Leonardo Fabbroni and Giovanni Losurdo and Massimo Mazzoni and Ruggero Stanga and Flavio Vetrano},\n  year = {2001},\n  doi = {10.1088/0264-9381/18/9/309},\n  journal = {Classical and Quantum Gravity},\n  volume = {18},\n  number = {9},\n  pages = {1727-1751},\n  publisher = {IOP Publishing},\n  url = {https://doi.org/10.1088/0264-9381/18/9/309.}\n}"
   },
   {
     "entry_id": "s2:241505a9637300beb850198c9f6149ed0dc99e51",
