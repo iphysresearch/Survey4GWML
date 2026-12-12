@@ -308050,7 +308050,25 @@
     "abstract": "The next-generation (3G/XG) ground-based gravitational-wave (GW) detectors such as Einstein Telescope (ET) and Cosmic Explorer (CE) will begin observing in the next decade. Due to the extremely high sensitivity of these detectors, the majority of stellar-mass compact-binary mergers in the entire Universe will be observed. It is also expected that 3G detectors will have significant sensitivity down to 2-7 Hz; the observed duration of binary neutron star signals could increase to several hours or days. The abundance and duration of signals will cause them to overlap in time, which may form a confusion noise that could affect the detection of individual GW sources when using naive matched filtering; matched filtering is only optimal for stationary Gaussian noise. We create mock data for CE and ET using the latest population models informed by the GWTC-3 catalog and investigate the performance loss of matched filtering due to overlapping signals. We find the performance loss mainly comes from a deviation in the noise's measured amplitude spectral density. The redshift reach of CE (ET) can be reduced by 15%-38% (8%-21%) depending on the merger rate estimate. The direct contribution of confusion noise to the total signal-to-noise ratio (SNR) is generally negligible compared to the contribution from instrumental noise. We also find that correlated confusion noise has a negligible effect on the quadrature summation rule of network SNR for ET, but might reduce the network SNR of high detector-frame mass signals for detector networks including CE if no mitigation is applied. For ET, the null stream can mitigate the astrophysical foreground. For CE, we demonstrate that a computationally efficient, straightforward single-detector signal subtraction method suppresses the total noise to almost the instrument noise level; this will allow for near-optimal searches.",
     "arxiv_id": "2209.03135",
     "doi": "10.1103/physrevd.107.063022",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2209.03135",
+        "asset_id": "sha256:22061e127122f1d90b3035cdd4bcaba02d25f2e43f029570d998800ca4f472a2",
+        "authors": [
+          "Shichao Wu",
+          "A. Nitz"
+        ],
+        "doi": "10.1103/physrevd.107.063022",
+        "entry_id": "s2:b77f0232549e7da258ed7c1c002304df72772a52",
+        "identity_basis": "Exact native official v1 title and matching byline; own archive stem matches registered current edition.",
+        "identity_receipt": "data/curation/source-identity-s2-backfill-20261212/source-proof/H08162-H11388.json",
+        "identity_receipt_sha256": "0b3e21f5ff64cb105e1e7c59e1cfdd7a4df71d26d188c12654bd21c475c46194",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2209.03135v1",
+        "source_version_id": "arxiv:2209.03135v1",
+        "title": "A mock data study for 3G ground-based detectors: the performance loss of matched ﬁltering due to correlated confusion noise"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2209.03135v3",
     "journal": "Physical Review D",
     "entry_type": null,
@@ -401127,7 +401145,26 @@
     "abstract": "Advanced LIGO and Advanced Virgo’s newly released GWTC-2 catalog of gravitational-wave detections offers unprecedented information about the spin magnitudes and orientations of merging binary black holes (BBHs). Notably, analysis of the BBH population suggests the presence of binaries whose component spins are significantly misaligned with respect to their orbital angular momenta. Significantly misaligned spins are typically predicted to be at odds with isolated field formation via standard common envelope (CE) evolution, and hence a “smoking gun” signature of dynamical binary formation inside dense stellar clusters. Here, we explore whether the LIGO/Virgo observation of spin–orbit misalignment indeed rules out the possibility that BBHs are formed entirely in the field via standard CE evolution. In particular, we seek to understand whether, by varying the natal kicks black holes receive upon formation, we can invoke the CE scenario to self-consistently explain both the observed spin distribution and merger rate of BBHs. We find that, if isolated black holes are born with small natal spins, then BBHs formed through CE require extreme natal kicks to match the observed BBH population, with a velocity dispersion σ=9.7−5.9+26.7×102kms−1 and σ > 260 km s−1 at 99% credibility. To avoid the need for extreme kicks, we argue that it is necessary to assume that isolated black holes are born with nonvanishing natal spins, that one or more alternative channels contribute to the observed BBH population, and/or that other unforeseen mechanisms serve to yield large spin–orbit misalignment in the field.",
     "arxiv_id": "2011.09570",
     "doi": "10.3847/1538-4357/ac1347",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2011.09570",
+        "asset_id": "sha256:1885429ba6e29185668556e82d1ac93d2071ffab3f0dd1c78573ae2c322aa086",
+        "authors": [
+          "T. Callister",
+          "W. Farr",
+          "M. Renzo"
+        ],
+        "doi": "10.3847/1538-4357/ac1347",
+        "entry_id": "s2:739382909a2c7760e5362cd767e6ffacbf1b1daa",
+        "identity_basis": "Exact native official v1 title and matching byline; own archive stem matches registered current edition.",
+        "identity_receipt": "data/curation/source-identity-s2-backfill-20261212/source-proof/H10522-H11281.json",
+        "identity_receipt_sha256": "5b5180ba8a4a3221e20124e9b21edf128b83b0ce4124fa8db33f75356d7d2ce4",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2011.09570v1",
+        "source_version_id": "arxiv:2011.09570v1",
+        "title": "State of the field: Binary black hole spins, natal kicks, and prospects for isolated field formation after GWTC-2"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2011.09570v4",
     "journal": "The Astrophysical Journal",
     "entry_type": null,
