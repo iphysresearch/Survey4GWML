@@ -473309,7 +473309,7 @@
     ],
     "year": 2019,
     "date": "",
-    "abstract": "",
+    "abstract": "We studied the similarities among sky localization maps corresponding to Gravitational Wave (GW) transients. Instead of using images for this study, we now use the sky-maps as two-dimensional signals for the analysis. The proposed method enabled us to train a Support Vector Machine (SVM) to classify GWs as events or background noise, with better accuracy than with our previous study. First, we use two morphologies of the skymaps where each morphology is derived from two different algorithms. Second, we compare the skymaps directly as signals and apply image processing techniques for the analysis. Third, based on the dataset and chosen features, an SVM machine learning model is trained to perform predictions for future signals. The current result shows that the proposed method not only improves background rejection in searches of gravitational-wave transients, but it also performs better than our previous study.",
     "arxiv_id": null,
     "doi": "",
     "bibliographic_aliases": [],
@@ -473321,31 +473321,48 @@
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
-    "evidence_status": "editorial_decision",
+    "evidence_status": "scope_source_reviewed",
     "inclusion_rationale": {
       "schema_version": 2,
-      "status": "editorial_decision",
-      "explanation": "This conference paper trains a support-vector machine on sky-map similarity features to distinguish gravitational-wave candidates from background.",
+      "status": "scope_source_reviewed",
+      "explanation": "This conference paper trains a support-vector machine on similarity features from paired gravitational-wave sky-localization maps to distinguish simulated signals from background, with a separate check on known GW events.",
       "eligibility_route": "research_application",
       "document_role": "primary_research",
-      "ai_ml_role": "An SVM learns from mean-square-error, structural-similarity and fidelity features comparing localization maps.",
-      "gw_connection": "The maps come from GW transient-localization methods, with simulated events, background examples and known-event checks.",
+      "ai_ml_role": "An SVM is fitted to mean-square-error, structural-similarity and fidelity features; its training and C grid-search are described explicitly.",
+      "gw_connection": "Inputs are localization maps from cWB and oLIB transient analyses, using simulated GW events and real background examples, followed by checks on six confirmed GW signals.",
       "limitations": [
-        "The explicit user decision authorizes inclusion; the observed conference edition still lacks a verified primary work locator.",
-        "The article’s train/test and reported-support denominators differ, and broader background coverage is discussed as incomplete; no classification-performance claim is adopted.",
-        "Known-event checks are distinct from a calibrated end-to-end GW discovery search. All six paper pages were read."
+        "The reserved confusion-matrix sample and full-support classification table use different denominators; no numerical classifier performance is adopted here.",
+        "Event grouping and hyperparameter/test isolation remain unverified. Known-event checks are distinct from an end-to-end discovery search."
       ],
       "authority": "user",
-      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
-      "reviewed_at": "2026-12-05T03:45:49+00:00",
-      "direct_gw_experiment": null,
-      "evidence_basis": "human_decision",
-      "review_method": "explicit_user_instruction",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-12T18:19:27+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
-        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
-        "decision_entry_id": "deligiannidis2019case"
+        "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+        "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59",
+        "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349",
+        "pdf_pages": 6
       },
-      "evidence": []
+      "evidence": [
+        {
+          "purpose": "Actual simulated-event and real-background skymap data are specified",
+          "pdf_page": 2,
+          "quote": "A total of 5530 maps of simulated GW and \n607 maps of real background noise were used in our \nstudy."
+        },
+        {
+          "purpose": "SVM training and hyperparameter search are explicit; reserved samples are not silently treated as all table denominators",
+          "pdf_page": 5,
+          "quote": "Based on the dataset and the selected features, we \ntrained our SVM model in python. In training our \nmodel, the grid search [10] was performed to find the \nhyperparameter (C) for the SVM. For each search, 5-\nfold cross validation was performed 5 times and its \naverage was calculated. The size of our dataset was \n6137 points; 5530 simulated events and 607 of \nbackground noise.  About a third of the data (2026 \npoints) was reserved for testing and validation; (196 \nbackground samples, and 1830 simulated event \nsamples)."
+        },
+        {
+          "purpose": "The named SVM and actual three input features support actual use, without converting classification ROC into observation-time FAR",
+          "pdf_page": 6,
+          "quote": "To assess the ability of the SVM and test the classifier \nusing the three features (MSE, SSI, Fidelity) of the \nskymaps information, we constructed a ROC curve. \nThis ROC curve, shown in Figure 6, indicates that the \ntrained SVM model can perform very well and the \narea under the curve is 0.96."
+        }
+      ]
     },
     "classification": {
       "research_objects": [
@@ -473356,7 +473373,7 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml"
+        "svm"
       ],
       "confidence": 0.95
     },
@@ -473377,19 +473394,21 @@
     ],
     "bibliographic_metadata": null,
     "publication_status": "unverified",
-    "document_role_evidence_status": "human_decision",
+    "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
       "entry_id": "deligiannidis2019case",
-      "reviewed_at": "2026-12-05T03:45:49+00:00",
+      "reviewed_at": "2026-12-12T18:19:27+00:00",
       "source": {
-        "instruction_sha256": "664e8bfb9da30c854205de5cabca3795b8c18552c142c1aeda5341074ec86ee2",
-        "decision_entry_id": "deligiannidis2019case"
+        "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+        "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59",
+        "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349",
+        "pdf_pages": 6
       },
-      "evidence_status": "human_decision",
+      "evidence_status": "full_text",
       "authority": "user",
-      "rationale_status": "editorial_decision",
-      "policy_version": "2026-12-05-inclusive-gw-ml-document-types",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
@@ -473416,24 +473435,104 @@
       "task_types": [
         "classification",
         "detection"
+      ],
+      "model_types": [
+        "classical_ml"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The generic classical-ML placeholder is replaced by the explicitly named trained support-vector machine in the actual conference edition; no additional unknown classifier is inferred. The paper explicitly trains an SVM from skymap similarity features, describes C grid-search and cross-validation, evaluates reserved map samples and checks six known GW signals.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "A total of 5530 maps of simulated GW and \n607 maps of real background noise were used in our \nstudy.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T18:18:32.159160+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+        "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59",
+        "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349"
+      },
+      {
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Based on the dataset and the selected features, we \ntrained our SVM model in python. In training our \nmodel, the grid search [10] was performed to find the \nhyperparameter (C) for the SVM. For each search, 5-\nfold cross validation was performed 5 times and its \naverage was calculated. The size of our dataset was \n6137 points; 5530 simulated events and 607 of \nbackground noise.  About a third of the data (2026 \npoints) was reserved for testing and validation; (196 \nbackground samples, and 1830 simulated event \nsamples).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T18:18:32.159160+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+        "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59",
+        "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349"
+      },
+      {
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To assess the ability of the SVM and test the classifier \nusing the three features (MSE, SSI, Fidelity) of the \nskymaps information, we constructed a ROC curve. \nThis ROC curve, shown in Figure 6, indicates that the \ntrained SVM model can perform very well and the \narea under the curve is 0.96.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T18:18:32.159160+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+        "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59",
+        "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349"
       }
     ],
     "model_usage": [
       {
-        "model_type": "classical_ml",
+        "model_type": "svm",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "deligiannidis2019case",
+            "source": {
+              "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+              "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59",
+              "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349"
+            },
+            "pdf_page": 2,
+            "quote": "A total of 5530 maps of simulated GW and \n607 maps of real background noise were used in our \nstudy.",
+            "reviewed_at": "2026-12-12T18:18:32.159160+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "deligiannidis2019case",
+            "source": {
+              "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+              "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59",
+              "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349"
+            },
+            "pdf_page": 5,
+            "quote": "Based on the dataset and the selected features, we \ntrained our SVM model in python. In training our \nmodel, the grid search [10] was performed to find the \nhyperparameter (C) for the SVM. For each search, 5-\nfold cross validation was performed 5 times and its \naverage was calculated. The size of our dataset was \n6137 points; 5530 simulated events and 607 of \nbackground noise.  About a third of the data (2026 \npoints) was reserved for testing and validation; (196 \nbackground samples, and 1830 simulated event \nsamples).",
+            "reviewed_at": "2026-12-12T18:18:32.159160+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "deligiannidis2019case",
+            "source": {
+              "asset_id": "sha256:77950a05947a435d40b59afa72df41a29519f2c92f92b203fd875b0b63639732",
+              "source_version_id": "publisher:icai2019-isbn-1-60132-501-0-pp54-59",
+              "source_url": "https://search.proquest.com/openview/24366a657f5d37da3fa9a3ee32cfbd47/1?pq-origsite=gscholar&cbl=1976349"
+            },
+            "pdf_page": 6,
+            "quote": "To assess the ability of the SVM and test the classifier \nusing the three features (MSE, SSI, Fidelity) of the \nskymaps information, we constructed a ROC curve. \nThis ROC curve, shown in Figure 6, indicates that the \ntrained SVM model can perform very well and the \narea under the curve is 0.96.",
+            "reviewed_at": "2026-12-12T18:18:32.159160+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
