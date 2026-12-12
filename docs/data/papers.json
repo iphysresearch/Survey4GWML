@@ -393208,28 +393208,74 @@
         "parameter_estimation"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target trains and applies two one-dimensional convolutional models, separating detection classification from binary-neutron-star mass regression.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We use two CNNs with similar architecture – a detec-\ntion neural network for classiﬁcation of BBH and BNS GW\nsignals, and a regression neural network for parameter es-\ntimation of GW signals from BNS mergers. The two CNNs\ndiﬀer in the output layer – the detection CNN has a soft-\nmax output layer returning the inferred class probabilities,\nand the regression CNN has a linear output layer returning\nthe estimated compact binary parameters, chosen here to\nbe the BNS component masses.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:13.743542+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:87a7da309e1822c3bf1bd4524ba2d31877fbc1001ce3a7b68e44257708f2ae2e",
+        "source_version_id": "sv:arxiv-2012.13101v3",
+        "source_url": "https://arxiv.org/pdf/2012.13101v3"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "2 dense fully connected layers. The ﬁlter sizes of the con-\nvolutional layers are 32, 64, 128 and 256 respectively, and\nthe sizes of the dense layers are 128 and 64. We used ker-\nnel sizes of 16, 8, 8 and 8 for the convolutional layers and\n4 for all pooling layers. The ﬁrst layer corresponds to the\ninput to the neural network which, as before, is a one-\ndimensional time-series vector (of dimension 40,960). At\nthe end, there is an output softmax layer computing the\ninferred class probabilities. The network architecture was\noriginally optimized for Gaussian noise with ﬂat PSD, but\nour experiments indicated that this model also performs\noptimally with real LIGO noise with colored PSD. (The\narchitecture of the detection CNN used here is shown in\nTable 1 of Ref. [40].)\nThe regression CNN used for parameter estimation of\nGWs from BNS mergers has a similar architecture to the\ndetection CNN, but instead of an output softmax layer,\nit has a linear layer (of size 2) outputting the estimated\nmasses of the binary components. The architecture of the\nregression CNN is summarized in Table 1.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:13.743542+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:87a7da309e1822c3bf1bd4524ba2d31877fbc1001ce3a7b68e44257708f2ae2e",
+        "source_version_id": "sv:arxiv-2012.13101v3",
+        "source_url": "https://arxiv.org/pdf/2012.13101v3"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021KrastevDetectionparameterestimation",
+            "source": {
+              "asset_id": "sha256:87a7da309e1822c3bf1bd4524ba2d31877fbc1001ce3a7b68e44257708f2ae2e",
+              "source_version_id": "sv:arxiv-2012.13101v3",
+              "source_url": "https://arxiv.org/pdf/2012.13101v3"
+            },
+            "pdf_page": 2,
+            "quote": "We use two CNNs with similar architecture – a detec-\ntion neural network for classiﬁcation of BBH and BNS GW\nsignals, and a regression neural network for parameter es-\ntimation of GW signals from BNS mergers. The two CNNs\ndiﬀer in the output layer – the detection CNN has a soft-\nmax output layer returning the inferred class probabilities,\nand the regression CNN has a linear output layer returning\nthe estimated compact binary parameters, chosen here to\nbe the BNS component masses.",
+            "reviewed_at": "2026-12-12T02:23:13.743542+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021KrastevDetectionparameterestimation",
+            "source": {
+              "asset_id": "sha256:87a7da309e1822c3bf1bd4524ba2d31877fbc1001ce3a7b68e44257708f2ae2e",
+              "source_version_id": "sv:arxiv-2012.13101v3",
+              "source_url": "https://arxiv.org/pdf/2012.13101v3"
+            },
+            "pdf_page": 4,
+            "quote": "2 dense fully connected layers. The ﬁlter sizes of the con-\nvolutional layers are 32, 64, 128 and 256 respectively, and\nthe sizes of the dense layers are 128 and 64. We used ker-\nnel sizes of 16, 8, 8 and 8 for the convolutional layers and\n4 for all pooling layers. The ﬁrst layer corresponds to the\ninput to the neural network which, as before, is a one-\ndimensional time-series vector (of dimension 40,960). At\nthe end, there is an output softmax layer computing the\ninferred class probabilities. The network architecture was\noriginally optimized for Gaussian noise with ﬂat PSD, but\nour experiments indicated that this model also performs\noptimally with real LIGO noise with colored PSD. (The\narchitecture of the detection CNN used here is shown in\nTable 1 of Ref. [40].)\nThe regression CNN used for parameter estimation of\nGWs from BNS mergers has a similar architecture to the\ndetection CNN, but instead of an output softmax layer,\nit has a linear layer (of size 2) outputting the estimated\nmasses of the binary components. The architecture of the\nregression CNN is summarized in Table 1.",
+            "reviewed_at": "2026-12-12T02:23:13.743542+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -393353,7 +393399,8 @@
         "detection"
       ],
       "model_types": [
-        "cnn"
+        "cnn",
+        "resnet"
       ],
       "confidence": 0.95
     },
@@ -393443,30 +393490,118 @@
         "gw_signals",
         "detector_data",
         "astrophysical_sources"
+      ],
+      "model_types": [
+        "cnn"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target trains its nominal ResNet-50 CNN on time-frequency images constructed from O2 noise and simulated signal injections. The target explicitly adopts a fifty-layer residual convolutional architecture with average pooling and a sigmoid dense output.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We adopted, as nominal, a deep CNN ResNet-50 with a\n50-layer architecture, which demonstrates a good perfor-\nmance for image recognition. As shown in Table I, the ar-\nchitecture of the CNN follows closely that of the 50-layers\nlayout of Ref. [15], with modiﬁcations in the last layers,\nfor which average pooling and a fully connected dense\nlayer (1-d fc) with sigmoid activation is implemented.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:13.918322+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:eebe712ddcc1659a4ee70335c56c28be0a9af92111389c1dc332e44554a5481f",
+        "source_version_id": "sv:arxiv-2012.10702v2",
+        "source_url": "https://arxiv.org/pdf/2012.10702v2"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Alternatively, we explored the implementation of a CNN\nsimilar to that used in Ref. [12] for the detection and\nclassiﬁcation of noise in GW detectors. The latter did\nnot show a better performance. As already mentioned\nin Sec. II, two-dimensional images from diﬀerent inter-\nferometers are input to the diﬀerent CNNs, for which\nreal data from LIGO/Virgo O2 observation period is em-\nployed to build the background and signal+background\nimages.\nA total of 128000 images per interferometer\nare used, evenly divided into background-only and back-\nground+signal. About 63% of the sample is devoted for\ntraining, whereas a 7% and a 30% are used for validation\nand testing, respectively. Two separate CNNs are trained\nfor the low-mass and the high-mass ranges.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:13.918322+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:eebe712ddcc1659a4ee70335c56c28be0a9af92111389c1dc332e44554a5481f",
+        "source_version_id": "sv:arxiv-2012.10702v2",
+        "source_url": "https://arxiv.org/pdf/2012.10702v2"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We adopted, as nominal, a deep CNN ResNet-50 with a\n50-layer architecture, which demonstrates a good perfor-\nmance for image recognition. As shown in Table I, the ar-\nchitecture of the CNN follows closely that of the 50-layers\nlayout of Ref. [15], with modiﬁcations in the last layers,\nfor which average pooling and a fully connected dense\nlayer (1-d fc) with sigmoid activation is implemented.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:13.918322+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:eebe712ddcc1659a4ee70335c56c28be0a9af92111389c1dc332e44554a5481f",
+        "source_version_id": "sv:arxiv-2012.10702v2",
+        "source_url": "https://arxiv.org/pdf/2012.10702v2"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021MenendezVazquezSearchesCompactBinary",
+            "source": {
+              "asset_id": "sha256:eebe712ddcc1659a4ee70335c56c28be0a9af92111389c1dc332e44554a5481f",
+              "source_version_id": "sv:arxiv-2012.10702v2",
+              "source_url": "https://arxiv.org/pdf/2012.10702v2"
+            },
+            "pdf_page": 2,
+            "quote": "We adopted, as nominal, a deep CNN ResNet-50 with a\n50-layer architecture, which demonstrates a good perfor-\nmance for image recognition. As shown in Table I, the ar-\nchitecture of the CNN follows closely that of the 50-layers\nlayout of Ref. [15], with modiﬁcations in the last layers,\nfor which average pooling and a fully connected dense\nlayer (1-d fc) with sigmoid activation is implemented.",
+            "reviewed_at": "2026-12-12T02:23:13.918322+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021MenendezVazquezSearchesCompactBinary",
+            "source": {
+              "asset_id": "sha256:eebe712ddcc1659a4ee70335c56c28be0a9af92111389c1dc332e44554a5481f",
+              "source_version_id": "sv:arxiv-2012.10702v2",
+              "source_url": "https://arxiv.org/pdf/2012.10702v2"
+            },
+            "pdf_page": 2,
+            "quote": "Alternatively, we explored the implementation of a CNN\nsimilar to that used in Ref. [12] for the detection and\nclassiﬁcation of noise in GW detectors. The latter did\nnot show a better performance. As already mentioned\nin Sec. II, two-dimensional images from diﬀerent inter-\nferometers are input to the diﬀerent CNNs, for which\nreal data from LIGO/Virgo O2 observation period is em-\nployed to build the background and signal+background\nimages.\nA total of 128000 images per interferometer\nare used, evenly divided into background-only and back-\nground+signal. About 63% of the sample is devoted for\ntraining, whereas a 7% and a 30% are used for validation\nand testing, respectively. Two separate CNNs are trained\nfor the low-mass and the high-mass ranges.",
+            "reviewed_at": "2026-12-12T02:23:13.918322+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "resnet",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021MenendezVazquezSearchesCompactBinary",
+            "source": {
+              "asset_id": "sha256:eebe712ddcc1659a4ee70335c56c28be0a9af92111389c1dc332e44554a5481f",
+              "source_version_id": "sv:arxiv-2012.10702v2",
+              "source_url": "https://arxiv.org/pdf/2012.10702v2"
+            },
+            "pdf_page": 2,
+            "quote": "We adopted, as nominal, a deep CNN ResNet-50 with a\n50-layer architecture, which demonstrates a good perfor-\nmance for image recognition. As shown in Table I, the ar-\nchitecture of the CNN follows closely that of the 50-layers\nlayout of Ref. [15], with modiﬁcations in the last layers,\nfor which average pooling and a fully connected dense\nlayer (1-d fc) with sigmoid activation is implemented.",
+            "reviewed_at": "2026-12-12T02:23:13.918322+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -394095,18 +394230,91 @@
         "ensemble"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source explicitly runs four separately initialized trained paired-WaveNet models and combines coincident peaks from their outputs. The source explicitly runs four separately initialized trained paired-WaveNet models and combines coincident peaks from their outputs. The source explicitly runs four separately initialized trained paired-WaveNet models and combines coincident peaks from their outputs.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Each model in our AI ensemble consists of two independent modiﬁed WaveNets [50] processing Livingston\nand Hanford strain data sampled at 4,096Hz. The two outputs are then concatenated and jointly fed into a ﬁnal set of two\nconvolutional layers which output a classiﬁcation (noise or waveform) probability for each time step.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:14.137195+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+        "source_version_id": "sv:arxiv-2012.08545v2",
+        "source_url": "https://arxiv.org/pdf/2012.08545v2"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Once we have the predicted\nlocations of the peaks or mergers from each of the four (randomly initialized and trained) models in the ensemble, we combine\nthem in one ﬁnal post-processing step so that all peaks that are within 1/128 s of each other are ﬂagged as detection of true\ngravitational wave events, while the rest are discarded as random false alarms.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:14.137195+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+        "source_version_id": "sv:arxiv-2012.08545v2",
+        "source_url": "https://arxiv.org/pdf/2012.08545v2"
       },
       {
         "model_type": "wavenet",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn.wavenet",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Each model in our AI ensemble consists of two independent modiﬁed WaveNets [50] processing Livingston\nand Hanford strain data sampled at 4,096Hz. The two outputs are then concatenated and jointly fed into a ﬁnal set of two\nconvolutional layers which output a classiﬁcation (noise or waveform) probability for each time step.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:14.137195+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+        "source_version_id": "sv:arxiv-2012.08545v2",
+        "source_url": "https://arxiv.org/pdf/2012.08545v2"
+      },
+      {
+        "model_type": "wavenet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Once we have the predicted\nlocations of the peaks or mergers from each of the four (randomly initialized and trained) models in the ensemble, we combine\nthem in one ﬁnal post-processing step so that all peaks that are within 1/128 s of each other are ﬂagged as detection of true\ngravitational wave events, while the rest are discarded as random false alarms.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:14.137195+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+        "source_version_id": "sv:arxiv-2012.08545v2",
+        "source_url": "https://arxiv.org/pdf/2012.08545v2"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Each model in our AI ensemble consists of two independent modiﬁed WaveNets [50] processing Livingston\nand Hanford strain data sampled at 4,096Hz. The two outputs are then concatenated and jointly fed into a ﬁnal set of two\nconvolutional layers which output a classiﬁcation (noise or waveform) probability for each time step.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:14.137195+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+        "source_version_id": "sv:arxiv-2012.08545v2",
+        "source_url": "https://arxiv.org/pdf/2012.08545v2"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Once we have the predicted\nlocations of the peaks or mergers from each of the four (randomly initialized and trained) models in the ensemble, we combine\nthem in one ﬁnal post-processing step so that all peaks that are within 1/128 s of each other are ﬂagged as detection of true\ngravitational wave events, while the rest are discarded as random false alarms.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:23:14.137195+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+        "source_version_id": "sv:arxiv-2012.08545v2",
+        "source_url": "https://arxiv.org/pdf/2012.08545v2"
       },
       {
         "model_type": "cnn",
@@ -394118,26 +394326,101 @@
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021HuertaAcceleratedScalableReproducible",
+            "source": {
+              "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+              "source_version_id": "sv:arxiv-2012.08545v2",
+              "source_url": "https://arxiv.org/pdf/2012.08545v2"
+            },
+            "pdf_page": 8,
+            "quote": "Each model in our AI ensemble consists of two independent modiﬁed WaveNets [50] processing Livingston\nand Hanford strain data sampled at 4,096Hz. The two outputs are then concatenated and jointly fed into a ﬁnal set of two\nconvolutional layers which output a classiﬁcation (noise or waveform) probability for each time step.",
+            "reviewed_at": "2026-12-12T02:23:14.137195+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021HuertaAcceleratedScalableReproducible",
+            "source": {
+              "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+              "source_version_id": "sv:arxiv-2012.08545v2",
+              "source_url": "https://arxiv.org/pdf/2012.08545v2"
+            },
+            "pdf_page": 8,
+            "quote": "Once we have the predicted\nlocations of the peaks or mergers from each of the four (randomly initialized and trained) models in the ensemble, we combine\nthem in one ﬁnal post-processing step so that all peaks that are within 1/128 s of each other are ﬂagged as detection of true\ngravitational wave events, while the rest are discarded as random false alarms.",
+            "reviewed_at": "2026-12-12T02:23:14.137195+00:00"
+          }
+        ]
       },
       {
         "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021HuertaAcceleratedScalableReproducible",
+            "source": {
+              "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+              "source_version_id": "sv:arxiv-2012.08545v2",
+              "source_url": "https://arxiv.org/pdf/2012.08545v2"
+            },
+            "pdf_page": 8,
+            "quote": "Each model in our AI ensemble consists of two independent modiﬁed WaveNets [50] processing Livingston\nand Hanford strain data sampled at 4,096Hz. The two outputs are then concatenated and jointly fed into a ﬁnal set of two\nconvolutional layers which output a classiﬁcation (noise or waveform) probability for each time step.",
+            "reviewed_at": "2026-12-12T02:23:14.137195+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021HuertaAcceleratedScalableReproducible",
+            "source": {
+              "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+              "source_version_id": "sv:arxiv-2012.08545v2",
+              "source_url": "https://arxiv.org/pdf/2012.08545v2"
+            },
+            "pdf_page": 8,
+            "quote": "Once we have the predicted\nlocations of the peaks or mergers from each of the four (randomly initialized and trained) models in the ensemble, we combine\nthem in one ﬁnal post-processing step so that all peaks that are within 1/128 s of each other are ﬂagged as detection of true\ngravitational wave events, while the rest are discarded as random false alarms.",
+            "reviewed_at": "2026-12-12T02:23:14.137195+00:00"
+          }
+        ]
       },
       {
         "model_type": "wavenet",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021HuertaAcceleratedScalableReproducible",
+            "source": {
+              "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+              "source_version_id": "sv:arxiv-2012.08545v2",
+              "source_url": "https://arxiv.org/pdf/2012.08545v2"
+            },
+            "pdf_page": 8,
+            "quote": "Each model in our AI ensemble consists of two independent modiﬁed WaveNets [50] processing Livingston\nand Hanford strain data sampled at 4,096Hz. The two outputs are then concatenated and jointly fed into a ﬁnal set of two\nconvolutional layers which output a classiﬁcation (noise or waveform) probability for each time step.",
+            "reviewed_at": "2026-12-12T02:23:14.137195+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021HuertaAcceleratedScalableReproducible",
+            "source": {
+              "asset_id": "sha256:f7200810f0abdecf2a795058b64453afb818ab90e950bd3057f01a451ae79512",
+              "source_version_id": "sv:arxiv-2012.08545v2",
+              "source_url": "https://arxiv.org/pdf/2012.08545v2"
+            },
+            "pdf_page": 8,
+            "quote": "Once we have the predicted\nlocations of the peaks or mergers from each of the four (randomly initialized and trained) models in the ensemble, we combine\nthem in one ﬁnal post-processing step so that all peaks that are within 1/128 s of each other are ﬂagged as detection of true\ngravitational wave events, while the rest are discarded as random false alarms.",
+            "reviewed_at": "2026-12-12T02:23:14.137195+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -395016,28 +395299,99 @@
         "classification"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source actually trains a Mask R-CNN instance-segmentation network to identify weak continuous-wave signal clusters and executes its cascade with LoudSigN.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "A schematic diagram of the Mask R-CNN architec-\nture used for our clustering networks.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:17.693499+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:604ada4acd4ae5fe2eddce1c756e31e7176a619be367a44140cd44bf042947e8",
+        "source_version_id": "sv:arxiv-2012.04381v2",
+        "source_url": "https://arxiv.org/pdf/2012.04381v2"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We set the starting model-\nweights to be the weights of the trained network in [1].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:17.693499+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:604ada4acd4ae5fe2eddce1c756e31e7176a619be367a44140cd44bf042947e8",
+        "source_version_id": "sv:arxiv-2012.04381v2",
+        "source_url": "https://arxiv.org/pdf/2012.04381v2"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We investigate the combination of the LoudSigN and\nthe WeakSigN to eﬃciently detect signal clusters over\na broad range of signal amplitudes.\nWe re-train the\nLoudSigN of [1] on the O2 data and we use it on the O2\ndata. We record the clusters identiﬁed by this network\nand set the corresponding pixels to “empty” in the orig-\ninal image. The resulting image is fed to the WeakSigN.\nWe record the clusters identiﬁed by the WeakSigN.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:17.693499+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:604ada4acd4ae5fe2eddce1c756e31e7176a619be367a44140cd44bf042947e8",
+        "source_version_id": "sv:arxiv-2012.04381v2",
+        "source_url": "https://arxiv.org/pdf/2012.04381v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021BeheshtipourDeepLearningClustering",
+            "source": {
+              "asset_id": "sha256:604ada4acd4ae5fe2eddce1c756e31e7176a619be367a44140cd44bf042947e8",
+              "source_version_id": "sv:arxiv-2012.04381v2",
+              "source_url": "https://arxiv.org/pdf/2012.04381v2"
+            },
+            "pdf_page": 4,
+            "quote": "A schematic diagram of the Mask R-CNN architec-\nture used for our clustering networks.",
+            "reviewed_at": "2026-12-12T02:24:17.693499+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021BeheshtipourDeepLearningClustering",
+            "source": {
+              "asset_id": "sha256:604ada4acd4ae5fe2eddce1c756e31e7176a619be367a44140cd44bf042947e8",
+              "source_version_id": "sv:arxiv-2012.04381v2",
+              "source_url": "https://arxiv.org/pdf/2012.04381v2"
+            },
+            "pdf_page": 3,
+            "quote": "We set the starting model-\nweights to be the weights of the trained network in [1].",
+            "reviewed_at": "2026-12-12T02:24:17.693499+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021BeheshtipourDeepLearningClustering",
+            "source": {
+              "asset_id": "sha256:604ada4acd4ae5fe2eddce1c756e31e7176a619be367a44140cd44bf042947e8",
+              "source_version_id": "sv:arxiv-2012.04381v2",
+              "source_url": "https://arxiv.org/pdf/2012.04381v2"
+            },
+            "pdf_page": 5,
+            "quote": "We investigate the combination of the LoudSigN and\nthe WeakSigN to eﬃciently detect signal clusters over\na broad range of signal amplitudes.\nWe re-train the\nLoudSigN of [1] on the O2 data and we use it on the O2\ndata. We record the clusters identiﬁed by this network\nand set the corresponding pixels to “empty” in the orig-\ninal image. The resulting image is fed to the WeakSigN.\nWe record the clusters identiﬁed by the WeakSigN.",
+            "reviewed_at": "2026-12-12T02:24:17.693499+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -395164,7 +395518,8 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "cnn"
+        "cnn",
+        "resnet"
       ],
       "confidence": 0.95
     },
@@ -395281,30 +395636,143 @@
         "gw_signals",
         "astrophysical_sources",
         "detector_data"
+      ],
+      "model_types": [
+        "cnn"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target fine-tunes convolutional ResNet-50 models on GW spectrograms for early classification and merger-time regression, then quantizes trained weights. The actual ImageNet-initialized ResNet-50 has task-specific output modifications and is converted to INT8 after training.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Speciﬁcally, we use ResNet-50 (He et al. 2016) architecture pre-trained on ImageNet (Deng et al. 2009), implemented\nwith PyTorch (Paszke et al. 2019) for our pattern recognition tasks. We produce and stack together spectrograms from\n8s-long advanced LIGO strain data to form an image of two channels with the ﬁrst channel representing Livingston\ndata, and the second channel representing Hanford data. We then pad a third channel with zeros so that the ﬁnal\nimages have three channels to match the ResNet-50 architecture. The three-channel images made from spectrograms\nwill be used as the input to ResNet-50. We also modify the last layer of the original ResNet-50 design so that the\noutput for input images is a single number from zero to one, indicating the probability for the presence of chirp signals\nin the input spectrogram image.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:17.968642+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+        "source_version_id": "sv:arxiv-2012.03963v2",
+        "source_url": "https://arxiv.org/pdf/2012.03963v2"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To quantize our fully trained ResNet-50 models, post-training static quantization is used to\nconvert the weights and activations of the models from 32-bits to 8-bits representation.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:17.968642+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+        "source_version_id": "sv:arxiv-2012.03963v2",
+        "source_url": "https://arxiv.org/pdf/2012.03963v2"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Speciﬁcally, we use ResNet-50 (He et al. 2016) architecture pre-trained on ImageNet (Deng et al. 2009), implemented\nwith PyTorch (Paszke et al. 2019) for our pattern recognition tasks. We produce and stack together spectrograms from\n8s-long advanced LIGO strain data to form an image of two channels with the ﬁrst channel representing Livingston\ndata, and the second channel representing Hanford data. We then pad a third channel with zeros so that the ﬁnal\nimages have three channels to match the ResNet-50 architecture. The three-channel images made from spectrograms\nwill be used as the input to ResNet-50. We also modify the last layer of the original ResNet-50 design so that the\noutput for input images is a single number from zero to one, indicating the probability for the presence of chirp signals\nin the input spectrogram image.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:17.968642+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+        "source_version_id": "sv:arxiv-2012.03963v2",
+        "source_url": "https://arxiv.org/pdf/2012.03963v2"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To quantize our fully trained ResNet-50 models, post-training static quantization is used to\nconvert the weights and activations of the models from 32-bits to 8-bits representation.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:17.968642+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+        "source_version_id": "sv:arxiv-2012.03963v2",
+        "source_url": "https://arxiv.org/pdf/2012.03963v2"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020WeiDeepLearningQuantized",
+            "source": {
+              "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+              "source_version_id": "sv:arxiv-2012.03963v2",
+              "source_url": "https://arxiv.org/pdf/2012.03963v2"
+            },
+            "pdf_page": 3,
+            "quote": "Speciﬁcally, we use ResNet-50 (He et al. 2016) architecture pre-trained on ImageNet (Deng et al. 2009), implemented\nwith PyTorch (Paszke et al. 2019) for our pattern recognition tasks. We produce and stack together spectrograms from\n8s-long advanced LIGO strain data to form an image of two channels with the ﬁrst channel representing Livingston\ndata, and the second channel representing Hanford data. We then pad a third channel with zeros so that the ﬁnal\nimages have three channels to match the ResNet-50 architecture. The three-channel images made from spectrograms\nwill be used as the input to ResNet-50. We also modify the last layer of the original ResNet-50 design so that the\noutput for input images is a single number from zero to one, indicating the probability for the presence of chirp signals\nin the input spectrogram image.",
+            "reviewed_at": "2026-12-12T02:24:17.968642+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020WeiDeepLearningQuantized",
+            "source": {
+              "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+              "source_version_id": "sv:arxiv-2012.03963v2",
+              "source_url": "https://arxiv.org/pdf/2012.03963v2"
+            },
+            "pdf_page": 5,
+            "quote": "To quantize our fully trained ResNet-50 models, post-training static quantization is used to\nconvert the weights and activations of the models from 32-bits to 8-bits representation.",
+            "reviewed_at": "2026-12-12T02:24:17.968642+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "resnet",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020WeiDeepLearningQuantized",
+            "source": {
+              "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+              "source_version_id": "sv:arxiv-2012.03963v2",
+              "source_url": "https://arxiv.org/pdf/2012.03963v2"
+            },
+            "pdf_page": 3,
+            "quote": "Speciﬁcally, we use ResNet-50 (He et al. 2016) architecture pre-trained on ImageNet (Deng et al. 2009), implemented\nwith PyTorch (Paszke et al. 2019) for our pattern recognition tasks. We produce and stack together spectrograms from\n8s-long advanced LIGO strain data to form an image of two channels with the ﬁrst channel representing Livingston\ndata, and the second channel representing Hanford data. We then pad a third channel with zeros so that the ﬁnal\nimages have three channels to match the ResNet-50 architecture. The three-channel images made from spectrograms\nwill be used as the input to ResNet-50. We also modify the last layer of the original ResNet-50 design so that the\noutput for input images is a single number from zero to one, indicating the probability for the presence of chirp signals\nin the input spectrogram image.",
+            "reviewed_at": "2026-12-12T02:24:17.968642+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020WeiDeepLearningQuantized",
+            "source": {
+              "asset_id": "sha256:73637495908757a6171d82ab86368e3b3a9246fcc361af0c01aff189d3b33703",
+              "source_version_id": "sv:arxiv-2012.03963v2",
+              "source_url": "https://arxiv.org/pdf/2012.03963v2"
+            },
+            "pdf_page": 5,
+            "quote": "To quantize our fully trained ResNet-50 models, post-training static quantization is used to\nconvert the weights and activations of the models from 32-bits to 8-bits representation.",
+            "reviewed_at": "2026-12-12T02:24:17.968642+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -396343,7 +396811,8 @@
         "detection"
       ],
       "model_types": [
-        "cnn"
+        "cnn",
+        "resnet"
       ],
       "confidence": 0.95
     },
@@ -396421,30 +396890,143 @@
         "gw_signals",
         "astrophysical_sources",
         "detector_data"
+      ],
+      "model_types": [
+        "cnn"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source actually trains a reduced Inception-ResNet convolutional classifier on CCSN event/noise examples, using binary loss and sigmoid output. The source explicitly implements Mini Inception-ResNet with shortcut connections and reduced residual/inception modules for its GW classifier.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For the development of our Mini Inception-Resnet net-\nwork, including the model deﬁnition, the training and the\nvalidation phases, we have used the Keras frameworks\n[36], based on the TensorFlow backend [37].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:18.162325+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:b32a6ad62e6511d78d06494b065a2347c59bfc2c3dad349f960479e5ae188d73",
+        "source_version_id": "sv:arxiv-2011.13733v1",
+        "source_url": "https://arxiv.org/pdf/2011.13733v1"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Hence, we discard\nthese modules to implement the reduced version of this\nalgorithm. At the same time, we shrink the amount of\nparameters of our network by interspersing Inception-\nResnet modules with Reduction-A blocks (Fig. 3).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:18.162325+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:b32a6ad62e6511d78d06494b065a2347c59bfc2c3dad349f960479e5ae188d73",
+        "source_version_id": "sv:arxiv-2011.13733v1",
+        "source_url": "https://arxiv.org/pdf/2011.13733v1"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For the development of our Mini Inception-Resnet net-\nwork, including the model deﬁnition, the training and the\nvalidation phases, we have used the Keras frameworks\n[36], based on the TensorFlow backend [37].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:18.162325+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:b32a6ad62e6511d78d06494b065a2347c59bfc2c3dad349f960479e5ae188d73",
+        "source_version_id": "sv:arxiv-2011.13733v1",
+        "source_url": "https://arxiv.org/pdf/2011.13733v1"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Hence, we discard\nthese modules to implement the reduced version of this\nalgorithm. At the same time, we shrink the amount of\nparameters of our network by interspersing Inception-\nResnet modules with Reduction-A blocks (Fig. 3).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:18.162325+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:b32a6ad62e6511d78d06494b065a2347c59bfc2c3dad349f960479e5ae188d73",
+        "source_version_id": "sv:arxiv-2011.13733v1",
+        "source_url": "https://arxiv.org/pdf/2011.13733v1"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021LopezDeepLearningCore",
+            "source": {
+              "asset_id": "sha256:b32a6ad62e6511d78d06494b065a2347c59bfc2c3dad349f960479e5ae188d73",
+              "source_version_id": "sv:arxiv-2011.13733v1",
+              "source_url": "https://arxiv.org/pdf/2011.13733v1"
+            },
+            "pdf_page": 5,
+            "quote": "For the development of our Mini Inception-Resnet net-\nwork, including the model deﬁnition, the training and the\nvalidation phases, we have used the Keras frameworks\n[36], based on the TensorFlow backend [37].",
+            "reviewed_at": "2026-12-12T02:24:18.162325+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021LopezDeepLearningCore",
+            "source": {
+              "asset_id": "sha256:b32a6ad62e6511d78d06494b065a2347c59bfc2c3dad349f960479e5ae188d73",
+              "source_version_id": "sv:arxiv-2011.13733v1",
+              "source_url": "https://arxiv.org/pdf/2011.13733v1"
+            },
+            "pdf_page": 5,
+            "quote": "Hence, we discard\nthese modules to implement the reduced version of this\nalgorithm. At the same time, we shrink the amount of\nparameters of our network by interspersing Inception-\nResnet modules with Reduction-A blocks (Fig. 3).",
+            "reviewed_at": "2026-12-12T02:24:18.162325+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "resnet",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021LopezDeepLearningCore",
+            "source": {
+              "asset_id": "sha256:b32a6ad62e6511d78d06494b065a2347c59bfc2c3dad349f960479e5ae188d73",
+              "source_version_id": "sv:arxiv-2011.13733v1",
+              "source_url": "https://arxiv.org/pdf/2011.13733v1"
+            },
+            "pdf_page": 5,
+            "quote": "For the development of our Mini Inception-Resnet net-\nwork, including the model deﬁnition, the training and the\nvalidation phases, we have used the Keras frameworks\n[36], based on the TensorFlow backend [37].",
+            "reviewed_at": "2026-12-12T02:24:18.162325+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021LopezDeepLearningCore",
+            "source": {
+              "asset_id": "sha256:b32a6ad62e6511d78d06494b065a2347c59bfc2c3dad349f960479e5ae188d73",
+              "source_version_id": "sv:arxiv-2011.13733v1",
+              "source_url": "https://arxiv.org/pdf/2011.13733v1"
+            },
+            "pdf_page": 5,
+            "quote": "Hence, we discard\nthese modules to implement the reduced version of this\nalgorithm. At the same time, we shrink the amount of\nparameters of our network by interspersing Inception-\nResnet modules with Reduction-A blocks (Fig. 3).",
+            "reviewed_at": "2026-12-12T02:24:18.162325+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -396872,28 +397454,74 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target trains a one-dimensional convolutional regressor on complex-valued transformed CW chunks to predict sky-offset coordinates for excess-power candidates.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The whole architecture of the neural network we used\nis shown in Table I. The input data of the neural network\nis the complex valued numbers taken from a short chunk\nof the ℓ-domain signal, and the output is the predicted\nsky position. The ℓ-domain waveform Hℓ,k is determined\nmainly by the residual phase δΦ⊙, which depends on the\nsky position (αs, δs) through the vector ∆n.\nBecause\nz⊙= 0, only x and y components of ∆n aﬀect δΦ⊙.\nTherefore, we label each waveform with the values of ∆nx\nand ∆ny, which are the targets of the prediction of the\nneural network. The outputs of the neural network are\ninverted to the predicted values which are denoted by\n(αp, δp). We apply the neural network to each candidate,",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:18.336539+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:1071ec7a93339c133c52eb0ffa99bf7332cb65692ff59013098c36809e7375f2",
+        "source_version_id": "sv:arxiv-2011.12522v2",
+        "source_url": "https://arxiv.org/pdf/2011.12522v2"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "TABLE I: The architecture of the neural network used in this\nwork. For convolution and max pooling layers, the input and\nthe output are characterized by (C, N) where C is the number\nof channels and N is the length of the data. For convolutional\nlayers, the lengths of kernels are 16, 16, 8, 8, 4 and 4 from the\nearlier to the later layer. The kernel size of the max pooling\nlayers is 4.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:24:18.336539+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:1071ec7a93339c133c52eb0ffa99bf7332cb65692ff59013098c36809e7375f2",
+        "source_version_id": "sv:arxiv-2011.12522v2",
+        "source_url": "https://arxiv.org/pdf/2011.12522v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020YamamotoUseExcessPower",
+            "source": {
+              "asset_id": "sha256:1071ec7a93339c133c52eb0ffa99bf7332cb65692ff59013098c36809e7375f2",
+              "source_version_id": "sv:arxiv-2011.12522v2",
+              "source_url": "https://arxiv.org/pdf/2011.12522v2"
+            },
+            "pdf_page": 8,
+            "quote": "The whole architecture of the neural network we used\nis shown in Table I. The input data of the neural network\nis the complex valued numbers taken from a short chunk\nof the ℓ-domain signal, and the output is the predicted\nsky position. The ℓ-domain waveform Hℓ,k is determined\nmainly by the residual phase δΦ⊙, which depends on the\nsky position (αs, δs) through the vector ∆n.\nBecause\nz⊙= 0, only x and y components of ∆n aﬀect δΦ⊙.\nTherefore, we label each waveform with the values of ∆nx\nand ∆ny, which are the targets of the prediction of the\nneural network. The outputs of the neural network are\ninverted to the predicted values which are denoted by\n(αp, δp). We apply the neural network to each candidate,",
+            "reviewed_at": "2026-12-12T02:24:18.336539+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020YamamotoUseExcessPower",
+            "source": {
+              "asset_id": "sha256:1071ec7a93339c133c52eb0ffa99bf7332cb65692ff59013098c36809e7375f2",
+              "source_version_id": "sv:arxiv-2011.12522v2",
+              "source_url": "https://arxiv.org/pdf/2011.12522v2"
+            },
+            "pdf_page": 8,
+            "quote": "TABLE I: The architecture of the neural network used in this\nwork. For convolution and max pooling layers, the input and\nthe output are characterized by (C, N) where C is the number\nof channels and N is the length of the data. For convolutional\nlayers, the lengths of kernels are 16, 16, 8, 8, 4 and 4 from the\nearlier to the later layer. The kernel size of the max pooling\nlayers is 4.",
+            "reviewed_at": "2026-12-12T02:24:18.336539+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -397014,7 +397642,8 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "cnn"
+        "cnn",
+        "resnet"
       ],
       "confidence": 0.95
     },
@@ -397116,30 +397745,143 @@
         "gw_signals",
         "detector_data",
         "astrophysical_sources"
+      ],
+      "model_types": [
+        "cnn"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source actually trains convolutional residual image networks, with separate classification and parameter-regression architectures. The executed classifier selects ResNet-101 while regression uses xResNet-18 with blur pooling and Monte Carlo dropout.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In our analysis, we have tested the discriminant\npower of the ResNet with an increasing number of layers,\nnamely ResNet-18, ResNet-34, ResNet-50, and ResNet-\n101, using the data set described in Sec. II.\nFor the classiﬁcation task the highest discriminant\npower was achieved with a ResNet-101 (see Table II),\nwhich consists of 101 layers, where in between each\nConv2D layer we have a series of batch normalizations,\naverage pooling and rectiﬁed activations (ReLU). For our\ntask, we have replaced the last fully connected layers of\nthe ResNet-101, responsible for the classiﬁcation, with\nthe following sequence of layers:\n• an\nadaptive\nconcatenate\npooling\nlayer\n(AdaptiveConcatPool2d),\n• a ﬂatten layer,\n• a block with batch normalization, dropout, linear,\nand ReLU layers,\n• a dense linear layer with 2 units as outputs, each\nunit corresponding to signal or background class\nand a softmax activation function.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:02.938693+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+        "source_version_id": "sv:arxiv-2011.10425v1",
+        "source_url": "https://arxiv.org/pdf/2011.10425v1"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We based the regression network architecture on\na Cross-Residual Network (xResNet; see Table II) [70]\nand following the guidelines in [71] replaced the average\npooling layers with blur pooling ones. Furthermore, we\nmade use of Dropout layers before pooling in order to ap-\nproximate a Bayesian variational inference process. This\nhas given us a way of estimating the network’s uncer-\ntainty in the parameter inference at testing time using\nMonte Carlo (MC) dropout [72].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:02.938693+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+        "source_version_id": "sv:arxiv-2011.10425v1",
+        "source_url": "https://arxiv.org/pdf/2011.10425v1"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In our analysis, we have tested the discriminant\npower of the ResNet with an increasing number of layers,\nnamely ResNet-18, ResNet-34, ResNet-50, and ResNet-\n101, using the data set described in Sec. II.\nFor the classiﬁcation task the highest discriminant\npower was achieved with a ResNet-101 (see Table II),\nwhich consists of 101 layers, where in between each\nConv2D layer we have a series of batch normalizations,\naverage pooling and rectiﬁed activations (ReLU). For our\ntask, we have replaced the last fully connected layers of\nthe ResNet-101, responsible for the classiﬁcation, with\nthe following sequence of layers:\n• an\nadaptive\nconcatenate\npooling\nlayer\n(AdaptiveConcatPool2d),\n• a ﬂatten layer,\n• a block with batch normalization, dropout, linear,\nand ReLU layers,\n• a dense linear layer with 2 units as outputs, each\nunit corresponding to signal or background class\nand a softmax activation function.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:02.938693+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+        "source_version_id": "sv:arxiv-2011.10425v1",
+        "source_url": "https://arxiv.org/pdf/2011.10425v1"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We based the regression network architecture on\na Cross-Residual Network (xResNet; see Table II) [70]\nand following the guidelines in [71] replaced the average\npooling layers with blur pooling ones. Furthermore, we\nmade use of Dropout layers before pooling in order to ap-\nproximate a Bayesian variational inference process. This\nhas given us a way of estimating the network’s uncer-\ntainty in the parameter inference at testing time using\nMonte Carlo (MC) dropout [72].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:02.938693+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+        "source_version_id": "sv:arxiv-2011.10425v1",
+        "source_url": "https://arxiv.org/pdf/2011.10425v1"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021AlvaresExploringGravitationalwave",
+            "source": {
+              "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+              "source_version_id": "sv:arxiv-2011.10425v1",
+              "source_url": "https://arxiv.org/pdf/2011.10425v1"
+            },
+            "pdf_page": 4,
+            "quote": "In our analysis, we have tested the discriminant\npower of the ResNet with an increasing number of layers,\nnamely ResNet-18, ResNet-34, ResNet-50, and ResNet-\n101, using the data set described in Sec. II.\nFor the classiﬁcation task the highest discriminant\npower was achieved with a ResNet-101 (see Table II),\nwhich consists of 101 layers, where in between each\nConv2D layer we have a series of batch normalizations,\naverage pooling and rectiﬁed activations (ReLU). For our\ntask, we have replaced the last fully connected layers of\nthe ResNet-101, responsible for the classiﬁcation, with\nthe following sequence of layers:\n• an\nadaptive\nconcatenate\npooling\nlayer\n(AdaptiveConcatPool2d),\n• a ﬂatten layer,\n• a block with batch normalization, dropout, linear,\nand ReLU layers,\n• a dense linear layer with 2 units as outputs, each\nunit corresponding to signal or background class\nand a softmax activation function.",
+            "reviewed_at": "2026-12-12T02:28:02.938693+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021AlvaresExploringGravitationalwave",
+            "source": {
+              "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+              "source_version_id": "sv:arxiv-2011.10425v1",
+              "source_url": "https://arxiv.org/pdf/2011.10425v1"
+            },
+            "pdf_page": 6,
+            "quote": "We based the regression network architecture on\na Cross-Residual Network (xResNet; see Table II) [70]\nand following the guidelines in [71] replaced the average\npooling layers with blur pooling ones. Furthermore, we\nmade use of Dropout layers before pooling in order to ap-\nproximate a Bayesian variational inference process. This\nhas given us a way of estimating the network’s uncer-\ntainty in the parameter inference at testing time using\nMonte Carlo (MC) dropout [72].",
+            "reviewed_at": "2026-12-12T02:28:02.938693+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "resnet",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021AlvaresExploringGravitationalwave",
+            "source": {
+              "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+              "source_version_id": "sv:arxiv-2011.10425v1",
+              "source_url": "https://arxiv.org/pdf/2011.10425v1"
+            },
+            "pdf_page": 4,
+            "quote": "In our analysis, we have tested the discriminant\npower of the ResNet with an increasing number of layers,\nnamely ResNet-18, ResNet-34, ResNet-50, and ResNet-\n101, using the data set described in Sec. II.\nFor the classiﬁcation task the highest discriminant\npower was achieved with a ResNet-101 (see Table II),\nwhich consists of 101 layers, where in between each\nConv2D layer we have a series of batch normalizations,\naverage pooling and rectiﬁed activations (ReLU). For our\ntask, we have replaced the last fully connected layers of\nthe ResNet-101, responsible for the classiﬁcation, with\nthe following sequence of layers:\n• an\nadaptive\nconcatenate\npooling\nlayer\n(AdaptiveConcatPool2d),\n• a ﬂatten layer,\n• a block with batch normalization, dropout, linear,\nand ReLU layers,\n• a dense linear layer with 2 units as outputs, each\nunit corresponding to signal or background class\nand a softmax activation function.",
+            "reviewed_at": "2026-12-12T02:28:02.938693+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021AlvaresExploringGravitationalwave",
+            "source": {
+              "asset_id": "sha256:1a78654b8e38fff62ac0a72721913ab613cda75f022fdc91c4a823d564fa4835",
+              "source_version_id": "sv:arxiv-2011.10425v1",
+              "source_url": "https://arxiv.org/pdf/2011.10425v1"
+            },
+            "pdf_page": 6,
+            "quote": "We based the regression network architecture on\na Cross-Residual Network (xResNet; see Table II) [70]\nand following the guidelines in [71] replaced the average\npooling layers with blur pooling ones. Furthermore, we\nmade use of Dropout layers before pooling in order to ap-\nproximate a Bayesian variational inference process. This\nhas given us a way of estimating the network’s uncer-\ntainty in the parameter inference at testing time using\nMonte Carlo (MC) dropout [72].",
+            "reviewed_at": "2026-12-12T02:28:02.938693+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -400909,23 +401651,91 @@
         "cnn"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target trains modified dilated convolutional WaveNet models and explicitly combines the two model trigger streams by coincidence. The target trains modified dilated convolutional WaveNet models and explicitly combines the two model trigger streams by coincidence. The target trains modified dilated convolutional WaveNet models and explicitly combines the two model trigger streams by coincidence.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Since we are using WaveNet for classiﬁcation instead of\nwaveform generation, we have removed the causal struc-\nture of the network described in [31]. The causal struc-\nture of WaveNet is modeled with a convolutional layer [32]\nwith kernel size 2, and by shifting the output of a normal\nconvolution by a few time steps. However, in this paper\nwe adopt convolutional layers with kernel size 3, so that\nthe neural network will take into consideration both past\nand future information when deciding on the label at the\ncurrent time step. We also dilate the convolutional layers\nto get an exponential increase in the size of the receptive\nﬁeld [33]. This is necessary to capture long-range cor-\nrelations, as well as to increase computational eﬃciency.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:03.127490+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+        "source_version_id": "sv:arxiv-2010.15845v1",
+        "source_url": "https://arxiv.org/pdf/2010.15845v1"
       },
       {
-        "model_type": "ensemble",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Finally, we combine the output of the deep learning\nmodels to identify noise triggers that pass a given thresh-\nold of detectability for each model. We do this by com-\nparing the GPS times for all triggers between each model.\nBy deﬁnition (in the separate post-processing for each\nmodel), each model can only produce at most one trig-\nger every 5 seconds. Hence, when combining the trig-\ngers from the two models, any triggers more than 5 sec-\nonds apart can be dropped as random False Alarms. In\nfact, since each model is extremely precise at identifying\nthe merger location, we apply a much stricter criterion,\nnamely, i.e., any triggers more than 1/128 seconds apart\nbetween the two models are dropped as False Alarms,\nwhereas triggers within 1/128 seconds of each other are\ncounted as a single Positive Detection.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:03.127490+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+        "source_version_id": "sv:arxiv-2010.15845v1",
+        "source_url": "https://arxiv.org/pdf/2010.15845v1"
       },
       {
         "model_type": "wavenet",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn.wavenet",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Since we are using WaveNet for classiﬁcation instead of\nwaveform generation, we have removed the causal struc-\nture of the network described in [31]. The causal struc-\nture of WaveNet is modeled with a convolutional layer [32]\nwith kernel size 2, and by shifting the output of a normal\nconvolution by a few time steps. However, in this paper\nwe adopt convolutional layers with kernel size 3, so that\nthe neural network will take into consideration both past\nand future information when deciding on the label at the\ncurrent time step. We also dilate the convolutional layers\nto get an exponential increase in the size of the receptive\nﬁeld [33]. This is necessary to capture long-range cor-\nrelations, as well as to increase computational eﬃciency.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:03.127490+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+        "source_version_id": "sv:arxiv-2010.15845v1",
+        "source_url": "https://arxiv.org/pdf/2010.15845v1"
+      },
+      {
+        "model_type": "wavenet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Finally, we combine the output of the deep learning\nmodels to identify noise triggers that pass a given thresh-\nold of detectability for each model. We do this by com-\nparing the GPS times for all triggers between each model.\nBy deﬁnition (in the separate post-processing for each\nmodel), each model can only produce at most one trig-\nger every 5 seconds. Hence, when combining the trig-\ngers from the two models, any triggers more than 5 sec-\nonds apart can be dropped as random False Alarms. In\nfact, since each model is extremely precise at identifying\nthe merger location, we apply a much stricter criterion,\nnamely, i.e., any triggers more than 1/128 seconds apart\nbetween the two models are dropped as False Alarms,\nwhereas triggers within 1/128 seconds of each other are\ncounted as a single Positive Detection.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:03.127490+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+        "source_version_id": "sv:arxiv-2010.15845v1",
+        "source_url": "https://arxiv.org/pdf/2010.15845v1"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Since we are using WaveNet for classiﬁcation instead of\nwaveform generation, we have removed the causal struc-\nture of the network described in [31]. The causal struc-\nture of WaveNet is modeled with a convolutional layer [32]\nwith kernel size 2, and by shifting the output of a normal\nconvolution by a few time steps. However, in this paper\nwe adopt convolutional layers with kernel size 3, so that\nthe neural network will take into consideration both past\nand future information when deciding on the label at the\ncurrent time step. We also dilate the convolutional layers\nto get an exponential increase in the size of the receptive\nﬁeld [33]. This is necessary to capture long-range cor-\nrelations, as well as to increase computational eﬃciency.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:03.127490+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+        "source_version_id": "sv:arxiv-2010.15845v1",
+        "source_url": "https://arxiv.org/pdf/2010.15845v1"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Finally, we combine the output of the deep learning\nmodels to identify noise triggers that pass a given thresh-\nold of detectability for each model. We do this by com-\nparing the GPS times for all triggers between each model.\nBy deﬁnition (in the separate post-processing for each\nmodel), each model can only produce at most one trig-\nger every 5 seconds. Hence, when combining the trig-\ngers from the two models, any triggers more than 5 sec-\nonds apart can be dropped as random False Alarms. In\nfact, since each model is extremely precise at identifying\nthe merger location, we apply a much stricter criterion,\nnamely, i.e., any triggers more than 1/128 seconds apart\nbetween the two models are dropped as False Alarms,\nwhereas triggers within 1/128 seconds of each other are\ncounted as a single Positive Detection.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:03.127490+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+        "source_version_id": "sv:arxiv-2010.15845v1",
+        "source_url": "https://arxiv.org/pdf/2010.15845v1"
       },
       {
         "model_type": "cnn",
@@ -400937,26 +401747,101 @@
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021WeiDeepLearningEnsemble",
+            "source": {
+              "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+              "source_version_id": "sv:arxiv-2010.15845v1",
+              "source_url": "https://arxiv.org/pdf/2010.15845v1"
+            },
+            "pdf_page": 2,
+            "quote": "Since we are using WaveNet for classiﬁcation instead of\nwaveform generation, we have removed the causal struc-\nture of the network described in [31]. The causal struc-\nture of WaveNet is modeled with a convolutional layer [32]\nwith kernel size 2, and by shifting the output of a normal\nconvolution by a few time steps. However, in this paper\nwe adopt convolutional layers with kernel size 3, so that\nthe neural network will take into consideration both past\nand future information when deciding on the label at the\ncurrent time step. We also dilate the convolutional layers\nto get an exponential increase in the size of the receptive\nﬁeld [33]. This is necessary to capture long-range cor-\nrelations, as well as to increase computational eﬃciency.",
+            "reviewed_at": "2026-12-12T02:28:03.127490+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021WeiDeepLearningEnsemble",
+            "source": {
+              "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+              "source_version_id": "sv:arxiv-2010.15845v1",
+              "source_url": "https://arxiv.org/pdf/2010.15845v1"
+            },
+            "pdf_page": 4,
+            "quote": "Finally, we combine the output of the deep learning\nmodels to identify noise triggers that pass a given thresh-\nold of detectability for each model. We do this by com-\nparing the GPS times for all triggers between each model.\nBy deﬁnition (in the separate post-processing for each\nmodel), each model can only produce at most one trig-\nger every 5 seconds. Hence, when combining the trig-\ngers from the two models, any triggers more than 5 sec-\nonds apart can be dropped as random False Alarms. In\nfact, since each model is extremely precise at identifying\nthe merger location, we apply a much stricter criterion,\nnamely, i.e., any triggers more than 1/128 seconds apart\nbetween the two models are dropped as False Alarms,\nwhereas triggers within 1/128 seconds of each other are\ncounted as a single Positive Detection.",
+            "reviewed_at": "2026-12-12T02:28:03.127490+00:00"
+          }
+        ]
       },
       {
         "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021WeiDeepLearningEnsemble",
+            "source": {
+              "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+              "source_version_id": "sv:arxiv-2010.15845v1",
+              "source_url": "https://arxiv.org/pdf/2010.15845v1"
+            },
+            "pdf_page": 2,
+            "quote": "Since we are using WaveNet for classiﬁcation instead of\nwaveform generation, we have removed the causal struc-\nture of the network described in [31]. The causal struc-\nture of WaveNet is modeled with a convolutional layer [32]\nwith kernel size 2, and by shifting the output of a normal\nconvolution by a few time steps. However, in this paper\nwe adopt convolutional layers with kernel size 3, so that\nthe neural network will take into consideration both past\nand future information when deciding on the label at the\ncurrent time step. We also dilate the convolutional layers\nto get an exponential increase in the size of the receptive\nﬁeld [33]. This is necessary to capture long-range cor-\nrelations, as well as to increase computational eﬃciency.",
+            "reviewed_at": "2026-12-12T02:28:03.127490+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021WeiDeepLearningEnsemble",
+            "source": {
+              "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+              "source_version_id": "sv:arxiv-2010.15845v1",
+              "source_url": "https://arxiv.org/pdf/2010.15845v1"
+            },
+            "pdf_page": 4,
+            "quote": "Finally, we combine the output of the deep learning\nmodels to identify noise triggers that pass a given thresh-\nold of detectability for each model. We do this by com-\nparing the GPS times for all triggers between each model.\nBy deﬁnition (in the separate post-processing for each\nmodel), each model can only produce at most one trig-\nger every 5 seconds. Hence, when combining the trig-\ngers from the two models, any triggers more than 5 sec-\nonds apart can be dropped as random False Alarms. In\nfact, since each model is extremely precise at identifying\nthe merger location, we apply a much stricter criterion,\nnamely, i.e., any triggers more than 1/128 seconds apart\nbetween the two models are dropped as False Alarms,\nwhereas triggers within 1/128 seconds of each other are\ncounted as a single Positive Detection.",
+            "reviewed_at": "2026-12-12T02:28:03.127490+00:00"
+          }
+        ]
       },
       {
         "model_type": "wavenet",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021WeiDeepLearningEnsemble",
+            "source": {
+              "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+              "source_version_id": "sv:arxiv-2010.15845v1",
+              "source_url": "https://arxiv.org/pdf/2010.15845v1"
+            },
+            "pdf_page": 2,
+            "quote": "Since we are using WaveNet for classiﬁcation instead of\nwaveform generation, we have removed the causal struc-\nture of the network described in [31]. The causal struc-\nture of WaveNet is modeled with a convolutional layer [32]\nwith kernel size 2, and by shifting the output of a normal\nconvolution by a few time steps. However, in this paper\nwe adopt convolutional layers with kernel size 3, so that\nthe neural network will take into consideration both past\nand future information when deciding on the label at the\ncurrent time step. We also dilate the convolutional layers\nto get an exponential increase in the size of the receptive\nﬁeld [33]. This is necessary to capture long-range cor-\nrelations, as well as to increase computational eﬃciency.",
+            "reviewed_at": "2026-12-12T02:28:03.127490+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021WeiDeepLearningEnsemble",
+            "source": {
+              "asset_id": "sha256:5f94b3f1ebdb77d0c68dcdb496557602077d0d0e7814fc62dcadfb0101f35d96",
+              "source_version_id": "sv:arxiv-2010.15845v1",
+              "source_url": "https://arxiv.org/pdf/2010.15845v1"
+            },
+            "pdf_page": 4,
+            "quote": "Finally, we combine the output of the deep learning\nmodels to identify noise triggers that pass a given thresh-\nold of detectability for each model. We do this by com-\nparing the GPS times for all triggers between each model.\nBy deﬁnition (in the separate post-processing for each\nmodel), each model can only produce at most one trig-\nger every 5 seconds. Hence, when combining the trig-\ngers from the two models, any triggers more than 5 sec-\nonds apart can be dropped as random False Alarms. In\nfact, since each model is extremely precise at identifying\nthe merger location, we apply a much stricter criterion,\nnamely, i.e., any triggers more than 1/128 seconds apart\nbetween the two models are dropped as False Alarms,\nwhereas triggers within 1/128 seconds of each other are\ncounted as a single Positive Detection.",
+            "reviewed_at": "2026-12-12T02:28:03.127490+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -401617,30 +402502,76 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target trains a dilated convolutional feature trunk and dense ratio-estimation head using simulated gravitational-wave data, rather than merely citing CNN applications.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The neural network used to model the likelihood-to-evidence ratio and to demonstrate our inference\nmethod on GW signals is illustrated in Figure 1. The Hanford and Livingston detectors input strains x\nare processed by a convolutional trunk made of 13 layers of dilated convolutions. The output log-ratio\nis computed by a 3-layer fully connected network ending with no activation function and taking as\ninput both the convolutional feature map and the parameters ϑ. At training time, the class y = 1\nprobability p(y = 1|x, ϑ) is computed as the sigmoid activation σ(log r(x|ϑ)) of the network’s\noutput.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:03.324253+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:83dde4ad378665a4fcf49b2e2866a2239c2e5e486a1b1b673a4bc618ebe4f08f",
+        "source_version_id": "sv:arxiv-2010.12931v5",
+        "source_url": "https://arxiv.org/pdf/2010.12931v5"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Figure 1: The architecture of the neural ratio estimator, adapted from [15]. A feature map of both the\nHanford’s and Livingston’s strains is produced by a CNN composed of a 1D convolutional layer (128\nkernels of size 1) followed by 13 dilated convolutional layers (128 kernels of size 2). Finally, the\nconvolutional feature map (128 channels of size 1) is concatenated with the parameters ϑ and fed to\na 3-layer fully connected network for approximating the log likelihood-to-evidence ratio.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:28:03.324253+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:83dde4ad378665a4fcf49b2e2866a2239c2e5e486a1b1b673a4bc618ebe4f08f",
+        "source_version_id": "sv:arxiv-2010.12931v5",
+        "source_url": "https://arxiv.org/pdf/2010.12931v5"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyLightningfastGravitational",
+            "source": {
+              "asset_id": "sha256:83dde4ad378665a4fcf49b2e2866a2239c2e5e486a1b1b673a4bc618ebe4f08f",
+              "source_version_id": "sv:arxiv-2010.12931v5",
+              "source_url": "https://arxiv.org/pdf/2010.12931v5"
+            },
+            "pdf_page": 3,
+            "quote": "The neural network used to model the likelihood-to-evidence ratio and to demonstrate our inference\nmethod on GW signals is illustrated in Figure 1. The Hanford and Livingston detectors input strains x\nare processed by a convolutional trunk made of 13 layers of dilated convolutions. The output log-ratio\nis computed by a 3-layer fully connected network ending with no activation function and taking as\ninput both the convolutional feature map and the parameters ϑ. At training time, the class y = 1\nprobability p(y = 1|x, ϑ) is computed as the sigmoid activation σ(log r(x|ϑ)) of the network’s\noutput.",
+            "reviewed_at": "2026-12-12T02:28:03.324253+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyLightningfastGravitational",
+            "source": {
+              "asset_id": "sha256:83dde4ad378665a4fcf49b2e2866a2239c2e5e486a1b1b673a4bc618ebe4f08f",
+              "source_version_id": "sv:arxiv-2010.12931v5",
+              "source_url": "https://arxiv.org/pdf/2010.12931v5"
+            },
+            "pdf_page": 4,
+            "quote": "Figure 1: The architecture of the neural ratio estimator, adapted from [15]. A feature map of both the\nHanford’s and Livingston’s strains is produced by a CNN composed of a 1D convolutional layer (128\nkernels of size 1) followed by 13 dilated convolutional layers (128 kernels of size 2). Finally, the\nconvolutional feature map (128 channels of size 1) is concatenated with the parameters ϑ and fed to\na 3-layer fully connected network for approximating the log likelihood-to-evidence ratio.",
+            "reviewed_at": "2026-12-12T02:28:03.324253+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -401756,7 +402687,10 @@
         "detection"
       ],
       "model_types": [
-        "cnn"
+        "cnn",
+        "kernel_density_estimation",
+        "resnet",
+        "umap"
       ],
       "confidence": 0.95
     },
@@ -401874,28 +402808,206 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source retrains a ResNet152V2 convolutional classifier on glitch spectrograms and uses its learned activations for a search. The actual transferred feature extractor is a modified ResNet152V2 with global-max pooling and a one-hundred-unit latent head. The source explicitly trains a two-dimensional UMAP embedding on training examples and transforms new spectrogram representations for the search. The target fits a Gaussian-kernel density estimator to training-set UMAP coordinates and thresholds the learned density for outlier selection.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We train our CNN using the transfer learning method, used by George\net al. (2017). We take a CNN that was pre-trained on ImageNet – a\nlarge dataset of over 1 million images in 1000 diﬀerent classes – and\nﬁne-tune its weights by re-training it on the dataset described above.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:49.990724+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+        "source_version_id": "sv:arxiv-2010.11949v1",
+        "source_url": "https://arxiv.org/pdf/2010.11949v1"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We adapt ResNet152V2 for our task by removing the output layer\nas well as the global average pool layer just before it, and replacing\nthem with a classiﬁcation network for classifying the 20 classes in\nour dataset. The input layer of our classiﬁcation network is a global\nmax pool layer, the output layer is a fully connected layer with 20\nneurons and softmax activation, and we experimented with several\narchitectures for the network layers in between. Ultimately the chosen\narchitecture is a single fully connected layer with 100 neurons and\nReLU activation between the input and output layers, since this seems\nto provide suﬃcient information with little redundancy. A summary\nof the architecture of our network is given in Fig. 1.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:49.990724+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+        "source_version_id": "sv:arxiv-2010.11949v1",
+        "source_url": "https://arxiv.org/pdf/2010.11949v1"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We train our CNN using the transfer learning method, used by George\net al. (2017). We take a CNN that was pre-trained on ImageNet – a\nlarge dataset of over 1 million images in 1000 diﬀerent classes – and\nﬁne-tune its weights by re-training it on the dataset described above.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:49.990724+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+        "source_version_id": "sv:arxiv-2010.11949v1",
+        "source_url": "https://arxiv.org/pdf/2010.11949v1"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We adapt ResNet152V2 for our task by removing the output layer\nas well as the global average pool layer just before it, and replacing\nthem with a classiﬁcation network for classifying the 20 classes in\nour dataset. The input layer of our classiﬁcation network is a global\nmax pool layer, the output layer is a fully connected layer with 20\nneurons and softmax activation, and we experimented with several\narchitectures for the network layers in between. Ultimately the chosen\narchitecture is a single fully connected layer with 100 neurons and\nReLU activation between the input and output layers, since this seems\nto provide suﬃcient information with little redundancy. A summary\nof the architecture of our network is given in Fig. 1.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:49.990724+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+        "source_version_id": "sv:arxiv-2010.11949v1",
+        "source_url": "https://arxiv.org/pdf/2010.11949v1"
+      },
+      {
+        "model_type": "umap",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Next,\nwe perform dimensionality reduction using the UMAP algorithm\n(McInnes et al. 2018), which can compute a mapping between the\n100D latent space and a lower dimensional space. We compute such\na mapping to a 2D space (which we refer to as the map space) by\ntraining the UMAP algorithm on the latent features of the training\nexamples in our dataset. The key in this step is to reduce the dimen-\nsionality of the data, to something manageable by a human, while\npreserving as much as possible the structure of the manifold in which\nthe data reside.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:49.990724+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+        "source_version_id": "sv:arxiv-2010.11949v1",
+        "source_url": "https://arxiv.org/pdf/2010.11949v1"
+      },
+      {
+        "model_type": "kernel_density_estimation",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Now, we estimate the sample distribution of points in the map\nspace using kernel density estimation. Each point in the sample is\nassigned a normalized kernel centered around it, and the kernels\nof all the points are summed and normalized to give the estimated\ndistribution. We use the scikit-learn implementation to compute\nthis estimated distribution, with a Gaussian kernel and a value of\n0.3 for the bandwidth parameter. The sample used to compute this\nestimation is the training set.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:49.990724+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+        "source_version_id": "sv:arxiv-2010.11949v1",
+        "source_url": "https://arxiv.org/pdf/2010.11949v1"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MarianerSemisupervisedMachineLearning",
+            "source": {
+              "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+              "source_version_id": "sv:arxiv-2010.11949v1",
+              "source_url": "https://arxiv.org/pdf/2010.11949v1"
+            },
+            "pdf_page": 3,
+            "quote": "We train our CNN using the transfer learning method, used by George\net al. (2017). We take a CNN that was pre-trained on ImageNet – a\nlarge dataset of over 1 million images in 1000 diﬀerent classes – and\nﬁne-tune its weights by re-training it on the dataset described above.",
+            "reviewed_at": "2026-12-12T02:29:49.990724+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MarianerSemisupervisedMachineLearning",
+            "source": {
+              "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+              "source_version_id": "sv:arxiv-2010.11949v1",
+              "source_url": "https://arxiv.org/pdf/2010.11949v1"
+            },
+            "pdf_page": 3,
+            "quote": "We adapt ResNet152V2 for our task by removing the output layer\nas well as the global average pool layer just before it, and replacing\nthem with a classiﬁcation network for classifying the 20 classes in\nour dataset. The input layer of our classiﬁcation network is a global\nmax pool layer, the output layer is a fully connected layer with 20\nneurons and softmax activation, and we experimented with several\narchitectures for the network layers in between. Ultimately the chosen\narchitecture is a single fully connected layer with 100 neurons and\nReLU activation between the input and output layers, since this seems\nto provide suﬃcient information with little redundancy. A summary\nof the architecture of our network is given in Fig. 1.",
+            "reviewed_at": "2026-12-12T02:29:49.990724+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "kernel_density_estimation",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MarianerSemisupervisedMachineLearning",
+            "source": {
+              "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+              "source_version_id": "sv:arxiv-2010.11949v1",
+              "source_url": "https://arxiv.org/pdf/2010.11949v1"
+            },
+            "pdf_page": 4,
+            "quote": "Now, we estimate the sample distribution of points in the map\nspace using kernel density estimation. Each point in the sample is\nassigned a normalized kernel centered around it, and the kernels\nof all the points are summed and normalized to give the estimated\ndistribution. We use the scikit-learn implementation to compute\nthis estimated distribution, with a Gaussian kernel and a value of\n0.3 for the bandwidth parameter. The sample used to compute this\nestimation is the training set.",
+            "reviewed_at": "2026-12-12T02:29:49.990724+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "resnet",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MarianerSemisupervisedMachineLearning",
+            "source": {
+              "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+              "source_version_id": "sv:arxiv-2010.11949v1",
+              "source_url": "https://arxiv.org/pdf/2010.11949v1"
+            },
+            "pdf_page": 3,
+            "quote": "We train our CNN using the transfer learning method, used by George\net al. (2017). We take a CNN that was pre-trained on ImageNet – a\nlarge dataset of over 1 million images in 1000 diﬀerent classes – and\nﬁne-tune its weights by re-training it on the dataset described above.",
+            "reviewed_at": "2026-12-12T02:29:49.990724+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MarianerSemisupervisedMachineLearning",
+            "source": {
+              "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+              "source_version_id": "sv:arxiv-2010.11949v1",
+              "source_url": "https://arxiv.org/pdf/2010.11949v1"
+            },
+            "pdf_page": 3,
+            "quote": "We adapt ResNet152V2 for our task by removing the output layer\nas well as the global average pool layer just before it, and replacing\nthem with a classiﬁcation network for classifying the 20 classes in\nour dataset. The input layer of our classiﬁcation network is a global\nmax pool layer, the output layer is a fully connected layer with 20\nneurons and softmax activation, and we experimented with several\narchitectures for the network layers in between. Ultimately the chosen\narchitecture is a single fully connected layer with 100 neurons and\nReLU activation between the input and output layers, since this seems\nto provide suﬃcient information with little redundancy. A summary\nof the architecture of our network is given in Fig. 1.",
+            "reviewed_at": "2026-12-12T02:29:49.990724+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "umap",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MarianerSemisupervisedMachineLearning",
+            "source": {
+              "asset_id": "sha256:ade8e38dcfd8213d17047470843926a2073f638c3ffa245e5841976c67190b6a",
+              "source_version_id": "sv:arxiv-2010.11949v1",
+              "source_url": "https://arxiv.org/pdf/2010.11949v1"
+            },
+            "pdf_page": 4,
+            "quote": "Next,\nwe perform dimensionality reduction using the UMAP algorithm\n(McInnes et al. 2018), which can compute a mapping between the\n100D latent space and a lower dimensional space. We compute such\na mapping to a 2D space (which we refer to as the map space) by\ntraining the UMAP algorithm on the latent features of the training\nexamples in our dataset. The key in this step is to reduce the dimen-\nsionality of the data, to something manageable by a human, while\npreserving as much as possible the structure of the manifold in which\nthe data reside.",
+            "reviewed_at": "2026-12-12T02:29:49.990724+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -408213,7 +409325,9 @@
         "detection"
       ],
       "model_types": [
-        "cnn"
+        "cnn",
+        "naive_bayes",
+        "svm"
       ],
       "confidence": 0.95
     },
@@ -408301,28 +409415,167 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains and tests one-, two- and three-stack convolution/ReLU/pooling classifiers under repeated cross-validation. The target trains a linear-kernel support-vector comparator on flattened normalized spectrogram inputs and reports its ROC beside the CNN. The target fits a Gaussian naive-Bayes comparator by maximum likelihood and evaluates it alongside the trained CNN and SVM.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "These substages are imple-\nmented through layers that, as a whole, deﬁne a stack.\nThen, this stack can be connected to a second stack, and\nso on, until last stack is connected to the classiﬁer. As it\nwill be seen later, for our hyperparameter adjustments,\nwe tested CNN architectures with 1, 2, and 3 stacks.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:50.543326+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+        "source_version_id": "sv:arxiv-2009.04088v1",
+        "source_url": "https://arxiv.org/pdf/2009.04088v1"
       },
       {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "Here we will\npresent two ROC comparative analyses, one for H1 data\nand other for L1 data, where each one will contrast per-\nformances of our CNN with other two classic ML models,\nnamely Naive Bayes (NB) and Support Vector Machines\n(SVM).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:50.543326+00:00",
+        "pdf_page": 21,
+        "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+        "source_version_id": "sv:arxiv-2009.04088v1",
+        "source_url": "https://arxiv.org/pdf/2009.04088v1"
+      },
+      {
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "For NB model,\nwe assume that our train set follows a Gaussian distribu-\ntion, with mean and variance obtained from to the max-\nimum likelihood estimation (MLE). For SVM model, on\nthe other hand, we applied a normalization for each com-\nponent of xi along all training samples, and we used a\nlinear kernel.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:50.543326+00:00",
+        "pdf_page": 21,
+        "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+        "source_version_id": "sv:arxiv-2009.04088v1",
+        "source_url": "https://arxiv.org/pdf/2009.04088v1"
+      },
+      {
+        "model_type": "naive_bayes",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "Here we will\npresent two ROC comparative analyses, one for H1 data\nand other for L1 data, where each one will contrast per-\nformances of our CNN with other two classic ML models,\nnamely Naive Bayes (NB) and Support Vector Machines\n(SVM).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:50.543326+00:00",
+        "pdf_page": 21,
+        "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+        "source_version_id": "sv:arxiv-2009.04088v1",
+        "source_url": "https://arxiv.org/pdf/2009.04088v1"
+      },
+      {
+        "model_type": "naive_bayes",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "For NB model,\nwe assume that our train set follows a Gaussian distribu-\ntion, with mean and variance obtained from to the max-\nimum likelihood estimation (MLE). For SVM model, on\nthe other hand, we applied a normalization for each com-\nponent of xi along all training samples, and we used a\nlinear kernel.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:50.543326+00:00",
+        "pdf_page": 21,
+        "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+        "source_version_id": "sv:arxiv-2009.04088v1",
+        "source_url": "https://arxiv.org/pdf/2009.04088v1"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2021MoralesDeepLearningGravitational",
+            "source": {
+              "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+              "source_version_id": "sv:arxiv-2009.04088v1",
+              "source_url": "https://arxiv.org/pdf/2009.04088v1"
+            },
+            "pdf_page": 8,
+            "quote": "These substages are imple-\nmented through layers that, as a whole, deﬁne a stack.\nThen, this stack can be connected to a second stack, and\nso on, until last stack is connected to the classiﬁer. As it\nwill be seen later, for our hyperparameter adjustments,\nwe tested CNN architectures with 1, 2, and 3 stacks.",
+            "reviewed_at": "2026-12-12T02:29:50.543326+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "naive_bayes",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "2021MoralesDeepLearningGravitational",
+            "source": {
+              "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+              "source_version_id": "sv:arxiv-2009.04088v1",
+              "source_url": "https://arxiv.org/pdf/2009.04088v1"
+            },
+            "pdf_page": 21,
+            "quote": "Here we will\npresent two ROC comparative analyses, one for H1 data\nand other for L1 data, where each one will contrast per-\nformances of our CNN with other two classic ML models,\nnamely Naive Bayes (NB) and Support Vector Machines\n(SVM).",
+            "reviewed_at": "2026-12-12T02:29:50.543326+00:00"
+          },
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "2021MoralesDeepLearningGravitational",
+            "source": {
+              "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+              "source_version_id": "sv:arxiv-2009.04088v1",
+              "source_url": "https://arxiv.org/pdf/2009.04088v1"
+            },
+            "pdf_page": 21,
+            "quote": "For NB model,\nwe assume that our train set follows a Gaussian distribu-\ntion, with mean and variance obtained from to the max-\nimum likelihood estimation (MLE). For SVM model, on\nthe other hand, we applied a normalization for each com-\nponent of xi along all training samples, and we used a\nlinear kernel.",
+            "reviewed_at": "2026-12-12T02:29:50.543326+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "svm",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "2021MoralesDeepLearningGravitational",
+            "source": {
+              "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+              "source_version_id": "sv:arxiv-2009.04088v1",
+              "source_url": "https://arxiv.org/pdf/2009.04088v1"
+            },
+            "pdf_page": 21,
+            "quote": "Here we will\npresent two ROC comparative analyses, one for H1 data\nand other for L1 data, where each one will contrast per-\nformances of our CNN with other two classic ML models,\nnamely Naive Bayes (NB) and Support Vector Machines\n(SVM).",
+            "reviewed_at": "2026-12-12T02:29:50.543326+00:00"
+          },
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "2021MoralesDeepLearningGravitational",
+            "source": {
+              "asset_id": "sha256:8457c6589bfae0dd27198a28176f08e883eae29cebc31069b376ffb265cbf0ba",
+              "source_version_id": "sv:arxiv-2009.04088v1",
+              "source_url": "https://arxiv.org/pdf/2009.04088v1"
+            },
+            "pdf_page": 21,
+            "quote": "For NB model,\nwe assume that our train set follows a Gaussian distribu-\ntion, with mean and variance obtained from to the max-\nimum likelihood estimation (MLE). For SVM model, on\nthe other hand, we applied a normalization for each com-\nponent of xi along all training samples, and we used a\nlinear kernel.",
+            "reviewed_at": "2026-12-12T02:29:50.543326+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -438669,7 +439922,9 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "cnn"
+        "cnn",
+        "mixture_of_experts",
+        "resnet"
       ],
       "confidence": 0.95
     },
@@ -438781,25 +440036,224 @@
         "bayesian"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The thesis actually trains and compares dilated and residual convolutional ratio estimators on simulated gravitational-wave inference tasks. The thesis instantiates a ten-block residual convolutional ratio estimator and benchmarks its base and conditional variants in its architecture study. The actually benchmarked CondConv variant trains conditional expert kernels and a parameter-dependent routing MLP, selecting a thirty-two-expert configuration.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [
       "bayesian_inference"
     ],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We ﬁrst consider two base architectures: one based on dilated convolutions and the other\non a residual neural network. Variants of those architectures are then explored.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:51.276634+00:00",
+        "pdf_page": 36,
+        "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+        "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+        "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Residual neural network\nThe second architecture considered is a residual neural\nnetwork [He et al., 2016]. The skeleton is the same as for dilated convolutions showed in\nFigure 5.3. The signal is ﬁrst passed to a convolutional network mapping it to features\nthat are then concatenated to the parameters and fed to a multilayer perceptron. The\ndiﬀerence resides in the nature of the convolutional network. We here replace the 13\ndilated convolutions by 10 ResNet blocks. We will denote this architecture by resnet.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:51.276634+00:00",
+        "pdf_page": 37,
+        "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+        "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+        "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this section, we compare the performance of the diﬀerent neural network architectures\nconsidered. In total 6 architectures are considered: the two base architectures presented\nin Section 5.3.1 and their hyper network and conditionally parametrized convolutions\n(CondConv) variants presented in Section 5.3.2. We use as hyper network a 2-layer\nneural network such as suggested by Ha et al., 2016. Using an embedding size of 256\ngave the best results. When considering the CondConv variant, we also use a 2-layer\nmulti-layer perceptron as routing function.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:51.276634+00:00",
+        "pdf_page": 43,
+        "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+        "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+        "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Residual neural network\nThe second architecture considered is a residual neural\nnetwork [He et al., 2016]. The skeleton is the same as for dilated convolutions showed in\nFigure 5.3. The signal is ﬁrst passed to a convolutional network mapping it to features\nthat are then concatenated to the parameters and fed to a multilayer perceptron. The\ndiﬀerence resides in the nature of the convolutional network. We here replace the 13\ndilated convolutions by 10 ResNet blocks. We will denote this architecture by resnet.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:51.276634+00:00",
+        "pdf_page": 37,
+        "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+        "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+        "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this section, we compare the performance of the diﬀerent neural network architectures\nconsidered. In total 6 architectures are considered: the two base architectures presented\nin Section 5.3.1 and their hyper network and conditionally parametrized convolutions\n(CondConv) variants presented in Section 5.3.2. We use as hyper network a 2-layer\nneural network such as suggested by Ha et al., 2016. Using an embedding size of 256\ngave the best results. When considering the CondConv variant, we also use a 2-layer\nmulti-layer perceptron as routing function.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:51.276634+00:00",
+        "pdf_page": 43,
+        "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+        "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+        "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+      },
+      {
+        "model_type": "mixture_of_experts",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this section, we compare the performance of the diﬀerent neural network architectures\nconsidered. In total 6 architectures are considered: the two base architectures presented\nin Section 5.3.1 and their hyper network and conditionally parametrized convolutions\n(CondConv) variants presented in Section 5.3.2. We use as hyper network a 2-layer\nneural network such as suggested by Ha et al., 2016. Using an embedding size of 256\ngave the best results. When considering the CondConv variant, we also use a 2-layer\nmulti-layer perceptron as routing function.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:51.276634+00:00",
+        "pdf_page": 43,
+        "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+        "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+        "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+      },
+      {
+        "model_type": "mixture_of_experts",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We then evaluate how the performance of the CondConv architecture evolves with\nrespect to the number of channels and experts used. Results are shown in Table 6.3. As\nexpected, increasing the number of experts does not increase the prediction time and\nhence provides an interesting way to increase the model capacity. However, increasing\nthe number of experts does not increase signiﬁcantly the performance. In our experiment,\nthe 32 experts architecture gave the lowest binary cross-entropy. We will then use 32\nexperts in the rest of the work.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:29:51.276634+00:00",
+        "pdf_page": 44,
+        "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+        "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+        "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyMastersThesis",
+            "source": {
+              "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+              "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+              "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+            },
+            "pdf_page": 36,
+            "quote": "We ﬁrst consider two base architectures: one based on dilated convolutions and the other\non a residual neural network. Variants of those architectures are then explored.",
+            "reviewed_at": "2026-12-12T02:29:51.276634+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyMastersThesis",
+            "source": {
+              "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+              "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+              "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+            },
+            "pdf_page": 37,
+            "quote": "Residual neural network\nThe second architecture considered is a residual neural\nnetwork [He et al., 2016]. The skeleton is the same as for dilated convolutions showed in\nFigure 5.3. The signal is ﬁrst passed to a convolutional network mapping it to features\nthat are then concatenated to the parameters and fed to a multilayer perceptron. The\ndiﬀerence resides in the nature of the convolutional network. We here replace the 13\ndilated convolutions by 10 ResNet blocks. We will denote this architecture by resnet.",
+            "reviewed_at": "2026-12-12T02:29:51.276634+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyMastersThesis",
+            "source": {
+              "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+              "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+              "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+            },
+            "pdf_page": 43,
+            "quote": "In this section, we compare the performance of the diﬀerent neural network architectures\nconsidered. In total 6 architectures are considered: the two base architectures presented\nin Section 5.3.1 and their hyper network and conditionally parametrized convolutions\n(CondConv) variants presented in Section 5.3.2. We use as hyper network a 2-layer\nneural network such as suggested by Ha et al., 2016. Using an embedding size of 256\ngave the best results. When considering the CondConv variant, we also use a 2-layer\nmulti-layer perceptron as routing function.",
+            "reviewed_at": "2026-12-12T02:29:51.276634+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "mixture_of_experts",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyMastersThesis",
+            "source": {
+              "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+              "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+              "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+            },
+            "pdf_page": 43,
+            "quote": "In this section, we compare the performance of the diﬀerent neural network architectures\nconsidered. In total 6 architectures are considered: the two base architectures presented\nin Section 5.3.1 and their hyper network and conditionally parametrized convolutions\n(CondConv) variants presented in Section 5.3.2. We use as hyper network a 2-layer\nneural network such as suggested by Ha et al., 2016. Using an embedding size of 256\ngave the best results. When considering the CondConv variant, we also use a 2-layer\nmulti-layer perceptron as routing function.",
+            "reviewed_at": "2026-12-12T02:29:51.276634+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyMastersThesis",
+            "source": {
+              "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+              "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+              "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+            },
+            "pdf_page": 44,
+            "quote": "We then evaluate how the performance of the CondConv architecture evolves with\nrespect to the number of channels and experts used. Results are shown in Table 6.3. As\nexpected, increasing the number of experts does not increase the prediction time and\nhence provides an interesting way to increase the model capacity. However, increasing\nthe number of experts does not increase signiﬁcantly the performance. In our experiment,\nthe 32 experts architecture gave the lowest binary cross-entropy. We will then use 32\nexperts in the rest of the work.",
+            "reviewed_at": "2026-12-12T02:29:51.276634+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "resnet",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyMastersThesis",
+            "source": {
+              "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+              "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+              "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+            },
+            "pdf_page": 37,
+            "quote": "Residual neural network\nThe second architecture considered is a residual neural\nnetwork [He et al., 2016]. The skeleton is the same as for dilated convolutions showed in\nFigure 5.3. The signal is ﬁrst passed to a convolutional network mapping it to features\nthat are then concatenated to the parameters and fed to a multilayer perceptron. The\ndiﬀerence resides in the nature of the convolutional network. We here replace the 13\ndilated convolutions by 10 ResNet blocks. We will denote this architecture by resnet.",
+            "reviewed_at": "2026-12-12T02:29:51.276634+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020DelaunoyMastersThesis",
+            "source": {
+              "asset_id": "sha256:484446bfb80c583686aeffa5e7dfc68a0f30cb34dd30b695bfb3c1504f7a9caa",
+              "source_version_id": "sv:handle-2268.2-10554-bitstream14",
+              "source_url": "https://matheo.uliege.be/bitstream/2268.2/10554/14/thesis.pdf"
+            },
+            "pdf_page": 43,
+            "quote": "In this section, we compare the performance of the diﬀerent neural network architectures\nconsidered. In total 6 architectures are considered: the two base architectures presented\nin Section 5.3.1 and their hyper network and conditionally parametrized convolutions\n(CondConv) variants presented in Section 5.3.2. We use as hyper network a 2-layer\nneural network such as suggested by Ha et al., 2016. Using an embedding size of 256\ngave the best results. When considering the CondConv variant, we also use a 2-layer\nmulti-layer perceptron as routing function.",
+            "reviewed_at": "2026-12-12T02:29:51.276634+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -439269,28 +440723,74 @@
         "detection"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target trains a three-layer one-dimensional convolutional classifier on ranked continuous-wave candidate descriptors and evaluates CW, noise and line classes.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The architecture of our ML model were as follows. The CNN contained three\nconvolutional layers (40, 40, 20 with kernels of length 3) and two fully-connected\nlayers (200, 100). These layers incorporated the ReLU activation functions. The ﬁnal\nlayer was a fully-connected layer with 3 neurons and softmax activation function. We\nadded dropout (Goodfellow et al., 2016) to convolutional layers to avoid overﬁtting.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:31:00.249047+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:96dd4ca8921c0b4ae5a6e6b63ee09b454554c391ec0f4ad282c79d7ae9ea9b44",
+        "source_version_id": "sv:repository-snapshot-sha256-96dd4ca8921c0b4ae5a6",
+        "source_url": "https://www.pta.edu.pl/pliki/proc/vol10/v10p33.pdf"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "CNN described in previous section was trained on the generated datasets. During\nthe training, CNN was able to correctly classify 93% of all signal candidates. To\nconﬁrm this result, CNN was tested against unkown samples after the training (on\nthe test set). The result is shown on Fig. 3 in the form of a confusion matrix.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:31:00.249047+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:96dd4ca8921c0b4ae5a6e6b63ee09b454554c391ec0f4ad282c79d7ae9ea9b44",
+        "source_version_id": "sv:repository-snapshot-sha256-96dd4ca8921c0b4ae5a6",
+        "source_url": "https://www.pta.edu.pl/pliki/proc/vol10/v10p33.pdf"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MorawskiMachineLearningClassification",
+            "source": {
+              "asset_id": "sha256:96dd4ca8921c0b4ae5a6e6b63ee09b454554c391ec0f4ad282c79d7ae9ea9b44",
+              "source_version_id": "sv:repository-snapshot-sha256-96dd4ca8921c0b4ae5a6",
+              "source_url": "https://www.pta.edu.pl/pliki/proc/vol10/v10p33.pdf"
+            },
+            "pdf_page": 5,
+            "quote": "The architecture of our ML model were as follows. The CNN contained three\nconvolutional layers (40, 40, 20 with kernels of length 3) and two fully-connected\nlayers (200, 100). These layers incorporated the ReLU activation functions. The ﬁnal\nlayer was a fully-connected layer with 3 neurons and softmax activation function. We\nadded dropout (Goodfellow et al., 2016) to convolutional layers to avoid overﬁtting.",
+            "reviewed_at": "2026-12-12T02:31:00.249047+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020MorawskiMachineLearningClassification",
+            "source": {
+              "asset_id": "sha256:96dd4ca8921c0b4ae5a6e6b63ee09b454554c391ec0f4ad282c79d7ae9ea9b44",
+              "source_version_id": "sv:repository-snapshot-sha256-96dd4ca8921c0b4ae5a6",
+              "source_url": "https://www.pta.edu.pl/pliki/proc/vol10/v10p33.pdf"
+            },
+            "pdf_page": 5,
+            "quote": "CNN described in previous section was trained on the generated datasets. During\nthe training, CNN was able to correctly classify 93% of all signal candidates. To\nconﬁrm this result, CNN was tested against unkown samples after the training (on\nthe test set). The result is shown on Fig. 3 in the form of a confusion matrix.",
+            "reviewed_at": "2026-12-12T02:31:00.249047+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -444209,7 +445709,7 @@
         "detection"
       ],
       "model_types": [
-        "cnn"
+        "neural_network"
       ],
       "confidence": 0.75
     },
@@ -444275,24 +445775,79 @@
       "task_types": [
         "detection",
         "classification"
+      ],
+      "model_types": [
+        "cnn"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The literal convolutional-neural-network passage concerns neutrino-event classification; its GW section describes deep/neural models without specifying a target CNN architecture. The expert recommendation substantively discusses neural learning for GW detection, parameter inference and expansion to BNS/NSBH signal manifolds; it does not perform these experiments itself.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "neural_network",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "DL prototypes have been developed for real-time detection and\nparameter estimation of non-spinning black holes on quasi-circular orbits that describe a 2D signal manifold (parametrized by\nthe masses of the binary components (m1, m2)), both in the context of simulated LIGO noise45 and raw advanced LIGO noise46.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:31:20.422245+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:ab591a3ff9f9033d22763b7e7747654bd1825cb2d5a93a3d2a54cad89baa0008",
+        "source_version_id": "sv:arxiv-1911.11779v1",
+        "source_url": "https://arxiv.org/pdf/1911.11779v1"
+      },
+      {
+        "model_type": "neural_network",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "There is a pressing need to expand the scope of existing DL algorithms to cover the entire signal manifold that is available\nto existing GW detectors, and to enable real-time detection and characterization of BNS and NSBH mergers. These neural\nnetwork models will have to be trained with signiﬁcantly longer waveform signals.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:31:20.422245+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:ab591a3ff9f9033d22763b7e7747654bd1825cb2d5a93a3d2a54cad89baa0008",
+        "source_version_id": "sv:arxiv-1911.11779v1",
+        "source_url": "https://arxiv.org/pdf/1911.11779v1"
       }
     ],
     "model_usage": [
       {
-        "model_type": "cnn",
+        "model_type": "neural_network",
         "usage_roles": [
-          "unreviewed"
+          "discussion"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "huerta2019enabling",
+            "source": {
+              "asset_id": "sha256:ab591a3ff9f9033d22763b7e7747654bd1825cb2d5a93a3d2a54cad89baa0008",
+              "source_version_id": "sv:arxiv-1911.11779v1",
+              "source_url": "https://arxiv.org/pdf/1911.11779v1"
+            },
+            "pdf_page": 3,
+            "quote": "DL prototypes have been developed for real-time detection and\nparameter estimation of non-spinning black holes on quasi-circular orbits that describe a 2D signal manifold (parametrized by\nthe masses of the binary components (m1, m2)), both in the context of simulated LIGO noise45 and raw advanced LIGO noise46.",
+            "reviewed_at": "2026-12-12T02:31:20.422245+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "huerta2019enabling",
+            "source": {
+              "asset_id": "sha256:ab591a3ff9f9033d22763b7e7747654bd1825cb2d5a93a3d2a54cad89baa0008",
+              "source_version_id": "sv:arxiv-1911.11779v1",
+              "source_url": "https://arxiv.org/pdf/1911.11779v1"
+            },
+            "pdf_page": 4,
+            "quote": "There is a pressing need to expand the scope of existing DL algorithms to cover the entire signal manifold that is available\nto existing GW detectors, and to enable real-time detection and characterization of BNS and NSBH mergers. These neural\nnetwork models will have to be trained with signiﬁcantly longer waveform signals.",
+            "reviewed_at": "2026-12-12T02:31:20.422245+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -448180,28 +449735,74 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains a convolutional detector with persistence-vector plus signal inputs and compares representations on simulated GW data.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The raw signal is then concatenated with Π:\nx = (signal, Π).\n(7)\nThe resulting vector x is of ﬁxed size and ready for input\ninto the CNN.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:31:20.735988+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:73fc2d4e5db682190646f151a16039a8215f908d3216ba545c5e246041c5a6b4",
+        "source_version_id": "sv:arxiv-1910.08245v1",
+        "source_url": "https://arxiv.org/pdf/1910.08245v1"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We used mean-squared error for the\nloss function and Adam optimizer [17] for optimization.\nFive epochs were used for training.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:31:20.735988+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:73fc2d4e5db682190646f151a16039a8215f908d3216ba545c5e246041c5a6b4",
+        "source_version_id": "sv:arxiv-1910.08245v1",
+        "source_url": "https://arxiv.org/pdf/1910.08245v1"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2019BrestenDetectionGravitationalWaves",
+            "source": {
+              "asset_id": "sha256:73fc2d4e5db682190646f151a16039a8215f908d3216ba545c5e246041c5a6b4",
+              "source_version_id": "sv:arxiv-1910.08245v1",
+              "source_url": "https://arxiv.org/pdf/1910.08245v1"
+            },
+            "pdf_page": 3,
+            "quote": "The raw signal is then concatenated with Π:\nx = (signal, Π).\n(7)\nThe resulting vector x is of ﬁxed size and ready for input\ninto the CNN.",
+            "reviewed_at": "2026-12-12T02:31:20.735988+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2019BrestenDetectionGravitationalWaves",
+            "source": {
+              "asset_id": "sha256:73fc2d4e5db682190646f151a16039a8215f908d3216ba545c5e246041c5a6b4",
+              "source_version_id": "sv:arxiv-1910.08245v1",
+              "source_url": "https://arxiv.org/pdf/1910.08245v1"
+            },
+            "pdf_page": 3,
+            "quote": "We used mean-squared error for the\nloss function and Adam optimizer [17] for optimization.\nFive epochs were used for training.",
+            "reviewed_at": "2026-12-12T02:31:20.735988+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -453220,28 +454821,74 @@
         "classification"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target trains a four-convolution-layer one-dimensional classifier on simulated merger-plus-noise examples for BNS/BBH/noise discrimination.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The neural network used here is a convolutional neu-\nral network (CNN) [28] and has 4 convolutional and 4\npooling layers, followed by 2 dense fully connected lay-\ners. The ﬁlter sizes of the convolutional layers are 32, 64,\n128 and 256 respectively, and the sizes of the dense layers\nare 128 and 64. We used kernel sizes of 16, 8, 8 and 8\nfor the convolutional layers and 4 for all pooling layers.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:31:21.069298+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:2be596181bc85ac05ddd2e95d8d0faee0d7369ef1b5a968e20908289e4950265",
+        "source_version_id": "sv:arxiv-1908.03151v2",
+        "source_url": "https://arxiv.org/pdf/1908.03151v2"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The network design is optimized by ﬁne-\ntuning multiple hyper-parameters, which include here the\nnumber and type of network layers, the number of neurons\nin each layer, max-pooling parameters, and type of acti-\nvation functions. The optimal network architecture was\ndetermined through multiple experiments and tuning of\nthe hyper-parameters.\nWe show the architecture of the\nﬁnal network in Table 1.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:31:21.069298+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:2be596181bc85ac05ddd2e95d8d0faee0d7369ef1b5a968e20908289e4950265",
+        "source_version_id": "sv:arxiv-1908.03151v2",
+        "source_url": "https://arxiv.org/pdf/1908.03151v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020KrastevRealtimeDetection",
+            "source": {
+              "asset_id": "sha256:2be596181bc85ac05ddd2e95d8d0faee0d7369ef1b5a968e20908289e4950265",
+              "source_version_id": "sv:arxiv-1908.03151v2",
+              "source_url": "https://arxiv.org/pdf/1908.03151v2"
+            },
+            "pdf_page": 3,
+            "quote": "The neural network used here is a convolutional neu-\nral network (CNN) [28] and has 4 convolutional and 4\npooling layers, followed by 2 dense fully connected lay-\ners. The ﬁlter sizes of the convolutional layers are 32, 64,\n128 and 256 respectively, and the sizes of the dense layers\nare 128 and 64. We used kernel sizes of 16, 8, 8 and 8\nfor the convolutional layers and 4 for all pooling layers.",
+            "reviewed_at": "2026-12-12T02:31:21.069298+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2020KrastevRealtimeDetection",
+            "source": {
+              "asset_id": "sha256:2be596181bc85ac05ddd2e95d8d0faee0d7369ef1b5a968e20908289e4950265",
+              "source_version_id": "sv:arxiv-1908.03151v2",
+              "source_url": "https://arxiv.org/pdf/1908.03151v2"
+            },
+            "pdf_page": 3,
+            "quote": "The network design is optimized by ﬁne-\ntuning multiple hyper-parameters, which include here the\nnumber and type of network layers, the number of neurons\nin each layer, max-pooling parameters, and type of acti-\nvation functions. The optimal network architecture was\ndetermined through multiple experiments and tuning of\nthe hyper-parameters.\nWe show the architecture of the\nﬁnal network in Table 1.",
+            "reviewed_at": "2026-12-12T02:31:21.069298+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -454270,28 +455917,74 @@
         "detection"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains distinct 1D and 2D convolutional classifiers on continuous-wave F-statistic candidate distributions and compares their outputs.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The generated datasets required two diﬀerent implementations of the CNN. Overall we\ntested more than 50 architectures ranging 2 −6 convolutional layers and 1 −4 fully\nconnected layers for both models. Final layouts are shown in Figs. 5a and 5b. The\narchitectures which were ﬁnally chosen are based on the compromise between the model\naccuracy and the training time. Models larger than those speciﬁed in Fig. 5a and 5b\nachieved similar performance, but at the cost of signiﬁcantly longer training time.\nIn case of 1D CNN, the classiﬁer containing three convolutional layers and two\nfully connected layers yielded the highest accuracy (more than 94% for the whole\nvalidation/test datasets).\nWhereas the 2D CNN required four convolutional layers\nand two fully connected layers to reach the highest accuracy",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:32:08.119094+00:00",
+        "pdf_page": 10,
+        "asset_id": "sha256:3045922a9afe47488e057c957e759803d8e03beb212ebdd12ca45c181555fa54",
+        "source_version_id": "sv:arxiv-1907.06917v2",
+        "source_url": "https://arxiv.org/pdf/1907.06917v2"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To avoid overﬁtting we included dropout [44] in the architecture of both models.\nThe ﬁnal set of hyperparameters used for the training was the following for both\nimplementations (deﬁnitions of all parameters speciﬁed here can be found in [26]): ReLU\nas the activation function for hidden layers, softmax as the activation function for output\nlater, cross-entropy loss function, ADAM optimizer [45], batch size of 128, and 0.001\nlearning rate (see Fig. 5a and 5b for other details). The total number of parameters\nused in our models were the following: 52503 for the 1D CNN, and 398083 for the 2D\nCNN.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:32:08.119094+00:00",
+        "pdf_page": 11,
+        "asset_id": "sha256:3045922a9afe47488e057c957e759803d8e03beb212ebdd12ca45c181555fa54",
+        "source_version_id": "sv:arxiv-1907.06917v2",
+        "source_url": "https://arxiv.org/pdf/1907.06917v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "morawski2020convolutional",
+            "source": {
+              "asset_id": "sha256:3045922a9afe47488e057c957e759803d8e03beb212ebdd12ca45c181555fa54",
+              "source_version_id": "sv:arxiv-1907.06917v2",
+              "source_url": "https://arxiv.org/pdf/1907.06917v2"
+            },
+            "pdf_page": 10,
+            "quote": "The generated datasets required two diﬀerent implementations of the CNN. Overall we\ntested more than 50 architectures ranging 2 −6 convolutional layers and 1 −4 fully\nconnected layers for both models. Final layouts are shown in Figs. 5a and 5b. The\narchitectures which were ﬁnally chosen are based on the compromise between the model\naccuracy and the training time. Models larger than those speciﬁed in Fig. 5a and 5b\nachieved similar performance, but at the cost of signiﬁcantly longer training time.\nIn case of 1D CNN, the classiﬁer containing three convolutional layers and two\nfully connected layers yielded the highest accuracy (more than 94% for the whole\nvalidation/test datasets).\nWhereas the 2D CNN required four convolutional layers\nand two fully connected layers to reach the highest accuracy",
+            "reviewed_at": "2026-12-12T02:32:08.119094+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "morawski2020convolutional",
+            "source": {
+              "asset_id": "sha256:3045922a9afe47488e057c957e759803d8e03beb212ebdd12ca45c181555fa54",
+              "source_version_id": "sv:arxiv-1907.06917v2",
+              "source_url": "https://arxiv.org/pdf/1907.06917v2"
+            },
+            "pdf_page": 11,
+            "quote": "To avoid overﬁtting we included dropout [44] in the architecture of both models.\nThe ﬁnal set of hyperparameters used for the training was the following for both\nimplementations (deﬁnitions of all parameters speciﬁed here can be found in [26]): ReLU\nas the activation function for hidden layers, softmax as the activation function for output\nlater, cross-entropy loss function, ADAM optimizer [45], batch size of 128, and 0.001\nlearning rate (see Fig. 5a and 5b for other details). The total number of parameters\nused in our models were the following: 52503 for the 1D CNN, and 398083 for the 2D\nCNN.",
+            "reviewed_at": "2026-12-12T02:32:08.119094+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -462063,28 +463756,74 @@
         "anomaly_detection"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The paper actually trains a fully convolutional two-detector trigger generator with twelve dilated convolution blocks, distinct from its critique of other classifiers.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In practice, we use a stack of 12 (convolutional) blocks,\neach based on a dilated convolutional layer with 512 convolu-\ntional kernels of size 2. Empirically, we found that increasing\nthe number of channels used in the convolutional blocks gen-\nerally improves the overall performance. However, memory\nlimitations during training upper-bounded the number of\nchannels to 512. Within each block, the convolutional layer\nitself is followed by a non-linear activation function, namely\na rectiﬁed linear unit (ReLU). We did not use any regulariza-\ntion techniques such as dropout or batch normalization.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:32:08.455543+00:00",
+        "pdf_page": 11,
+        "asset_id": "sha256:834742baa1f5936d87a70a6b6fab1a5d66733bf99bffa586ead7c4bd622f7ad9",
+        "source_version_id": "sv:arxiv-1904.08693v2",
+        "source_url": "https://arxiv.org/pdf/1904.08693v2"
       },
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In practice, we have trained our network for 64 epochs on\nthe full training set using 5 NVIDIA Tesla V100 GPUs, each\nwith 32 GB of memory. In total, training the model took\napproximately 30 hours on our hardware. This was deemed\nsuﬃcient, as the network started to show signs of overﬁtting\nafter approximately 30 epochs. As mentioned above, how-\never, at test time (i.e., for all evaluation experiments) we only\nused the model checkpoint with the lowest validation loss.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:32:08.455543+00:00",
+        "pdf_page": 12,
+        "asset_id": "sha256:834742baa1f5936d87a70a6b6fab1a5d66733bf99bffa586ead7c4bd622f7ad9",
+        "source_version_id": "sv:arxiv-1904.08693v2",
+        "source_url": "https://arxiv.org/pdf/1904.08693v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2019GebhardConvolutionalNeuralNetworks",
+            "source": {
+              "asset_id": "sha256:834742baa1f5936d87a70a6b6fab1a5d66733bf99bffa586ead7c4bd622f7ad9",
+              "source_version_id": "sv:arxiv-1904.08693v2",
+              "source_url": "https://arxiv.org/pdf/1904.08693v2"
+            },
+            "pdf_page": 11,
+            "quote": "In practice, we use a stack of 12 (convolutional) blocks,\neach based on a dilated convolutional layer with 512 convolu-\ntional kernels of size 2. Empirically, we found that increasing\nthe number of channels used in the convolutional blocks gen-\nerally improves the overall performance. However, memory\nlimitations during training upper-bounded the number of\nchannels to 512. Within each block, the convolutional layer\nitself is followed by a non-linear activation function, namely\na rectiﬁed linear unit (ReLU). We did not use any regulariza-\ntion techniques such as dropout or batch normalization.",
+            "reviewed_at": "2026-12-12T02:32:08.455543+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2019GebhardConvolutionalNeuralNetworks",
+            "source": {
+              "asset_id": "sha256:834742baa1f5936d87a70a6b6fab1a5d66733bf99bffa586ead7c4bd622f7ad9",
+              "source_version_id": "sv:arxiv-1904.08693v2",
+              "source_url": "https://arxiv.org/pdf/1904.08693v2"
+            },
+            "pdf_page": 12,
+            "quote": "In practice, we have trained our network for 64 epochs on\nthe full training set using 5 NVIDIA Tesla V100 GPUs, each\nwith 32 GB of memory. In total, training the model took\napproximately 30 hours on our hardware. This was deemed\nsuﬃcient, as the network started to show signs of overﬁtting\nafter approximately 30 epochs. As mentioned above, how-\never, at test time (i.e., for all evaluation experiments) we only\nused the model checkpoint with the lowest validation loss.",
+            "reviewed_at": "2026-12-12T02:32:08.455543+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -462505,7 +464244,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-12T02:33:21+00:00",
+      "checked_at": "2026-12-12T02:53:58+00:00",
       "date": "2019-09-30",
       "dates": {
         "published": "2019-09-30",
@@ -464035,7 +465774,8 @@
         "detection"
       ],
       "model_types": [
-        "cnn"
+        "cnn",
+        "siamese_network"
       ],
       "confidence": 0.95
     },
@@ -464115,23 +465855,133 @@
         "classical_ml"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target trains a VGG16-based convolutional embedding on labeled Gravity Spy image pairs, then applies the learned representation to novel-glitch similarity search. The same learned embedding function is applied to both images in a pair and trained with a same-class/different-class contrastive distance loss.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Using pairs of labeled\nimages as input, the neural network is trained by solving\nfor the fθ that minimizes the function\nL =\nN\nX\ni=1\nl(yi, xi\n1, xi\n2)\n=\nN\nX\ni=1\nyidist\n\u0000fθ(xi\n1), fθ(xi\n2)\n\u0001\n(1)\n+ (1 −yi) max\n\b\n0, m −dist\n\u0000fθ(xi\n1), fθ(xi\n2)\n\u0001\t\n.\nHere N is the number of training pairs; xi\n1 and xi\n2 are the\nfirst and second items of the i-th pair; yi is the binary\nlabel of the i-th pair, which is one when the two items of",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:32:08.726862+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:b7bce582579a1e3363fa72f561f06b3b8d9c65c0a61f168049113f964f957d8f",
+        "source_version_id": "sv:arxiv-1903.04058v2",
+        "source_url": "https://arxiv.org/pdf/1903.04058v2"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "A convolutional neural network mod-\nels the nonlinear function fθ by adding a fully connected\ndense layer onto the pre-trained VGG16 network [30].\nThe VGG16 network consists of 13 convolutional layers\nand 2 fully connected layers and was pre-trained on the\nImageNet [31] database of images. We use the cosine dis-\ntance metric as our distance function,2 and to train the\nmodel we use the Gravity Spy training set described in\n[32]. Each glitch is portrayed as four spectrograms with",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:32:08.726862+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:b7bce582579a1e3363fa72f561f06b3b8d9c65c0a61f168049113f964f957d8f",
+        "source_version_id": "sv:arxiv-1903.04058v2",
+        "source_url": "https://arxiv.org/pdf/1903.04058v2"
+      },
+      {
+        "model_type": "siamese_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Using pairs of labeled\nimages as input, the neural network is trained by solving\nfor the fθ that minimizes the function\nL =\nN\nX\ni=1\nl(yi, xi\n1, xi\n2)\n=\nN\nX\ni=1\nyidist\n\u0000fθ(xi\n1), fθ(xi\n2)\n\u0001\n(1)\n+ (1 −yi) max\n\b\n0, m −dist\n\u0000fθ(xi\n1), fθ(xi\n2)\n\u0001\t\n.\nHere N is the number of training pairs; xi\n1 and xi\n2 are the\nfirst and second items of the i-th pair; yi is the binary\nlabel of the i-th pair, which is one when the two items of",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:32:08.726862+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:b7bce582579a1e3363fa72f561f06b3b8d9c65c0a61f168049113f964f957d8f",
+        "source_version_id": "sv:arxiv-1903.04058v2",
+        "source_url": "https://arxiv.org/pdf/1903.04058v2"
+      },
+      {
+        "model_type": "siamese_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "A convolutional neural network mod-\nels the nonlinear function fθ by adding a fully connected\ndense layer onto the pre-trained VGG16 network [30].\nThe VGG16 network consists of 13 convolutional layers\nand 2 fully connected layers and was pre-trained on the\nImageNet [31] database of images. We use the cosine dis-\ntance metric as our distance function,2 and to train the\nmodel we use the Gravity Spy training set described in\n[32]. Each glitch is portrayed as four spectrograms with",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:32:08.726862+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:b7bce582579a1e3363fa72f561f06b3b8d9c65c0a61f168049113f964f957d8f",
+        "source_version_id": "sv:arxiv-1903.04058v2",
+        "source_url": "https://arxiv.org/pdf/1903.04058v2"
       }
     ],
     "model_usage": [
       {
         "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "coughlin2019classifying",
+            "source": {
+              "asset_id": "sha256:b7bce582579a1e3363fa72f561f06b3b8d9c65c0a61f168049113f964f957d8f",
+              "source_version_id": "sv:arxiv-1903.04058v2",
+              "source_url": "https://arxiv.org/pdf/1903.04058v2"
+            },
+            "pdf_page": 2,
+            "quote": "Using pairs of labeled\nimages as input, the neural network is trained by solving\nfor the fθ that minimizes the function\nL =\nN\nX\ni=1\nl(yi, xi\n1, xi\n2)\n=\nN\nX\ni=1\nyidist\n\u0000fθ(xi\n1), fθ(xi\n2)\n\u0001\n(1)\n+ (1 −yi) max\n\b\n0, m −dist\n\u0000fθ(xi\n1), fθ(xi\n2)\n\u0001\t\n.\nHere N is the number of training pairs; xi\n1 and xi\n2 are the\nfirst and second items of the i-th pair; yi is the binary\nlabel of the i-th pair, which is one when the two items of",
+            "reviewed_at": "2026-12-12T02:32:08.726862+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "coughlin2019classifying",
+            "source": {
+              "asset_id": "sha256:b7bce582579a1e3363fa72f561f06b3b8d9c65c0a61f168049113f964f957d8f",
+              "source_version_id": "sv:arxiv-1903.04058v2",
+              "source_url": "https://arxiv.org/pdf/1903.04058v2"
+            },
+            "pdf_page": 3,
+            "quote": "A convolutional neural network mod-\nels the nonlinear function fθ by adding a fully connected\ndense layer onto the pre-trained VGG16 network [30].\nThe VGG16 network consists of 13 convolutional layers\nand 2 fully connected layers and was pre-trained on the\nImageNet [31] database of images. We use the cosine dis-\ntance metric as our distance function,2 and to train the\nmodel we use the Gravity Spy training set described in\n[32]. Each glitch is portrayed as four spectrograms with",
+            "reviewed_at": "2026-12-12T02:32:08.726862+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "siamese_network",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "coughlin2019classifying",
+            "source": {
+              "asset_id": "sha256:b7bce582579a1e3363fa72f561f06b3b8d9c65c0a61f168049113f964f957d8f",
+              "source_version_id": "sv:arxiv-1903.04058v2",
+              "source_url": "https://arxiv.org/pdf/1903.04058v2"
+            },
+            "pdf_page": 2,
+            "quote": "Using pairs of labeled\nimages as input, the neural network is trained by solving\nfor the fθ that minimizes the function\nL =\nN\nX\ni=1\nl(yi, xi\n1, xi\n2)\n=\nN\nX\ni=1\nyidist\n\u0000fθ(xi\n1), fθ(xi\n2)\n\u0001\n(1)\n+ (1 −yi) max\n\b\n0, m −dist\n\u0000fθ(xi\n1), fθ(xi\n2)\n\u0001\t\n.\nHere N is the number of training pairs; xi\n1 and xi\n2 are the\nfirst and second items of the i-th pair; yi is the binary\nlabel of the i-th pair, which is one when the two items of",
+            "reviewed_at": "2026-12-12T02:32:08.726862+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "coughlin2019classifying",
+            "source": {
+              "asset_id": "sha256:b7bce582579a1e3363fa72f561f06b3b8d9c65c0a61f168049113f964f957d8f",
+              "source_version_id": "sv:arxiv-1903.04058v2",
+              "source_url": "https://arxiv.org/pdf/1903.04058v2"
+            },
+            "pdf_page": 3,
+            "quote": "A convolutional neural network mod-\nels the nonlinear function fθ by adding a fully connected\ndense layer onto the pre-trained VGG16 network [30].\nThe VGG16 network consists of 13 convolutional layers\nand 2 fully connected layers and was pre-trained on the\nImageNet [31] database of images. We use the cosine dis-\ntance metric as our distance function,2 and to train the\nmodel we use the Gravity Spy training set described in\n[32]. Each glitch is portrayed as four spectrograms with",
+            "reviewed_at": "2026-12-12T02:32:08.726862+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
