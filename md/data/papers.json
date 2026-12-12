@@ -188686,7 +188686,8 @@
         "detection"
       ],
       "model_types": [
-        "classical_ml"
+        "tsne",
+        "umap"
       ],
       "confidence": 0.85
     },
@@ -188788,24 +188789,138 @@
         "ligo",
         "virgo",
         "kagra"
+      ],
+      "model_types": [
+        "classical_ml"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Replace the unidentified classical bucket with the concrete named methods discussed for the adopted published grouping; no fresh classifier execution is asserted. The target explicitly describes prior PCA-initialized UMAP embeddings and uses their published cluster counts; its own UMAP execution is not established. The target names t-SNE in its account of the prior Swift classification; the rates calculation does not establish a newly executed t-SNE pipeline.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "classical_ml",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "umap",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "To estimate BNS/NSBH-associated GRB rates, it is\ncrucial to first identify, from the set of GRBs detected\nby an instrument, those that can be associated with\na BNS or an NSBH. Dimple et al. (2023) used ma-\nchine learning algorithms, particularly uniform manifold\napproximation and projection (UMAP, McInnes et al.\n2018), and t-distributed stochastic neighbor embedding\n(Maaten 2008; Van Der Maaten 2014), with a princi-\nple component analysis (PCA) initialization on GRB\nlight curves in Swift/BAT, to achieve this.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T07:53:31.407051+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:9c85a9631b707444b581cdf19a20c2846bc8fea7d95525014c88d406acea4607",
+        "source_version_id": "arxiv:2407.19033v2",
+        "source_url": "https://arxiv.org/pdf/2407.19033v2"
+      },
+      {
+        "model_type": "umap",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "We present the results of our estimates of the rate\nof BNS/NSBH-associated GRBs.\nWe use Fermi data\n(Von Kienlin et al. 2020), with observing time Tobs =\n15.22 yrs, and Swift data (Lien et al. 2016) with observ-\ning time Tobs = 18.8 yrs. The ML classification scheme\nof Dimple et al. (2024) identifies sGRB and lGRB events\nin the BNS and NSBH clusters, which we tabulate in Ta-\nble 1. We also point out the number of known KNe and\nSNe in those clusters, in Table 1.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T07:53:31.407051+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:9c85a9631b707444b581cdf19a20c2846bc8fea7d95525014c88d406acea4607",
+        "source_version_id": "arxiv:2407.19033v2",
+        "source_url": "https://arxiv.org/pdf/2407.19033v2"
+      },
+      {
+        "model_type": "tsne",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "To estimate BNS/NSBH-associated GRB rates, it is\ncrucial to first identify, from the set of GRBs detected\nby an instrument, those that can be associated with\na BNS or an NSBH. Dimple et al. (2023) used ma-\nchine learning algorithms, particularly uniform manifold\napproximation and projection (UMAP, McInnes et al.\n2018), and t-distributed stochastic neighbor embedding\n(Maaten 2008; Van Der Maaten 2014), with a princi-\nple component analysis (PCA) initialization on GRB\nlight curves in Swift/BAT, to achieve this.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T07:53:31.407051+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:9c85a9631b707444b581cdf19a20c2846bc8fea7d95525014c88d406acea4607",
+        "source_version_id": "arxiv:2407.19033v2",
+        "source_url": "https://arxiv.org/pdf/2407.19033v2"
+      },
+      {
+        "model_type": "tsne",
+        "basis": "method_text_review",
+        "role": "discussion",
+        "source_field": "registered_pdf",
+        "quote": "We present the results of our estimates of the rate\nof BNS/NSBH-associated GRBs.\nWe use Fermi data\n(Von Kienlin et al. 2020), with observing time Tobs =\n15.22 yrs, and Swift data (Lien et al. 2016) with observ-\ning time Tobs = 18.8 yrs. The ML classification scheme\nof Dimple et al. (2024) identifies sGRB and lGRB events\nin the BNS and NSBH clusters, which we tabulate in Ta-\nble 1. We also point out the number of known KNe and\nSNe in those clusters, in Table 1.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T07:53:31.407051+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:9c85a9631b707444b581cdf19a20c2846bc8fea7d95525014c88d406acea4607",
+        "source_version_id": "arxiv:2407.19033v2",
+        "source_url": "https://arxiv.org/pdf/2407.19033v2"
       }
     ],
     "model_usage": [
       {
-        "model_type": "classical_ml",
+        "model_type": "tsne",
         "usage_roles": [
-          "unreviewed"
+          "discussion"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "arxiv:2407.19033v2",
+            "source": {
+              "asset_id": "sha256:9c85a9631b707444b581cdf19a20c2846bc8fea7d95525014c88d406acea4607",
+              "source_version_id": "arxiv:2407.19033v2",
+              "source_url": "https://arxiv.org/pdf/2407.19033v2"
+            },
+            "pdf_page": 4,
+            "quote": "To estimate BNS/NSBH-associated GRB rates, it is\ncrucial to first identify, from the set of GRBs detected\nby an instrument, those that can be associated with\na BNS or an NSBH. Dimple et al. (2023) used ma-\nchine learning algorithms, particularly uniform manifold\napproximation and projection (UMAP, McInnes et al.\n2018), and t-distributed stochastic neighbor embedding\n(Maaten 2008; Van Der Maaten 2014), with a princi-\nple component analysis (PCA) initialization on GRB\nlight curves in Swift/BAT, to achieve this.",
+            "reviewed_at": "2026-12-12T07:53:31.407051+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "arxiv:2407.19033v2",
+            "source": {
+              "asset_id": "sha256:9c85a9631b707444b581cdf19a20c2846bc8fea7d95525014c88d406acea4607",
+              "source_version_id": "arxiv:2407.19033v2",
+              "source_url": "https://arxiv.org/pdf/2407.19033v2"
+            },
+            "pdf_page": 5,
+            "quote": "We present the results of our estimates of the rate\nof BNS/NSBH-associated GRBs.\nWe use Fermi data\n(Von Kienlin et al. 2020), with observing time Tobs =\n15.22 yrs, and Swift data (Lien et al. 2016) with observ-\ning time Tobs = 18.8 yrs. The ML classification scheme\nof Dimple et al. (2024) identifies sGRB and lGRB events\nin the BNS and NSBH clusters, which we tabulate in Ta-\nble 1. We also point out the number of known KNe and\nSNe in those clusters, in Table 1.",
+            "reviewed_at": "2026-12-12T07:53:31.407051+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "umap",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "arxiv:2407.19033v2",
+            "source": {
+              "asset_id": "sha256:9c85a9631b707444b581cdf19a20c2846bc8fea7d95525014c88d406acea4607",
+              "source_version_id": "arxiv:2407.19033v2",
+              "source_url": "https://arxiv.org/pdf/2407.19033v2"
+            },
+            "pdf_page": 4,
+            "quote": "To estimate BNS/NSBH-associated GRB rates, it is\ncrucial to first identify, from the set of GRBs detected\nby an instrument, those that can be associated with\na BNS or an NSBH. Dimple et al. (2023) used ma-\nchine learning algorithms, particularly uniform manifold\napproximation and projection (UMAP, McInnes et al.\n2018), and t-distributed stochastic neighbor embedding\n(Maaten 2008; Van Der Maaten 2014), with a princi-\nple component analysis (PCA) initialization on GRB\nlight curves in Swift/BAT, to achieve this.",
+            "reviewed_at": "2026-12-12T07:53:31.407051+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "arxiv:2407.19033v2",
+            "source": {
+              "asset_id": "sha256:9c85a9631b707444b581cdf19a20c2846bc8fea7d95525014c88d406acea4607",
+              "source_version_id": "arxiv:2407.19033v2",
+              "source_url": "https://arxiv.org/pdf/2407.19033v2"
+            },
+            "pdf_page": 5,
+            "quote": "We present the results of our estimates of the rate\nof BNS/NSBH-associated GRBs.\nWe use Fermi data\n(Von Kienlin et al. 2020), with observing time Tobs =\n15.22 yrs, and Swift data (Lien et al. 2016) with observ-\ning time Tobs = 18.8 yrs. The ML classification scheme\nof Dimple et al. (2024) identifies sGRB and lGRB events\nin the BNS and NSBH clusters, which we tabulate in Ta-\nble 1. We also point out the number of known KNe and\nSNe in those clusters, in Table 1.",
+            "reviewed_at": "2026-12-12T07:53:31.407051+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
