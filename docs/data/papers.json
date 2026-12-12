@@ -18972,7 +18972,9 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "neural_density"
+        "cnn",
+        "mlp",
+        "normalizing_flow"
       ]
     },
     "registered_models": {},
@@ -19072,14 +19074,74 @@
       },
       "title": "Simulation-based inference for gravitational-wave cosmology: parameter reconstruction of a first-order electroweak phase transition"
     },
-    "inference_methods": [],
+    "model_review": {
+      "normalizing_flow": true,
+      "reason": "The generic density-estimation facet is replaced by the actual conditional spline flow and its separately recorded posterior-inference method. The target actually trains a ten-coupling-transform conditional neural spline flow to approximate the phase-transition posterior. The adopted embedding is a jointly trained four-layer one-dimensional CNN encoding spectral bins before conditioning the flow. The target trains a fully connected embedding as a comparison to the selected CNN embedding using the same simulated pairs.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
+    "inference_methods": [
+      "neural_posterior_estimation"
+    ],
     "model_provenance": [
       {
-        "model_type": "neural_density",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "normalizing_flow",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this work, we use\nneural posterior estimation (NPE) [103], where the target\nis the posterior of Eq. (18) itself,",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:36:28.302610+00:00",
+        "pdf_page": 10,
+        "asset_id": "sha256:9668a7b6b7cda3bfd70cc821e09459ff45251baeaaff5056de306dca0a56690b",
+        "source_version_id": "arxiv:2611.25036v1",
+        "source_url": "https://arxiv.org/pdf/2611.25036v1"
+      },
+      {
+        "model_type": "normalizing_flow",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The conditional density of Eq. (19) is represented by a\nneural spline flow [104] of ten coupling transforms with\n128 hidden features each, conditioned on the 64 summary\nfeatures encoding the measurement.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:36:28.302610+00:00",
+        "pdf_page": 24,
+        "asset_id": "sha256:9668a7b6b7cda3bfd70cc821e09459ff45251baeaaff5056de306dca0a56690b",
+        "source_version_id": "arxiv:2611.25036v1",
+        "source_url": "https://arxiv.org/pdf/2611.25036v1"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The fully connected network (MLP) maps the bin val-\nues through 571 →256 →128 →64 layers and has\n1.9 × 105 parameters. The convolutional network (CNN)\nacts along the frequency direction and consists of four\nconvolutional layers with 16, 32, 32 and 32 channels with\nthe kernel sizes 7, 5, 5 and 3, each followed by a SiLU\nactivation and a max-pooling step that halves the reso-\nlution, so that the 571 bins are reduced to 35. These are\nfollowed by two 1120 →128 →64 layers, for a total of\n1.6 × 105 parameters.\nTrained on the same simulated pairs, the CNN im-\nproves the log-likelihood of the validation set by about\n1.2 per spectrum when the cxSM parameters are inferred,\nand by about 0.4 for the thermodynamic parameters.\nWithout an embedding network, the flow has to pro-\ncess all 571 bins directly, which requires a larger net-\nwork, gives wider posteriors and lowers the validation\nlog-likelihood by about 3.0 per spectrum compared with\nthe CNN. Given these observations, we note that employ-\ning the embedding of the input features therefore directly\nimproves the output results. We perform the SBI in Sec-\ntion II E with the CNN embedding network, described\nabove.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:36:28.302610+00:00",
+        "pdf_page": 24,
+        "asset_id": "sha256:9668a7b6b7cda3bfd70cc821e09459ff45251baeaaff5056de306dca0a56690b",
+        "source_version_id": "arxiv:2611.25036v1",
+        "source_url": "https://arxiv.org/pdf/2611.25036v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "The fully connected network (MLP) maps the bin val-\nues through 571 →256 →128 →64 layers and has\n1.9 × 105 parameters. The convolutional network (CNN)\nacts along the frequency direction and consists of four\nconvolutional layers with 16, 32, 32 and 32 channels with\nthe kernel sizes 7, 5, 5 and 3, each followed by a SiLU\nactivation and a max-pooling step that halves the reso-\nlution, so that the 571 bins are reduced to 35. These are\nfollowed by two 1120 →128 →64 layers, for a total of\n1.6 × 105 parameters.\nTrained on the same simulated pairs, the CNN im-\nproves the log-likelihood of the validation set by about\n1.2 per spectrum when the cxSM parameters are inferred,\nand by about 0.4 for the thermodynamic parameters.\nWithout an embedding network, the flow has to pro-\ncess all 571 bins directly, which requires a larger net-\nwork, gives wider posteriors and lowers the validation\nlog-likelihood by about 3.0 per spectrum compared with\nthe CNN. Given these observations, we note that employ-\ning the embedding of the input features therefore directly\nimproves the output results. We perform the SBI in Sec-\ntion II E with the CNN embedding network, described\nabove.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:36:28.302610+00:00",
+        "pdf_page": 24,
+        "asset_id": "sha256:9668a7b6b7cda3bfd70cc821e09459ff45251baeaaff5056de306dca0a56690b",
+        "source_version_id": "arxiv:2611.25036v1",
+        "source_url": "https://arxiv.org/pdf/2611.25036v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "neural_density"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -19089,12 +19151,79 @@
     },
     "model_usage": [
       {
-        "model_type": "neural_density",
+        "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2611.25036",
+            "source": {
+              "asset_id": "sha256:9668a7b6b7cda3bfd70cc821e09459ff45251baeaaff5056de306dca0a56690b",
+              "source_version_id": "arxiv:2611.25036v1",
+              "source_url": "https://arxiv.org/pdf/2611.25036v1"
+            },
+            "pdf_page": 24,
+            "quote": "The fully connected network (MLP) maps the bin val-\nues through 571 →256 →128 →64 layers and has\n1.9 × 105 parameters. The convolutional network (CNN)\nacts along the frequency direction and consists of four\nconvolutional layers with 16, 32, 32 and 32 channels with\nthe kernel sizes 7, 5, 5 and 3, each followed by a SiLU\nactivation and a max-pooling step that halves the reso-\nlution, so that the 571 bins are reduced to 35. These are\nfollowed by two 1120 →128 →64 layers, for a total of\n1.6 × 105 parameters.\nTrained on the same simulated pairs, the CNN im-\nproves the log-likelihood of the validation set by about\n1.2 per spectrum when the cxSM parameters are inferred,\nand by about 0.4 for the thermodynamic parameters.\nWithout an embedding network, the flow has to pro-\ncess all 571 bins directly, which requires a larger net-\nwork, gives wider posteriors and lowers the validation\nlog-likelihood by about 3.0 per spectrum compared with\nthe CNN. Given these observations, we note that employ-\ning the embedding of the input features therefore directly\nimproves the output results. We perform the SBI in Sec-\ntion II E with the CNN embedding network, described\nabove.",
+            "reviewed_at": "2026-12-12T02:36:28.302610+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "mlp",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2611.25036",
+            "source": {
+              "asset_id": "sha256:9668a7b6b7cda3bfd70cc821e09459ff45251baeaaff5056de306dca0a56690b",
+              "source_version_id": "arxiv:2611.25036v1",
+              "source_url": "https://arxiv.org/pdf/2611.25036v1"
+            },
+            "pdf_page": 24,
+            "quote": "The fully connected network (MLP) maps the bin val-\nues through 571 →256 →128 →64 layers and has\n1.9 × 105 parameters. The convolutional network (CNN)\nacts along the frequency direction and consists of four\nconvolutional layers with 16, 32, 32 and 32 channels with\nthe kernel sizes 7, 5, 5 and 3, each followed by a SiLU\nactivation and a max-pooling step that halves the reso-\nlution, so that the 571 bins are reduced to 35. These are\nfollowed by two 1120 →128 →64 layers, for a total of\n1.6 × 105 parameters.\nTrained on the same simulated pairs, the CNN im-\nproves the log-likelihood of the validation set by about\n1.2 per spectrum when the cxSM parameters are inferred,\nand by about 0.4 for the thermodynamic parameters.\nWithout an embedding network, the flow has to pro-\ncess all 571 bins directly, which requires a larger net-\nwork, gives wider posteriors and lowers the validation\nlog-likelihood by about 3.0 per spectrum compared with\nthe CNN. Given these observations, we note that employ-\ning the embedding of the input features therefore directly\nimproves the output results. We perform the SBI in Sec-\ntion II E with the CNN embedding network, described\nabove.",
+            "reviewed_at": "2026-12-12T02:36:28.302610+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "normalizing_flow",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2611.25036",
+            "source": {
+              "asset_id": "sha256:9668a7b6b7cda3bfd70cc821e09459ff45251baeaaff5056de306dca0a56690b",
+              "source_version_id": "arxiv:2611.25036v1",
+              "source_url": "https://arxiv.org/pdf/2611.25036v1"
+            },
+            "pdf_page": 10,
+            "quote": "In this work, we use\nneural posterior estimation (NPE) [103], where the target\nis the posterior of Eq. (18) itself,",
+            "reviewed_at": "2026-12-12T02:36:28.302610+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2611.25036",
+            "source": {
+              "asset_id": "sha256:9668a7b6b7cda3bfd70cc821e09459ff45251baeaaff5056de306dca0a56690b",
+              "source_version_id": "arxiv:2611.25036v1",
+              "source_url": "https://arxiv.org/pdf/2611.25036v1"
+            },
+            "pdf_page": 24,
+            "quote": "The conditional density of Eq. (19) is represented by a\nneural spline flow [104] of ten coupling transforms with\n128 hidden features each, conditioned on the 64 summary\nfeatures encoding the measurement.",
+            "reviewed_at": "2026-12-12T02:36:28.302610+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -20719,7 +20848,7 @@
         "waveform_modeling"
       ],
       "model_types": [
-        "neural_preconditioner"
+        "graph_neural_network"
       ]
     },
     "registered_models": {},
@@ -20757,14 +20886,46 @@
       "sort_key": "2026-11-11"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Preconditioning is the component task;the source specifies an actually trained message-passing graph network rather than a distinct architecture called neural_preconditioner. The actual preconditioner maps sparse matrix node/edge features through learned message passing to factorized solver preconditioning matrices.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "neural_preconditioner",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "graph_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We adopt the weighted adjacency matrix inter-\npretation for our sparse matrix A, which enables us to use\nA as an input for a graph neural network (GNN) [95, 96],\nand similarly to extract a preconditioner, Pneural, as the\nGNN output. We build Pneural as a pre-factorized ma-",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:36:28.781902+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:a299884f300ffa1bd52833cce72e08503fc828a2d31384cef4843051bca608d9",
+        "source_version_id": "arxiv:2611.16106v1",
+        "source_url": "https://arxiv.org/pdf/2611.16106v1"
+      },
+      {
+        "model_type": "graph_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The GNN mechanism for transmitting information\namong nearby nodes and edges is called message passing.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:36:28.781902+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:a299884f300ffa1bd52833cce72e08503fc828a2d31384cef4843051bca608d9",
+        "source_version_id": "arxiv:2611.16106v1",
+        "source_url": "https://arxiv.org/pdf/2611.16106v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "neural_preconditioner"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -20774,12 +20935,37 @@
     },
     "model_usage": [
       {
-        "model_type": "neural_preconditioner",
+        "model_type": "graph_neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2611.16106",
+            "source": {
+              "asset_id": "sha256:a299884f300ffa1bd52833cce72e08503fc828a2d31384cef4843051bca608d9",
+              "source_version_id": "arxiv:2611.16106v1",
+              "source_url": "https://arxiv.org/pdf/2611.16106v1"
+            },
+            "pdf_page": 9,
+            "quote": "We adopt the weighted adjacency matrix inter-\npretation for our sparse matrix A, which enables us to use\nA as an input for a graph neural network (GNN) [95, 96],\nand similarly to extract a preconditioner, Pneural, as the\nGNN output. We build Pneural as a pre-factorized ma-",
+            "reviewed_at": "2026-12-12T02:36:28.781902+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2611.16106",
+            "source": {
+              "asset_id": "sha256:a299884f300ffa1bd52833cce72e08503fc828a2d31384cef4843051bca608d9",
+              "source_version_id": "arxiv:2611.16106v1",
+              "source_url": "https://arxiv.org/pdf/2611.16106v1"
+            },
+            "pdf_page": 9,
+            "quote": "The GNN mechanism for transmitting information\namong nearby nodes and edges is called message passing.",
+            "reviewed_at": "2026-12-12T02:36:28.781902+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -21198,7 +21384,7 @@
         "waveform_modeling"
       ],
       "model_types": [
-        "physics_informed_neural_network"
+        "mlp"
       ]
     },
     "registered_models": {},
@@ -21236,14 +21422,46 @@
       "sort_key": "2026-11-09"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The explicit PINN term refers to a previous geometry reconstruction,while the target trains fully connected coordinate-displacement maps against a prescribed metric mismatch. The actual trainable component is a fully connected SiLU coordinate-map network with an identity skip at its output, fitted separately for each mapping.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "physics_informed_neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "As shown schematically in Figure 2, the NN takes as\ninput the four source coordinates xNR and returns the\ntransformed coordinates x′\ntarget. To aid optimisation, the\nfinal stage of the network has a residual connection [76,\n105], so that the output is expressed as\nx′\ntarget = φNN(xNR) = xNR + fθ(xNR),\n(6)\nwhere fθ is the output of the fully connected network\nwith trainable parameters θ (weights and biases). The\nnetwork therefore learns only the displacement fθ from\nthe identity, while φNN denotes the full coordinate map.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:36:29.103001+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:a1d506070da310b4c1ca91751fbf07fa6f5ef4e6e5c4951be103548cc87b5e57",
+        "source_version_id": "arxiv:2611.12857v1",
+        "source_url": "https://arxiv.org/pdf/2611.12857v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The architecture is implemented in PyTorch.\nThe\nnumber of hidden layers and the number of neurons per\nlayer vary between tests, as summarised in Table I. We\nuse the SiLU activation in the hidden layers [107], defined",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:36:29.103001+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:a1d506070da310b4c1ca91751fbf07fa6f5ef4e6e5c4951be103548cc87b5e57",
+        "source_version_id": "arxiv:2611.12857v1",
+        "source_url": "https://arxiv.org/pdf/2611.12857v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "physics_informed_neural_network"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -21253,12 +21471,37 @@
     },
     "model_usage": [
       {
-        "model_type": "physics_informed_neural_network",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2611.12857",
+            "source": {
+              "asset_id": "sha256:a1d506070da310b4c1ca91751fbf07fa6f5ef4e6e5c4951be103548cc87b5e57",
+              "source_version_id": "arxiv:2611.12857v1",
+              "source_url": "https://arxiv.org/pdf/2611.12857v1"
+            },
+            "pdf_page": 5,
+            "quote": "As shown schematically in Figure 2, the NN takes as\ninput the four source coordinates xNR and returns the\ntransformed coordinates x′\ntarget. To aid optimisation, the\nfinal stage of the network has a residual connection [76,\n105], so that the output is expressed as\nx′\ntarget = φNN(xNR) = xNR + fθ(xNR),\n(6)\nwhere fθ is the output of the fully connected network\nwith trainable parameters θ (weights and biases). The\nnetwork therefore learns only the displacement fθ from\nthe identity, while φNN denotes the full coordinate map.",
+            "reviewed_at": "2026-12-12T02:36:29.103001+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2611.12857",
+            "source": {
+              "asset_id": "sha256:a1d506070da310b4c1ca91751fbf07fa6f5ef4e6e5c4951be103548cc87b5e57",
+              "source_version_id": "arxiv:2611.12857v1",
+              "source_url": "https://arxiv.org/pdf/2611.12857v1"
+            },
+            "pdf_page": 5,
+            "quote": "The architecture is implemented in PyTorch.\nThe\nnumber of hidden layers and the number of neurons per\nlayer vary between tests, as summarised in Table I. We\nuse the SiLU activation in the hidden layers [107], defined",
+            "reviewed_at": "2026-12-12T02:36:29.103001+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -24079,7 +24322,10 @@
         "detection"
       ],
       "model_types": [
-        "quantum_neural_network"
+        "mlp",
+        "quantum_neural_network",
+        "rnn_lstm",
+        "svm"
       ]
     },
     "registered_models": {},
@@ -24165,14 +24411,85 @@
       },
       "title": "Benchmarking Quantum Neural Networks Developed for MBHB Coalescence in the Context of LISA Space Mission"
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains variational quantum-circuit and hybrid models on Sangria-derived inputs and evaluates signal classification/coalescence-time tasks. The classical support-vector models are explicitly implemented and evaluated as quantum-model comparison baselines on the same Sangria tasks. The source explicitly trains and evaluates a classical multilayer perceptron as a comparison to its quantum models. Classical recurrent and LSTM models are actually benchmarked as comparison baselines;they are separate from the quantum-gate QLSTM.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "quantum_neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The Variational Quantum Classifier (VQC) is a parameterized quantum model that combines a quan-\ntum feature map U(x) with a trainable variational circuit W(θ) [15, 14, 38, 35]. The specific feature\nmaps and ans¨atze employed in this work are summarized in Table 1.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:42:17.556825+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+        "source_version_id": "arxiv:2610.39980v1",
+        "source_url": "https://arxiv.org/pdf/2610.39980v1"
+      },
+      {
+        "model_type": "quantum_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "For benchmarking, we employ several standard classical models with architectures analogous to the\nquantum ones, namely SVM [11], MLP [33], RNN [34], and LSTM [18]. These models are implemented\nusing standard Scikit-learn [30] and Keras [8] implementations without architectural modifications.\nTheir configurations and hyperparameters are summarized in Table 2.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:42:17.556825+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+        "source_version_id": "arxiv:2610.39980v1",
+        "source_url": "https://arxiv.org/pdf/2610.39980v1"
+      },
+      {
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "For benchmarking, we employ several standard classical models with architectures analogous to the\nquantum ones, namely SVM [11], MLP [33], RNN [34], and LSTM [18]. These models are implemented\nusing standard Scikit-learn [30] and Keras [8] implementations without architectural modifications.\nTheir configurations and hyperparameters are summarized in Table 2.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:42:17.556825+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+        "source_version_id": "arxiv:2610.39980v1",
+        "source_url": "https://arxiv.org/pdf/2610.39980v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "For benchmarking, we employ several standard classical models with architectures analogous to the\nquantum ones, namely SVM [11], MLP [33], RNN [34], and LSTM [18]. These models are implemented\nusing standard Scikit-learn [30] and Keras [8] implementations without architectural modifications.\nTheir configurations and hyperparameters are summarized in Table 2.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:42:17.556825+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+        "source_version_id": "arxiv:2610.39980v1",
+        "source_url": "https://arxiv.org/pdf/2610.39980v1"
+      },
+      {
+        "model_type": "rnn_lstm",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "For benchmarking, we employ several standard classical models with architectures analogous to the\nquantum ones, namely SVM [11], MLP [33], RNN [34], and LSTM [18]. These models are implemented\nusing standard Scikit-learn [30] and Keras [8] implementations without architectural modifications.\nTheir configurations and hyperparameters are summarized in Table 2.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:42:17.556825+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+        "source_version_id": "arxiv:2610.39980v1",
+        "source_url": "https://arxiv.org/pdf/2610.39980v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "quantum_neural_network"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -24182,12 +24499,100 @@
     },
     "model_usage": [
       {
+        "model_type": "mlp",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2610.39980",
+            "source": {
+              "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+              "source_version_id": "arxiv:2610.39980v1",
+              "source_url": "https://arxiv.org/pdf/2610.39980v1"
+            },
+            "pdf_page": 9,
+            "quote": "For benchmarking, we employ several standard classical models with architectures analogous to the\nquantum ones, namely SVM [11], MLP [33], RNN [34], and LSTM [18]. These models are implemented\nusing standard Scikit-learn [30] and Keras [8] implementations without architectural modifications.\nTheir configurations and hyperparameters are summarized in Table 2.",
+            "reviewed_at": "2026-12-12T02:42:17.556825+00:00"
+          }
+        ]
+      },
+      {
         "model_type": "quantum_neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.39980",
+            "source": {
+              "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+              "source_version_id": "arxiv:2610.39980v1",
+              "source_url": "https://arxiv.org/pdf/2610.39980v1"
+            },
+            "pdf_page": 5,
+            "quote": "The Variational Quantum Classifier (VQC) is a parameterized quantum model that combines a quan-\ntum feature map U(x) with a trainable variational circuit W(θ) [15, 14, 38, 35]. The specific feature\nmaps and ans¨atze employed in this work are summarized in Table 1.",
+            "reviewed_at": "2026-12-12T02:42:17.556825+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.39980",
+            "source": {
+              "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+              "source_version_id": "arxiv:2610.39980v1",
+              "source_url": "https://arxiv.org/pdf/2610.39980v1"
+            },
+            "pdf_page": 9,
+            "quote": "For benchmarking, we employ several standard classical models with architectures analogous to the\nquantum ones, namely SVM [11], MLP [33], RNN [34], and LSTM [18]. These models are implemented\nusing standard Scikit-learn [30] and Keras [8] implementations without architectural modifications.\nTheir configurations and hyperparameters are summarized in Table 2.",
+            "reviewed_at": "2026-12-12T02:42:17.556825+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "rnn_lstm",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2610.39980",
+            "source": {
+              "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+              "source_version_id": "arxiv:2610.39980v1",
+              "source_url": "https://arxiv.org/pdf/2610.39980v1"
+            },
+            "pdf_page": 9,
+            "quote": "For benchmarking, we employ several standard classical models with architectures analogous to the\nquantum ones, namely SVM [11], MLP [33], RNN [34], and LSTM [18]. These models are implemented\nusing standard Scikit-learn [30] and Keras [8] implementations without architectural modifications.\nTheir configurations and hyperparameters are summarized in Table 2.",
+            "reviewed_at": "2026-12-12T02:42:17.556825+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "svm",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2610.39980",
+            "source": {
+              "asset_id": "sha256:dded56fca3b84adc75b0fc53654da01dd258fe7199cbb20a548de59c8f070e86",
+              "source_version_id": "arxiv:2610.39980v1",
+              "source_url": "https://arxiv.org/pdf/2610.39980v1"
+            },
+            "pdf_page": 9,
+            "quote": "For benchmarking, we employ several standard classical models with architectures analogous to the\nquantum ones, namely SVM [11], MLP [33], RNN [34], and LSTM [18]. These models are implemented\nusing standard Scikit-learn [30] and Keras [8] implementations without architectural modifications.\nTheir configurations and hyperparameters are summarized in Table 2.",
+            "reviewed_at": "2026-12-12T02:42:17.556825+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -24283,7 +24688,8 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "calibrated_classifier"
+        "ensemble",
+        "residual_network"
       ]
     },
     "registered_models": {},
@@ -24321,14 +24727,48 @@
       "sort_key": "2026-10-29"
     },
     "detector_provenance": [],
-    "inference_methods": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Calibration describes the estimator objective,while the target explicitly trains residual neural evidence networks and a boosted secondary network. The target actually uses four three-layer residual blocks with specified neuron widths for its neural evidence-ratio estimator. The source explicitly trains a secondary correction network using the original inputs and the first trained network penultimate outputs as a boosting strategy.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
+    "inference_methods": [
+      "neural_model_comparison"
+    ],
     "model_provenance": [
       {
-        "model_type": "calibrated_classifier",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "residual_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Input Layer\n512 neurons\n(x4) ResNet Block 3 layers, 128 neurons each\nOutput Layer\n1 neuron\nTABLE II. Architecture of the evidence networks used in this\npaper. All activation functions are leaky rectified linear\nunit [32] except the last one which uses Equation (2).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:42:17.729035+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:2a8fdca136b42f4448708ae636151df2c41d68015a731722d389df9b206b42e5",
+        "source_version_id": "arxiv:2610.39785v2",
+        "source_url": "https://arxiv.org/pdf/2610.39785v2"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "This consists of training a secondary network, identical\nto the original one with the exception that, next to the\ntraining data, it also has access to the output of the\npenultimate layer of the pre-trained network. In theory,\nif the first network finds a solution that will satisfy the\nbulk of the data, then the second iteration can focus\non applying corrections to it, thereby reaching the next\nleading order.\nThis was found to greatly stabilise the\noutput of the networks and reliably make them reach\nlower loss values (see Section III C).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:42:17.729035+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:2a8fdca136b42f4448708ae636151df2c41d68015a731722d389df9b206b42e5",
+        "source_version_id": "arxiv:2610.39785v2",
+        "source_url": "https://arxiv.org/pdf/2610.39785v2"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "calibrated_classifier"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -24338,12 +24778,46 @@
     },
     "model_usage": [
       {
-        "model_type": "calibrated_classifier",
+        "model_type": "ensemble",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.39785",
+            "source": {
+              "asset_id": "sha256:2a8fdca136b42f4448708ae636151df2c41d68015a731722d389df9b206b42e5",
+              "source_version_id": "arxiv:2610.39785v2",
+              "source_url": "https://arxiv.org/pdf/2610.39785v2"
+            },
+            "pdf_page": 4,
+            "quote": "This consists of training a secondary network, identical\nto the original one with the exception that, next to the\ntraining data, it also has access to the output of the\npenultimate layer of the pre-trained network. In theory,\nif the first network finds a solution that will satisfy the\nbulk of the data, then the second iteration can focus\non applying corrections to it, thereby reaching the next\nleading order.\nThis was found to greatly stabilise the\noutput of the networks and reliably make them reach\nlower loss values (see Section III C).",
+            "reviewed_at": "2026-12-12T02:42:17.729035+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "residual_network",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.39785",
+            "source": {
+              "asset_id": "sha256:2a8fdca136b42f4448708ae636151df2c41d68015a731722d389df9b206b42e5",
+              "source_version_id": "arxiv:2610.39785v2",
+              "source_url": "https://arxiv.org/pdf/2610.39785v2"
+            },
+            "pdf_page": 4,
+            "quote": "Input Layer\n512 neurons\n(x4) ResNet Block 3 layers, 128 neurons each\nOutput Layer\n1 neuron\nTABLE II. Architecture of the evidence networks used in this\npaper. All activation functions are leaky rectified linear\nunit [32] except the last one which uses Equation (2).",
+            "reviewed_at": "2026-12-12T02:42:17.729035+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -27848,6 +28322,7 @@
         "modeling"
       ],
       "model_types": [
+        "mlp",
         "physics_informed_neural_network"
       ]
     },
@@ -27976,22 +28451,113 @@
       "sort_key": "2026-10-05"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains a separable PINN with numerical data and physical/evolution losses for puncture spacetime fields. The actually used separable field model contains two modified four-hidden-layer tanh MLPs whose coordinate-wise outputs are combined.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "physics_informed_neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Our network architecture uses a separable physics-\ninformed neural network (SPINN) [94]. The solution is\nrepresented by two independent 1-D sub-networks, one\nfor each input coordinate, whose outputs are combined\nto form the full solution. Each sub-network takes a single\nnormalized input coordinate c and consists of four hidden\nlayers of width 128 with tanh activations. We adopt the\nmodified multilayer perceptron (MLP) given by Wang et\nal. [95] in which each hidden layer has access to features\ncomputed from the original input. This architecture has\nbeen shown to improve gradient flow pathologies in PINN\ntraining as shown in [95].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:43:02.979400+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:085a43a1b4439ec14d16bc7a2356701fd7a5217af5d829ff950bc90c3564a7fa",
+        "source_version_id": "arxiv:2610.06776v1",
+        "source_url": "https://arxiv.org/pdf/2610.06776v1"
+      },
+      {
+        "model_type": "physics_informed_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We train the network by minimizing the loss in Eq. (6).\nThe full physics loss, including the Ricci and gauge terms,\nis multiplied by a factor that rises linearly from 0.1 in the\nfirst epoch to 1 by the tenth epoch. This introduces the\nphysics constraints gradually while the network begins\nto fit the labeled data.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:43:02.979400+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:085a43a1b4439ec14d16bc7a2356701fd7a5217af5d829ff950bc90c3564a7fa",
+        "source_version_id": "arxiv:2610.06776v1",
+        "source_url": "https://arxiv.org/pdf/2610.06776v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Our network architecture uses a separable physics-\ninformed neural network (SPINN) [94]. The solution is\nrepresented by two independent 1-D sub-networks, one\nfor each input coordinate, whose outputs are combined\nto form the full solution. Each sub-network takes a single\nnormalized input coordinate c and consists of four hidden\nlayers of width 128 with tanh activations. We adopt the\nmodified multilayer perceptron (MLP) given by Wang et\nal. [95] in which each hidden layer has access to features\ncomputed from the original input. This architecture has\nbeen shown to improve gradient flow pathologies in PINN\ntraining as shown in [95].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:43:02.979400+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:085a43a1b4439ec14d16bc7a2356701fd7a5217af5d829ff950bc90c3564a7fa",
+        "source_version_id": "arxiv:2610.06776v1",
+        "source_url": "https://arxiv.org/pdf/2610.06776v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "physics_informed_neural_network"
+      ]
+    },
     "model_usage": [
+      {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.06776",
+            "source": {
+              "asset_id": "sha256:085a43a1b4439ec14d16bc7a2356701fd7a5217af5d829ff950bc90c3564a7fa",
+              "source_version_id": "arxiv:2610.06776v1",
+              "source_url": "https://arxiv.org/pdf/2610.06776v1"
+            },
+            "pdf_page": 3,
+            "quote": "Our network architecture uses a separable physics-\ninformed neural network (SPINN) [94]. The solution is\nrepresented by two independent 1-D sub-networks, one\nfor each input coordinate, whose outputs are combined\nto form the full solution. Each sub-network takes a single\nnormalized input coordinate c and consists of four hidden\nlayers of width 128 with tanh activations. We adopt the\nmodified multilayer perceptron (MLP) given by Wang et\nal. [95] in which each hidden layer has access to features\ncomputed from the original input. This architecture has\nbeen shown to improve gradient flow pathologies in PINN\ntraining as shown in [95].",
+            "reviewed_at": "2026-12-12T02:43:02.979400+00:00"
+          }
+        ]
+      },
       {
         "model_type": "physics_informed_neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.06776",
+            "source": {
+              "asset_id": "sha256:085a43a1b4439ec14d16bc7a2356701fd7a5217af5d829ff950bc90c3564a7fa",
+              "source_version_id": "arxiv:2610.06776v1",
+              "source_url": "https://arxiv.org/pdf/2610.06776v1"
+            },
+            "pdf_page": 3,
+            "quote": "Our network architecture uses a separable physics-\ninformed neural network (SPINN) [94]. The solution is\nrepresented by two independent 1-D sub-networks, one\nfor each input coordinate, whose outputs are combined\nto form the full solution. Each sub-network takes a single\nnormalized input coordinate c and consists of four hidden\nlayers of width 128 with tanh activations. We adopt the\nmodified multilayer perceptron (MLP) given by Wang et\nal. [95] in which each hidden layer has access to features\ncomputed from the original input. This architecture has\nbeen shown to improve gradient flow pathologies in PINN\ntraining as shown in [95].",
+            "reviewed_at": "2026-12-12T02:43:02.979400+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.06776",
+            "source": {
+              "asset_id": "sha256:085a43a1b4439ec14d16bc7a2356701fd7a5217af5d829ff950bc90c3564a7fa",
+              "source_version_id": "arxiv:2610.06776v1",
+              "source_url": "https://arxiv.org/pdf/2610.06776v1"
+            },
+            "pdf_page": 4,
+            "quote": "We train the network by minimizing the loss in Eq. (6).\nThe full physics loss, including the Ricci and gauge terms,\nis multiplied by a factor that rises linearly from 0.1 in the\nfirst epoch to 1 by the tenth epoch. This introduces the\nphysics constraints gradually while the network begins\nto fit the labeled data.",
+            "reviewed_at": "2026-12-12T02:43:02.979400+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -33094,12 +33660,39 @@
       "sort_key": "2026-09-13"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains an encoder to recover physical QNM parameters and a decoder to reconstruct the waveform,with explicit separate supervised losses.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "autoencoder",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The encoder estimates the parameters from the wave-\nform, and the decoder reconstructs the waveform from\nthe estimated parameters, thereby enabling the analy-\nsis of damped oscillation signals. The autoencoder com-\nprises nine layers, including the input and output layers,\nwith the number of neurons in each layer set to 800–400–\n160–40–Nlat (latent space)–40–160–400–800. Here, Nlat\nis determined by the number of physical parameters to\nbe estimated. The tanh activation function was applied\nto each layer except for the latent-space layer. No ac-\ntivation function was applied to the latent-space layer,\nso that the latent variables can represent the physical\nparameters without imposing additional nonlinear con-\nstraints.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:43:05.145064+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:2fe73c434e66dd69105344b5673805a57c6a403061c3b738887fee90e5a35d41",
+        "source_version_id": "arxiv:2609.14277v1",
+        "source_url": "https://arxiv.org/pdf/2609.14277v1"
+      },
+      {
+        "model_type": "autoencoder",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Subsequently, the decoder was trained to reconstruct\nthe denoised waveform from the parameters of each\ndamped oscillation component represented in the latent\nspace. During decoder training, the MSE between the de-\nnoised waveform and the original noise-free waveform was\nused as the loss function, with optimization performed\nusing Adam.\nThis approach allowed the encoder and\ndecoder to be trained separately, facilitating parameter\nestimation within the latent-space framework.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:43:05.145064+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:2fe73c434e66dd69105344b5673805a57c6a403061c3b738887fee90e5a35d41",
+        "source_version_id": "arxiv:2609.14277v1",
+        "source_url": "https://arxiv.org/pdf/2609.14277v1"
       }
     ],
     "translations": {
@@ -33113,10 +33706,35 @@
       {
         "model_type": "autoencoder",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2609.14277",
+            "source": {
+              "asset_id": "sha256:2fe73c434e66dd69105344b5673805a57c6a403061c3b738887fee90e5a35d41",
+              "source_version_id": "arxiv:2609.14277v1",
+              "source_url": "https://arxiv.org/pdf/2609.14277v1"
+            },
+            "pdf_page": 3,
+            "quote": "The encoder estimates the parameters from the wave-\nform, and the decoder reconstructs the waveform from\nthe estimated parameters, thereby enabling the analy-\nsis of damped oscillation signals. The autoencoder com-\nprises nine layers, including the input and output layers,\nwith the number of neurons in each layer set to 800–400–\n160–40–Nlat (latent space)–40–160–400–800. Here, Nlat\nis determined by the number of physical parameters to\nbe estimated. The tanh activation function was applied\nto each layer except for the latent-space layer. No ac-\ntivation function was applied to the latent-space layer,\nso that the latent variables can represent the physical\nparameters without imposing additional nonlinear con-\nstraints.",
+            "reviewed_at": "2026-12-12T02:43:05.145064+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2609.14277",
+            "source": {
+              "asset_id": "sha256:2fe73c434e66dd69105344b5673805a57c6a403061c3b738887fee90e5a35d41",
+              "source_version_id": "arxiv:2609.14277v1",
+              "source_url": "https://arxiv.org/pdf/2609.14277v1"
+            },
+            "pdf_page": 3,
+            "quote": "Subsequently, the decoder was trained to reconstruct\nthe denoised waveform from the parameters of each\ndamped oscillation component represented in the latent\nspace. During decoder training, the MSE between the de-\nnoised waveform and the original noise-free waveform was\nused as the loss function, with optimization performed\nusing Adam.\nThis approach allowed the encoder and\ndecoder to be trained separately, facilitating parameter\nestimation within the latent-space framework.",
+            "reviewed_at": "2026-12-12T02:43:05.145064+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -34613,7 +35231,7 @@
         "waveform_modeling"
       ],
       "model_types": [
-        "modular_neural_surrogate"
+        "mlp"
       ]
     },
     "registered_models": {},
@@ -34651,14 +35269,46 @@
       "sort_key": "2026-09-02"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Modular surrogate describes the assembly task,while the actually trained architecture is a three-hidden-layer MLP for mode coefficients. The target actually trains GELU multilayer perceptrons to predict each GW mode amplitude/phase PCA coefficients,then reconstructs the waveform.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "modular_neural_surrogate",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The core architecture for each mode consists of\na Multi-Layer Perceptron (MLP) with three hidden lay-\ners containing 256, 1024, and 512 neurons, respectively,\nusing the Gaussian Error Linear Unit (GELU) activation\nfunction.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:24.592199+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:2449aab5e57fc203899517d27c4796c556b2a2aa104fd857eb4e8a520c3ae26a",
+        "source_version_id": "arxiv:2609.03025v2",
+        "source_url": "https://arxiv.org/pdf/2609.03025v2"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Alternatively, we imple-\nmented a meta-network approach, where the weights\nof the individual networks are concatenated into large\nblock-diagonal matrices, effectively merging the indepen-\ndent MLPs into a single, unified architecture, requiring a\nsingle CUDA graph launch.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:24.592199+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:2449aab5e57fc203899517d27c4796c556b2a2aa104fd857eb4e8a520c3ae26a",
+        "source_version_id": "arxiv:2609.03025v2",
+        "source_url": "https://arxiv.org/pdf/2609.03025v2"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "modular_neural_surrogate"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -34668,12 +35318,37 @@
     },
     "model_usage": [
       {
-        "model_type": "modular_neural_surrogate",
+        "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2609.03025",
+            "source": {
+              "asset_id": "sha256:2449aab5e57fc203899517d27c4796c556b2a2aa104fd857eb4e8a520c3ae26a",
+              "source_version_id": "arxiv:2609.03025v2",
+              "source_url": "https://arxiv.org/pdf/2609.03025v2"
+            },
+            "pdf_page": 3,
+            "quote": "The core architecture for each mode consists of\na Multi-Layer Perceptron (MLP) with three hidden lay-\ners containing 256, 1024, and 512 neurons, respectively,\nusing the Gaussian Error Linear Unit (GELU) activation\nfunction.",
+            "reviewed_at": "2026-12-12T02:44:24.592199+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2609.03025",
+            "source": {
+              "asset_id": "sha256:2449aab5e57fc203899517d27c4796c556b2a2aa104fd857eb4e8a520c3ae26a",
+              "source_version_id": "arxiv:2609.03025v2",
+              "source_url": "https://arxiv.org/pdf/2609.03025v2"
+            },
+            "pdf_page": 7,
+            "quote": "Alternatively, we imple-\nmented a meta-network approach, where the weights\nof the individual networks are concatenated into large\nblock-diagonal matrices, effectively merging the indepen-\ndent MLPs into a single, unified architecture, requiring a\nsingle CUDA graph launch.",
+            "reviewed_at": "2026-12-12T02:44:24.592199+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -42166,7 +42841,8 @@
         "waveform_modeling"
       ],
       "model_types": [
-        "mlp"
+        "mlp",
+        "residual_network"
       ]
     },
     "registered_models": {},
@@ -42217,14 +42893,59 @@
       "sort_key": "2026-07-27"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The actual production surrogate trains separate PieceMLP components with GELU layers and a time-conditioned orbital-frequency MLP. The actually deployed orbital-frequency time-conditioned MLP uses sixteen hidden layers and explicit fully connected pre-activation residual blocks.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "mlp",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Our primary architecture is a standard feedforward\nmultilayer perceptron (MLP), which we call PieceMLP.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:24.918812+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:139722f57193d52032e1bf9728610c5016e4e583321bf9ecf7d80f75f1f14e4b",
+        "source_version_id": "arxiv:2607.24960v1",
+        "source_url": "https://arxiv.org/pdf/2607.24960v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "This is the only piece for which we depart from the\nshallow default of Sec. III C: the production Ωmodel uses\nD = 16, whereas every other piece in the bank uses D =\n4–6 (Table III). For depths D > 12 we replace the plain\nhidden layers with pre-activation residual blocks. Each\nblock applies two weight matrices W1, W2 ∈RH×H and\nadds the result back to the input:\nx 7→x + W2 GELU(W1 GELU(x)) ,\n(14)\nwhere the skip connection x + (· · · ) is what makes this a\nresidual block.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:24.918812+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:139722f57193d52032e1bf9728610c5016e4e583321bf9ecf7d80f75f1f14e4b",
+        "source_version_id": "arxiv:2607.24960v1",
+        "source_url": "https://arxiv.org/pdf/2607.24960v1"
+      },
+      {
+        "model_type": "residual_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "This is the only piece for which we depart from the\nshallow default of Sec. III C: the production Ωmodel uses\nD = 16, whereas every other piece in the bank uses D =\n4–6 (Table III). For depths D > 12 we replace the plain\nhidden layers with pre-activation residual blocks. Each\nblock applies two weight matrices W1, W2 ∈RH×H and\nadds the result back to the input:\nx 7→x + W2 GELU(W1 GELU(x)) ,\n(14)\nwhere the skip connection x + (· · · ) is what makes this a\nresidual block.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:24.918812+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:139722f57193d52032e1bf9728610c5016e4e583321bf9ecf7d80f75f1f14e4b",
+        "source_version_id": "arxiv:2607.24960v1",
+        "source_url": "https://arxiv.org/pdf/2607.24960v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "mlp"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -42236,10 +42957,56 @@
       {
         "model_type": "mlp",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.24960",
+            "source": {
+              "asset_id": "sha256:139722f57193d52032e1bf9728610c5016e4e583321bf9ecf7d80f75f1f14e4b",
+              "source_version_id": "arxiv:2607.24960v1",
+              "source_url": "https://arxiv.org/pdf/2607.24960v1"
+            },
+            "pdf_page": 5,
+            "quote": "Our primary architecture is a standard feedforward\nmultilayer perceptron (MLP), which we call PieceMLP.",
+            "reviewed_at": "2026-12-12T02:44:24.918812+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.24960",
+            "source": {
+              "asset_id": "sha256:139722f57193d52032e1bf9728610c5016e4e583321bf9ecf7d80f75f1f14e4b",
+              "source_version_id": "arxiv:2607.24960v1",
+              "source_url": "https://arxiv.org/pdf/2607.24960v1"
+            },
+            "pdf_page": 7,
+            "quote": "This is the only piece for which we depart from the\nshallow default of Sec. III C: the production Ωmodel uses\nD = 16, whereas every other piece in the bank uses D =\n4–6 (Table III). For depths D > 12 we replace the plain\nhidden layers with pre-activation residual blocks. Each\nblock applies two weight matrices W1, W2 ∈RH×H and\nadds the result back to the input:\nx 7→x + W2 GELU(W1 GELU(x)) ,\n(14)\nwhere the skip connection x + (· · · ) is what makes this a\nresidual block.",
+            "reviewed_at": "2026-12-12T02:44:24.918812+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "residual_network",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.24960",
+            "source": {
+              "asset_id": "sha256:139722f57193d52032e1bf9728610c5016e4e583321bf9ecf7d80f75f1f14e4b",
+              "source_version_id": "arxiv:2607.24960v1",
+              "source_url": "https://arxiv.org/pdf/2607.24960v1"
+            },
+            "pdf_page": 7,
+            "quote": "This is the only piece for which we depart from the\nshallow default of Sec. III C: the production Ωmodel uses\nD = 16, whereas every other piece in the bank uses D =\n4–6 (Table III). For depths D > 12 we replace the plain\nhidden layers with pre-activation residual blocks. Each\nblock applies two weight matrices W1, W2 ∈RH×H and\nadds the result back to the input:\nx 7→x + W2 GELU(W1 GELU(x)) ,\n(14)\nwhere the skip connection x + (· · · ) is what makes this a\nresidual block.",
+            "reviewed_at": "2026-12-12T02:44:24.918812+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -43757,12 +44524,65 @@
       "sort_key": "2026-07-15"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The source explicitly executes its hybrid pseudo-spectral/PINN residual-training solver for the coupled Kerr-Newman perturbation equations. The actual SpectralPINN uses fixed Chebyshev functions with trainable spectral amplitudes and eigenfrequencies,followed by first- and second-order optimization.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
+        "model_type": "physics_informed_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The only learnable parameters are the spectral amplitudes, As\nij, and the eigenvalues\nω. A schematic representation of this architecture is shown in Fig. 1. This design sacrifices\nsome of the flexibility of standard PINNs in exchange for precision and a strong inductive\nbias towards solutions compatible with the assumed basis symmetry.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:25.466351+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:99602b4c5219e0d33d0d5395107d48cfe720f12dbbf7c346638c0d98505bca74",
+        "source_version_id": "arxiv:2607.14216v1",
+        "source_url": "https://arxiv.org/pdf/2607.14216v1"
+      },
+      {
+        "model_type": "physics_informed_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this work we use a two-step optimization. In the first step, SpectralPINN uses the\nHybridAdamDecoupled (HAdamD) optimizer developed in [24] to locate the correct solution\nbranch from a cold start and drive it to Loss ∼10−5; in the second step, the solver uses a\nNewton–Raphson-like (NR) optimizer to drive it to Loss ∼10−12.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:25.466351+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:99602b4c5219e0d33d0d5395107d48cfe720f12dbbf7c346638c0d98505bca74",
+        "source_version_id": "arxiv:2607.14216v1",
+        "source_url": "https://arxiv.org/pdf/2607.14216v1"
+      },
+      {
         "model_type": "spectral_pinn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The only learnable parameters are the spectral amplitudes, As\nij, and the eigenvalues\nω. A schematic representation of this architecture is shown in Fig. 1. This design sacrifices\nsome of the flexibility of standard PINNs in exchange for precision and a strong inductive\nbias towards solutions compatible with the assumed basis symmetry.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:25.466351+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:99602b4c5219e0d33d0d5395107d48cfe720f12dbbf7c346638c0d98505bca74",
+        "source_version_id": "arxiv:2607.14216v1",
+        "source_url": "https://arxiv.org/pdf/2607.14216v1"
+      },
+      {
+        "model_type": "spectral_pinn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this work we use a two-step optimization. In the first step, SpectralPINN uses the\nHybridAdamDecoupled (HAdamD) optimizer developed in [24] to locate the correct solution\nbranch from a cold start and drive it to Loss ∼10−5; in the second step, the solver uses a\nNewton–Raphson-like (NR) optimizer to drive it to Loss ∼10−12.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:44:25.466351+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:99602b4c5219e0d33d0d5395107d48cfe720f12dbbf7c346638c0d98505bca74",
+        "source_version_id": "arxiv:2607.14216v1",
+        "source_url": "https://arxiv.org/pdf/2607.14216v1"
       },
       {
         "model_type": "physics_informed_neural_network",
@@ -43786,18 +44606,68 @@
       {
         "model_type": "physics_informed_neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.14216",
+            "source": {
+              "asset_id": "sha256:99602b4c5219e0d33d0d5395107d48cfe720f12dbbf7c346638c0d98505bca74",
+              "source_version_id": "arxiv:2607.14216v1",
+              "source_url": "https://arxiv.org/pdf/2607.14216v1"
+            },
+            "pdf_page": 7,
+            "quote": "The only learnable parameters are the spectral amplitudes, As\nij, and the eigenvalues\nω. A schematic representation of this architecture is shown in Fig. 1. This design sacrifices\nsome of the flexibility of standard PINNs in exchange for precision and a strong inductive\nbias towards solutions compatible with the assumed basis symmetry.",
+            "reviewed_at": "2026-12-12T02:44:25.466351+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.14216",
+            "source": {
+              "asset_id": "sha256:99602b4c5219e0d33d0d5395107d48cfe720f12dbbf7c346638c0d98505bca74",
+              "source_version_id": "arxiv:2607.14216v1",
+              "source_url": "https://arxiv.org/pdf/2607.14216v1"
+            },
+            "pdf_page": 8,
+            "quote": "In this work we use a two-step optimization. In the first step, SpectralPINN uses the\nHybridAdamDecoupled (HAdamD) optimizer developed in [24] to locate the correct solution\nbranch from a cold start and drive it to Loss ∼10−5; in the second step, the solver uses a\nNewton–Raphson-like (NR) optimizer to drive it to Loss ∼10−12.",
+            "reviewed_at": "2026-12-12T02:44:25.466351+00:00"
+          }
+        ]
       },
       {
         "model_type": "spectral_pinn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.14216",
+            "source": {
+              "asset_id": "sha256:99602b4c5219e0d33d0d5395107d48cfe720f12dbbf7c346638c0d98505bca74",
+              "source_version_id": "arxiv:2607.14216v1",
+              "source_url": "https://arxiv.org/pdf/2607.14216v1"
+            },
+            "pdf_page": 7,
+            "quote": "The only learnable parameters are the spectral amplitudes, As\nij, and the eigenvalues\nω. A schematic representation of this architecture is shown in Fig. 1. This design sacrifices\nsome of the flexibility of standard PINNs in exchange for precision and a strong inductive\nbias towards solutions compatible with the assumed basis symmetry.",
+            "reviewed_at": "2026-12-12T02:44:25.466351+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2607.14216",
+            "source": {
+              "asset_id": "sha256:99602b4c5219e0d33d0d5395107d48cfe720f12dbbf7c346638c0d98505bca74",
+              "source_version_id": "arxiv:2607.14216v1",
+              "source_url": "https://arxiv.org/pdf/2607.14216v1"
+            },
+            "pdf_page": 8,
+            "quote": "In this work we use a two-step optimization. In the first step, SpectralPINN uses the\nHybridAdamDecoupled (HAdamD) optimizer developed in [24] to locate the correct solution\nbranch from a cold start and drive it to Loss ∼10−5; in the second step, the solver uses a\nNewton–Raphson-like (NR) optimizer to drive it to Loss ∼10−12.",
+            "reviewed_at": "2026-12-12T02:44:25.466351+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -70520,7 +71390,9 @@
         "detection"
       ],
       "model_types": [
-        "wavelet_scattering"
+        "cnn",
+        "gaussian_process",
+        "logistic_regression"
       ]
     },
     "registered_models": {},
@@ -70570,14 +71442,70 @@
     "original_labels": {
       "task_types": [
         "classification"
+      ],
+      "model_types": [
+        "wavelet_scattering"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The fixed wavelet-scattering representation is the feature front end;the actually trained classifier is a 1D CNN,with explicit trained comparisons. The target actually trains a shared-convolution 1D classifier on combined scattering coefficients for eccentric-versus-circular GW classification. The source explicitly benchmarks a trained logistic-regression classifier against its primary 1D CNN and a 2D CNN. The target actually fits a Gaussian-process classifier to held-out eccentric-binary detection outcomes for a continuous detection-probability surface.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "wavelet_scattering",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "the architecture, Fig. 2, takes\nthe WST representation of the data from each detector\nas input and applies a shared convolutional block to\ntheir WST features, ensuring that the learned filters\ncapture detector-independent temporal signatures.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:19.475768+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+        "source_version_id": "arxiv:2602.24079v2",
+        "source_url": "https://arxiv.org/pdf/2602.24079v2"
+      },
+      {
+        "model_type": "logistic_regression",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "We benchmark our\napproach againts two other classifiers of contrasting com-\nplexity: a linear model (Logistic Regression, LR) and a\nnon-linear model (2D-CNN), an architecture originally\ndesigned for image analysis, which we discuss in Ap-\npendix C.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:19.475768+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+        "source_version_id": "arxiv:2602.24079v2",
+        "source_url": "https://arxiv.org/pdf/2602.24079v2"
+      },
+      {
+        "model_type": "gaussian_process",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To this end,\nwe apply the GaussianProcessClassifier (GPC) from\nscikit-learn [56]: as input, we randomly sample 2500\neccentric binaries from the test set2 and use the corre-",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:19.475768+00:00",
+        "pdf_page": 6,
+        "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+        "source_version_id": "arxiv:2602.24079v2",
+        "source_url": "https://arxiv.org/pdf/2602.24079v2"
+      },
+      {
+        "model_type": "gaussian_process",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The GPC fits a con-\ntinuous latent function f\n\u0000e, log10(NSNR)\n\u0001\nand maps it\nto a detection probability through a logistic sigmoid. We\nadopt a composite kernel—a constant kernel multiplied\nby a radial basis function (RBF) kernel with an inde-\npendent length-scale for each input—and optimise its hy-\nperparameters by maximising the marginal log-likelihood\nduring fitting.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:19.475768+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+        "source_version_id": "arxiv:2602.24079v2",
+        "source_url": "https://arxiv.org/pdf/2602.24079v2"
       }
     ],
     "translations": {
@@ -70589,12 +71517,79 @@
     },
     "model_usage": [
       {
-        "model_type": "wavelet_scattering",
+        "model_type": "cnn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2602.24079",
+            "source": {
+              "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+              "source_version_id": "arxiv:2602.24079v2",
+              "source_url": "https://arxiv.org/pdf/2602.24079v2"
+            },
+            "pdf_page": 4,
+            "quote": "the architecture, Fig. 2, takes\nthe WST representation of the data from each detector\nas input and applies a shared convolutional block to\ntheir WST features, ensuring that the learned filters\ncapture detector-independent temporal signatures.",
+            "reviewed_at": "2026-12-12T02:47:19.475768+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "gaussian_process",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2602.24079",
+            "source": {
+              "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+              "source_version_id": "arxiv:2602.24079v2",
+              "source_url": "https://arxiv.org/pdf/2602.24079v2"
+            },
+            "pdf_page": 6,
+            "quote": "To this end,\nwe apply the GaussianProcessClassifier (GPC) from\nscikit-learn [56]: as input, we randomly sample 2500\neccentric binaries from the test set2 and use the corre-",
+            "reviewed_at": "2026-12-12T02:47:19.475768+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2602.24079",
+            "source": {
+              "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+              "source_version_id": "arxiv:2602.24079v2",
+              "source_url": "https://arxiv.org/pdf/2602.24079v2"
+            },
+            "pdf_page": 7,
+            "quote": "The GPC fits a con-\ntinuous latent function f\n\u0000e, log10(NSNR)\n\u0001\nand maps it\nto a detection probability through a logistic sigmoid. We\nadopt a composite kernel—a constant kernel multiplied\nby a radial basis function (RBF) kernel with an inde-\npendent length-scale for each input—and optimise its hy-\nperparameters by maximising the marginal log-likelihood\nduring fitting.",
+            "reviewed_at": "2026-12-12T02:47:19.475768+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "logistic_regression",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2602.24079",
+            "source": {
+              "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+              "source_version_id": "arxiv:2602.24079v2",
+              "source_url": "https://arxiv.org/pdf/2602.24079v2"
+            },
+            "pdf_page": 4,
+            "quote": "We benchmark our\napproach againts two other classifiers of contrasting com-\nplexity: a linear model (Logistic Regression, LR) and a\nnon-linear model (2D-CNN), an architecture originally\ndesigned for image analysis, which we discuss in Ap-\npendix C.",
+            "reviewed_at": "2026-12-12T02:47:19.475768+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -80652,7 +81647,10 @@
         "detection"
       ],
       "model_types": [
-        "cnn_transformer"
+        "cnn",
+        "cnn_transformer",
+        "resnet",
+        "transformer"
       ]
     },
     "registered_models": {},
@@ -80714,14 +81712,77 @@
         "registered_value": "ligo"
       }
     ],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains its convolutional encoder followed by one transformer layer on dispersion/no-dispersion strain examples. The trained primary hybrid has three multiscale 1D convolution stages feeding temporal attention. The actual primary hybrid contains one two-head transformer encoder layer after the CNN feature encoder. The source actually retrains an established 1D residual CNN as an architecture-robustness comparison on the same benchmark.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "cnn_transformer",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We use a one-dimensional convolutional encoder followed by a single transformer encoder layer\n(table 2). The strain enters as a length-16384 vector after whitening; three multi-scale convolutional\nstages (kernel sizes 7, 31, 63, fused 1×1) reduce the sequence length by a factor of 64, after which a sin-\ngle transformer encoder layer with dmodel = 32, two heads, and feedforward dimension 64 models tempo-\nral correlations. The output is global-mean-pooled and projected through a two-layer MLP head to two\nclass logits. Total trainable parameters: 1.73 × 105.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:19.833829+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:c183cf7a225a95d44a68b6b8a64fd5aed1a054465094cc5a1ebd2dd5570281ea",
+        "source_version_id": "doi:10.1088/1402-4896/aeb054",
+        "source_url": "https://doi.org/10.1088/1402-4896/aeb054"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We use a one-dimensional convolutional encoder followed by a single transformer encoder layer\n(table 2). The strain enters as a length-16384 vector after whitening; three multi-scale convolutional\nstages (kernel sizes 7, 31, 63, fused 1×1) reduce the sequence length by a factor of 64, after which a sin-\ngle transformer encoder layer with dmodel = 32, two heads, and feedforward dimension 64 models tempo-\nral correlations. The output is global-mean-pooled and projected through a two-layer MLP head to two\nclass logits. Total trainable parameters: 1.73 × 105.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:19.833829+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:c183cf7a225a95d44a68b6b8a64fd5aed1a054465094cc5a1ebd2dd5570281ea",
+        "source_version_id": "doi:10.1088/1402-4896/aeb054",
+        "source_url": "https://doi.org/10.1088/1402-4896/aeb054"
+      },
+      {
+        "model_type": "transformer",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We use a one-dimensional convolutional encoder followed by a single transformer encoder layer\n(table 2). The strain enters as a length-16384 vector after whitening; three multi-scale convolutional\nstages (kernel sizes 7, 31, 63, fused 1×1) reduce the sequence length by a factor of 64, after which a sin-\ngle transformer encoder layer with dmodel = 32, two heads, and feedforward dimension 64 models tempo-\nral correlations. The output is global-mean-pooled and projected through a two-layer MLP head to two\nclass logits. Total trainable parameters: 1.73 × 105.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:19.833829+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:c183cf7a225a95d44a68b6b8a64fd5aed1a054465094cc5a1ebd2dd5570281ea",
+        "source_version_id": "doi:10.1088/1402-4896/aeb054",
+        "source_url": "https://doi.org/10.1088/1402-4896/aeb054"
+      },
+      {
+        "model_type": "resnet",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "At the resolvable cell (λg = 1013 km, ρopt = 20) we repeat the strain benchmark with\n(i) a second, established architecture—a 1D residual CNN of the type standard in GW detection [12,\n17], of comparable size (∼5 × 106 parameters)—alongside the CNN+Transformer; (ii) three inde-\npendent random seeds per configuration; and (iii) training sets enlarged to N = 1000 and N = 2000\nper class, five times the size used in the main sweep (figure 5).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:19.833829+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:c183cf7a225a95d44a68b6b8a64fd5aed1a054465094cc5a1ebd2dd5570281ea",
+        "source_version_id": "doi:10.1088/1402-4896/aeb054",
+        "source_url": "https://doi.org/10.1088/1402-4896/aeb054"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "model_family",
+        "child": "resnet"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "cnn_transformer"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -80731,12 +81792,88 @@
     },
     "model_usage": [
       {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1088/1402-4896/aeb054",
+            "source": {
+              "asset_id": "sha256:c183cf7a225a95d44a68b6b8a64fd5aed1a054465094cc5a1ebd2dd5570281ea",
+              "source_version_id": "doi:10.1088/1402-4896/aeb054",
+              "source_url": "https://doi.org/10.1088/1402-4896/aeb054"
+            },
+            "pdf_page": 4,
+            "quote": "We use a one-dimensional convolutional encoder followed by a single transformer encoder layer\n(table 2). The strain enters as a length-16384 vector after whitening; three multi-scale convolutional\nstages (kernel sizes 7, 31, 63, fused 1×1) reduce the sequence length by a factor of 64, after which a sin-\ngle transformer encoder layer with dmodel = 32, two heads, and feedforward dimension 64 models tempo-\nral correlations. The output is global-mean-pooled and projected through a two-layer MLP head to two\nclass logits. Total trainable parameters: 1.73 × 105.",
+            "reviewed_at": "2026-12-12T02:47:19.833829+00:00"
+          }
+        ]
+      },
+      {
         "model_type": "cnn_transformer",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1088/1402-4896/aeb054",
+            "source": {
+              "asset_id": "sha256:c183cf7a225a95d44a68b6b8a64fd5aed1a054465094cc5a1ebd2dd5570281ea",
+              "source_version_id": "doi:10.1088/1402-4896/aeb054",
+              "source_url": "https://doi.org/10.1088/1402-4896/aeb054"
+            },
+            "pdf_page": 4,
+            "quote": "We use a one-dimensional convolutional encoder followed by a single transformer encoder layer\n(table 2). The strain enters as a length-16384 vector after whitening; three multi-scale convolutional\nstages (kernel sizes 7, 31, 63, fused 1×1) reduce the sequence length by a factor of 64, after which a sin-\ngle transformer encoder layer with dmodel = 32, two heads, and feedforward dimension 64 models tempo-\nral correlations. The output is global-mean-pooled and projected through a two-layer MLP head to two\nclass logits. Total trainable parameters: 1.73 × 105.",
+            "reviewed_at": "2026-12-12T02:47:19.833829+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "resnet",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "doi:10.1088/1402-4896/aeb054",
+            "source": {
+              "asset_id": "sha256:c183cf7a225a95d44a68b6b8a64fd5aed1a054465094cc5a1ebd2dd5570281ea",
+              "source_version_id": "doi:10.1088/1402-4896/aeb054",
+              "source_url": "https://doi.org/10.1088/1402-4896/aeb054"
+            },
+            "pdf_page": 8,
+            "quote": "At the resolvable cell (λg = 1013 km, ρopt = 20) we repeat the strain benchmark with\n(i) a second, established architecture—a 1D residual CNN of the type standard in GW detection [12,\n17], of comparable size (∼5 × 106 parameters)—alongside the CNN+Transformer; (ii) three inde-\npendent random seeds per configuration; and (iii) training sets enlarged to N = 1000 and N = 2000\nper class, five times the size used in the main sweep (figure 5).",
+            "reviewed_at": "2026-12-12T02:47:19.833829+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "transformer",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1088/1402-4896/aeb054",
+            "source": {
+              "asset_id": "sha256:c183cf7a225a95d44a68b6b8a64fd5aed1a054465094cc5a1ebd2dd5570281ea",
+              "source_version_id": "doi:10.1088/1402-4896/aeb054",
+              "source_url": "https://doi.org/10.1088/1402-4896/aeb054"
+            },
+            "pdf_page": 4,
+            "quote": "We use a one-dimensional convolutional encoder followed by a single transformer encoder layer\n(table 2). The strain enters as a length-16384 vector after whitening; three multi-scale convolutional\nstages (kernel sizes 7, 31, 63, fused 1×1) reduce the sequence length by a factor of 64, after which a sin-\ngle transformer encoder layer with dmodel = 32, two heads, and feedforward dimension 64 models tempo-\nral correlations. The output is global-mean-pooled and projected through a two-layer MLP head to two\nclass logits. Total trainable parameters: 1.73 × 105.",
+            "reviewed_at": "2026-12-12T02:47:19.833829+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -83176,22 +84313,74 @@
         "pinn"
       ]
     },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains a PINN with modified-Teukolsky residuals and observational terms to fit radial/time wavefunctions and ringdown frequencies.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "physics_informed_neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The network approximates \nthe radial wave function as a function of spatial coordinates and time, \nwith additional dependencies on the various physical parameters that \ncharacterize the external influences.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.214953+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:2e5d4966fe714e10fe09d22d8146a2c6cc8f2bddebca252419b5ffef9ae17ee4",
+        "source_version_id": "doi:10.1016/j.ascom.2026.101072",
+        "source_url": "https://doi.org/10.1016/j.ascom.2026.101072"
+      },
+      {
+        "model_type": "physics_informed_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this study, we train a Physics-Informed Neural Network (PINN) to \nsolve a modified Teukolsky equation that describes scalar-field pertur­\nbations in a Kerr background (Chandrasekhar, 1984; Press et al., 1973; \nTeukolsky et al., 1973), now extended to include a radially-dependent \nexternal potential Vext(r,t) simulating environmental interactions. \nThis potential introduces non-vacuum behavior in the effective space­\ntime, mimicking the impact of nearby compact bodies, surrounding \nplasma, or residual merger matter. The PINN simultaneously learns the \nfull complex-valued solution ψ(r,t) and the fundamental quasinormal \nmode (QNM) frequency ωω, which encodes both the oscillation and \ndamping behavior of the ringdown waveform.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.214953+00:00",
+        "pdf_page": 10,
+        "asset_id": "sha256:2e5d4966fe714e10fe09d22d8146a2c6cc8f2bddebca252419b5ffef9ae17ee4",
+        "source_version_id": "doi:10.1016/j.ascom.2026.101072",
+        "source_url": "https://doi.org/10.1016/j.ascom.2026.101072"
       }
     ],
     "model_usage": [
       {
         "model_type": "physics_informed_neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1016/j.ascom.2026.101072",
+            "source": {
+              "asset_id": "sha256:2e5d4966fe714e10fe09d22d8146a2c6cc8f2bddebca252419b5ffef9ae17ee4",
+              "source_version_id": "doi:10.1016/j.ascom.2026.101072",
+              "source_url": "https://doi.org/10.1016/j.ascom.2026.101072"
+            },
+            "pdf_page": 5,
+            "quote": "The network approximates \nthe radial wave function as a function of spatial coordinates and time, \nwith additional dependencies on the various physical parameters that \ncharacterize the external influences.",
+            "reviewed_at": "2026-12-12T02:47:20.214953+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1016/j.ascom.2026.101072",
+            "source": {
+              "asset_id": "sha256:2e5d4966fe714e10fe09d22d8146a2c6cc8f2bddebca252419b5ffef9ae17ee4",
+              "source_version_id": "doi:10.1016/j.ascom.2026.101072",
+              "source_url": "https://doi.org/10.1016/j.ascom.2026.101072"
+            },
+            "pdf_page": 10,
+            "quote": "In this study, we train a Physics-Informed Neural Network (PINN) to \nsolve a modified Teukolsky equation that describes scalar-field pertur­\nbations in a Kerr background (Chandrasekhar, 1984; Press et al., 1973; \nTeukolsky et al., 1973), now extended to include a radially-dependent \nexternal potential Vext(r,t) simulating environmental interactions. \nThis potential introduces non-vacuum behavior in the effective space­\ntime, mimicking the impact of nearby compact bodies, surrounding \nplasma, or residual merger matter. The PINN simultaneously learns the \nfull complex-valued solution ψ(r,t) and the fundamental quasinormal \nmode (QNM) frequency ωω, which encodes both the oscillation and \ndamping behavior of the ringdown waveform.",
+            "reviewed_at": "2026-12-12T02:47:20.214953+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -93069,6 +94258,7 @@
         "waveform_modeling"
       ],
       "model_types": [
+        "mlp",
         "physics_informed_neural_network",
         "spectral_pinn"
       ]
@@ -93109,12 +94299,78 @@
       "sort_key": "2025-11-19"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually executes both standard learned-function PINNs and its hybrid spectral/PINN solver in the Kerr QNM comparisons. The target explicitly trains spectral amplitudes and eigenfrequencies in its Chebyshev-based residual solver and evaluates the resulting QNMs. The standard-PINN comparison uses two explicitly specified fully connected four-hidden-layer networks,contrasted with the hybrid spectral solver.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
+        "model_type": "physics_informed_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To solve the two ODEs (2.12), we approximate the unknown functions f(x) and g(y)\nwith two independent fully connected networks, F and G. Each network takes a single scalar\ninput (x for F and y for G) and consists of four hidden layers with 40–60–60–40 neurons.\nThis architecture provided the best accuracy among the configurations we tested. The output\nlayer of each network has two neurons, representing the real and imaginary parts of f or g,\nso that the networks remain purely real-valued while approximating complex functions. The\ntrainable parameters in the standard PINN configuration are therefore the weights and biases\nof both networks together with the complex eigen-parameters {ω, Λ} (see Fig. 1 of [20] for\na scheme of the architecture).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.682649+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+        "source_version_id": "arxiv:2511.15796v1",
+        "source_url": "https://arxiv.org/pdf/2511.15796v1"
+      },
+      {
+        "model_type": "physics_informed_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Our SpectralPINN solver is precisely such a hybrid: it keeps the PINN-style training\nloop (gradient-based minimization of a residual-based loss) but replaces generic non-linear\nactivations with spectral activations that enforce the problem’s symmetry. In practice, the\n“layers” of the network correspond to the coordinate directions, and the “neurons” are the\nbasis functions Ti(x) and Tj(y). The only learnable parameters are the spectral amplitudes\nAf\ni and Ag\nj or Ap\ni,j, together with the eigenvalues (ω, Λ). A schematic representation of this\narchitecture is shown in Fig. 1. This design sacrifices some of the flexibility of generic PINNs,\nbut gains efficiency and a strong inductive bias towards solutions compatible with the assumed\nsymmetry and basis.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.682649+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+        "source_version_id": "arxiv:2511.15796v1",
+        "source_url": "https://arxiv.org/pdf/2511.15796v1"
+      },
+      {
         "model_type": "spectral_pinn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Our SpectralPINN solver is precisely such a hybrid: it keeps the PINN-style training\nloop (gradient-based minimization of a residual-based loss) but replaces generic non-linear\nactivations with spectral activations that enforce the problem’s symmetry. In practice, the\n“layers” of the network correspond to the coordinate directions, and the “neurons” are the\nbasis functions Ti(x) and Tj(y). The only learnable parameters are the spectral amplitudes\nAf\ni and Ag\nj or Ap\ni,j, together with the eigenvalues (ω, Λ). A schematic representation of this\narchitecture is shown in Fig. 1. This design sacrifices some of the flexibility of generic PINNs,\nbut gains efficiency and a strong inductive bias towards solutions compatible with the assumed\nsymmetry and basis.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.682649+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+        "source_version_id": "arxiv:2511.15796v1",
+        "source_url": "https://arxiv.org/pdf/2511.15796v1"
+      },
+      {
+        "model_type": "spectral_pinn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Overall, hard Leaver normalization combined with the spectral\narchitecture yields the most accurate and robust QNM frequencies, while the loss of precision\nwhen moving from the separated ODE system to the full 2D PDE remains modest.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.682649+00:00",
+        "pdf_page": 16,
+        "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+        "source_version_id": "arxiv:2511.15796v1",
+        "source_url": "https://arxiv.org/pdf/2511.15796v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "To solve the two ODEs (2.12), we approximate the unknown functions f(x) and g(y)\nwith two independent fully connected networks, F and G. Each network takes a single scalar\ninput (x for F and y for G) and consists of four hidden layers with 40–60–60–40 neurons.\nThis architecture provided the best accuracy among the configurations we tested. The output\nlayer of each network has two neurons, representing the real and imaginary parts of f or g,\nso that the networks remain purely real-valued while approximating complex functions. The\ntrainable parameters in the standard PINN configuration are therefore the weights and biases\nof both networks together with the complex eigen-parameters {ω, Λ} (see Fig. 1 of [20] for\na scheme of the architecture).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.682649+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+        "source_version_id": "arxiv:2511.15796v1",
+        "source_url": "https://arxiv.org/pdf/2511.15796v1"
       },
       {
         "model_type": "physics_informed_neural_network",
@@ -93136,20 +94392,91 @@
     },
     "model_usage": [
       {
+        "model_type": "mlp",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2511.15796",
+            "source": {
+              "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+              "source_version_id": "arxiv:2511.15796v1",
+              "source_url": "https://arxiv.org/pdf/2511.15796v1"
+            },
+            "pdf_page": 7,
+            "quote": "To solve the two ODEs (2.12), we approximate the unknown functions f(x) and g(y)\nwith two independent fully connected networks, F and G. Each network takes a single scalar\ninput (x for F and y for G) and consists of four hidden layers with 40–60–60–40 neurons.\nThis architecture provided the best accuracy among the configurations we tested. The output\nlayer of each network has two neurons, representing the real and imaginary parts of f or g,\nso that the networks remain purely real-valued while approximating complex functions. The\ntrainable parameters in the standard PINN configuration are therefore the weights and biases\nof both networks together with the complex eigen-parameters {ω, Λ} (see Fig. 1 of [20] for\na scheme of the architecture).",
+            "reviewed_at": "2026-12-12T02:47:20.682649+00:00"
+          }
+        ]
+      },
+      {
         "model_type": "physics_informed_neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.15796",
+            "source": {
+              "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+              "source_version_id": "arxiv:2511.15796v1",
+              "source_url": "https://arxiv.org/pdf/2511.15796v1"
+            },
+            "pdf_page": 7,
+            "quote": "To solve the two ODEs (2.12), we approximate the unknown functions f(x) and g(y)\nwith two independent fully connected networks, F and G. Each network takes a single scalar\ninput (x for F and y for G) and consists of four hidden layers with 40–60–60–40 neurons.\nThis architecture provided the best accuracy among the configurations we tested. The output\nlayer of each network has two neurons, representing the real and imaginary parts of f or g,\nso that the networks remain purely real-valued while approximating complex functions. The\ntrainable parameters in the standard PINN configuration are therefore the weights and biases\nof both networks together with the complex eigen-parameters {ω, Λ} (see Fig. 1 of [20] for\na scheme of the architecture).",
+            "reviewed_at": "2026-12-12T02:47:20.682649+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.15796",
+            "source": {
+              "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+              "source_version_id": "arxiv:2511.15796v1",
+              "source_url": "https://arxiv.org/pdf/2511.15796v1"
+            },
+            "pdf_page": 9,
+            "quote": "Our SpectralPINN solver is precisely such a hybrid: it keeps the PINN-style training\nloop (gradient-based minimization of a residual-based loss) but replaces generic non-linear\nactivations with spectral activations that enforce the problem’s symmetry. In practice, the\n“layers” of the network correspond to the coordinate directions, and the “neurons” are the\nbasis functions Ti(x) and Tj(y). The only learnable parameters are the spectral amplitudes\nAf\ni and Ag\nj or Ap\ni,j, together with the eigenvalues (ω, Λ). A schematic representation of this\narchitecture is shown in Fig. 1. This design sacrifices some of the flexibility of generic PINNs,\nbut gains efficiency and a strong inductive bias towards solutions compatible with the assumed\nsymmetry and basis.",
+            "reviewed_at": "2026-12-12T02:47:20.682649+00:00"
+          }
+        ]
       },
       {
         "model_type": "spectral_pinn",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.15796",
+            "source": {
+              "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+              "source_version_id": "arxiv:2511.15796v1",
+              "source_url": "https://arxiv.org/pdf/2511.15796v1"
+            },
+            "pdf_page": 9,
+            "quote": "Our SpectralPINN solver is precisely such a hybrid: it keeps the PINN-style training\nloop (gradient-based minimization of a residual-based loss) but replaces generic non-linear\nactivations with spectral activations that enforce the problem’s symmetry. In practice, the\n“layers” of the network correspond to the coordinate directions, and the “neurons” are the\nbasis functions Ti(x) and Tj(y). The only learnable parameters are the spectral amplitudes\nAf\ni and Ag\nj or Ap\ni,j, together with the eigenvalues (ω, Λ). A schematic representation of this\narchitecture is shown in Fig. 1. This design sacrifices some of the flexibility of generic PINNs,\nbut gains efficiency and a strong inductive bias towards solutions compatible with the assumed\nsymmetry and basis.",
+            "reviewed_at": "2026-12-12T02:47:20.682649+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.15796",
+            "source": {
+              "asset_id": "sha256:710e1ed555d5cc91b261dc07e5e8770f1567fe320c88439dfe8e30d788ce32d2",
+              "source_version_id": "arxiv:2511.15796v1",
+              "source_url": "https://arxiv.org/pdf/2511.15796v1"
+            },
+            "pdf_page": 16,
+            "quote": "Overall, hard Leaver normalization combined with the spectral\narchitecture yields the most accurate and robust QNM frequencies, while the loss of precision\nwhen moving from the separated ODE system to the full 2D PDE remains modest.",
+            "reviewed_at": "2026-12-12T02:47:20.682649+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -94042,7 +95369,8 @@
         "anomaly_detection"
       ],
       "model_types": [
-        "autoencoder"
+        "autoencoder",
+        "cnn"
       ]
     },
     "registered_models": {},
@@ -94107,14 +95435,57 @@
     "original_labels": {
       "detector": [
         "et"
+      ],
+      "model_types": [
+        "autoencoder"
       ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains an encoder/decoder to reconstruct detector-noise spectrograms and uses reconstruction error in the proposed GW anomaly pipeline. The actually implemented PyTorch autoencoder has three convolutional encoding blocks and mirrored unpooling/transposed-convolution decoding blocks.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
     },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "autoencoder",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We implemented a\ndeep CAE in PyTorch (Paszke et al., 2019) to learn a compact\nrepresentation of spectrogram images and perform anomaly de-\ntection. The model consists of three convolutional encoding\nblocks followed by three symmetric decoding blocks; each en-\ncoding block comprises a convolutional layer (with kernel size\n3 and padding 1), batch normalisation, dropout to prevent the\nmodel from focusing on some specific features or neurons over-\nfitting the data, and max pooling (with indices retained for un-\npooling). The decoder mirrors the encoder using max unpool-\ning layers, followed by transposed convolutions, batch normal-\nisation, and dropout, to reconstruct the input.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.972221+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:e0beabc4df6081b0f28df4bc5351f2f1fe61d91d5167055e509fc4a6e0722dd4",
+        "source_version_id": "arxiv:2511.13154v3",
+        "source_url": "https://arxiv.org/pdf/2511.13154v3"
+      },
+      {
+        "model_type": "autoencoder",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "learns to reconstruct the original spectrogram by minimising\nthe MSE between input and output.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.972221+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:e0beabc4df6081b0f28df4bc5351f2f1fe61d91d5167055e509fc4a6e0722dd4",
+        "source_version_id": "arxiv:2511.13154v3",
+        "source_url": "https://arxiv.org/pdf/2511.13154v3"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We implemented a\ndeep CAE in PyTorch (Paszke et al., 2019) to learn a compact\nrepresentation of spectrogram images and perform anomaly de-\ntection. The model consists of three convolutional encoding\nblocks followed by three symmetric decoding blocks; each en-\ncoding block comprises a convolutional layer (with kernel size\n3 and padding 1), batch normalisation, dropout to prevent the\nmodel from focusing on some specific features or neurons over-\nfitting the data, and max pooling (with indices retained for un-\npooling). The decoder mirrors the encoder using max unpool-\ning layers, followed by transposed convolutions, batch normal-\nisation, and dropout, to reconstruct the input.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:47:20.972221+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:e0beabc4df6081b0f28df4bc5351f2f1fe61d91d5167055e509fc4a6e0722dd4",
+        "source_version_id": "arxiv:2511.13154v3",
+        "source_url": "https://arxiv.org/pdf/2511.13154v3"
       }
     ],
     "translations": {
@@ -94128,10 +95499,56 @@
       {
         "model_type": "autoencoder",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.13154",
+            "source": {
+              "asset_id": "sha256:e0beabc4df6081b0f28df4bc5351f2f1fe61d91d5167055e509fc4a6e0722dd4",
+              "source_version_id": "arxiv:2511.13154v3",
+              "source_url": "https://arxiv.org/pdf/2511.13154v3"
+            },
+            "pdf_page": 3,
+            "quote": "We implemented a\ndeep CAE in PyTorch (Paszke et al., 2019) to learn a compact\nrepresentation of spectrogram images and perform anomaly de-\ntection. The model consists of three convolutional encoding\nblocks followed by three symmetric decoding blocks; each en-\ncoding block comprises a convolutional layer (with kernel size\n3 and padding 1), batch normalisation, dropout to prevent the\nmodel from focusing on some specific features or neurons over-\nfitting the data, and max pooling (with indices retained for un-\npooling). The decoder mirrors the encoder using max unpool-\ning layers, followed by transposed convolutions, batch normal-\nisation, and dropout, to reconstruct the input.",
+            "reviewed_at": "2026-12-12T02:47:20.972221+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.13154",
+            "source": {
+              "asset_id": "sha256:e0beabc4df6081b0f28df4bc5351f2f1fe61d91d5167055e509fc4a6e0722dd4",
+              "source_version_id": "arxiv:2511.13154v3",
+              "source_url": "https://arxiv.org/pdf/2511.13154v3"
+            },
+            "pdf_page": 3,
+            "quote": "learns to reconstruct the original spectrogram by minimising\nthe MSE between input and output.",
+            "reviewed_at": "2026-12-12T02:47:20.972221+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.13154",
+            "source": {
+              "asset_id": "sha256:e0beabc4df6081b0f28df4bc5351f2f1fe61d91d5167055e509fc4a6e0722dd4",
+              "source_version_id": "arxiv:2511.13154v3",
+              "source_url": "https://arxiv.org/pdf/2511.13154v3"
+            },
+            "pdf_page": 3,
+            "quote": "We implemented a\ndeep CAE in PyTorch (Paszke et al., 2019) to learn a compact\nrepresentation of spectrogram images and perform anomaly de-\ntection. The model consists of three convolutional encoding\nblocks followed by three symmetric decoding blocks; each en-\ncoding block comprises a convolutional layer (with kernel size\n3 and padding 1), batch normalisation, dropout to prevent the\nmodel from focusing on some specific features or neurons over-\nfitting the data, and max pooling (with indices retained for un-\npooling). The decoder mirrors the encoder using max unpool-\ning layers, followed by transposed convolutions, batch normal-\nisation, and dropout, to reconstruct the input.",
+            "reviewed_at": "2026-12-12T02:47:20.972221+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -95507,7 +96924,10 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "entropy_features_classifier"
+        "naive_bayes",
+        "nearest_neighbors",
+        "random_forest",
+        "svm"
       ]
     },
     "registered_models": {},
@@ -95554,14 +96974,124 @@
       "sort_key": "2025-11-11"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Entropy descriptors are input features;the source actually selects an SVM and trains three explicit comparison families. The source trains and tunes support-vector models,then explicitly selects SVM for subsequent entropy-feature classification analyses. The target actually tunes,retrains and evaluates random forests as comparison classifiers before selecting the SVM. The target actually tunes,retrains and evaluates k-nearest-neighbor classifiers in its four-family comparison. The target actually tunes,retrains and evaluates naive-Bayes classifiers in its four-family entropy-feature comparison.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "entropy_features_classifier",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "After feature selection, we apply four classical ML algorithms for classification. To ensure a fair\ncomparison between models, we tune each classifier using GridSearchCV with 5-fold\ncross-validation [129]. In this procedure, the dataset is divided into five subsets, each consisting of\n29 waveforms. For every combination of hyperparameters, the model is trained on four subsets and\nvalidated on the remaining one. This process repeats until each fold has served as a validation set\nand the average classification accuracy across all subsets is computed to evaluate model\nperformance. The combination of hyperparameters that yields the highest average accuracy is\nselected as optimal. The models obtained during cross-validation are used only to identify the\noptimal hyperparameters and are not used for subsequent performance evaluation. Once the\noptimal hyperparameters are determined, each classifier is retrained from scratch using the selected\nconfiguration, and only these retrained models are used for the final predictions and reported\nperformance estimates.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:37.668626+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+        "source_version_id": "arxiv:2511.08010v2",
+        "source_url": "https://arxiv.org/pdf/2511.08010v2"
+      },
+      {
+        "model_type": "svm",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Based on these results, SVM is selected for all subsequent analyses.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:37.668626+00:00",
+        "pdf_page": 10,
+        "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+        "source_version_id": "arxiv:2511.08010v2",
+        "source_url": "https://arxiv.org/pdf/2511.08010v2"
+      },
+      {
+        "model_type": "random_forest",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "After feature selection, we apply four classical ML algorithms for classification. To ensure a fair\ncomparison between models, we tune each classifier using GridSearchCV with 5-fold\ncross-validation [129]. In this procedure, the dataset is divided into five subsets, each consisting of\n29 waveforms. For every combination of hyperparameters, the model is trained on four subsets and\nvalidated on the remaining one. This process repeats until each fold has served as a validation set\nand the average classification accuracy across all subsets is computed to evaluate model\nperformance. The combination of hyperparameters that yields the highest average accuracy is\nselected as optimal. The models obtained during cross-validation are used only to identify the\noptimal hyperparameters and are not used for subsequent performance evaluation. Once the\noptimal hyperparameters are determined, each classifier is retrained from scratch using the selected\nconfiguration, and only these retrained models are used for the final predictions and reported\nperformance estimates.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:37.668626+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+        "source_version_id": "arxiv:2511.08010v2",
+        "source_url": "https://arxiv.org/pdf/2511.08010v2"
+      },
+      {
+        "model_type": "random_forest",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "After feature selection, the resulting feature set is used to train and evaluate\nfour classifiers: k-nearest neighbors (KNN), support vector machines (SVM), random forest (RF),\nand Na¨ıve Bayes (NB).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:37.668626+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+        "source_version_id": "arxiv:2511.08010v2",
+        "source_url": "https://arxiv.org/pdf/2511.08010v2"
+      },
+      {
+        "model_type": "nearest_neighbors",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "After feature selection, we apply four classical ML algorithms for classification. To ensure a fair\ncomparison between models, we tune each classifier using GridSearchCV with 5-fold\ncross-validation [129]. In this procedure, the dataset is divided into five subsets, each consisting of\n29 waveforms. For every combination of hyperparameters, the model is trained on four subsets and\nvalidated on the remaining one. This process repeats until each fold has served as a validation set\nand the average classification accuracy across all subsets is computed to evaluate model\nperformance. The combination of hyperparameters that yields the highest average accuracy is\nselected as optimal. The models obtained during cross-validation are used only to identify the\noptimal hyperparameters and are not used for subsequent performance evaluation. Once the\noptimal hyperparameters are determined, each classifier is retrained from scratch using the selected\nconfiguration, and only these retrained models are used for the final predictions and reported\nperformance estimates.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:37.668626+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+        "source_version_id": "arxiv:2511.08010v2",
+        "source_url": "https://arxiv.org/pdf/2511.08010v2"
+      },
+      {
+        "model_type": "nearest_neighbors",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "After feature selection, the resulting feature set is used to train and evaluate\nfour classifiers: k-nearest neighbors (KNN), support vector machines (SVM), random forest (RF),\nand Na¨ıve Bayes (NB).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:37.668626+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+        "source_version_id": "arxiv:2511.08010v2",
+        "source_url": "https://arxiv.org/pdf/2511.08010v2"
+      },
+      {
+        "model_type": "naive_bayes",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "After feature selection, we apply four classical ML algorithms for classification. To ensure a fair\ncomparison between models, we tune each classifier using GridSearchCV with 5-fold\ncross-validation [129]. In this procedure, the dataset is divided into five subsets, each consisting of\n29 waveforms. For every combination of hyperparameters, the model is trained on four subsets and\nvalidated on the remaining one. This process repeats until each fold has served as a validation set\nand the average classification accuracy across all subsets is computed to evaluate model\nperformance. The combination of hyperparameters that yields the highest average accuracy is\nselected as optimal. The models obtained during cross-validation are used only to identify the\noptimal hyperparameters and are not used for subsequent performance evaluation. Once the\noptimal hyperparameters are determined, each classifier is retrained from scratch using the selected\nconfiguration, and only these retrained models are used for the final predictions and reported\nperformance estimates.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:37.668626+00:00",
+        "pdf_page": 7,
+        "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+        "source_version_id": "arxiv:2511.08010v2",
+        "source_url": "https://arxiv.org/pdf/2511.08010v2"
+      },
+      {
+        "model_type": "naive_bayes",
+        "basis": "method_text_review",
+        "role": "baseline",
+        "source_field": "registered_pdf",
+        "quote": "After feature selection, the resulting feature set is used to train and evaluate\nfour classifiers: k-nearest neighbors (KNN), support vector machines (SVM), random forest (RF),\nand Na¨ıve Bayes (NB).",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:37.668626+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+        "source_version_id": "arxiv:2511.08010v2",
+        "source_url": "https://arxiv.org/pdf/2511.08010v2"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "entropy_features_classifier"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -95571,12 +97101,136 @@
     },
     "model_usage": [
       {
-        "model_type": "entropy_features_classifier",
+        "model_type": "naive_bayes",
         "usage_roles": [
-          "unreviewed"
+          "baseline"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2511.08010",
+            "source": {
+              "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+              "source_version_id": "arxiv:2511.08010v2",
+              "source_url": "https://arxiv.org/pdf/2511.08010v2"
+            },
+            "pdf_page": 7,
+            "quote": "After feature selection, we apply four classical ML algorithms for classification. To ensure a fair\ncomparison between models, we tune each classifier using GridSearchCV with 5-fold\ncross-validation [129]. In this procedure, the dataset is divided into five subsets, each consisting of\n29 waveforms. For every combination of hyperparameters, the model is trained on four subsets and\nvalidated on the remaining one. This process repeats until each fold has served as a validation set\nand the average classification accuracy across all subsets is computed to evaluate model\nperformance. The combination of hyperparameters that yields the highest average accuracy is\nselected as optimal. The models obtained during cross-validation are used only to identify the\noptimal hyperparameters and are not used for subsequent performance evaluation. Once the\noptimal hyperparameters are determined, each classifier is retrained from scratch using the selected\nconfiguration, and only these retrained models are used for the final predictions and reported\nperformance estimates.",
+            "reviewed_at": "2026-12-12T02:49:37.668626+00:00"
+          },
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2511.08010",
+            "source": {
+              "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+              "source_version_id": "arxiv:2511.08010v2",
+              "source_url": "https://arxiv.org/pdf/2511.08010v2"
+            },
+            "pdf_page": 2,
+            "quote": "After feature selection, the resulting feature set is used to train and evaluate\nfour classifiers: k-nearest neighbors (KNN), support vector machines (SVM), random forest (RF),\nand Na¨ıve Bayes (NB).",
+            "reviewed_at": "2026-12-12T02:49:37.668626+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "nearest_neighbors",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2511.08010",
+            "source": {
+              "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+              "source_version_id": "arxiv:2511.08010v2",
+              "source_url": "https://arxiv.org/pdf/2511.08010v2"
+            },
+            "pdf_page": 7,
+            "quote": "After feature selection, we apply four classical ML algorithms for classification. To ensure a fair\ncomparison between models, we tune each classifier using GridSearchCV with 5-fold\ncross-validation [129]. In this procedure, the dataset is divided into five subsets, each consisting of\n29 waveforms. For every combination of hyperparameters, the model is trained on four subsets and\nvalidated on the remaining one. This process repeats until each fold has served as a validation set\nand the average classification accuracy across all subsets is computed to evaluate model\nperformance. The combination of hyperparameters that yields the highest average accuracy is\nselected as optimal. The models obtained during cross-validation are used only to identify the\noptimal hyperparameters and are not used for subsequent performance evaluation. Once the\noptimal hyperparameters are determined, each classifier is retrained from scratch using the selected\nconfiguration, and only these retrained models are used for the final predictions and reported\nperformance estimates.",
+            "reviewed_at": "2026-12-12T02:49:37.668626+00:00"
+          },
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2511.08010",
+            "source": {
+              "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+              "source_version_id": "arxiv:2511.08010v2",
+              "source_url": "https://arxiv.org/pdf/2511.08010v2"
+            },
+            "pdf_page": 2,
+            "quote": "After feature selection, the resulting feature set is used to train and evaluate\nfour classifiers: k-nearest neighbors (KNN), support vector machines (SVM), random forest (RF),\nand Na¨ıve Bayes (NB).",
+            "reviewed_at": "2026-12-12T02:49:37.668626+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "random_forest",
+        "usage_roles": [
+          "baseline"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2511.08010",
+            "source": {
+              "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+              "source_version_id": "arxiv:2511.08010v2",
+              "source_url": "https://arxiv.org/pdf/2511.08010v2"
+            },
+            "pdf_page": 7,
+            "quote": "After feature selection, we apply four classical ML algorithms for classification. To ensure a fair\ncomparison between models, we tune each classifier using GridSearchCV with 5-fold\ncross-validation [129]. In this procedure, the dataset is divided into five subsets, each consisting of\n29 waveforms. For every combination of hyperparameters, the model is trained on four subsets and\nvalidated on the remaining one. This process repeats until each fold has served as a validation set\nand the average classification accuracy across all subsets is computed to evaluate model\nperformance. The combination of hyperparameters that yields the highest average accuracy is\nselected as optimal. The models obtained during cross-validation are used only to identify the\noptimal hyperparameters and are not used for subsequent performance evaluation. Once the\noptimal hyperparameters are determined, each classifier is retrained from scratch using the selected\nconfiguration, and only these retrained models are used for the final predictions and reported\nperformance estimates.",
+            "reviewed_at": "2026-12-12T02:49:37.668626+00:00"
+          },
+          {
+            "usage_role": "baseline",
+            "source_entry_id": "arxiv:2511.08010",
+            "source": {
+              "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+              "source_version_id": "arxiv:2511.08010v2",
+              "source_url": "https://arxiv.org/pdf/2511.08010v2"
+            },
+            "pdf_page": 2,
+            "quote": "After feature selection, the resulting feature set is used to train and evaluate\nfour classifiers: k-nearest neighbors (KNN), support vector machines (SVM), random forest (RF),\nand Na¨ıve Bayes (NB).",
+            "reviewed_at": "2026-12-12T02:49:37.668626+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "svm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.08010",
+            "source": {
+              "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+              "source_version_id": "arxiv:2511.08010v2",
+              "source_url": "https://arxiv.org/pdf/2511.08010v2"
+            },
+            "pdf_page": 7,
+            "quote": "After feature selection, we apply four classical ML algorithms for classification. To ensure a fair\ncomparison between models, we tune each classifier using GridSearchCV with 5-fold\ncross-validation [129]. In this procedure, the dataset is divided into five subsets, each consisting of\n29 waveforms. For every combination of hyperparameters, the model is trained on four subsets and\nvalidated on the remaining one. This process repeats until each fold has served as a validation set\nand the average classification accuracy across all subsets is computed to evaluate model\nperformance. The combination of hyperparameters that yields the highest average accuracy is\nselected as optimal. The models obtained during cross-validation are used only to identify the\noptimal hyperparameters and are not used for subsequent performance evaluation. Once the\noptimal hyperparameters are determined, each classifier is retrained from scratch using the selected\nconfiguration, and only these retrained models are used for the final predictions and reported\nperformance estimates.",
+            "reviewed_at": "2026-12-12T02:49:37.668626+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2511.08010",
+            "source": {
+              "asset_id": "sha256:432ffd85b77735c1a977b881b456fd53befcbc5718ac7cceb916f8f3a6b5c0d0",
+              "source_version_id": "arxiv:2511.08010v2",
+              "source_url": "https://arxiv.org/pdf/2511.08010v2"
+            },
+            "pdf_page": 10,
+            "quote": "Based on these results, SVM is selected for all subsequent analyses.",
+            "reviewed_at": "2026-12-12T02:49:37.668626+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -102260,6 +103914,7 @@
         "parameter_estimation"
       ],
       "model_types": [
+        "mlp",
         "physics_informed_neural_network"
       ]
     },
@@ -102299,14 +103954,72 @@
       "sort_key": "2025-10-15"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually implements the explicitly PINN-inspired APRIL physical-redundancy loss in GW parameter regression,rather than only discussing PINNs. The actually trained GW benchmark uses a six-hidden-layer fully connected network with three mass-parameter outputs.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "physics_informed_neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The input frequency array {fk}K\nk=1 is given as input to a FCNN, with 6 hidden layers. The\nfirst 7 layers consists of 212−r neurons each, where r = 1, . . . , 7 is the layer number. This results\nin the first layer having 2048 neurons, while the input has only size K = 40. This was chosen in\norder to have a sufficiently large FCNN, capable of approximating complex functions, and to store\nas much information as possible in the NN, without down-sampling too early.\nThe output layer has only three neurons, giving the output values for {M, Mtot, η}θ.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.205834+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:e92a0e8bd78181189e5b5e26eed8065d2e61d5f31a05651df545947922f511cf",
+        "source_version_id": "arxiv:2510.13677v2",
+        "source_url": "https://arxiv.org/pdf/2510.13677v2"
+      },
+      {
+        "model_type": "physics_informed_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The three outputs are then combined in different algebraic quantities in order to build the\nphysics-informed loss function LAPRIL, the details of which are explained in Sec. 3.2.3.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.205834+00:00",
+        "pdf_page": 10,
+        "asset_id": "sha256:e92a0e8bd78181189e5b5e26eed8065d2e61d5f31a05651df545947922f511cf",
+        "source_version_id": "arxiv:2510.13677v2",
+        "source_url": "https://arxiv.org/pdf/2510.13677v2"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The input frequency array {fk}K\nk=1 is given as input to a FCNN, with 6 hidden layers. The\nfirst 7 layers consists of 212−r neurons each, where r = 1, . . . , 7 is the layer number. This results\nin the first layer having 2048 neurons, while the input has only size K = 40. This was chosen in\norder to have a sufficiently large FCNN, capable of approximating complex functions, and to store\nas much information as possible in the NN, without down-sampling too early.\nThe output layer has only three neurons, giving the output values for {M, Mtot, η}θ.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.205834+00:00",
+        "pdf_page": 9,
+        "asset_id": "sha256:e92a0e8bd78181189e5b5e26eed8065d2e61d5f31a05651df545947922f511cf",
+        "source_version_id": "arxiv:2510.13677v2",
+        "source_url": "https://arxiv.org/pdf/2510.13677v2"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The three outputs are then combined in different algebraic quantities in order to build the\nphysics-informed loss function LAPRIL, the details of which are explained in Sec. 3.2.3.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.205834+00:00",
+        "pdf_page": 10,
+        "asset_id": "sha256:e92a0e8bd78181189e5b5e26eed8065d2e61d5f31a05651df545947922f511cf",
+        "source_version_id": "arxiv:2510.13677v2",
+        "source_url": "https://arxiv.org/pdf/2510.13677v2"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "physics_informed_neural_network"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -102316,12 +104029,70 @@
     },
     "model_usage": [
       {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.13677",
+            "source": {
+              "asset_id": "sha256:e92a0e8bd78181189e5b5e26eed8065d2e61d5f31a05651df545947922f511cf",
+              "source_version_id": "arxiv:2510.13677v2",
+              "source_url": "https://arxiv.org/pdf/2510.13677v2"
+            },
+            "pdf_page": 9,
+            "quote": "The input frequency array {fk}K\nk=1 is given as input to a FCNN, with 6 hidden layers. The\nfirst 7 layers consists of 212−r neurons each, where r = 1, . . . , 7 is the layer number. This results\nin the first layer having 2048 neurons, while the input has only size K = 40. This was chosen in\norder to have a sufficiently large FCNN, capable of approximating complex functions, and to store\nas much information as possible in the NN, without down-sampling too early.\nThe output layer has only three neurons, giving the output values for {M, Mtot, η}θ.",
+            "reviewed_at": "2026-12-12T02:49:38.205834+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.13677",
+            "source": {
+              "asset_id": "sha256:e92a0e8bd78181189e5b5e26eed8065d2e61d5f31a05651df545947922f511cf",
+              "source_version_id": "arxiv:2510.13677v2",
+              "source_url": "https://arxiv.org/pdf/2510.13677v2"
+            },
+            "pdf_page": 10,
+            "quote": "The three outputs are then combined in different algebraic quantities in order to build the\nphysics-informed loss function LAPRIL, the details of which are explained in Sec. 3.2.3.",
+            "reviewed_at": "2026-12-12T02:49:38.205834+00:00"
+          }
+        ]
+      },
+      {
         "model_type": "physics_informed_neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.13677",
+            "source": {
+              "asset_id": "sha256:e92a0e8bd78181189e5b5e26eed8065d2e61d5f31a05651df545947922f511cf",
+              "source_version_id": "arxiv:2510.13677v2",
+              "source_url": "https://arxiv.org/pdf/2510.13677v2"
+            },
+            "pdf_page": 9,
+            "quote": "The input frequency array {fk}K\nk=1 is given as input to a FCNN, with 6 hidden layers. The\nfirst 7 layers consists of 212−r neurons each, where r = 1, . . . , 7 is the layer number. This results\nin the first layer having 2048 neurons, while the input has only size K = 40. This was chosen in\norder to have a sufficiently large FCNN, capable of approximating complex functions, and to store\nas much information as possible in the NN, without down-sampling too early.\nThe output layer has only three neurons, giving the output values for {M, Mtot, η}θ.",
+            "reviewed_at": "2026-12-12T02:49:38.205834+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.13677",
+            "source": {
+              "asset_id": "sha256:e92a0e8bd78181189e5b5e26eed8065d2e61d5f31a05651df545947922f511cf",
+              "source_version_id": "arxiv:2510.13677v2",
+              "source_url": "https://arxiv.org/pdf/2510.13677v2"
+            },
+            "pdf_page": 10,
+            "quote": "The three outputs are then combined in different algebraic quantities in order to build the\nphysics-informed loss function LAPRIL, the details of which are explained in Sec. 3.2.3.",
+            "reviewed_at": "2026-12-12T02:49:38.205834+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -104050,6 +105821,7 @@
         "parameter_estimation"
       ],
       "model_types": [
+        "cnn",
         "physics_informed_neural_network"
       ]
     },
@@ -104089,14 +105861,59 @@
       "sort_key": "2025-10-03"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains a GW parameter model with frequency-evolution and auxiliary algebraic physical losses. The actually implemented base architecture uses seven resolution-specific convolutional branches followed by one common mass-regression head.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "physics_informed_neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We employ a multi-branch convolutional neural network (CNN) as the base of our model, an overview\nof which is seen in Fig. 1. Each of the 7 TF resolutions is input into a separate CNN branch, designed\nto handle the varied dimensionality of the inputs with different convolutional and maxpooling layer\ndefinitions. The outputs of the CNN branches are flattened into a fully-connected neural network, which\nhas 3 output neurons corresponding to {Mtot, M, η}θ.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.822985+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:9c189c5beadb931b4a2d43863de8c6541fd1975e3a39a5d4a4e02c4b8dd25370",
+        "source_version_id": "arxiv:2510.02858v1",
+        "source_url": "https://arxiv.org/pdf/2510.02858v1"
+      },
+      {
+        "model_type": "physics_informed_neural_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The physics-informed loss is constructed from 2 main\ncomponents. The first component is a mean squared loss between output and target terms of the analytical\ndf/dt formula, where output terms are calculated via {Mtot, M, η}θ and Eq. 1. The df/dt loss component\nis split by Newtonian and 1.5 PN correction terms due to the extreme magnitude difference in their values.\nThe second component consists of auxiliary algebraic loss terms between the 3 outputs of the network.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.822985+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:9c189c5beadb931b4a2d43863de8c6541fd1975e3a39a5d4a4e02c4b8dd25370",
+        "source_version_id": "arxiv:2510.02858v1",
+        "source_url": "https://arxiv.org/pdf/2510.02858v1"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "We employ a multi-branch convolutional neural network (CNN) as the base of our model, an overview\nof which is seen in Fig. 1. Each of the 7 TF resolutions is input into a separate CNN branch, designed\nto handle the varied dimensionality of the inputs with different convolutional and maxpooling layer\ndefinitions. The outputs of the CNN branches are flattened into a fully-connected neural network, which\nhas 3 output neurons corresponding to {Mtot, M, η}θ.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.822985+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:9c189c5beadb931b4a2d43863de8c6541fd1975e3a39a5d4a4e02c4b8dd25370",
+        "source_version_id": "arxiv:2510.02858v1",
+        "source_url": "https://arxiv.org/pdf/2510.02858v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "physics_informed_neural_network"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -104106,12 +105923,58 @@
     },
     "model_usage": [
       {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.02858",
+            "source": {
+              "asset_id": "sha256:9c189c5beadb931b4a2d43863de8c6541fd1975e3a39a5d4a4e02c4b8dd25370",
+              "source_version_id": "arxiv:2510.02858v1",
+              "source_url": "https://arxiv.org/pdf/2510.02858v1"
+            },
+            "pdf_page": 2,
+            "quote": "We employ a multi-branch convolutional neural network (CNN) as the base of our model, an overview\nof which is seen in Fig. 1. Each of the 7 TF resolutions is input into a separate CNN branch, designed\nto handle the varied dimensionality of the inputs with different convolutional and maxpooling layer\ndefinitions. The outputs of the CNN branches are flattened into a fully-connected neural network, which\nhas 3 output neurons corresponding to {Mtot, M, η}θ.",
+            "reviewed_at": "2026-12-12T02:49:38.822985+00:00"
+          }
+        ]
+      },
+      {
         "model_type": "physics_informed_neural_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.02858",
+            "source": {
+              "asset_id": "sha256:9c189c5beadb931b4a2d43863de8c6541fd1975e3a39a5d4a4e02c4b8dd25370",
+              "source_version_id": "arxiv:2510.02858v1",
+              "source_url": "https://arxiv.org/pdf/2510.02858v1"
+            },
+            "pdf_page": 2,
+            "quote": "We employ a multi-branch convolutional neural network (CNN) as the base of our model, an overview\nof which is seen in Fig. 1. Each of the 7 TF resolutions is input into a separate CNN branch, designed\nto handle the varied dimensionality of the inputs with different convolutional and maxpooling layer\ndefinitions. The outputs of the CNN branches are flattened into a fully-connected neural network, which\nhas 3 output neurons corresponding to {Mtot, M, η}θ.",
+            "reviewed_at": "2026-12-12T02:49:38.822985+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2510.02858",
+            "source": {
+              "asset_id": "sha256:9c189c5beadb931b4a2d43863de8c6541fd1975e3a39a5d4a4e02c4b8dd25370",
+              "source_version_id": "arxiv:2510.02858v1",
+              "source_url": "https://arxiv.org/pdf/2510.02858v1"
+            },
+            "pdf_page": 2,
+            "quote": "The physics-informed loss is constructed from 2 main\ncomponents. The first component is a mean squared loss between output and target terms of the analytical\ndf/dt formula, where output terms are calculated via {Mtot, M, η}θ and Eq. 1. The df/dt loss component\nis split by Newtonian and 1.5 PN correction terms due to the extreme magnitude difference in their values.\nThe second component consists of auxiliary algebraic loss terms between the 3 outputs of the network.",
+            "reviewed_at": "2026-12-12T02:49:38.822985+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -142922,6 +144785,7 @@
         "waveform_modeling"
       ],
       "model_types": [
+        "mlp",
         "siamese_network"
       ]
     },
@@ -142960,14 +144824,59 @@
       "sort_key": "2025-02-03"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The target actually trains a paired template-parameter embedding and match-prediction network with the explicitly specified Siamese construction. The actual Siamese embedding and crunch components are fully connected ReLU networks with four and five one-thousand-twenty-four-neuron layers.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
         "model_type": "siamese_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "Siamese neural networks consist of two subnetworks\nthat that get combined in a final output neural net-\nwork. In LearningMatch the subnetworks were called the\nEmbedding Layers because they were used to transform\nthe template parameters, see Figure 4 for more detail.\nWhilst the final output of the neural network was called\nthe Crunch Layers because this would be used to de-\ntermine the match.\nλ0, η and equal aligned spin (i.e.\nχ1=χ2) of both templates are used as the input to the\nEmbedding Layers. The output of the Embedding Layers\nis then combined with the difference between template\nparameters squared and the average of all the template\nparameters. The output of the Embedding Layers, the\ndifference squared, and the average is used as the input\nfor the Crunch Layers.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.899684+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+        "source_version_id": "arxiv:2502.01361v1",
+        "source_url": "https://arxiv.org/pdf/2502.01361v1"
+      },
+      {
+        "model_type": "siamese_network",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The Embedding Layers consist of 4 layers of\n1024 neurons, and the Crunch Layers consist of 5 layers\nof 1024 neurons. Rectified Linear Unit (ReLU) activation\nfunctions are used between each layer of the Embedding\nLayers and Crunch Layers [64, 71].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.899684+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+        "source_version_id": "arxiv:2502.01361v1",
+        "source_url": "https://arxiv.org/pdf/2502.01361v1"
+      },
+      {
+        "model_type": "mlp",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The Embedding Layers consist of 4 layers of\n1024 neurons, and the Crunch Layers consist of 5 layers\nof 1024 neurons. Rectified Linear Unit (ReLU) activation\nfunctions are used between each layer of the Embedding\nLayers and Crunch Layers [64, 71].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:38.899684+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+        "source_version_id": "arxiv:2502.01361v1",
+        "source_url": "https://arxiv.org/pdf/2502.01361v1"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "siamese_network"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -142977,12 +144886,58 @@
     },
     "model_usage": [
       {
+        "model_type": "mlp",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2502.01361",
+            "source": {
+              "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+              "source_version_id": "arxiv:2502.01361v1",
+              "source_url": "https://arxiv.org/pdf/2502.01361v1"
+            },
+            "pdf_page": 5,
+            "quote": "The Embedding Layers consist of 4 layers of\n1024 neurons, and the Crunch Layers consist of 5 layers\nof 1024 neurons. Rectified Linear Unit (ReLU) activation\nfunctions are used between each layer of the Embedding\nLayers and Crunch Layers [64, 71].",
+            "reviewed_at": "2026-12-12T02:49:38.899684+00:00"
+          }
+        ]
+      },
+      {
         "model_type": "siamese_network",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2502.01361",
+            "source": {
+              "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+              "source_version_id": "arxiv:2502.01361v1",
+              "source_url": "https://arxiv.org/pdf/2502.01361v1"
+            },
+            "pdf_page": 5,
+            "quote": "Siamese neural networks consist of two subnetworks\nthat that get combined in a final output neural net-\nwork. In LearningMatch the subnetworks were called the\nEmbedding Layers because they were used to transform\nthe template parameters, see Figure 4 for more detail.\nWhilst the final output of the neural network was called\nthe Crunch Layers because this would be used to de-\ntermine the match.\nλ0, η and equal aligned spin (i.e.\nχ1=χ2) of both templates are used as the input to the\nEmbedding Layers. The output of the Embedding Layers\nis then combined with the difference between template\nparameters squared and the average of all the template\nparameters. The output of the Embedding Layers, the\ndifference squared, and the average is used as the input\nfor the Crunch Layers.",
+            "reviewed_at": "2026-12-12T02:49:38.899684+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2502.01361",
+            "source": {
+              "asset_id": "sha256:0ac22883feeac64d4a7df9281b5a2f54831578abaf7f7ef0be872bc9991b220c",
+              "source_version_id": "arxiv:2502.01361v1",
+              "source_url": "https://arxiv.org/pdf/2502.01361v1"
+            },
+            "pdf_page": 5,
+            "quote": "The Embedding Layers consist of 4 layers of\n1024 neurons, and the Crunch Layers consist of 5 layers\nof 1024 neurons. Rectified Linear Unit (ReLU) activation\nfunctions are used between each layer of the Embedding\nLayers and Crunch Layers [64, 71].",
+            "reviewed_at": "2026-12-12T02:49:38.899684+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -145900,7 +147855,7 @@
         "parameter_estimation"
       ],
       "model_types": [
-        "attention_model"
+        "transformer"
       ]
     },
     "registered_models": {},
@@ -145939,14 +147894,46 @@
       "sort_key": "2025-01-17"
     },
     "detector_provenance": [],
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "Attention is the mechanism;the actual source specifies a fine-tuned distilled DeiT vision transformer rather than a generic attention-model architecture. The target actually fine-tunes the timm distilled DeiT-small vision transformer on GW spectrogram parameter-regression tasks.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
     "inference_methods": [],
     "model_provenance": [
       {
-        "model_type": "attention_model",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
+        "model_type": "transformer",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "As was mentioned in the introduction, we used Data-\nefficient Image Transformers (DeiT) [35] that is pre-\ntrained on ImageNet [42] and we trained it on the dataset\nwe created.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:39.046080+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:f246655af4d0d56c62066b86cb12e0a76d1e2e098d33cee89e6435f6b1de3a44",
+        "source_version_id": "arxiv:2501.10486v2",
+        "source_url": "https://arxiv.org/pdf/2501.10486v2"
+      },
+      {
+        "model_type": "transformer",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this work, we used the Data-efficient Image Trans-\nformers, specifically, the deit small distilled patch16 224\nmodel provided by the timm library, and we followed the\ndefault implementation for fine-tuning and inference. As\ndescribed in Section II.B (Training and validation), we\nused DeiT models pre-trained on ImageNet. Therefore,\nwe did not train a separate teacher network on the same\ntasks of mass and spin estimation.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T02:49:39.046080+00:00",
+        "pdf_page": 8,
+        "asset_id": "sha256:f246655af4d0d56c62066b86cb12e0a76d1e2e098d33cee89e6435f6b1de3a44",
+        "source_version_id": "arxiv:2501.10486v2",
+        "source_url": "https://arxiv.org/pdf/2501.10486v2"
       }
     ],
+    "original_labels": {
+      "model_types": [
+        "attention_model"
+      ]
+    },
     "translations": {
       "summary": {
         "language": "en",
@@ -145956,12 +147943,37 @@
     },
     "model_usage": [
       {
-        "model_type": "attention_model",
+        "model_type": "transformer",
         "usage_roles": [
-          "unreviewed"
+          "actual_use"
         ],
-        "evidence_status": "unreviewed",
-        "evidence": []
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2501.10486",
+            "source": {
+              "asset_id": "sha256:f246655af4d0d56c62066b86cb12e0a76d1e2e098d33cee89e6435f6b1de3a44",
+              "source_version_id": "arxiv:2501.10486v2",
+              "source_url": "https://arxiv.org/pdf/2501.10486v2"
+            },
+            "pdf_page": 2,
+            "quote": "As was mentioned in the introduction, we used Data-\nefficient Image Transformers (DeiT) [35] that is pre-\ntrained on ImageNet [42] and we trained it on the dataset\nwe created.",
+            "reviewed_at": "2026-12-12T02:49:39.046080+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2501.10486",
+            "source": {
+              "asset_id": "sha256:f246655af4d0d56c62066b86cb12e0a76d1e2e098d33cee89e6435f6b1de3a44",
+              "source_version_id": "arxiv:2501.10486v2",
+              "source_url": "https://arxiv.org/pdf/2501.10486v2"
+            },
+            "pdf_page": 8,
+            "quote": "In this work, we used the Data-efficient Image Trans-\nformers, specifically, the deit small distilled patch16 224\nmodel provided by the timm library, and we followed the\ndefault implementation for fine-tuning and inference. As\ndescribed in Section II.B (Training and validation), we\nused DeiT models pre-trained on ImageNet. Therefore,\nwe did not train a separate teacher network on the same\ntasks of mass and spin estimation.",
+            "reviewed_at": "2026-12-12T02:49:39.046080+00:00"
+          }
+        ]
       }
     ],
     "model_usage_corrections": [],
@@ -464244,7 +466256,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-12T02:53:58+00:00",
+      "checked_at": "2026-12-12T03:11:36+00:00",
       "date": "2019-09-30",
       "dates": {
         "published": "2019-09-30",
