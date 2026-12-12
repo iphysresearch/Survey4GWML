@@ -442346,6 +442346,168 @@
     "bibtex": "@article{doi:10.3897/rio.6.e54106,\n  title = {A virtual “Werkstatt” for digitization in the sciences},\n  author = {Sheeba Samuel and Maha Shadaydeh and S. Böcker and Bernd Brügmann and S. F. Bucher and V. Deckert and Joachim Denzler and P. Dittrich and F. von Eggeling and D. Güllmar and O. Guntinas-lichius and Birgitta König-Ries and F. Löffler and Lutz Maicher and M. Marz and M. Migliavacca and J. Reichenbach and M. Reichstein and C. Römermann and A. Wittig},\n  year = {2020},\n  doi = {10.3897/rio.6.e54106},\n  journal = {Research Ideas and Outcomes},\n  volume = {6},\n  eid = {e54106},\n  publisher = {Pensoft Publishers},\n  url = {https://doi.org/10.3897/rio.6.e54106}\n}"
   },
   {
+    "entry_id": "doi:10.17705/1jais.00590",
+    "title": "Building an Apparatus: Refractive, Reflective, and Diffractive Readings of Trace Data",
+    "authors": [
+      "Carsten Østerlund",
+      "Kevin Crowston",
+      "Corey Jackson"
+    ],
+    "author_names": [
+      "Carsten Østerlund",
+      "Kevin Crowston",
+      "Corey Jackson"
+    ],
+    "year": 2020,
+    "date": "",
+    "abstract": "We propose a set of methodological principles and strategies for the use of trace data, i.e., data capturing performances carried out on or via information systems, often at a fine level of detail. Trace data comes with a number of methodological and theoretical challenges associated with the inseparable nature of the social and material. Drawing on Haraway and Barad’s distinctions among refraction, reflection and diffraction, we compare three approaches to trace data analysis. We argue that a diffractive methodology allows us to explore how trace data are not given but created through construction of a research apparatus to study trace data. By focusing on the diffractive ways in which traces ripple through an apparatus, it is possible to explore some of the taken-for-granted, invisible dynamics of sociomateriality. Equally important, this approach allows us to describe what distinctions emerge and when, within entwined phenomena in the research process. Empirically, we illustrate the guiding methodological principles and strategies by analysing trace data from Gravity Spy, a crowdsourced citizen science project on Zooniverse.org. We conclude by suggesting that a diffractive methodology helps us draw together quantitative and qualitative research practices in new and productive ways that allow us to study and design for the entwined and dynamic sociomaterial practices found in contemporary organizations.",
+    "arxiv_id": null,
+    "doi": "10.17705/1jais.00590",
+    "bibliographic_aliases": [],
+    "url": "https://genres.syr.edu/sites/default/files/RA-JAIS-17-0130.R3.1_FIN%20to%20share.pdf",
+    "journal": "Journal of the Association for Information Systems",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-12T13:53:18+00:00",
+      "date": "2020",
+      "dates": {
+        "published": "2020",
+        "published-online": "2020"
+      },
+      "doi": "10.17705/1jais.00590",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "Journal of the Association for Information Systems",
+      "pages": "1-22",
+      "publisher": "Association for Information Systems",
+      "source_url": "https://api.crossref.org/works/10.17705/1jais.00590",
+      "stage": "online_first",
+      "status": "published",
+      "volume": null,
+      "year": 2020
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This study examines Gravity Spy’s machine-learning-assisted workflow for classifying LIGO glitches, including classifier-confidence-based volunteer training, an A/B comparison of task scaffolding, and ML-assisted discovery of new glitch classes.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "An established glitch classifier supplies classes and confidence scores used to allocate LIGO glitch spectrograms to volunteers. The paper describes implementing and comparing the ML-supported workflow and separately uses activity-trace clustering;the classifier architecture is not identified here.",
+      "gw_connection": "The concrete application is Gravity Spy annotation and discovery of instrumental glitches in LIGO gravitational-wave detector data,not generic citizen-science learning alone.",
+      "limitations": [
+        "The described A/B evaluation measures volunteer activity and annotation outcomes;it does not establish a strain-search sensitivity improvement. Classifier architecture and training/test independence are not established in this source."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-12T13:43:30+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:738e9c56808c7470ac20a8a53aff83d6e05caf213996f1fe5a97b2c079914137",
+        "source_version_id": "doi:10.17705/1jais.00590:author-in-press-sha256-738e9c56808c7470ac20",
+        "source_url": "https://genres.syr.edu/sites/default/files/RA-JAIS-17-0130.R3.1_FIN%20to%20share.pdf",
+        "pdf_pages": 45
+      },
+      "evidence": [
+        {
+          "purpose": "Author-hosted in-press manuscript title and all three authors",
+          "pdf_page": 1,
+          "quote": "Building an Apparatus: \nRefractive, Reflective & Diffractive Readings of \nTrace Data \nCarsten Østerlund, Kevin Crowston and Corey Jackson  \nSyracuse University School of Information Studies  \nHinds Hall, Syracuse NY 13244  \ncosterlu@syr.edu, crowston@syr.edu, cjacks04@syr.edu \nJournal of the Association for Information Systems, In press"
+        },
+        {
+          "purpose": "Detector-noise target and trained-classifier outputs used in the annotation workflow",
+          "pdf_page": 16,
+          "quote": "Similar glitches may have a common cause that can be eliminated if it can be identified, so \nfinding and classifying glitches stands out as a core task for improving the LIGO detectors. \nHowever, with thousands of glitches, the LIGO researchers do not have the manpower to \nexamine them all. Relying on computers alone has also so far fallen short, as the diversity of \nglitches defies easy attempts at classification. At present, there are 22 known categories of \nglitches, but many glitches do not fit one of these categories and so may be examples of as-\nyet-unidentified classes of glitches. Presently, humans are much better at the visual \nprocessing needed to identify similar types of glitches. Given these concerns, the project has \ndeveloped a citizen science approach to classifying glitches. \nWhen using a citizen science platform such as Zooniverse, volunteers are presented with \nimages and asked to classify them into one of the known categories. Gravity Spy also \nprovides options of none of the above or no image for images that in fact do not include an \nevent of interest. The Gravity Spy system is shown in Figure 4: an image of a glitch to be \nclassified is shown on the left as a spectrograph, with time on the x-axis, frequency on the y-\naxis and intensity represented as colour from blue to yellow. Possible classes are shown on \nthe right. The initial learning challenge for new volunteers is how to identify the appropriate \nclasses for a glitch by matching it to one of the given exemplars. An innovation in this system \nis that a machine-learning (ML) algorithm has been trained to distinguish glitches and the ML \nclassifications are used to pick images with which to train new volunteers."
+        },
+        {
+          "purpose": "Applied clustering of participant activity traces,not an assumed glitch classifier architecture",
+          "pdf_page": 28,
+          "quote": "To make sense of the activity clusters generated statistically, we follow how participants’ \nbehaviors rippled through Zooniverse. For example, we applied the cluster analysis to \nsessions mentioned above. One prominent cluster captured performances restricted to the \nannotation feature. Participants did one annotation after the other, over a short time span, \nwith no traces left suggesting use of other features. We named this type of session ‘light \nwork.’ A less prominent but still significant cluster involved traces of activities indicating that \na volunteer after each annotation would check if other people had left notes on that image. \nOften, they spent a long time going through these communal discussions, but rarely left any \nnotes themselves. We named this cluster ‘careful annotation.’ Another cluster named ‘talking \nand annotating’ included a lot of discussion board traces with a few detours rippling into the \nannotation system. From the sequencing of the traces we discerned that in some sessions, \nvolunteers spend most of their time engaging in the discussion board or collection features \nbut with periodic visits to the annotation task (Jackson, Østerlund, Maidel, Crowston, & \nMugar, 2016).  \nFor each user ID, we organized these session types sequentially and found that most \nparticipants would stick to light work sessions. More dedicated participants oscillated \nbetween light work and ‘heavier’ sessions where they either engaged with the community \nthrough posts and discussions or spent a lot of time diving into each image and other \npeople’s annotations of those glitches. A small number of participants would have sessions \nfocused on individual images, building collections of unusual images and reading science \nnotes."
+        },
+        {
+          "purpose": "Actual ML-confidence-driven task selection and described A/B intervention",
+          "pdf_page": 29,
+          "quote": "Similarly, as part \nof our study of learning in Gravity Spy, we implemented a scaffolded progression of tasks to \nsupport newcomers learning. Volunteers annotate glitch images into the 22 known classes of \nglitches. But rather than providing all classification options to new users, the system \nintroduces them a few at a time. New volunteers start in Level 1, a simplified version of the \nclassification interface, in which they are presented with glitches to classify that are expected \nto be of one of only two distinctive classes – “blips” vs. “whistles” or “none of the above.” \nOnce the volunteer can successfully classify glitches of the initial two classes (currently \nassessed by accuracy in classifying gold-standard data), the volunteer can advance to the \nnext training level, in which they see glitches of additional classes. In other words, to scaffold \nvolunteer learning, the system gradually expands the number of classes presented to the \nvolunteers. The glitches to be presented in each level are selected by a machine learning \n(ML) algorithm. The ML classifies all glitches added to the system into one of the known \nclasses, with an accompanying confidence in the classification. Glitches with a high ML \nconfidence is given to new participants as training. Once volunteers have learned more \nglitch classes, they are presented with images with lower- and lower-ML confidence.  \nTo see if these differences matter compared to typical Zooniverse projects where people \naccess all known classes from the beginning and without ML support, we performed a \nsimple A/B split. New participants were divided into two groups over a period of a few weeks."
+        },
+        {
+          "purpose": "Evaluation concerns volunteer participation and annotation;ML-assisted new-class discovery is described separately",
+          "pdf_page": 30,
+          "quote": "One group went through the scaffolded system while the second group faced all 22 known \nglitch classes from the beginning. Subsequent trace analysis suggested that the members of \nthe scaffolded group contributed to the project significantly longer, mastered the task faster \nand did more annotation work than the second group. During the experiment, some \nvolunteers in the second group went back through the scaffolded levels they had bypassed \nwithout any prompts from the system.   \nRecently, we have given advanced participants access to the ML processing to support their \nsearch for new glitch classes unknown to the science team. Instead of assigning images to \nvolunteers, the advanced participants use ML to find images similar to clusters of images \nthey hypothesize belong to a new glitch class. In this way, we hope to learn more about \nmachine-human learning intra-actions and agential cuts that matter to such performances. \nThese dynamics cannot be explored without carefully following the ways traces ripple \nthrough the apparatus. \nDirect engagement with volunteers offers ways to explore the apparatus and its diffractive \npatterns."
+        },
+        {
+          "purpose": "Tabulated confirmation of the two workflow pathways and ML support",
+          "pdf_page": 37,
+          "quote": "An A/B split in Gravity Spy experimented with \ntwo pathways through the apparatus."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "glitch"
+      ],
+      "task_types": [
+        "data_analysis"
+      ],
+      "model_types": [],
+      "inference_methods": []
+    },
+    "registered_models": {},
+    "summary": "Using Gravity Spy as a case study, this paper analyses how machine-learning outputs and participant activity traces shape glitch annotation. It describes classifier-guided task scaffolding and an A/B comparison of volunteer workflows, evaluating participation and annotation rather than end-to-end gravitational-wave detection.",
+    "detector": [
+      "ligo"
+    ],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": null,
+    "publication_status": "published",
+    "publication_venue": "Journal of the Association for Information Systems, 1-22",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.17705/1jais.00590",
+      "reviewed_at": "2026-12-12T13:43:30+00:00",
+      "source": {
+        "asset_id": "sha256:738e9c56808c7470ac20a8a53aff83d6e05caf213996f1fe5a97b2c079914137",
+        "source_version_id": "doi:10.17705/1jais.00590:author-in-press-sha256-738e9c56808c7470ac20",
+        "source_url": "https://genres.syr.edu/sites/default/files/RA-JAIS-17-0130.R3.1_FIN%20to%20share.pdf",
+        "pdf_pages": 45
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2020,
+    "first_publication": {
+      "date": "2020",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2020-00-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "doi:10.17705/1jais.00590",
+        "registered_value": "ligo"
+      }
+    ],
+    "inference_methods": [],
+    "model_provenance": [],
+    "model_usage": [],
+    "model_usage_corrections": [],
+    "bibtex": "@article{doi:10.17705/1jais.00590,\n  title = {Building an Apparatus: Refractive, Reflective, and Diffractive Readings of Trace Data},\n  author = {Carsten Østerlund and Kevin Crowston and Corey Jackson},\n  year = {2020},\n  doi = {10.17705/1jais.00590},\n  journal = {Journal of the Association for Information Systems},\n  pages = {1-22},\n  publisher = {Association for Information Systems},\n  url = {https://genres.syr.edu/sites/default/files/RA-JAIS-17-0130.R3.1_FIN%20to%20share.pdf}\n}"
+  },
+  {
     "entry_id": "doi:10.1051/0004-6361/201937014",
     "title": "Deep Horizon: A machine learning network that recovers accreting black hole parameters",
     "authors": [
