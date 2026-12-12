@@ -1,36 +1,36 @@
 {
   "state": {
-    "arxiv_coverage_through": "2026-12-12",
     "arxiv_checked_at": "2026-12-12T03:24:52+00:00",
-    "source_latest_submission": "2026-12-10T18:59:19Z",
+    "arxiv_coverage_through": "2026-12-12",
+    "arxiv_overlap_days": 2,
+    "arxiv_primary_source": "oai_pmh",
+    "decisions": {
+      "duplicate": 8,
+      "excluded": 752,
+      "hold": 1,
+      "included": 3
+    },
     "feed_from": "2026-12-09",
     "feed_records": 764,
-    "decisions": {
-      "excluded": 752,
-      "included": 3,
-      "duplicate": 8,
-      "hold": 1
-    },
     "model": "claude-opus-5-5",
-    "publication_checked_at": "2026-12-12T20:07:46+00:00",
+    "oai_response_date": "2026-12-12T03:24:52Z",
     "publication_as_of": "2026-12-12",
     "publication_checked": 2233,
-    "publication_unresolved": 616,
+    "publication_checked_at": "2026-12-12T21:03:02+00:00",
     "publication_request_errors": 0,
-    "oai_response_date": "2026-12-12T03:24:52Z",
-    "arxiv_primary_source": "oai_pmh",
-    "arxiv_overlap_days": 2
+    "publication_unresolved": 615,
+    "source_latest_submission": "2026-12-10T18:59:19Z"
   },
   "publication_audit": {
-    "checked_at": "2026-12-12T20:07:46+00:00",
+    "checked_at": "2026-12-12T21:03:02+00:00",
     "as_of": "2026-12-12",
     "total_checked": 2233,
-    "verified_publications": 1630,
+    "verified_publications": 1631,
     "metadata_updated": 0,
-    "unresolved": 616,
+    "unresolved": 615,
     "requests": {
-      "matched": 1635,
-      "no_exact_match": 502,
+      "matched": 1636,
+      "no_exact_match": 501,
       "not_found": 15,
       "identity_unverified": 81
     },
