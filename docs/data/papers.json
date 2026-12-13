@@ -293470,433 +293470,6 @@
     "bibtex": "@article{2023PoghosyanRandomConvolutionalKernels,\n  title = {Random Convolutional Kernels for Space-Detector Based Gravitational Wave Signals},\n  author = {Ruben Poghosyan and Yuan Luo},\n  year = {2023},\n  doi = {10.3390/electronics12204360},\n  journal = {Electronics},\n  volume = {12},\n  number = {20},\n  pages = {4360},\n  publisher = {MDPI AG},\n  url = {https://doi.org/10.3390/electronics12204360}\n}"
   },
   {
-    "entry_id": "PhysRevD.108.063028",
-    "title": "Realizing the Potential of Deep Neural Network for Analyzing Neutron Star Observables and Dense Matter Equation of State",
-    "authors": [
-      "Thete, Ameya",
-      "Banerjee, Kinjal",
-      "Malik, Tuhin"
-    ],
-    "author_names": [
-      "Ameya Thete",
-      "Kinjal Banerjee",
-      "Tuhin Malik"
-    ],
-    "year": 2023,
-    "date": "",
-    "abstract": "",
-    "arxiv_id": null,
-    "doi": "10.1103/physrevd.108.063028",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.1103/PhysRevD.108.063028",
-    "journal": "Physical Review D",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": "063028",
-      "checked_at": "2026-12-13T01:14:12+00:00",
-      "date": "2023-09-26",
-      "dates": {
-        "published": "2023-09-26",
-        "published-online": "2023-09-26"
-      },
-      "doi": "10.1103/physrevd.108.063028",
-      "identity_basis": "doi_title_author",
-      "issue": "6",
-      "journal": "Physical Review D",
-      "pages": null,
-      "publisher": "American Physical Society (APS)",
-      "source_url": "https://api.crossref.org/works/10.1103/physrevd.108.063028",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "108",
-      "year": 2023
-    },
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "Included because a trained feed-forward network predicts neutron-star tidal deformabilities and other observables from nuclear-matter parameters. Its explicit tidal-response application connects the learned EOS surrogate to quantities measured in binary-neutron-star GW observations.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "A supervised seven-input, six-output ANN learns the mapping from nuclear saturation parameters to neutron-star mass, radius and tidal deformability, with synthetic reference-model tests and Bayesian surrogate comparisons.",
-      "gw_connection": "Tidal deformability is an actual learned output evaluated against generated EOS/TOV solutions; the paper explicitly connects this quantity to GW170817. Its demonstrated Bayesian constraints are neutron-star mass/radius measurements, not a new GW strain analysis.",
-      "limitations": [
-        "This is a learned physical-observable study, not a new observed-GW event fit or detection experiment.",
-        "Training neglects observational uncertainties and uses a filtered Skyrme-based synthetic dataset with specified correlations.",
-        "Tests on another EOS-model class retain substantial discrepancies; generic model independence is not established.",
-        "The exact selected local-layout source ID is retained as a proposal pending parent registration; publisher markers do not imply an invented VOR designation."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:39:12+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-        "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc",
-        "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-        "pdf_pages": 15
-      },
-      "evidence": [
-        {
-          "purpose": "Actual neural inputs and tidal-response targets",
-          "pdf_page": 4,
-          "quote": "In our analysis, the input data used to train an artificial\nneural network are the seven key nuclear matter parameters\nthat govern the equation of state fe0; ρ0; K0; Q0; Jsym;0;\nLsym;0; Ksym;0g. Six neutron star properties are the target\nvariables: the maximum NS mass Mmax, the maximum\nNS radius Rmax, the radius for 1.4M⊙NS R1.4, and the tidal\ndeformability ΛM for NS having mass M ∈½1.0; 1.4;\n1.8\u0003M⊙. "
-        },
-        {
-          "purpose": "Explicit connection of the learned tidal observable to GW measurements",
-          "pdf_page": 2,
-          "quote": "Gravitational wave\n(GW) signals emitted from a NS merger event depend\non the behavior of the neutron star matter at high densities\n[34,35]. Therefore, the values of tidal deformability\nobtained from GW events such as GW170817 associated\nwith a binary NS merger, as well as the simultaneous\nmeasurement of NS masses and radii from high-precision\nx-ray space missions, such as Neutron Star Interior\nComposition Explorer (NICER), may help further con-\nstrain the EOS."
-        },
-        {
-          "purpose": "Completed neural tidal-prediction experiment",
-          "pdf_page": 8,
-          "quote": "For a NS mass of 1.4M⊙, we\nhave a prediction error below 2% for the radius R1.4 and 5%\nfor the tidal deformability Λ1.4. This implies that using the\nANN, we can infer Λ1.4 and R1.4 with an average error of\n19.239 and 0.194 km, respectively."
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "astrophysical_sources"
-      ],
-      "task_types": [
-        "parameter_estimation"
-      ],
-      "model_types": [
-        "neural_network"
-      ],
-      "confidence": 0.85
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.ann",
-      "secondary": []
-    },
-    "summary": "A feed-forward network emulates six neutron-star observables from seven nuclear-matter parameters. For a 1.4-solar-mass star in the stated test, it reports radius error below 2% and tidal-deformability error below 5%, with absolute errors of 0.194 km and 19.239. These are prediction errors against the selected physical model.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "bns"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "bns",
-        "source": "registered_research_object",
-        "value": "compact_binary.bns"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "published",
-    "publication_venue": "Physical Review D, 108, 6, 063028",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "PhysRevD.108.063028",
-      "reviewed_at": "2026-12-04T17:39:12+00:00",
-      "source": {
-        "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-        "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc",
-        "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-        "pdf_pages": 15
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2023,
-    "first_publication": {
-      "date": "2023",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2023-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "generic",
-        "basis": "registered_detector",
-        "entry_id": "PhysRevD.108.063028",
-        "registered_value": "generic"
-      }
-    ],
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "neural_network",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.ann",
-        "review_status": "registered"
-      }
-    ],
-    "original_labels": {
-      "model_types": [
-        "classical_ml"
-      ]
-    },
-    "performance_review": {
-      "additional_models": [],
-      "admission_changed": false,
-      "claim_status": "scoped_correction",
-      "entry_id": "PhysRevD.108.063028",
-      "evidence": [
-        {
-          "native_end_offset": 1693,
-          "native_page_text_sha256": "89eb7b2820ffbc7671696e07b32c9c2af4af1d5072e32243cab19cfaefdbdfd0",
-          "native_start_offset": 1204,
-          "pdf_page": 6,
-          "purpose": "Two15-neuronReLUhiddenlayers in the implemented feed-forward network.",
-          "quote": "Our network consists\nof two hidden layers with 15 neurons each and uses the\nReLU activation function, which is a standard choice for\nmost deep learning applications and is known to mitigate\nthe vanishing gradients problem [80]. The ReLU activa-\ntion\nfunction\nbehaves\nas\nan\nidentity\nfunction\nfor\npositive inputs and saturates at 0 for negative inputs.\nNo activation function is applied to the input or the output\nlayer. The design of our feed-forward architecture is\nsummarized in Table II."
-        },
-        {
-          "native_end_offset": 2355,
-          "native_page_text_sha256": "89eb7b2820ffbc7671696e07b32c9c2af4af1d5072e32243cab19cfaefdbdfd0",
-          "native_start_offset": 2075,
-          "pdf_page": 6,
-          "purpose": "Training protocol and RMSE objective,not probabilistic neural posterior output.",
-          "quote": "Training is performed for a total of 40 epochs or until\nthe validation loss stops decreasing. The model is\ntrained on a 2-core Intel Xeon CPU @ 2.20 GHz. The\nnetwork seeks to optimize a root-mean-square error\n(RMSE) loss between the predictions and actual neutron\nstar properties."
-        },
-        {
-          "native_end_offset": 581,
-          "native_page_text_sha256": "986d5c690031d113242581259f6770009ba2b06ed4f91dd1f66e58b0b0f05d7e",
-          "native_start_offset": 58,
-          "pdf_page": 8,
-          "purpose": "Held-out testing claim and metric definition.",
-          "quote": "We\nwish to reemphasize that the test set is never used during\ntraining or the validation phase. Evaluating the model’s\nperformance on this set quantifies the generalization\ncapacity of the model, i.e., its predictive power on unseen\ndata. The RMSE values obtained for each NS observable on\nthe testing dataset are summarized in Table V. We also\ninclude the root-mean-square relative error as it provides a\nscale-independent measure of the generalization capacity\nand eases comparison between multiple dependent varia-\nbles."
-        },
-        {
-          "native_end_offset": 1790,
-          "native_page_text_sha256": "986d5c690031d113242581259f6770009ba2b06ed4f91dd1f66e58b0b0f05d7e",
-          "native_start_offset": 1550,
-          "pdf_page": 8,
-          "purpose": "Specific radius/tidal relative and absolute prediction errors.",
-          "quote": "For a NS mass of 1.4M⊙, we\nhave a prediction error below 2% for the radius R1.4 and 5%\nfor the tidal deformability Λ1.4. This implies that using the\nANN, we can infer Λ1.4 and R1.4 with an average error of\n19.239 and 0.194 km, respectively."
-        },
-        {
-          "native_end_offset": 1437,
-          "native_page_text_sha256": "18e7eaf92aa3694cf877cd68c416e7711c3d99eb53f0709d7916ed4144ec8ea4",
-          "native_start_offset": 1312,
-          "pdf_page": 13,
-          "purpose": "Flow/CVAE methods discussed as future extensions,not actual implementation.",
-          "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work."
-        }
-      ],
-      "experiments": [
-        {
-          "denominator_or_baseline": "Reference physical-model observables on the held-out test set;not measurement errors or population-independent posterior coverage.",
-          "evaluation_data": "Seven nuclear-matter inputs mapped to sixNSobservables from a chosen hadronicEOSfamily.",
-          "evidence_indices": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "independence": {
-            "event": "unverified",
-            "noise_period": "unverified",
-            "tuning_data": "unverified",
-            "waveform_family": "unverified"
-          },
-          "independence_notes": {},
-          "metric_and_value": "For1.4solar-massNS:radius error<2%,tidal-deformability error<5%;reported absolute errors0.194km and19.239.",
-          "name": "Neutron-star observable emulation",
-          "scope": "Specific EOStraining domain;no quantified end-to-end inference speed factor is adopted."
-        }
-      ],
-      "model_usage": [
-        {
-          "evidence": [
-            {
-              "pdf_page": 6,
-              "quote": "Our network consists\nof two hidden layers with 15 neurons each and uses the\nReLU activation function, which is a standard choice for\nmost deep learning applications and is known to mitigate\nthe vanishing gradients problem [80]. The ReLU activa-\ntion\nfunction\nbehaves\nas\nan\nidentity\nfunction\nfor\npositive inputs and saturates at 0 for negative inputs.\nNo activation function is applied to the input or the output\nlayer. The design of our feed-forward architecture is\nsummarized in Table II."
-            },
-            {
-              "pdf_page": 6,
-              "quote": "Training is performed for a total of 40 epochs or until\nthe validation loss stops decreasing. The model is\ntrained on a 2-core Intel Xeon CPU @ 2.20 GHz. The\nnetwork seeks to optimize a root-mean-square error\n(RMSE) loss between the predictions and actual neutron\nstar properties."
-            }
-          ],
-          "model_type": "neural_network",
-          "review_status": "source_reviewed",
-          "reviewed_at": "2026-12-11T09:32:58.029543+00:00",
-          "source": {
-            "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-            "pdf_pages": 15,
-            "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-            "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
-          },
-          "usage_role": "actual_use"
-        },
-        {
-          "evidence": [
-            {
-              "pdf_page": 13,
-              "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work."
-            }
-          ],
-          "model_type": "normalizing_flow",
-          "review_status": "source_reviewed",
-          "reviewed_at": "2026-12-11T09:32:58.029543+00:00",
-          "source": {
-            "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-            "pdf_pages": 15,
-            "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-            "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
-          },
-          "usage_role": "discussion"
-        },
-        {
-          "evidence": [
-            {
-              "pdf_page": 13,
-              "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work."
-            }
-          ],
-          "model_type": "vae",
-          "review_status": "source_reviewed",
-          "reviewed_at": "2026-12-11T09:32:58.029543+00:00",
-          "source": {
-            "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-            "pdf_pages": 15,
-            "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-            "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
-          },
-          "usage_role": "discussion"
-        }
-      ],
-      "notes": [],
-      "old_public_summary": "This paper develops a deep neural network to predict neutron star observables (mass, radius, tidal deformability) from nuclear matter parameters, achieving accuracy comparable to physics-based models with significantly lower computational cost.",
-      "original_analysis_and_P3_preserved": true,
-      "previous_projected_model_usage": [
-        {
-          "evidence": [],
-          "evidence_status": "unreviewed",
-          "model_type": "neural_network",
-          "usage_roles": [
-            "unreviewed"
-          ]
-        }
-      ],
-      "replacement_summary": "A feed-forward network emulates six neutron-star observables from seven nuclear-matter parameters. For a 1.4-solar-mass star in the stated test, it reports radius error below 2% and tidal-deformability error below 5%, with absolute errors of 0.194 km and 19.239. These are prediction errors against the selected physical model.",
-      "review_id": "P20G-G06",
-      "review_scope": "Targeted public quantitative claim and model-role/architecture review, not a fresh whole-paper review or numerical reproduction.",
-      "review_status": "manual_source_reviewed",
-      "reviewed_at": "2026-12-11T09:32:58.029543+00:00",
-      "schema_version": 1,
-      "source": {
-        "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-        "pdf_pages": 15,
-        "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-        "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
-      },
-      "summary_source_sha256": "d504a15fa5175f990a1368f0fe795901aa4102bfd978e694cad3f023f9388ae4",
-      "target_pages_read": [
-        6,
-        8,
-        13
-      ],
-      "title": "Realizing the Potential of Deep Neural Network for Analyzing Neutron Star Observables and Dense Matter Equation of State"
-    },
-    "model_usage": [
-      {
-        "model_type": "neural_network",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "PhysRevD.108.063028",
-            "source": {
-              "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-              "pdf_pages": 15,
-              "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-              "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
-            },
-            "pdf_page": 6,
-            "quote": "Our network consists\nof two hidden layers with 15 neurons each and uses the\nReLU activation function, which is a standard choice for\nmost deep learning applications and is known to mitigate\nthe vanishing gradients problem [80]. The ReLU activa-\ntion\nfunction\nbehaves\nas\nan\nidentity\nfunction\nfor\npositive inputs and saturates at 0 for negative inputs.\nNo activation function is applied to the input or the output\nlayer. The design of our feed-forward architecture is\nsummarized in Table II.",
-            "reviewed_at": "2026-12-11T09:32:58.029543+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "PhysRevD.108.063028",
-            "source": {
-              "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-              "pdf_pages": 15,
-              "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-              "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
-            },
-            "pdf_page": 6,
-            "quote": "Training is performed for a total of 40 epochs or until\nthe validation loss stops decreasing. The model is\ntrained on a 2-core Intel Xeon CPU @ 2.20 GHz. The\nnetwork seeks to optimize a root-mean-square error\n(RMSE) loss between the predictions and actual neutron\nstar properties.",
-            "reviewed_at": "2026-12-11T09:32:58.029543+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "normalizing_flow",
-        "usage_roles": [
-          "discussion"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "PhysRevD.108.063028",
-            "source": {
-              "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-              "pdf_pages": 15,
-              "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-              "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
-            },
-            "pdf_page": 13,
-            "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work.",
-            "reviewed_at": "2026-12-11T09:32:58.029543+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "vae",
-        "usage_roles": [
-          "discussion"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "PhysRevD.108.063028",
-            "source": {
-              "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
-              "pdf_pages": 15,
-              "source_url": "https://doi.org/10.1103/physrevd.108.063028",
-              "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
-            },
-            "pdf_page": 13,
-            "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work.",
-            "reviewed_at": "2026-12-11T09:32:58.029543+00:00"
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 21,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4387048103",
-      "source_title": "Realizing the potential of deep neural network for analyzing neutron star observables and dense matter equation of state",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T06:19:45+00:00"
-    },
-    "bibtex": "@article{PhysRevD.108.063028,\n  title = {Realizing the Potential of Deep Neural Network for Analyzing Neutron Star Observables and Dense Matter Equation of State},\n  author = {Ameya Thete and Kinjal Banerjee and Tuhin Malik},\n  year = {2023},\n  doi = {10.1103/physrevd.108.063028},\n  journal = {Physical Review D},\n  volume = {108},\n  number = {6},\n  eid = {063028},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.108.063028}\n}"
-  },
-  {
     "entry_id": "doi:10.22323/1.449.0066",
     "title": "Towards an implicit-likelihood future for gravitational wave data analysis",
     "authors": [
@@ -311424,6 +310997,459 @@
       "checked_at": "2026-12-13T01:45:17+00:00"
     },
     "bibtex": "@article{2022SharmaFishingmassiveblack,\n  title = {Fishing Massive Black Hole Binaries with THAMES},\n  author = {Kritti Sharma and Koustav Chandra and Archana Pai},\n  year = {2022},\n  eprint = {2208.02545},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2208.02545}\n}"
+  },
+  {
+    "entry_id": "PhysRevD.108.063028",
+    "title": "Realizing the Potential of Deep Neural Network for Analyzing Neutron Star Observables and Dense Matter Equation of State",
+    "authors": [
+      "Thete, Ameya",
+      "Banerjee, Kinjal",
+      "Malik, Tuhin"
+    ],
+    "author_names": [
+      "Ameya Thete",
+      "Kinjal Banerjee",
+      "Tuhin Malik"
+    ],
+    "year": 2022,
+    "date": "",
+    "abstract": "",
+    "arxiv_id": "2208.13163",
+    "doi": "10.1103/physrevd.108.063028",
+    "bibliographic_aliases": [
+      {
+        "actual_identity_evidence_source": {
+          "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+          "identity_checked": true,
+          "pdf_pages": 15,
+          "pdf_parser_warning": true,
+          "registered_at": "2026-12-04T17:12:10+00:00",
+          "registration_input_sha256": "49f8738a04220fcecf5f50a10a39dbfd0def38a3a84daf29251b966aef8369fb",
+          "source_checks_sha256": "9c60c6c69e11a44fe17a205936a16e778e847eefbf92ab67d73caabf9e61606e",
+          "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+          "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc",
+          "version_basis": "asset_doi_title_pinned_layout",
+          "version_caveat": "Pinned exact layout; no version-of-record designation or publication date is inferred.",
+          "version_markers": [
+            "Candidate edition identity requires the independent registration helper readback."
+          ]
+        },
+        "arxiv_id": "2208.13163",
+        "authors": [
+          "A. Thete",
+          "Kinjal Banerjee",
+          "Tuhin Malik"
+        ],
+        "doi": "10.1103/physrevd.108.063028",
+        "entry_id": "s2:871d6420b8ea65a02d916294ec6e1cba9f8f62d5",
+        "identity_basis": "Exact primary INSPIRE record2703403 binds both titles,three authors,arXiv2208.13163 and published DOI;registered publisher PDF independently reopened. Work relation only;no preprint/publisher byte-equivalence asserted.",
+        "identity_receipt": "data/curation/source-H11306-samework-20261213/same-work-proof.json",
+        "identity_receipt_sha256": "26e2fa06de0f90d6a3cae1e9677ac5ff1dacb7ada95c54c6f11265039971a041",
+        "identity_verified": true,
+        "legacy_arxiv_PDF_version_unverified": true,
+        "source": "https://inspirehep.net/api/literature/2703403",
+        "title": "Inferring the dense matter equation of state from neutron star observations via artiﬁcial neural networks",
+        "year": 2022
+      }
+    ],
+    "url": "https://doi.org/10.1103/PhysRevD.108.063028",
+    "journal": "Physical Review D",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": "063028",
+      "checked_at": "2026-12-13T01:14:12+00:00",
+      "date": "2023-09-26",
+      "dates": {
+        "published": "2023-09-26",
+        "published-online": "2023-09-26"
+      },
+      "doi": "10.1103/physrevd.108.063028",
+      "identity_basis": "doi_title_author",
+      "issue": "6",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.108.063028",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "108",
+      "year": 2023
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.95,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included because a trained feed-forward network predicts neutron-star tidal deformabilities and other observables from nuclear-matter parameters. Its explicit tidal-response application connects the learned EOS surrogate to quantities measured in binary-neutron-star GW observations.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A supervised seven-input, six-output ANN learns the mapping from nuclear saturation parameters to neutron-star mass, radius and tidal deformability, with synthetic reference-model tests and Bayesian surrogate comparisons.",
+      "gw_connection": "Tidal deformability is an actual learned output evaluated against generated EOS/TOV solutions; the paper explicitly connects this quantity to GW170817. Its demonstrated Bayesian constraints are neutron-star mass/radius measurements, not a new GW strain analysis.",
+      "limitations": [
+        "This is a learned physical-observable study, not a new observed-GW event fit or detection experiment.",
+        "Training neglects observational uncertainties and uses a filtered Skyrme-based synthetic dataset with specified correlations.",
+        "Tests on another EOS-model class retain substantial discrepancies; generic model independence is not established.",
+        "The exact selected local-layout source ID is retained as a proposal pending parent registration; publisher markers do not imply an invented VOR designation."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T17:39:12+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+        "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc",
+        "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+        "pdf_pages": 15
+      },
+      "evidence": [
+        {
+          "purpose": "Actual neural inputs and tidal-response targets",
+          "pdf_page": 4,
+          "quote": "In our analysis, the input data used to train an artificial\nneural network are the seven key nuclear matter parameters\nthat govern the equation of state fe0; ρ0; K0; Q0; Jsym;0;\nLsym;0; Ksym;0g. Six neutron star properties are the target\nvariables: the maximum NS mass Mmax, the maximum\nNS radius Rmax, the radius for 1.4M⊙NS R1.4, and the tidal\ndeformability ΛM for NS having mass M ∈½1.0; 1.4;\n1.8\u0003M⊙. "
+        },
+        {
+          "purpose": "Explicit connection of the learned tidal observable to GW measurements",
+          "pdf_page": 2,
+          "quote": "Gravitational wave\n(GW) signals emitted from a NS merger event depend\non the behavior of the neutron star matter at high densities\n[34,35]. Therefore, the values of tidal deformability\nobtained from GW events such as GW170817 associated\nwith a binary NS merger, as well as the simultaneous\nmeasurement of NS masses and radii from high-precision\nx-ray space missions, such as Neutron Star Interior\nComposition Explorer (NICER), may help further con-\nstrain the EOS."
+        },
+        {
+          "purpose": "Completed neural tidal-prediction experiment",
+          "pdf_page": 8,
+          "quote": "For a NS mass of 1.4M⊙, we\nhave a prediction error below 2% for the radius R1.4 and 5%\nfor the tidal deformability Λ1.4. This implies that using the\nANN, we can infer Λ1.4 and R1.4 with an average error of\n19.239 and 0.194 km, respectively."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "astrophysical_sources"
+      ],
+      "task_types": [
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "neural_network"
+      ],
+      "confidence": 0.85
+    },
+    "registered_models": {
+      "baselines": [],
+      "primary": "deep_learning.ann",
+      "secondary": []
+    },
+    "summary": "A feed-forward network emulates six neutron-star observables from seven nuclear-matter parameters. For a 1.4-solar-mass star in the stated test, it reports radius error below 2% and tidal-deformability error below 5%, with absolute errors of 0.194 km and 19.239. These are prediction errors against the selected physical model.",
+    "detector": [
+      "generic"
+    ],
+    "signal_type": [
+      "bns"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "bns",
+        "source": "registered_research_object",
+        "value": "compact_binary.bns"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 108, 6, 063028",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "PhysRevD.108.063028",
+      "reviewed_at": "2026-12-04T17:39:12+00:00",
+      "source": {
+        "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+        "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc",
+        "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+        "pdf_pages": 15
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2023,
+    "first_publication": {
+      "date": "2022-08",
+      "precision": "month",
+      "source": "arxiv_identifier_month",
+      "sort_key": "2022-08-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "generic",
+        "basis": "registered_detector",
+        "entry_id": "PhysRevD.108.063028",
+        "registered_value": "generic"
+      }
+    ],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "neural_network",
+        "basis": "catalogue_primary",
+        "registered_id": "deep_learning.ann",
+        "review_status": "registered"
+      }
+    ],
+    "original_labels": {
+      "model_types": [
+        "classical_ml"
+      ]
+    },
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "PhysRevD.108.063028",
+      "evidence": [
+        {
+          "native_end_offset": 1693,
+          "native_page_text_sha256": "89eb7b2820ffbc7671696e07b32c9c2af4af1d5072e32243cab19cfaefdbdfd0",
+          "native_start_offset": 1204,
+          "pdf_page": 6,
+          "purpose": "Two15-neuronReLUhiddenlayers in the implemented feed-forward network.",
+          "quote": "Our network consists\nof two hidden layers with 15 neurons each and uses the\nReLU activation function, which is a standard choice for\nmost deep learning applications and is known to mitigate\nthe vanishing gradients problem [80]. The ReLU activa-\ntion\nfunction\nbehaves\nas\nan\nidentity\nfunction\nfor\npositive inputs and saturates at 0 for negative inputs.\nNo activation function is applied to the input or the output\nlayer. The design of our feed-forward architecture is\nsummarized in Table II."
+        },
+        {
+          "native_end_offset": 2355,
+          "native_page_text_sha256": "89eb7b2820ffbc7671696e07b32c9c2af4af1d5072e32243cab19cfaefdbdfd0",
+          "native_start_offset": 2075,
+          "pdf_page": 6,
+          "purpose": "Training protocol and RMSE objective,not probabilistic neural posterior output.",
+          "quote": "Training is performed for a total of 40 epochs or until\nthe validation loss stops decreasing. The model is\ntrained on a 2-core Intel Xeon CPU @ 2.20 GHz. The\nnetwork seeks to optimize a root-mean-square error\n(RMSE) loss between the predictions and actual neutron\nstar properties."
+        },
+        {
+          "native_end_offset": 581,
+          "native_page_text_sha256": "986d5c690031d113242581259f6770009ba2b06ed4f91dd1f66e58b0b0f05d7e",
+          "native_start_offset": 58,
+          "pdf_page": 8,
+          "purpose": "Held-out testing claim and metric definition.",
+          "quote": "We\nwish to reemphasize that the test set is never used during\ntraining or the validation phase. Evaluating the model’s\nperformance on this set quantifies the generalization\ncapacity of the model, i.e., its predictive power on unseen\ndata. The RMSE values obtained for each NS observable on\nthe testing dataset are summarized in Table V. We also\ninclude the root-mean-square relative error as it provides a\nscale-independent measure of the generalization capacity\nand eases comparison between multiple dependent varia-\nbles."
+        },
+        {
+          "native_end_offset": 1790,
+          "native_page_text_sha256": "986d5c690031d113242581259f6770009ba2b06ed4f91dd1f66e58b0b0f05d7e",
+          "native_start_offset": 1550,
+          "pdf_page": 8,
+          "purpose": "Specific radius/tidal relative and absolute prediction errors.",
+          "quote": "For a NS mass of 1.4M⊙, we\nhave a prediction error below 2% for the radius R1.4 and 5%\nfor the tidal deformability Λ1.4. This implies that using the\nANN, we can infer Λ1.4 and R1.4 with an average error of\n19.239 and 0.194 km, respectively."
+        },
+        {
+          "native_end_offset": 1437,
+          "native_page_text_sha256": "18e7eaf92aa3694cf877cd68c416e7711c3d99eb53f0709d7916ed4144ec8ea4",
+          "native_start_offset": 1312,
+          "pdf_page": 13,
+          "purpose": "Flow/CVAE methods discussed as future extensions,not actual implementation.",
+          "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work."
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Reference physical-model observables on the held-out test set;not measurement errors or population-independent posterior coverage.",
+          "evaluation_data": "Seven nuclear-matter inputs mapped to sixNSobservables from a chosen hadronicEOSfamily.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {},
+          "metric_and_value": "For1.4solar-massNS:radius error<2%,tidal-deformability error<5%;reported absolute errors0.194km and19.239.",
+          "name": "Neutron-star observable emulation",
+          "scope": "Specific EOStraining domain;no quantified end-to-end inference speed factor is adopted."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "Our network consists\nof two hidden layers with 15 neurons each and uses the\nReLU activation function, which is a standard choice for\nmost deep learning applications and is known to mitigate\nthe vanishing gradients problem [80]. The ReLU activa-\ntion\nfunction\nbehaves\nas\nan\nidentity\nfunction\nfor\npositive inputs and saturates at 0 for negative inputs.\nNo activation function is applied to the input or the output\nlayer. The design of our feed-forward architecture is\nsummarized in Table II."
+            },
+            {
+              "pdf_page": 6,
+              "quote": "Training is performed for a total of 40 epochs or until\nthe validation loss stops decreasing. The model is\ntrained on a 2-core Intel Xeon CPU @ 2.20 GHz. The\nnetwork seeks to optimize a root-mean-square error\n(RMSE) loss between the predictions and actual neutron\nstar properties."
+            }
+          ],
+          "model_type": "neural_network",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-11T09:32:58.029543+00:00",
+          "source": {
+            "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+            "pdf_pages": 15,
+            "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+            "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
+          },
+          "usage_role": "actual_use"
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 13,
+              "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work."
+            }
+          ],
+          "model_type": "normalizing_flow",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-11T09:32:58.029543+00:00",
+          "source": {
+            "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+            "pdf_pages": 15,
+            "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+            "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
+          },
+          "usage_role": "discussion"
+        },
+        {
+          "evidence": [
+            {
+              "pdf_page": 13,
+              "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work."
+            }
+          ],
+          "model_type": "vae",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-11T09:32:58.029543+00:00",
+          "source": {
+            "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+            "pdf_pages": 15,
+            "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+            "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
+          },
+          "usage_role": "discussion"
+        }
+      ],
+      "notes": [],
+      "old_public_summary": "This paper develops a deep neural network to predict neutron star observables (mass, radius, tidal deformability) from nuclear matter parameters, achieving accuracy comparable to physics-based models with significantly lower computational cost.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "neural_network",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "A feed-forward network emulates six neutron-star observables from seven nuclear-matter parameters. For a 1.4-solar-mass star in the stated test, it reports radius error below 2% and tidal-deformability error below 5%, with absolute errors of 0.194 km and 19.239. These are prediction errors against the selected physical model.",
+      "review_id": "P20G-G06",
+      "review_scope": "Targeted public quantitative claim and model-role/architecture review, not a fresh whole-paper review or numerical reproduction.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T09:32:58.029543+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+        "pdf_pages": 15,
+        "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+        "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
+      },
+      "summary_source_sha256": "d504a15fa5175f990a1368f0fe795901aa4102bfd978e694cad3f023f9388ae4",
+      "target_pages_read": [
+        6,
+        8,
+        13
+      ],
+      "title": "Realizing the Potential of Deep Neural Network for Analyzing Neutron Star Observables and Dense Matter Equation of State"
+    },
+    "model_usage": [
+      {
+        "model_type": "neural_network",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "PhysRevD.108.063028",
+            "source": {
+              "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+              "pdf_pages": 15,
+              "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+              "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
+            },
+            "pdf_page": 6,
+            "quote": "Our network consists\nof two hidden layers with 15 neurons each and uses the\nReLU activation function, which is a standard choice for\nmost deep learning applications and is known to mitigate\nthe vanishing gradients problem [80]. The ReLU activa-\ntion\nfunction\nbehaves\nas\nan\nidentity\nfunction\nfor\npositive inputs and saturates at 0 for negative inputs.\nNo activation function is applied to the input or the output\nlayer. The design of our feed-forward architecture is\nsummarized in Table II.",
+            "reviewed_at": "2026-12-11T09:32:58.029543+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "PhysRevD.108.063028",
+            "source": {
+              "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+              "pdf_pages": 15,
+              "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+              "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
+            },
+            "pdf_page": 6,
+            "quote": "Training is performed for a total of 40 epochs or until\nthe validation loss stops decreasing. The model is\ntrained on a 2-core Intel Xeon CPU @ 2.20 GHz. The\nnetwork seeks to optimize a root-mean-square error\n(RMSE) loss between the predictions and actual neutron\nstar properties.",
+            "reviewed_at": "2026-12-11T09:32:58.029543+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "normalizing_flow",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "PhysRevD.108.063028",
+            "source": {
+              "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+              "pdf_pages": 15,
+              "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+              "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
+            },
+            "pdf_page": 13,
+            "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work.",
+            "reviewed_at": "2026-12-11T09:32:58.029543+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "vae",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "PhysRevD.108.063028",
+            "source": {
+              "asset_id": "sha256:9054324d7bccd283830c7ba374a52862fa164d5a833eb7b7dd2ba6131e0aa936",
+              "pdf_pages": 15,
+              "source_url": "https://doi.org/10.1103/physrevd.108.063028",
+              "source_version_id": "doi:10.1103/physrevd.108.063028:local-layout-sha256-9054324d7bcc"
+            },
+            "pdf_page": 13,
+            "quote": "Specifically, normalizing flows and convolutional varia-\ntional autoencoders (CVAEs) offer promising avenues\nfor future work.",
+            "reviewed_at": "2026-12-11T09:32:58.029543+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@article{PhysRevD.108.063028,\n  title = {Realizing the Potential of Deep Neural Network for Analyzing Neutron Star Observables and Dense Matter Equation of State},\n  author = {Ameya Thete and Kinjal Banerjee and Tuhin Malik},\n  year = {2023},\n  eprint = {2208.13163},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.108.063028},\n  journal = {Physical Review D},\n  volume = {108},\n  number = {6},\n  eid = {063028},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.108.063028}\n}"
   },
   {
     "entry_id": "2022ChatterjeeRapidlocalizationgravitational",
