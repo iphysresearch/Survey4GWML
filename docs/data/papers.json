@@ -443723,6 +443723,287 @@
     "bibtex": "@article{2020MorawskiMachineLearningClassification,\n  title = {Machine Learning Classification of Continuous Gravitational-Wave Signal Candidates},\n  author = {Filip Morawski and Michaand Ciecielag, Pawe Bejger},\n  year = {2020},\n  journal = {Conf. Paper.},\n  url = {https://www.pta.edu.pl/pliki/proc/vol10/v10p33.pdf.}\n}"
   },
   {
+    "entry_id": "doi:10.15167/cirone-alessio_phd2020-03-23",
+    "title": "Magnetic and Newtonian noises in Advanced Virgo: evaluation and mitigation strategies",
+    "authors": [
+      "Alessio Cirone"
+    ],
+    "author_names": [
+      "Alessio Cirone"
+    ],
+    "year": 2020,
+    "date": "",
+    "abstract": "",
+    "arxiv_id": null,
+    "doi": "10.15167/cirone-alessio_phd2020-03-23",
+    "bibliographic_aliases": [],
+    "url": "https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22",
+    "journal": null,
+    "entry_type": "phdthesis",
+    "institution": "University of Genova",
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This doctoral thesis develops convolutional neural predictors and genetic architecture search for Virgo seismic-noise studies. It compares neural and Wiener reconstruction of auxiliary sensor channels as proxies for future Newtonian-noise subtraction.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Actual Keras/TensorFlow one-dimensional convolutional regression with two initial Conv1D blocks and dense/interchangeable hidden layers;DEAP/NSGA-II genetic architecture optimization with inherited weights in the time-domain study. Preliminary fully-connected tests and separate frequency-domain random-architecture selection are distinguished.",
+      "gw_connection": "Dedicated seismic Newtonian-noise cancellation research for Advanced Virgo,using actual WEB accelerometer measurements to predict a held-out target sensor. Actual removed Newtonian forces or GW-strain noise are not demonstrated.",
+      "limitations": [
+        "The evaluated output is a seismic sensor proxy,not an observed Newtonian-force or GW-strain subtraction.",
+        "First-hour random splits and genetic tuning are distinct from adjacent-hour evaluation;complete tuning-selection isolation is not established.",
+        "Frequency-domain networks use their own random-architecture/best-five selection;time-domain genetic tuning is not transferred to that experiment.",
+        "Only the41listed physical pages were read;source availability is185pages,not a claim of whole-thesis scientific verification."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-13T08:59:55+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:030b0822a13e3926bb1a8997bf2b848ed6c69b624bda2a1c5308299165dd8ef3",
+        "source_version_id": "institutional:unige:phdunige_3634105",
+        "source_url": "https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22",
+        "pdf_pages": 185
+      },
+      "evidence": [
+        {
+          "purpose": "Own developed method for seismic Newtonian-noise cancellation",
+          "pdf_page": 117,
+          "quote": "I have developed a noise subtraction method\nbased on ML."
+        },
+        {
+          "purpose": "Actual proxy validation,not demonstrated GW-strain Newtonian-noise subtraction",
+          "pdf_page": 118,
+          "quote": "Since the SNN lies still below the GW noise ﬂoor, I will test the subtrac-\ntion potential by reconstructing the signal from a target seismic sensor, using the\nremaining sensors as inputs to the ﬁlter."
+        },
+        {
+          "purpose": "Actual Virgo auxiliary detector data",
+          "pdf_page": 118,
+          "quote": "The data acquisition relevant for the analysis covered 14 days, from January 24 to\nFebruary 6, 2018. The seismic sensor array is the one deployed at WEB, comprised\nof 38 accelerometer units."
+        },
+        {
+          "purpose": "Actual selected convolutional architecture,not covariance-symbol inference",
+          "pdf_page": 124,
+          "quote": "In order to build a CNN, I have to incorporate into the model a series of additional\nlayers, ﬁrst of all the one-dimensional Convolutional layer (Conv1D)."
+        },
+        {
+          "purpose": "Actual architecture diagram independently rendered/read",
+          "pdf_page": 125,
+          "quote": "The employed Convolutional Neural Network architecture, which con-\nsist of a sequential model with 2 initial Conv1D layers."
+        },
+        {
+          "purpose": "Actual evolutionary architecture search implementation",
+          "pdf_page": 127,
+          "quote": "I\napply the NSGA-II selection operator without repetition, with the size of selected\nindividuals equals to the population size."
+        },
+        {
+          "purpose": "Adjacent-hour assessment separate from random first-hour split",
+          "pdf_page": 120,
+          "quote": "the ﬁrst hour is used to train and test\nthe neural network, while the second hour is needed to evaluate its performances\non brand new data."
+        },
+        {
+          "purpose": "Qualified comparison on sensor proxy data,not end-to-end detection sensitivity",
+          "pdf_page": 132,
+          "quote": "those results are evaluated on a dataset that neither the DNN or the WF\nhave seen before, with regard to the dataset on which the ﬁlters are trained."
+        },
+        {
+          "purpose": "Frequency-domain experiment has different selection;no universal GA claim",
+          "pdf_page": 135,
+          "quote": "a proper genetic evolution of the DNN architectures is not feasible. Therefore, I\nsimply train a small set of networks with random architectures and consider the\nbest 5 ones for each value of the time window."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "general"
+      ],
+      "task_types": [
+        "denoising"
+      ],
+      "model_types": [
+        "cnn",
+        "ea"
+      ],
+      "inference_methods": []
+    },
+    "registered_models": {},
+    "summary": "Develops convolutional predictors and genetic architecture search for reconstructing Virgo seismometer channels as proxies for Newtonian-noise subtraction. Compares neural and Wiener filtering on sensor data;the study does not demonstrate Newtonian-noise removal from GW strain.",
+    "detector": [
+      "virgo"
+    ],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": {
+      "checked_at": "2026-12-13T08:59:55.732050+00:00",
+      "evidence": [
+        {
+          "native_end_offset": 195,
+          "native_page_text_sha256": "3248d4113c5a965ba6e73cc5ae10702cc6db6cdd1d2b7abfd29ed471ac3c9061",
+          "native_start_offset": 110,
+          "pdf_page": 1,
+          "purpose": "Own actual thesis title",
+          "quote": "Magnetic and Newtonian noises in\nAdvanced Virgo: evaluation and\nmitigation strategies"
+        },
+        {
+          "native_end_offset": 283,
+          "native_page_text_sha256": "3248d4113c5a965ba6e73cc5ae10702cc6db6cdd1d2b7abfd29ed471ac3c9061",
+          "native_start_offset": 262,
+          "pdf_page": 1,
+          "purpose": "Own actual author",
+          "quote": "Author\nAlessio Cirone"
+        },
+        {
+          "native_end_offset": 261,
+          "native_page_text_sha256": "3248d4113c5a965ba6e73cc5ae10702cc6db6cdd1d2b7abfd29ed471ac3c9061",
+          "native_start_offset": 196,
+          "pdf_page": 1,
+          "purpose": "Actual doctoral-thesis form,not slides",
+          "quote": "A thesis presented for the degree of\nDottore di Ricerca in Fisica"
+        },
+        {
+          "native_end_offset": 142,
+          "native_page_text_sha256": "db24fa8dadc1e266265edb86403a63ec914634cd297354f2db35b47482955d7b",
+          "native_start_offset": 95,
+          "pdf_page": 3,
+          "purpose": "Actual institution",
+          "quote": "Doctoral Fellowship at the University of Genova"
+        }
+      ],
+      "exact_defense_or_publication_day_not_newly_verified": true,
+      "institution": "University of Genova",
+      "journal_publication_not_claimed": true,
+      "legacy_catalogue_year_preserved": 2020,
+      "publication_type": "doctoral_thesis",
+      "review_status": "source_confirmed_nonjournal",
+      "source": {
+        "asset_id": "sha256:030b0822a13e3926bb1a8997bf2b848ed6c69b624bda2a1c5308299165dd8ef3",
+        "pdf_pages": 185,
+        "source_url": "https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22",
+        "source_version_id": "institutional:unige:phdunige_3634105",
+        "version_basis": "Actual own doctoral title/author/degree/cycle and University of Genova acknowledgment plus exact-DOI primary archive filename/fulltext relation. The selected institutional bytes are hash-pinned;no internal revision,arXiv stamp,defense day or journal edition is invented."
+      },
+      "source_url": "https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22"
+    },
+    "publication_status": "unverified",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.15167/cirone-alessio_phd2020-03-23",
+      "reviewed_at": "2026-12-13T08:59:55+00:00",
+      "source": {
+        "asset_id": "sha256:030b0822a13e3926bb1a8997bf2b848ed6c69b624bda2a1c5308299165dd8ef3",
+        "source_version_id": "institutional:unige:phdunige_3634105",
+        "source_url": "https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22",
+        "pdf_pages": 185
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2020,
+    "first_publication": {
+      "date": "2020",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2020-00-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "virgo",
+        "basis": "explicit_title_target",
+        "entry_id": "doi:10.15167/cirone-alessio_phd2020-03-23",
+        "title": "Magnetic and Newtonian noises in Advanced Virgo: evaluation and mitigation strategies"
+      }
+    ],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "ea",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.15167/cirone-alessio_phd2020-03-23",
+            "source": {
+              "asset_id": "sha256:030b0822a13e3926bb1a8997bf2b848ed6c69b624bda2a1c5308299165dd8ef3",
+              "pdf_pages": 185,
+              "source_url": "https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22",
+              "source_version_id": "institutional:unige:phdunige_3634105",
+              "version_basis": "Actual own doctoral title/author/degree/cycle and University of Genova acknowledgment plus exact-DOI primary archive filename/fulltext relation. The selected institutional bytes are hash-pinned;no internal revision,arXiv stamp,defense day or journal edition is invented."
+            },
+            "pdf_page": 124,
+            "quote": "In order to build a CNN, I have to incorporate into the model a series of additional\nlayers, ﬁrst of all the one-dimensional Convolutional layer (Conv1D).",
+            "reviewed_at": "2026-12-13T08:53:39.492692+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.15167/cirone-alessio_phd2020-03-23",
+            "source": {
+              "asset_id": "sha256:030b0822a13e3926bb1a8997bf2b848ed6c69b624bda2a1c5308299165dd8ef3",
+              "pdf_pages": 185,
+              "source_url": "https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22",
+              "source_version_id": "institutional:unige:phdunige_3634105",
+              "version_basis": "Actual own doctoral title/author/degree/cycle and University of Genova acknowledgment plus exact-DOI primary archive filename/fulltext relation. The selected institutional bytes are hash-pinned;no internal revision,arXiv stamp,defense day or journal edition is invented."
+            },
+            "pdf_page": 125,
+            "quote": "The employed Convolutional Neural Network architecture, which con-\nsist of a sequential model with 2 initial Conv1D layers.",
+            "reviewed_at": "2026-12-13T08:53:39.492692+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "ea",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.15167/cirone-alessio_phd2020-03-23",
+            "source": {
+              "asset_id": "sha256:030b0822a13e3926bb1a8997bf2b848ed6c69b624bda2a1c5308299165dd8ef3",
+              "pdf_pages": 185,
+              "source_url": "https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22",
+              "source_version_id": "institutional:unige:phdunige_3634105",
+              "version_basis": "Actual own doctoral title/author/degree/cycle and University of Genova acknowledgment plus exact-DOI primary archive filename/fulltext relation. The selected institutional bytes are hash-pinned;no internal revision,arXiv stamp,defense day or journal edition is invented."
+            },
+            "pdf_page": 127,
+            "quote": "I\napply the NSGA-II selection operator without repetition, with the size of selected\nindividuals equals to the population size.",
+            "reviewed_at": "2026-12-13T08:53:39.492692+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@phdthesis{doi:10.15167/cirone-alessio_phd2020-03-23,\n  title = {Magnetic and Newtonian noises in Advanced Virgo: evaluation and mitigation strategies},\n  author = {Alessio Cirone},\n  year = {2020},\n  doi = {10.15167/cirone-alessio_phd2020-03-23},\n  school = {University of Genova},\n  url = {https://inspirehep.net/files/7eb6f0e8206db0ca3652d835a4fa0e22}\n}"
+  },
+  {
     "entry_id": "bayley2020non",
     "title": "Non-Parametric and Machine Learning Techniques for Continuous Gravitational Wave Searches",
     "authors": [
