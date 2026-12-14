@@ -445945,6 +445945,249 @@
     "bibtex": "@article{doi:10.1016/j.chb.2019.106198,\n  title = {Teaching citizen scientists to categorize glitches using machine learning guided training},\n  author = {C. Jackson and C. Østerlund and Kevin Crowston and Mahboobeh Harandi and S. Allen and S. Bahaadini and S. Coughlin and V. Kalogera and A. Katsaggelos and Shane L. Larson and N. Rohani and J. Smith and L. Trouille and M. Zevin},\n  year = {2020},\n  doi = {10.1016/j.chb.2019.106198},\n  journal = {Computers in Human Behavior},\n  volume = {105},\n  pages = {106198},\n  eid = {106198},\n  publisher = {Elsevier BV},\n  url = {https://citsci.syr.edu/sites/default/files/MLGT-preprint.pdf}\n}"
   },
   {
+    "entry_id": "doi:10.24251/hicss.2020.719",
+    "title": "The Genie in the Bottle: Different Stakeholders, Different Interpretations of Machine Learning",
+    "authors": [
+      "Mahboobeh Harandi",
+      "Kevin Crowston",
+      "Corey Jackson",
+      "Carsten Østerlund"
+    ],
+    "author_names": [
+      "Mahboobeh Harandi",
+      "Kevin Crowston",
+      "Corey Jackson",
+      "Carsten Østerlund"
+    ],
+    "year": 2020,
+    "date": "",
+    "abstract": "We explore how people developing or using a system with a machine-learning (ML) component come to understand the capabilities and challenges of ML. We draw on the social construction of technology (SCOT) tradition to frame our analysis of interviews and discussion board posts involving designers and users of a ML-supported citizen-science crowdsourcing project named Gravity Spy. We extend SCOT by anchoring our investigation in the different uses of the technology. We find that the type of understandings achieved by groups having less interaction with the technology is shaped more by outside influences and less by the specifics of the system and its role in the project. This initial understanding of how different participants understand and engage with ML points to challenges that need to be overcome to help users of a system deal with the opaque position that ML often holds in a work system.",
+    "arxiv_id": null,
+    "doi": "10.24251/hicss.2020.719",
+    "bibliographic_aliases": [],
+    "url": "https://crowston.syr.edu/sites/default/files/Social_Construction_of_ML_in_GS_HICCS2020.pdf",
+    "journal": "Proceedings of the Annual Hawaii International Conference on System Sciences",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-14T18:03:19+00:00",
+      "date": "2020",
+      "dates": {
+        "published": "2020",
+        "published-online": "2020",
+        "published-print": "2020"
+      },
+      "doi": "10.24251/hicss.2020.719",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "Proceedings of the Annual Hawaii International Conference on System Sciences",
+      "pages": null,
+      "publisher": "Hawaii International Conference on System Sciences",
+      "source_url": "https://api.crossref.org/works/10.24251/hicss.2020.719",
+      "stage": "online_first",
+      "status": "proceedings",
+      "volume": null,
+      "year": 2020
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Included for its detailed study of machine-learning use in Gravity Spy, linking expert-labeled LIGO glitch images, automated classification and similarity search with scientist and volunteer workflows.",
+      "eligibility_route": "discussion",
+      "document_role": "primary_research",
+      "ai_ml_role": "Substantively examines a deployed supervised deep-learning glitch classifier, learned similarity search and undeployed clustering through stakeholder interviews and forum posts. Model labels denote discussion in this paper, not new algorithm training or benchmark results.",
+      "gw_connection": "The system labels LIGO detector glitches and routes their images to scientists and citizen volunteers for detector characterization.",
+      "limitations": [
+        "This is a qualitative study of an existing GW-ML system, not a new detector search or independent classification benchmark. The clustering tool was not deployed and future chatbots were not present."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-14T18:03:18+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:1bc07fcc98519e3ef18e9732365b13de058b1af98e466d581f875d506c14b09c",
+        "source_version_id": "repository_snapshot:syr-author-Harandi2020:1bc07fcc98519e3ef18e9732365b13de058b1af98e466d581f875d506c14b09c",
+        "source_url": "https://crowston.syr.edu/sites/default/files/Social_Construction_of_ML_in_GS_HICCS2020.pdf",
+        "pdf_pages": 10
+      },
+      "evidence": [
+        {
+          "purpose": "The case study concerns LIGO detector glitches",
+          "pdf_page": 2,
+          "quote": "Gravity Spy supports research in the Laser\nInterferometer Gravitational-Wave Observatory (LIGO)\nscientiﬁc collaboration, a consortium of researchers and\ninstitutions working to record evidence of gravitational\nwaves [8, 9].\nThe consortium uses detectors that,\nin addition to potential gravitational waves, record\ninternal and external noise (called “glitches”) produced\nas a result of the sensitivity level that is required to\nrecord gravitational waves.\nSince there are hundreds\nor thousands of glitches every day, human eyes are\nneeded to classify glitches so they can be studied and\ntheir causes determined."
+        },
+        {
+          "purpose": "Supervised deep-learning classification and confidence-based routing of real glitch images",
+          "pdf_page": 2,
+          "quote": "The ML Classiﬁer: a supervised deep-learning\nclassiﬁer that was trained on gold data (i.e.,\nglitches classiﬁed by experts). The ML classiﬁes\nglitches as they are added to the system into one of\nthe twenty-two known glitch classes. It provides\nthe likelihood of the glitch belonging to each of\nthe classes. The classiﬁcations are used to route\nglitches to volunteers, with beginners getting\nglitches for which the ML is more conﬁdent\nand more advanced users glitches with lower\nconﬁdence that are presumably harder to classify."
+        },
+        {
+          "purpose": "Feature-based trained similarity search is discussed as a concrete glitch workflow",
+          "pdf_page": 5,
+          "quote": "The Search Tool\nThe ML developers also created the algorithms\nfor the search tool. The feature extraction in the ML\nclassiﬁer was used as the basis for an algorithm to ﬁnd\nsimilar images to a target provided by a user. Besides,\nthey used the gold dataset to train the algorithm to ﬁnd\nsimilar images in potential new classes."
+        },
+        {
+          "purpose": "The present study uses qualitative inquiry, not a new detector classification benchmark",
+          "pdf_page": 3,
+          "quote": "A qualitative approach was adopted to understand\nhow individuals approach, work with and perceive\nML. Qualitative approaches"
+        },
+        {
+          "purpose": "Classifier and search use are distinguished from undeployed clustering",
+          "pdf_page": 4,
+          "quote": "We examine three ML technologies in this paper,\nthe ML classiﬁer using labeled data as a supervised\nalgorithm, the search tool, and the clustering algorithm\nas an unsupervised algorithm. These uses have different\nexposures to different users, making them interesting to\ncompare. The classiﬁer is embedded in the system in a\nway that is not visible to end users, while the search tool\nis an end-user tool. The clustering tool has not yet been\ndeployed."
+        },
+        {
+          "purpose": "Clustering is explicitly not a completed deployment",
+          "pdf_page": 5,
+          "quote": "However, these algorithm have not yet shown\nadequate performance and have not been deployed."
+        },
+        {
+          "purpose": "Chatbots are a future possibility, not an implemented LLM or Agent system",
+          "pdf_page": 10,
+          "quote": "there may soon be\nZooniverse chatbots, even though there are not at\npresent."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "detector_characterization",
+        "detector_data"
+      ],
+      "task_types": [
+        "data_quality",
+        "detection"
+      ],
+      "model_types": [
+        "clustering",
+        "neural_network"
+      ],
+      "inference_methods": []
+    },
+    "registered_models": {},
+    "summary": "A qualitative study of Gravity Spy examines how scientists, developers, moderators and volunteers interpret machine-learning classification and similarity search for LIGO detector glitches. It documents their roles, training-label feedback and proposed clustering workflows.",
+    "detector": [
+      "ligo"
+    ],
+    "signal_type": [
+      "glitch"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "glitch",
+        "source": "registered_signal_type",
+        "value": "glitch"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "publication_status": "proceedings",
+    "publication_venue": "Proceedings of the Annual Hawaii International Conference on System Sciences",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.24251/hicss.2020.719",
+      "reviewed_at": "2026-12-14T18:03:18+00:00",
+      "source": {
+        "asset_id": "sha256:1bc07fcc98519e3ef18e9732365b13de058b1af98e466d581f875d506c14b09c",
+        "source_version_id": "repository_snapshot:syr-author-Harandi2020:1bc07fcc98519e3ef18e9732365b13de058b1af98e466d581f875d506c14b09c",
+        "source_url": "https://crowston.syr.edu/sites/default/files/Social_Construction_of_ML_in_GS_HICCS2020.pdf",
+        "pdf_pages": 10
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2020,
+    "first_publication": {
+      "date": "2020",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2020-00-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "doi:10.24251/hicss.2020.719",
+        "registered_value": "ligo"
+      }
+    ],
+    "original_labels": {
+      "model_types": [
+        "neural_network",
+        "clustering"
+      ]
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "clustering",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "neural_network",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "clustering",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.24251/hicss.2020.719",
+            "source": {
+              "asset_id": "sha256:1bc07fcc98519e3ef18e9732365b13de058b1af98e466d581f875d506c14b09c",
+              "source_version_id": "repository_snapshot:syr-author-Harandi2020:1bc07fcc98519e3ef18e9732365b13de058b1af98e466d581f875d506c14b09c",
+              "source_url": "https://crowston.syr.edu/sites/default/files/Social_Construction_of_ML_in_GS_HICCS2020.pdf"
+            },
+            "pdf_page": 4,
+            "quote": "We examine three ML technologies in this paper,\nthe ML classiﬁer using labeled data as a supervised\nalgorithm, the search tool, and the clustering algorithm\nas an unsupervised algorithm. These uses have different\nexposures to different users, making them interesting to\ncompare. The classiﬁer is embedded in the system in a\nway that is not visible to end users, while the search tool\nis an end-user tool. The clustering tool has not yet been\ndeployed.",
+            "reviewed_at": null
+          }
+        ]
+      },
+      {
+        "model_type": "neural_network",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.24251/hicss.2020.719",
+            "source": {
+              "asset_id": "sha256:1bc07fcc98519e3ef18e9732365b13de058b1af98e466d581f875d506c14b09c",
+              "source_version_id": "repository_snapshot:syr-author-Harandi2020:1bc07fcc98519e3ef18e9732365b13de058b1af98e466d581f875d506c14b09c",
+              "source_url": "https://crowston.syr.edu/sites/default/files/Social_Construction_of_ML_in_GS_HICCS2020.pdf"
+            },
+            "pdf_page": 2,
+            "quote": "The ML Classiﬁer: a supervised deep-learning\nclassiﬁer that was trained on gold data (i.e.,\nglitches classiﬁed by experts). The ML classiﬁes\nglitches as they are added to the system into one of\nthe twenty-two known glitch classes. It provides\nthe likelihood of the glitch belonging to each of\nthe classes. The classiﬁcations are used to route\nglitches to volunteers, with beginners getting\nglitches for which the ML is more conﬁdent\nand more advanced users glitches with lower\nconﬁdence that are presumably harder to classify.",
+            "reviewed_at": null
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@inproceedings{doi:10.24251/hicss.2020.719,\n  title = {The Genie in the Bottle: Different Stakeholders, Different Interpretations of Machine Learning},\n  author = {Mahboobeh Harandi and Kevin Crowston and Corey Jackson and Carsten Østerlund},\n  year = {2020},\n  doi = {10.24251/hicss.2020.719},\n  booktitle = {Proceedings of the Annual Hawaii International Conference on System Sciences},\n  publisher = {Hawaii International Conference on System Sciences},\n  url = {https://crowston.syr.edu/sites/default/files/Social_Construction_of_ML_in_GS_HICCS2020.pdf}\n}"
+  },
+  {
     "entry_id": "doi:10.1360/tb-2020-1068",
     "title": "The gravitational-wave landscape",
     "authors": [
