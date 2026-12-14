@@ -1,38 +1,38 @@
 {
   "state": {
-    "arxiv_checked_at": "2026-12-13T09:18:22+00:00",
-    "arxiv_coverage_through": "2026-12-13",
+    "arxiv_checked_at": "2026-12-14T01:12:55+00:00",
+    "arxiv_coverage_through": "2026-12-14",
     "arxiv_overlap_days": 2,
     "arxiv_primary_source": "oai_pmh",
     "decisions": {
-      "excluded": 250,
-      "duplicate": 3,
+      "excluded": 276,
+      "duplicate": 4,
       "hold": 1,
-      "included": 1
+      "included": 2
     },
     "feed_from": "2026-12-11",
-    "feed_records": 255,
+    "feed_records": 283,
     "model": "claude-opus-5-5",
-    "oai_response_date": "2026-12-13T09:18:21Z",
-    "publication_as_of": "2026-12-13",
-    "publication_checked": 2234,
-    "publication_checked_at": "2026-12-14T00:34:05+00:00",
+    "oai_response_date": "2026-12-14T01:12:55Z",
+    "publication_as_of": "2026-12-14",
+    "publication_checked": 2235,
+    "publication_checked_at": "2026-12-14T01:42:51+00:00",
     "publication_request_errors": 0,
-    "publication_unresolved": 610,
-    "source_latest_submission": "2026-12-10T18:59:19Z"
+    "publication_unresolved": 617,
+    "source_latest_submission": "2026-12-10T19:21:01Z"
   },
   "publication_audit": {
-    "checked_at": "2026-12-14T00:34:05+00:00",
-    "as_of": "2026-12-13",
-    "total_checked": 2234,
+    "checked_at": "2026-12-14T01:42:51+00:00",
+    "as_of": "2026-12-14",
+    "total_checked": 2235,
     "verified_publications": 1631,
-    "metadata_updated": 0,
-    "unresolved": 610,
+    "metadata_updated": 1,
+    "unresolved": 617,
     "requests": {
-      "matched": 1642,
-      "no_exact_match": 501,
+      "matched": 1636,
+      "no_exact_match": 502,
       "not_found": 16,
-      "identity_unverified": 75
+      "identity_unverified": 81
     },
     "duplicate_identity_groups": 44,
     "existing_identifiers_preserved": true,
@@ -40,6 +40,16 @@
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.17535",
+      "title": "Edelweiss: reversible-jump sampling of LISA Galactic binaries with learned residual-conditioned proposals",
+      "first_publication": {
+        "date": "2026-12-10",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-10"
+      }
+    },
     {
       "entry_id": "arxiv:2612.16172",
       "title": "Extending Pretrained Gravitational-Wave Inference to Higher-Dimensional Parameter Spaces",
@@ -223,16 +233,6 @@
     {
       "entry_id": "arxiv:2612.01978",
       "title": "Modelling and validating the binary merger selection function in LVK O4 data",
-      "first_publication": {
-        "date": "2026-12-01",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-01"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.00907",
-      "title": "Radial stability and oscillation spectrum of dark-matter admixed neutron stars in energy-momentum squared gravity",
       "first_publication": {
         "date": "2026-12-01",
         "precision": "day",
