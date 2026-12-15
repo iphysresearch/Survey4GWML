@@ -409419,8 +409419,8 @@
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2010.04745v2",
     "journal": null,
-    "entry_type": null,
-    "institution": null,
+    "entry_type": "phdthesis",
+    "institution": "University of Virginia",
     "publication": null,
     "is_relevant": true,
     "relevance_confidence": null,
@@ -409491,7 +409491,38 @@
     ],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "author": "Zachary Carson",
+      "doi": "10.18130/v3-pxdw-2144",
+      "identity_evidence": {
+        "PDF_reopened": true,
+        "pdf_asset_id": "sha256:7cbbab968cda8f249d0e65c33e432f334b414c0511a7db95f5967e5bdb948bd8",
+        "pdf_page": 1,
+        "quote": "A Dissertation presented to the Graduate Faculty\nof the University of Virginia in Candidacy for the degree of\nDoctor of Philosophy\nDepartment of Physics\nUniversity of Virginia\nMay 2020",
+        "source_version_id": "arxiv:2010.04745v2"
+      },
+      "institution": "University of Virginia",
+      "journal": null,
+      "publication_type": "doctoral_thesis",
+      "publication_year": 2020,
+      "repository_url": "https://libraetd.lib.virginia.edu/public_view/d791sg900",
+      "review_method": "Registered actual PDF degree-page readback plus exact DOI registrar and university repository record",
+      "review_receipt": "data/curation/registrar-followup-BPM-Carson-20261215/Carson-metadata-review.json",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-15T08:10:48.086425+00:00",
+      "source_date_caveat": "The thesis cover says May 2020 and the repository Issued date is 2020-05-10. The arXiv v2 stamp is April 2021; it is not the thesis year or a journal publication. No degree-award day is inferred.",
+      "source_record": "data/curation/publication-404-next8-20261215/responses/08-datacite.json",
+      "source_reported_dates": [
+        {
+          "date": "2020-05-10",
+          "dateType": "Issued"
+        }
+      ],
+      "source_sha256": "deb57ea226092873c5087f32fdb6f2c0fcecb1da97fba97dfda7d5678f0542bc",
+      "source_url": "https://api.datacite.org/dois/10.18130/v3-pxdw-2144",
+      "title": "Probing Fundamental Physics with Gravitational Waves"
+    },
+    "bibliographic_year": 2020,
     "arxiv_first_published": "2020-10-09",
     "arxiv_date_source": "https://arxiv.org/abs/2010.04745",
     "publication_status": "unverified",
@@ -409514,7 +409545,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2020,
     "first_publication": {
       "date": "2020-10-09",
       "precision": "day",
@@ -409708,7 +409738,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
-    "bibtex": "@article{doi:10.18130/v3-pxdw-2144,\n  title = {Probing Fundamental Physics with Gravitational Waves},\n  author = {Zack Carson},\n  year = {2020},\n  eprint = {2010.04745},\n  archivePrefix = {arXiv},\n  doi = {10.18130/v3-pxdw-2144},\n  url = {https://arxiv.org/pdf/2010.04745v2}\n}"
+    "bibtex": "@phdthesis{doi:10.18130/v3-pxdw-2144,\n  title = {Probing Fundamental Physics with Gravitational Waves},\n  author = {Zack Carson},\n  year = {2020},\n  eprint = {2010.04745},\n  archivePrefix = {arXiv},\n  doi = {10.18130/v3-pxdw-2144},\n  school = {University of Virginia},\n  url = {https://arxiv.org/pdf/2010.04745v2}\n}"
   },
   {
     "entry_id": "PhysRevD.110.104034",
@@ -510596,189 +510626,5 @@
       "checked_at": "2026-12-10T06:19:45+00:00"
     },
     "bibtex": "@article{lightman2006prospects,\n  title = {Prospects of Gravitational Wave Data Mining and Exploration via Evolutionary Computing},\n  author = {M Lightman and J Thurakal and J Dwyer and R Grossman and P Kalmus and L Matone and J Rollins and S Zairis and S M\\'arka},\n  year = {2006},\n  doi = {10.1088/1742-6596/32/1/010},\n  journal = {Journal of Physics: Conference Series},\n  volume = {32},\n  pages = {58-65},\n  publisher = {IOP Publishing}\n}"
-  },
-  {
-    "entry_id": "s2:241505a9637300beb850198c9f6149ed0dc99e51",
-    "title": "REMOVING NOISE IN BPM MEASUREMENTS WITH VARIATIONAL AUTOENCODERS",
-    "authors": [
-      "J. P. Edelen",
-      "M. J. Henderson",
-      "J. Einstein-Curtis",
-      "C. C. Hall",
-      "A. L. Romanov"
-    ],
-    "author_names": [
-      "J. P. Edelen",
-      "M. J. Henderson",
-      "J. Einstein-Curtis",
-      "C. C. Hall",
-      "A. L. Romanov"
-    ],
-    "year": null,
-    "date": "",
-    "abstract": "Noise in beam measurements is an ever-present challenge\nin accelerator operations. In addition to the challenges pre-\nsented by hardware and signal processing, new operational\nregimes, such as ultra-short bunches, create additional diffi-\nculties in routine beam measurements. Techniques in ma-\nchine learning have been successfully applied in other do-\nmains to overcome challenges inherent in noisy data. Vari-\national autoencoders (VAEs) are shown to be capable of\nremoving significant leevels of noise. A VAE can be used as\na pre-processing tool for noise removal before the de-noised\ndata is analyzed via other methods, or the VAE can be di-\nrectly used to make beam dynamics measurements. Here\nwe present the use of VAEs as a tool for addressing noise in\nBPM measurements.",
-    "arxiv_id": null,
-    "doi": "10.18429/jacow-ibic2022-mop10",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.18429/JACoW-IBIC2022-MOP10",
-    "journal": null,
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "The paper discusses latent-representation noise reduction in connection with GW detector denoising and identifies the relevant GW learning studies. This concrete methodological discussion qualifies under the inclusive discussion route.",
-      "eligibility_route": "discussion",
-      "document_role": "primary_research",
-      "ai_ml_role": "Discussion of learned GW noise reduction motivates the paper's recurrent variational autoencoder approach for accelerator data.",
-      "gw_connection": "Explicit connection between latent-representation denoising and GW research, with identified studies of detector noise removal.",
-      "limitations": [
-        "Own experiments use simulated beam-position-monitor data from an analytic accelerator model, not GW strain.",
-        "The source attributes VAE features to cited GW studies; this review records that attribution without verifying or endorsing their architecture.",
-        "The qualifying GW model label is kept at neural-network level; the accelerator's recurrent VAE architecture is not transferred to GW implementations.",
-        "All four physical pages were read; numerical performance and independence were not independently validated."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "reviewed_at": "2026-12-05T16:39:45+00:00",
-      "direct_gw_experiment": false,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:2d333dbf9dda5632207cd773a3bb0c82eacda98161acb1911a914b55b020a8b6",
-        "source_version_id": "doi:10.18429/jacow-ibic2022-mop10:conference-layout-2022:sha256-2d333dbf9dda",
-        "source_url": "https://doi.org/10.18429/JACoW-IBIC2022-MOP10",
-        "pdf_pages": 4
-      },
-      "evidence": [
-        {
-          "purpose": "GW noise-reduction motivation and latent representation",
-          "pdf_page": 1,
-          "quote": "Variational autoencoders (VAEs) are a well established\ntool for noise reduction due to the enforcement of a smooth-\nness condition in the latent-space representation. This fea-\nture of VAEs has been applied to gravitational wave re-\nsearch [5, 6] and geophysical data [7], for example."
-        },
-        {
-          "purpose": "explicit GW learning source identities",
-          "pdf_page": 4,
-          "quote": "[5] R. Ormiston, T. Nguyen, M. Coughlin, R. X. Adhikari, and\nE. Katsavounidis, “Noise reduction in gravitational-wave\ndata via deep learning,” Phys. Rev. Res., vol. 2, p. 033 066,\n2020. doi:10.1103/PhysRevResearch.2.033066\n[6] G. Vajente et al., “Machine-learning nonstationary noise out\nof gravitational-wave detectors,” Phys. Rev. D: Part. Fields,\nvol. 101, p. 042 003, 2020.\ndoi:10.1103/PhysRevD.101.042003"
-        },
-        {
-          "purpose": "actual experiment is accelerator simulation",
-          "pdf_page": 3,
-          "quote": "We have generated a test dataset using a linear optics\nmodel and used this dataset to evaluate the ability of VRAEs\nto remove different types of noise."
-        }
-      ]
-    },
-    "classification": {
-      "inference_methods": [],
-      "model_types": [
-        "neural_network"
-      ],
-      "research_objects": [
-        "gravitational_wave_detector"
-      ],
-      "task_types": [
-        "noise_reduction"
-      ]
-    },
-    "registered_models": {},
-    "summary": "An accelerator denoising study motivates recurrent autoencoders through a discussion of learned noise reduction in gravitational-wave detectors.",
-    "detector": [],
-    "signal_type": [],
-    "signal_type_provenance": [],
-    "bibliographic_metadata": null,
-    "publication_status": "unverified",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "s2:241505a9637300beb850198c9f6149ed0dc99e51",
-      "reviewed_at": "2026-12-05T16:39:45+00:00",
-      "source": {
-        "asset_id": "sha256:2d333dbf9dda5632207cd773a3bb0c82eacda98161acb1911a914b55b020a8b6",
-        "source_version_id": "doi:10.18429/jacow-ibic2022-mop10:conference-layout-2022:sha256-2d333dbf9dda",
-        "source_url": "https://doi.org/10.18429/JACoW-IBIC2022-MOP10",
-        "pdf_pages": 4
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": null,
-    "first_publication": {
-      "date": null,
-      "precision": "unknown",
-      "source": "unknown",
-      "sort_key": "0000-00-00"
-    },
-    "detector_provenance": [],
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "neural_network",
-        "usage_roles": [
-          "discussion"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "s2:241505a9637300beb850198c9f6149ed0dc99e51",
-            "source": {
-              "asset_id": "sha256:2d333dbf9dda5632207cd773a3bb0c82eacda98161acb1911a914b55b020a8b6",
-              "local_path": "/Users/herb/ResearchData/GW_Library/blobs/sha256/2d/2d333dbf9dda5632207cd773a3bb0c82eacda98161acb1911a914b55b020a8b6",
-              "pdf_pages": 4,
-              "pdf_sha256": "2d333dbf9dda5632207cd773a3bb0c82eacda98161acb1911a914b55b020a8b6",
-              "source_url": "https://doi.org/10.18429/JACoW-IBIC2022-MOP10",
-              "source_version_id": "doi:10.18429/jacow-ibic2022-mop10:conference-layout-2022:sha256-2d333dbf9dda",
-              "version_basis": "own_front_identity_exact_local_edition"
-            },
-            "pdf_page": 1,
-            "quote": "Variational autoencoders (VAEs) are a well established\ntool for noise reduction due to the enforcement of a smooth-\nness condition in the latent-space representation. This fea-\nture of VAEs has been applied to gravitational wave re-\nsearch [5, 6] and geophysical data [7], for example.",
-            "reviewed_at": null
-          },
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "s2:241505a9637300beb850198c9f6149ed0dc99e51",
-            "source": {
-              "asset_id": "sha256:2d333dbf9dda5632207cd773a3bb0c82eacda98161acb1911a914b55b020a8b6",
-              "local_path": "/Users/herb/ResearchData/GW_Library/blobs/sha256/2d/2d333dbf9dda5632207cd773a3bb0c82eacda98161acb1911a914b55b020a8b6",
-              "pdf_pages": 4,
-              "pdf_sha256": "2d333dbf9dda5632207cd773a3bb0c82eacda98161acb1911a914b55b020a8b6",
-              "source_url": "https://doi.org/10.18429/JACoW-IBIC2022-MOP10",
-              "source_version_id": "doi:10.18429/jacow-ibic2022-mop10:conference-layout-2022:sha256-2d333dbf9dda",
-              "version_basis": "own_front_identity_exact_local_edition"
-            },
-            "pdf_page": 4,
-            "quote": "[5] R. Ormiston, T. Nguyen, M. Coughlin, R. X. Adhikari, and\nE. Katsavounidis, “Noise reduction in gravitational-wave\ndata via deep learning,” Phys. Rev. Res., vol. 2, p. 033 066,\n2020. doi:10.1103/PhysRevResearch.2.033066\n[6] G. Vajente et al., “Machine-learning nonstationary noise out\nof gravitational-wave detectors,” Phys. Rev. D: Part. Fields,\nvol. 101, p. 042 003, 2020.\ndoi:10.1103/PhysRevD.101.042003",
-            "reviewed_at": null
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 2,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4318339582",
-      "source_title": "Removing Noise in BPM Measurements with Variational Autoencoders",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-07T17:16:04+00:00"
-    },
-    "bibtex": "@article{s2:241505a9637300beb850198c9f6149ed0dc99e51,\n  title = {REMOVING NOISE IN BPM MEASUREMENTS WITH VARIATIONAL AUTOENCODERS},\n  author = {J. P. Edelen and M. J. Henderson and J. Einstein-Curtis and C. C. Hall and A. L. Romanov},\n  doi = {10.18429/jacow-ibic2022-mop10},\n  url = {https://doi.org/10.18429/JACoW-IBIC2022-MOP10}\n}"
   }
 ]
