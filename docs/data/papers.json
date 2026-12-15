@@ -277588,6 +277588,247 @@
     "bibtex": "@article{2023AlveyAlbatrossscalablesimulationbased,\n  title = {Albatross: A Scalable Simulation-Based Inference Pipeline for Analysing Stellar Streams in the Milky Way},\n  author = {James Alvey and Mathis Gerdes and Christoph Weniger},\n  year = {2023},\n  eprint = {2304.02032},\n  archivePrefix = {arXiv},\n  doi = {10.1093/mnras/stad2458},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  volume = {525},\n  number = {3},\n  pages = {3662-3681},\n  publisher = {Oxford University Press (OUP)}\n}"
   },
   {
+    "entry_id": "doi:10.4230/dagrep.12.9.150",
+    "title": "Report from Dagstuhl Seminar 22382 Machine Learning for Science: Bridging Data-Driven and Mechanistic Modelling",
+    "authors": [
+      "Philipp Berens",
+      "Kyle Cranmer",
+      "Neil D. Lawrence",
+      "Ulrike von Luxburg",
+      "Jessica Montgomery"
+    ],
+    "author_names": [
+      "Philipp Berens",
+      "Kyle Cranmer",
+      "Neil D. Lawrence",
+      "Ulrike von Luxburg",
+      "Jessica Montgomery"
+    ],
+    "year": 2023,
+    "date": "2023-04-04",
+    "abstract": "This report documents the programme and the outcomes of Dagstuhl Seminar 22382 “Machine\nLearning for Science: Bridging Data-Driven and Mechanistic Modelling”.\nToday’s scientific challenges are characterised by complexity. Interconnected natural, tech-\nnological, and human systems are influenced by forces acting across time- and spatial-scales,\nresulting in complex interactions and emergent behaviours. Understanding these phenomena\n– and leveraging scientific advances to deliver innovative solutions to improve society’s health,\nwealth, and well-being – requires new ways of analysing complex systems.\nThe transformative potential of AI stems from its widespread applicability across disciplines,\nand will only be achieved through integration across research domains.\nAI for science is a\nrendezvous point.\nIt brings together expertise from AI and application domains; combines\nmodelling knowledge with engineering know-how; and relies on collaboration across disciplines\nand between humans and machines. Alongside technical advances, the next wave of progress in\nthe field will come from building a community of machine learning researchers, domain experts,\ncitizen scientists, and engineers working together to design and deploy effective AI tools.\nThis report summarises the discussions from the seminar and provides a roadmap to suggest\nhow different communities can collaborate to deliver a new wave of progress in AI and its\napplication for scientific discovery.",
+    "arxiv_id": null,
+    "doi": "10.4230/dagrep.12.9.150",
+    "bibliographic_aliases": [],
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/DagRep.12.9.150",
+    "journal": "Dagstuhl Reports",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "doi": "10.4230/dagrep.12.9.150",
+      "journal": "Dagstuhl Reports",
+      "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+      "volume": "12",
+      "issue": "9",
+      "pages": "150-199",
+      "article_number": null,
+      "date": "2023-04-04",
+      "year": 2023,
+      "date_precision": "day",
+      "status": "published",
+      "stage": "issue_assigned",
+      "dates": {
+        "published-online": "2023-04-04"
+      },
+      "source_url": "https://drops.dagstuhl.de/entities/document/10.4230/DagRep.12.9.150",
+      "checked_at": "2026-12-15T08:30:18.948587+00:00",
+      "identity_basis": "registered_pdf_exact_doi_title_author_and_publisher",
+      "source_kind": "reviewed_publisher",
+      "source_review_entry_id": "doi:10.4230/dagrep.12.9.150",
+      "source_review_sha256": "c7d76d3010c2d6fafd6b848f6edc9fdb092e7b9b7176c78eeba5c55f70791ab8"
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "roadmap",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "The seminar roadmap discusses neural posterior estimation for GW source properties and explains how detector geometry can guide sampling strategies for learning. This concrete GW–ML discussion meets the inclusive discussion route.",
+      "eligibility_route": "discussion",
+      "document_role": "roadmap",
+      "ai_ml_role": "Substantive discussion of neural posterior estimation and domain-informed data sampling for GW parameter inference.",
+      "gw_connection": "Learning from measured GW signals to infer black-hole location, mass and spin, with detector geometry supplying domain structure.",
+      "limitations": [
+        "This is a seminar report and roadmap, not a new GW experiment.",
+        "The cited neural posterior method is identified by the report's own reference; no unmentioned flow architecture is inferred.",
+        "Only the front matter, executive summary and complete relevant domain-knowledge discussion section and adjacent context were read.",
+        "No performance or experiment independence is independently established."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
+      "reviewed_at": "2026-12-05T16:39:42+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+        "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
+        "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
+        "pdf_pages": 50
+      },
+      "evidence": [
+        {
+          "purpose": "concrete GW inference task in discussion",
+          "pdf_page": 36,
+          "quote": "Measurements of gravitational waves can be used to infer the properties of black holes that\ncreate them, such as their location, mass, and spin, using simulation-based inference to\ncharacterise the source of a wave, given the data that detects it."
+        },
+        {
+          "purpose": "domain structure and learned GW inference",
+          "pdf_page": 36,
+          "quote": "To make such methods more\nefficient than existing analytical tools, researchers need to take into account the structure\nthat sits underneath it: for example, gravitational wave detectors are located across the\nglobe, and their location affects the angle at which they detect waves hitting the Earth. This\nstructure can be exploited through data sampling strategies to help make machine learning\nmore efficient [4]."
+        },
+        {
+          "purpose": "explicit neural identity of the cited GW method",
+          "pdf_page": 37,
+          "quote": "Maximilian Dax, Stephen R. Green, Jonathan Gair, Jakob H. Macke, Alessandra Buonanno,\nand Bernhard Schölkopf. Real-time gravitational wave science with neural posterior estima-\ntion. Phys. Rev. Lett., 127:241103, Dec 2021. doi:10.1103/PhysRevLett.127.241103."
+        }
+      ]
+    },
+    "classification": {
+      "inference_methods": [
+        "neural_posterior_estimation",
+        "simulation_based_inference"
+      ],
+      "model_types": [
+        "neural_network"
+      ],
+      "research_objects": [
+        "compact_binary",
+        "gravitational_wave_detector"
+      ],
+      "task_types": [
+        "parameter_estimation"
+      ]
+    },
+    "registered_models": {},
+    "summary": "A seminar roadmap explains how physical knowledge and detector geometry can inform neural inference of gravitational-wave source properties.",
+    "detector": [],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": null,
+    "bibliographic_author_provenance": {
+      "original_imported_authors": [
+        "Philipp Berens",
+        "K. Cranmer",
+        "Neil D. Lawrence",
+        "U. von Luxburg",
+        "Jessica Montgomery"
+      ],
+      "source_review_entry_id": "doi:10.4230/dagrep.12.9.150",
+      "source_review_sha256": "c7d76d3010c2d6fafd6b848f6edc9fdb092e7b9b7176c78eeba5c55f70791ab8"
+    },
+    "bibliographic_year": 2023,
+    "publication_status": "published",
+    "publication_venue": "Dagstuhl Reports, 12, 9, 150-199",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.4230/dagrep.12.9.150",
+      "reviewed_at": "2026-12-05T16:39:42+00:00",
+      "source": {
+        "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+        "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
+        "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
+        "pdf_pages": 50
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "first_publication": {
+      "date": "2023-04-04",
+      "precision": "day",
+      "source": "recorded_publication_date",
+      "sort_key": "2023-04-04"
+    },
+    "detector_provenance": [],
+    "inference_methods": [
+      "neural_posterior_estimation",
+      "sbi"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "neural_network",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "neural_network",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.4230/dagrep.12.9.150",
+            "source": {
+              "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "local_path": "/Users/herb/ResearchData/GW_Library/blobs/sha256/1e/1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "pdf_pages": 50,
+              "pdf_sha256": "1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
+              "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
+              "version_basis": "own_front_doi_title_authors_exact_hash_local_snapshot"
+            },
+            "pdf_page": 36,
+            "quote": "Measurements of gravitational waves can be used to infer the properties of black holes that\ncreate them, such as their location, mass, and spin, using simulation-based inference to\ncharacterise the source of a wave, given the data that detects it.",
+            "reviewed_at": null
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.4230/dagrep.12.9.150",
+            "source": {
+              "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "local_path": "/Users/herb/ResearchData/GW_Library/blobs/sha256/1e/1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "pdf_pages": 50,
+              "pdf_sha256": "1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
+              "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
+              "version_basis": "own_front_doi_title_authors_exact_hash_local_snapshot"
+            },
+            "pdf_page": 36,
+            "quote": "To make such methods more\nefficient than existing analytical tools, researchers need to take into account the structure\nthat sits underneath it: for example, gravitational wave detectors are located across the\nglobe, and their location affects the angle at which they detect waves hitting the Earth. This\nstructure can be exploited through data sampling strategies to help make machine learning\nmore efficient [4].",
+            "reviewed_at": null
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.4230/dagrep.12.9.150",
+            "source": {
+              "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "local_path": "/Users/herb/ResearchData/GW_Library/blobs/sha256/1e/1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "pdf_pages": 50,
+              "pdf_sha256": "1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
+              "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
+              "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
+              "version_basis": "own_front_doi_title_authors_exact_hash_local_snapshot"
+            },
+            "pdf_page": 37,
+            "quote": "Maximilian Dax, Stephen R. Green, Jonathan Gair, Jakob H. Macke, Alessandra Buonanno,\nand Bernhard Schölkopf. Real-time gravitational wave science with neural posterior estima-\ntion. Phys. Rev. Lett., 127:241103, Dec 2021. doi:10.1103/PhysRevLett.127.241103.",
+            "reviewed_at": null
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "citation": {
+      "status": "matched",
+      "citation_count": 4,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7223765829",
+      "source_title": "Machine Learning for Science: Bridging Data-Driven and Mechanistic Modelling (Dagstuhl Seminar 22382)",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-07T17:16:04+00:00"
+    },
+    "bibtex": "@article{doi:10.4230/dagrep.12.9.150,\n  title = {Report from Dagstuhl Seminar 22382 Machine Learning for Science: Bridging Data-Driven and Mechanistic Modelling},\n  author = {Philipp Berens and Kyle Cranmer and Neil D. Lawrence and Ulrike von Luxburg and Jessica Montgomery},\n  year = {2023},\n  doi = {10.4230/dagrep.12.9.150},\n  journal = {Dagstuhl Reports},\n  volume = {12},\n  number = {9},\n  pages = {150-199},\n  publisher = {Schloss Dagstuhl – Leibniz-Zentrum für Informatik},\n  url = {https://drops.dagstuhl.de/entities/document/10.4230/DagRep.12.9.150}\n}"
+  },
+  {
     "entry_id": "bhardwaj2023Sequential",
     "title": "Sequential Simulation-Based Inference for Gravitational Wave Signals",
     "authors": [
@@ -344434,213 +344675,6 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.1103/physrevresearch.4.023006,\n  title = {Quantum algorithm for gravitational-wave matched filtering},\n  author = {Si-Jia Gao and F. Hayes and S. Croke and C. Messenger and J. Veitch},\n  year = {2022},\n  doi = {10.1103/physrevresearch.4.023006},\n  journal = {Physical Review Research},\n  volume = {4},\n  number = {2},\n  eid = {023006},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/physrevresearch.4.023006}\n}"
-  },
-  {
-    "entry_id": "doi:10.4230/dagrep.12.9.150",
-    "title": "Report from Dagstuhl Seminar 22382 Machine Learning for Science: Bridging Data-Driven and Mechanistic Modelling",
-    "authors": [
-      "Philipp Berens",
-      "K. Cranmer",
-      "Neil D. Lawrence",
-      "U. von Luxburg",
-      "Jessica Montgomery"
-    ],
-    "author_names": [
-      "Philipp Berens",
-      "K. Cranmer",
-      "Neil D. Lawrence",
-      "U. von Luxburg",
-      "Jessica Montgomery"
-    ],
-    "year": 2022,
-    "date": "",
-    "abstract": "This report documents the programme and the outcomes of Dagstuhl Seminar 22382 “Machine\nLearning for Science: Bridging Data-Driven and Mechanistic Modelling”.\nToday’s scientific challenges are characterised by complexity. Interconnected natural, tech-\nnological, and human systems are influenced by forces acting across time- and spatial-scales,\nresulting in complex interactions and emergent behaviours. Understanding these phenomena\n– and leveraging scientific advances to deliver innovative solutions to improve society’s health,\nwealth, and well-being – requires new ways of analysing complex systems.\nThe transformative potential of AI stems from its widespread applicability across disciplines,\nand will only be achieved through integration across research domains.\nAI for science is a\nrendezvous point.\nIt brings together expertise from AI and application domains; combines\nmodelling knowledge with engineering know-how; and relies on collaboration across disciplines\nand between humans and machines. Alongside technical advances, the next wave of progress in\nthe field will come from building a community of machine learning researchers, domain experts,\ncitizen scientists, and engineers working together to design and deploy effective AI tools.\nThis report summarises the discussions from the seminar and provides a roadmap to suggest\nhow different communities can collaborate to deliver a new wave of progress in AI and its\napplication for scientific discovery.",
-    "arxiv_id": null,
-    "doi": "10.4230/dagrep.12.9.150",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.4230/dagrep.12.9.150",
-    "journal": null,
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "roadmap",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "The seminar roadmap discusses neural posterior estimation for GW source properties and explains how detector geometry can guide sampling strategies for learning. This concrete GW–ML discussion meets the inclusive discussion route.",
-      "eligibility_route": "discussion",
-      "document_role": "roadmap",
-      "ai_ml_role": "Substantive discussion of neural posterior estimation and domain-informed data sampling for GW parameter inference.",
-      "gw_connection": "Learning from measured GW signals to infer black-hole location, mass and spin, with detector geometry supplying domain structure.",
-      "limitations": [
-        "This is a seminar report and roadmap, not a new GW experiment.",
-        "The cited neural posterior method is identified by the report's own reference; no unmentioned flow architecture is inferred.",
-        "Only the front matter, executive summary and complete relevant domain-knowledge discussion section and adjacent context were read.",
-        "No performance or experiment independence is independently established."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "reviewed_at": "2026-12-05T16:39:42+00:00",
-      "direct_gw_experiment": false,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-        "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
-        "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
-        "pdf_pages": 50
-      },
-      "evidence": [
-        {
-          "purpose": "concrete GW inference task in discussion",
-          "pdf_page": 36,
-          "quote": "Measurements of gravitational waves can be used to infer the properties of black holes that\ncreate them, such as their location, mass, and spin, using simulation-based inference to\ncharacterise the source of a wave, given the data that detects it."
-        },
-        {
-          "purpose": "domain structure and learned GW inference",
-          "pdf_page": 36,
-          "quote": "To make such methods more\nefficient than existing analytical tools, researchers need to take into account the structure\nthat sits underneath it: for example, gravitational wave detectors are located across the\nglobe, and their location affects the angle at which they detect waves hitting the Earth. This\nstructure can be exploited through data sampling strategies to help make machine learning\nmore efficient [4]."
-        },
-        {
-          "purpose": "explicit neural identity of the cited GW method",
-          "pdf_page": 37,
-          "quote": "Maximilian Dax, Stephen R. Green, Jonathan Gair, Jakob H. Macke, Alessandra Buonanno,\nand Bernhard Schölkopf. Real-time gravitational wave science with neural posterior estima-\ntion. Phys. Rev. Lett., 127:241103, Dec 2021. doi:10.1103/PhysRevLett.127.241103."
-        }
-      ]
-    },
-    "classification": {
-      "inference_methods": [
-        "neural_posterior_estimation",
-        "simulation_based_inference"
-      ],
-      "model_types": [
-        "neural_network"
-      ],
-      "research_objects": [
-        "compact_binary",
-        "gravitational_wave_detector"
-      ],
-      "task_types": [
-        "parameter_estimation"
-      ]
-    },
-    "registered_models": {},
-    "summary": "A seminar roadmap explains how physical knowledge and detector geometry can inform neural inference of gravitational-wave source properties.",
-    "detector": [],
-    "signal_type": [],
-    "signal_type_provenance": [],
-    "bibliographic_metadata": null,
-    "publication_status": "unverified",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "doi:10.4230/dagrep.12.9.150",
-      "reviewed_at": "2026-12-05T16:39:42+00:00",
-      "source": {
-        "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-        "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
-        "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
-        "pdf_pages": 50
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2022,
-    "first_publication": {
-      "date": "2022",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2022-00-00"
-    },
-    "detector_provenance": [],
-    "inference_methods": [
-      "neural_posterior_estimation",
-      "sbi"
-    ],
-    "model_provenance": [
-      {
-        "model_type": "neural_network",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "neural_network",
-        "usage_roles": [
-          "discussion"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "doi:10.4230/dagrep.12.9.150",
-            "source": {
-              "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "local_path": "/Users/herb/ResearchData/GW_Library/blobs/sha256/1e/1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "pdf_pages": 50,
-              "pdf_sha256": "1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
-              "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
-              "version_basis": "own_front_doi_title_authors_exact_hash_local_snapshot"
-            },
-            "pdf_page": 36,
-            "quote": "Measurements of gravitational waves can be used to infer the properties of black holes that\ncreate them, such as their location, mass, and spin, using simulation-based inference to\ncharacterise the source of a wave, given the data that detects it.",
-            "reviewed_at": null
-          },
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "doi:10.4230/dagrep.12.9.150",
-            "source": {
-              "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "local_path": "/Users/herb/ResearchData/GW_Library/blobs/sha256/1e/1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "pdf_pages": 50,
-              "pdf_sha256": "1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
-              "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
-              "version_basis": "own_front_doi_title_authors_exact_hash_local_snapshot"
-            },
-            "pdf_page": 36,
-            "quote": "To make such methods more\nefficient than existing analytical tools, researchers need to take into account the structure\nthat sits underneath it: for example, gravitational wave detectors are located across the\nglobe, and their location affects the angle at which they detect waves hitting the Earth. This\nstructure can be exploited through data sampling strategies to help make machine learning\nmore efficient [4].",
-            "reviewed_at": null
-          },
-          {
-            "usage_role": "discussion",
-            "source_entry_id": "doi:10.4230/dagrep.12.9.150",
-            "source": {
-              "asset_id": "sha256:1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "local_path": "/Users/herb/ResearchData/GW_Library/blobs/sha256/1e/1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "pdf_pages": 50,
-              "pdf_sha256": "1e6a0559d6b86b85fbab261203deabed3f74ad7c96fd957691108acc0b20b026",
-              "source_url": "https://doi.org/10.4230/dagrep.12.9.150",
-              "source_version_id": "doi:10.4230/dagrep.12.9.150:local-snapshot-sha256-1e6a0559d6b8",
-              "version_basis": "own_front_doi_title_authors_exact_hash_local_snapshot"
-            },
-            "pdf_page": 37,
-            "quote": "Maximilian Dax, Stephen R. Green, Jonathan Gair, Jakob H. Macke, Alessandra Buonanno,\nand Bernhard Schölkopf. Real-time gravitational wave science with neural posterior estima-\ntion. Phys. Rev. Lett., 127:241103, Dec 2021. doi:10.1103/PhysRevLett.127.241103.",
-            "reviewed_at": null
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 4,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W7223765829",
-      "source_title": "Machine Learning for Science: Bridging Data-Driven and Mechanistic Modelling (Dagstuhl Seminar 22382)",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-07T17:16:04+00:00"
-    },
-    "bibtex": "@article{doi:10.4230/dagrep.12.9.150,\n  title = {Report from Dagstuhl Seminar 22382 Machine Learning for Science: Bridging Data-Driven and Mechanistic Modelling},\n  author = {Philipp Berens and K. Cranmer and Neil D. Lawrence and U. von Luxburg and Jessica Montgomery},\n  year = {2022},\n  doi = {10.4230/dagrep.12.9.150},\n  url = {https://doi.org/10.4230/dagrep.12.9.150}\n}"
   },
   {
     "entry_id": "2022WangSamplingPriorKnowledge",
