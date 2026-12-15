@@ -571,7 +571,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '4ac1cb1df644cb68';
+        const DATA_VERSION = '49cabce8645a1525';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -601,7 +601,8 @@
             renderIndexMetadata();
             populateYearFilter();
             renderFilters();
-            renderPapers(allPapers);
+            // Reloads may restore form values before the catalogue arrives.
+            filterPapers();
             renderCharts();
             setupEventListeners();
             renderStatisticsTables();
