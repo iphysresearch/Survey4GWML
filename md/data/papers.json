@@ -486535,6 +486535,415 @@
     "bibtex": "@article{doi:10.1017/pasa.2021.64,\n  title = {Variational inference as an alternative to MCMC for parameter estimation and model selection},\n  author = {Geetakrishnasai Gunapati and Anirudh Jain and P. K. Srijith and S. Desai},\n  year = {2022},\n  eprint = {1803.06473},\n  archivePrefix = {arXiv},\n  doi = {10.1017/pasa.2021.64},\n  journal = {Publications of the Astronomical Society of Australia},\n  volume = {39},\n  eid = {e001},\n  publisher = {Cambridge University Press (CUP)},\n  url = {https://arxiv.org/pdf/1803.06473v4}\n}"
   },
   {
+    "entry_id": "2018CaoInitialstudyapplication",
+    "title": "Initial Study on the Application of Deep Learning to the Gravitational Wave Data Analysis",
+    "authors": [
+      "Zhoujian Cao",
+      "He Wang",
+      "Jianyang Zhu"
+    ],
+    "author_names": [
+      "Zhoujian Cao",
+      "He Wang",
+      "Jianyang Zhu"
+    ],
+    "year": 2018,
+    "date": "2018-03",
+    "abstract": "",
+    "arxiv_id": null,
+    "doi": "10.16366/j.cnki.1000-2367.2018.02.005",
+    "bibliographic_aliases": [
+      {
+        "doi": "10.16366/j.cnki.1000-2367.2018.02.005",
+        "identity_basis": "verified_author_profile_and_bibliographic_reconciliation",
+        "identity_verified": true,
+        "source": "orcid",
+        "title": "Initial study on the application of deep learning to the Gravitational Wave data analysis"
+      }
+    ],
+    "url": "https://www.htu.edu.cn/nature/2023/0822/c19793a280854/page.htm",
+    "journal": "Journal of Henan Normal University (Natural Science Edition)",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "doi": "10.16366/j.cnki.1000-2367.2018.02.005",
+      "journal": "Journal of Henan Normal University (Natural Science Edition)",
+      "publisher": "Henan Normal University",
+      "volume": "46",
+      "issue": "2",
+      "pages": "26-39",
+      "article_number": null,
+      "date": "2018-03",
+      "year": 2018,
+      "date_precision": "month",
+      "status": "published",
+      "stage": "issue_assigned",
+      "dates": {
+        "published-print": "2018-03"
+      },
+      "source_url": "https://www.htu.edu.cn/nature/2023/0822/c19793a280854/page.htm",
+      "checked_at": "2026-12-15T07:12:56.133621+00:00",
+      "identity_basis": "registered_pdf_exact_doi_title_author_and_publisher",
+      "source_kind": "reviewed_publisher",
+      "source_review_entry_id": "2018CaoInitialstudyapplication",
+      "source_review_sha256": "a11d1e6eab4983aa764d5f94476270cdaa7d344b565c2f446bfa316ee814c9bd"
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.95,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This paper trains a convolutional neural network to classify simulated binary-black-hole gravitational waves against Gaussian white noise. It describes the network, EOB–NR waveform dataset, optimization and tests across signal strengths, providing a direct GW deep-learning application under the research/application route. Broader claims about finding signals beyond theoretical templates remain prospective rather than demonstrated generality.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Supervised one-dimensional CNN classification, trained with backpropagation and minibatch SGD; feature-map and occlusion analyses examine learned signal features.",
+      "gw_connection": "Classification of nonspinning, circular BBH waveforms added to simulated Gaussian white noise for a simplified LIGO-like task.",
+      "limitations": [
+        "The experiments use idealized detector response, selected BBH parameters and white-noise simulations rather than real detector data.",
+        "The paper's SNR definition differs from matched-filter SNR.",
+        "Training/test parameter differences within the selected waveform construction do not establish cross-family or beyond-GR detection.",
+        "Publisher layout/issue confirmed locally; no external comparison or explicit version-of-record designation inferred."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T14:01:10+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
+        "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018",
+        "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
+        "pdf_pages": 15
+      },
+      "evidence": [
+        {
+          "purpose": "Actual GW/noise training-data construction",
+          "pdf_page": 5,
+          "quote": "把特定双黑洞系统的引力波波形与模拟的高斯白噪声叠加，经过整理成为有监督标签的数据集．"
+        },
+        {
+          "purpose": "Actual model fitting",
+          "pdf_page": 6,
+          "quote": "通过模型反复迭代学习并更新卷积神经网络模型中的参数，使损失函数的值逐渐逼近最小\n值．"
+        },
+        {
+          "purpose": "SNR interpretation limitation",
+          "pdf_page": 5,
+          "quote": "注意这里信噪比的定义不同于引力波数据处理中匹配滤波信噪比的定义"
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "astrophysical_sources",
+        "detector_data",
+        "gw_signals"
+      ],
+      "task_types": [
+        "denoising",
+        "detection"
+      ],
+      "model_types": [
+        "cnn"
+      ],
+      "confidence": 0.85
+    },
+    "registered_models": {
+      "baselines": [],
+      "primary": "deep_learning.cnn",
+      "secondary": []
+    },
+    "summary": "A convolutional classifier is trained on one-second BBH waveforms mixed with simulated Gaussian white noise. The stated datasets contain 14,080 training and 14,960 test examples, including balanced signal/noise classes. The study uses average pooling and examines parameter-domain generalization, feature maps and occlusion. Its variance-based SNR definition differs from matched-filter optimal SNR, so the numerical SNR axis should not be compared directly with matched-filter detection thresholds.",
+    "detector": [
+      "generic"
+    ],
+    "signal_type": [
+      "bbh"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "bbh",
+        "source": "registered_research_object",
+        "value": "compact_binary.bbh"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "bibliographic_author_provenance": {
+      "original_imported_authors": [
+        "Cao, Zhoujian",
+        "He, Wang",
+        "Zhu, Jianyang"
+      ],
+      "source_review_entry_id": "2018CaoInitialstudyapplication",
+      "source_review_sha256": "a11d1e6eab4983aa764d5f94476270cdaa7d344b565c2f446bfa316ee814c9bd"
+    },
+    "bibliographic_year": 2018,
+    "publication_status": "published",
+    "publication_venue": "Journal of Henan Normal University (Natural Science Edition), 46, 2, 26-39",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "2018CaoInitialstudyapplication",
+      "reviewed_at": "2026-12-04T14:01:10+00:00",
+      "source": {
+        "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
+        "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018",
+        "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
+        "pdf_pages": 15
+      },
+      "evidence_status": "full_text",
+      "authority": "user",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "first_publication": {
+      "date": "2018-03",
+      "precision": "month",
+      "source": "recorded_publication_date",
+      "sort_key": "2018-03-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "generic",
+        "basis": "registered_detector",
+        "entry_id": "2018CaoInitialstudyapplication",
+        "registered_value": "generic"
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "gw_signals",
+        "detector_data",
+        "astrophysical_sources"
+      ],
+      "task_types": [
+        "detection",
+        "denoising"
+      ]
+    },
+    "detector_scope_review": {
+      "decisions": {
+        "taiji": {
+          "decision": "exclude",
+          "evidence": [
+            {
+              "pdf_page": 1,
+              "quote": "于引力波的物理学和天文学研究在２０１６\n年以来发展也异常迅速．现在，除了比较成熟的ＬＩＧＯ型地面引力波探测器外，脉冲星计时观测计划（比如\nＦＡＳＴ的其中一部分科学任务，ＳＫＡ计划等）蓬勃发展．空间引力波探测器ｅＬＩＳＡ被列为欧空局的Ｌ３计划，\n检验ｅＬＩＳＡ实验技术的卫星ＬＩＳＡ　Ｐａｔｈｆｉｎｄｅｒ运行非常成功\n［８］．中国也在积极探讨太极\n［９－１０］、天琴\n［１１］等引力\n波探测计划．\n影响引力波探测能力的因素包括硬件灵敏度和波源的理论模型．在既定硬件灵敏度的基础上，辅助以好\n的理论模型可以通过匹配滤波技术（ｍａｔｃｈｅｄ　ｆｉｌｔｅｒｉｎｇ）把埋在噪声下的引力波信号挖出来．引力波的成功探\n测是实验技术进步和理论研究突破结合的产物．ＧＷ１５０９１４实验的数据处理中，有效单体数值相对论（ＥＯＢ－\nＮＲ）模型挖出噪声下的引力波信号，达到５．\n１σ 的置信度，同时还反演出其引力波源是并合双黑洞，给出了该\n双黑洞的质量、自旋等信息，实现了对引力波源的天文观测\n［１２－１４］．\n虽然匹配滤波技术在引力波弱信号提取和波源信息反演方面都工作得非常成功，但它具有一个很大的\n弱点以及一个潜在的隐患．匹配滤波方法的巨大计算量导致数据处理速度很慢．以ＬＩＧＯ的数据处理为例，\n匹配滤波方法对一例引力波事件的数据处理时间在月的量级，所以它完全不能用来做引力波后续观测的天\n　　收稿日期：２０１８－０１－１７．\n　　基金项目：国家自然科学基金（１１６２２５４６；１１６９００２３）\n　　作者简介（通信作者）：曹周键（１９７８－），男，重庆人，北京师范大学教授，博士生导师，国家优青，主要研究数值相对论与引\n力波天文学，Ｅ－ｍａｉｌ：ｚｊｃａｏ＠ａｍｔ．\nａｃ．\nｃｎ．"
+            }
+          ],
+          "reason_en": "Background mission list in Chinese; actual experiment uses ground-detector data.",
+          "usage": "incidental_or_unestablished"
+        },
+        "tianqin": {
+          "decision": "exclude",
+          "evidence": [
+            {
+              "pdf_page": 1,
+              "quote": "文学研究在２０１６\n年以来发展也异常迅速．现在，除了比较成熟的ＬＩＧＯ型地面引力波探测器外，脉冲星计时观测计划（比如\nＦＡＳＴ的其中一部分科学任务，ＳＫＡ计划等）蓬勃发展．空间引力波探测器ｅＬＩＳＡ被列为欧空局的Ｌ３计划，\n检验ｅＬＩＳＡ实验技术的卫星ＬＩＳＡ　Ｐａｔｈｆｉｎｄｅｒ运行非常成功\n［８］．中国也在积极探讨太极\n［９－１０］、天琴\n［１１］等引力\n波探测计划．\n影响引力波探测能力的因素包括硬件灵敏度和波源的理论模型．在既定硬件灵敏度的基础上，辅助以好\n的理论模型可以通过匹配滤波技术（ｍａｔｃｈｅｄ　ｆｉｌｔｅｒｉｎｇ）把埋在噪声下的引力波信号挖出来．引力波的成功探\n测是实验技术进步和理论研究突破结合的产物．ＧＷ１５０９１４实验的数据处理中，有效单体数值相对论（ＥＯＢ－\nＮＲ）模型挖出噪声下的引力波信号，达到５．\n１σ 的置信度，同时还反演出其引力波源是并合双黑洞，给出了该\n双黑洞的质量、自旋等信息，实现了对引力波源的天文观测\n［１２－１４］．\n虽然匹配滤波技术在引力波弱信号提取和波源信息反演方面都工作得非常成功，但它具有一个很大的\n弱点以及一个潜在的隐患．匹配滤波方法的巨大计算量导致数据处理速度很慢．以ＬＩＧＯ的数据处理为例，\n匹配滤波方法对一例引力波事件的数据处理时间在月的量级，所以它完全不能用来做引力波后续观测的天\n　　收稿日期：２０１８－０１－１７．\n　　基金项目：国家自然科学基金（１１６２２５４６；１１６９００２３）\n　　作者简介（通信作者）：曹周键（１９７８－），男，重庆人，北京师范大学教授，博士生导师，国家优青，主要研究数值相对论与引\n力波天文学，Ｅ－ｍａｉｌ：ｚｊｃａｏ＠ａｍｔ．\nａｃ．\nｃｎ．"
+            }
+          ],
+          "reason_en": "Background mission list in Chinese; actual experiment uses ground-detector data.",
+          "usage": "incidental_or_unestablished"
+        }
+      },
+      "entry_id": "2018CaoInitialstudyapplication",
+      "review_method": "manual source-context review; all candidate occurrences and selected method/experiment sections; not a new scientific performance audit",
+      "reviewed_at": "2026-12-09",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
+        "pdf_pages": 15,
+        "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
+        "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
+      },
+      "title": "Initial Study on the Application of Deep Learning to the Gravitational Wave Data Analysis"
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "catalogue_primary",
+        "registered_id": "deep_learning.cnn",
+        "review_status": "registered"
+      }
+    ],
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "2018CaoInitialstudyapplication",
+      "evidence": [
+        {
+          "native_end_offset": 287,
+          "native_page_text_sha256": "a099167d1eaead5364d732a50bfaad7ee04f436ec0bfb2fcb112241ee6bddf2b",
+          "native_start_offset": 14,
+          "pdf_page": 4,
+          "purpose": "Actual average pooling configuration.",
+          "quote": "通常，池化操作有最大化、平均化和随机性等方式．在图像处理领域，最大化池化对纹\n理提取更好，平均化池化对背景保留更好，随机池化会有更强的泛化能力．由于原始数据的低信噪比特点，会\n使得引力波波形特征显著地淹没在噪声中，所以为了保证信息最大限度的不损失同时又能提高训练学习的\n效率，神经网络模型整体采用平均池化操作．通过不同池化方式下模型性能的对比，发现在平均化池化下隐\n藏层对于已学到特征的微小变化具有更优秀的抗噪性，对特征也更加敏感\n［５０］．此外，池化层的滑动核窗口大\n小会比通常的图像分类问题中稍大一些．因此，选取的池化层核大小为１６，步长为２"
+        },
+        {
+          "native_end_offset": 709,
+          "native_page_text_sha256": "bf7ea0d31a999eb681c8ce0cb638fbf744ac7fed0fa468efa759981cfaa7a724",
+          "native_start_offset": 173,
+          "pdf_page": 5,
+          "purpose": "Data generation and explicit train/test sample counts.",
+          "quote": "把特定双黑洞系统的引力波波形与模拟的高斯白噪声叠加，经过整理成为有监督标签的数据集．在构造\n训练集数据的过程中，取双黑洞系统中的一个黑洞质量为ｍ１＝５　\nＭｓｕｎ，７　\nＭｓｕｎ，９　\nＭｓｕｎ，…，７５　\nＭｓｕｎ；另一个系统\n参数根据双黑洞系统的质量比ｑ＝ｍ２\nｍ１\n从１到１０间隔０．\n１采样，并在５　\nＭｓｕｎ～７５　\nＭｓｕｎ之间取值得到另一个黑\n洞质量ｍ２．共计产生７０４个引力波形．类似地，为了构造测试数据集取ｍ１＝４　\nＭｓｕｎ，６　\nＭｓｕｎ，８　\nＭｓｕｎ，…，７４　\nＭｓｕｎ，\n也共计产生７４８个引力波形．这１　４４０个引力波形所对应的双黑洞质量参数分布如图３所示．然后，保持由此\n分别生成的７０４和７４８个引力波波形的相对振幅，在其中每一个波形上分别加入１０组模拟高斯白噪声得到\n７　０４０个训练数据和７　４８０个测试数据．为了保证训练数据集在训练过程中可以平衡的学习到样本的标识信\n息，再分别模拟了７　０４０和７　４８０个不含引力波信号的纯高斯白噪声数据加入到训练集中．这样一共得到１４\n０８０个训练样本和１４　９６０个测试样本．最后，将训练数据的１４　０８０个样本的顺序随机打乱．这样就完成了制\n备输入到神经网络模型的训练数据集和测试数据集．"
+        },
+        {
+          "native_end_offset": 962,
+          "native_page_text_sha256": "bf7ea0d31a999eb681c8ce0cb638fbf744ac7fed0fa468efa759981cfaa7a724",
+          "native_start_offset": 850,
+          "pdf_page": 5,
+          "purpose": "Explicit warning that SNR definition differs from matched-filter SNR.",
+          "quote": "注意这里定义的信噪比与目前引力波数据处理中用的匹配滤波信噪比（ｍａｔｃｈｅｄ　ｓｉｇｎａｌ　ｔｏ　ｎｏｉｓｅ　ｒａｔｉｏ）是不\n同的\n［１，１２－１３，３７］．训练数据集和测试数据集包含引力波信号部分信噪比的分布如图５所示．"
+        },
+        {
+          "native_end_offset": 650,
+          "native_page_text_sha256": "77eec2eb32b85445d86de3c313dbce558d6a53b891115ba7fc08075de97e9abf",
+          "native_start_offset": 545,
+          "pdf_page": 7,
+          "purpose": "Feature representation interpretation study.",
+          "quote": "在卷积神经网络中，特征的提取和分类识别都是自动学习的．深度神经网络工作原理的可解释性问题至\n今仍是未解决\n［５９］．对卷积神经网络可解释性研究\n［６０］不仅会对神经网络效率的保证，以及模型性能的提升是\n有必要的"
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Prepared balanced signal/noise examples;source SNR differs from matched-filter optimal SNR.",
+          "evaluation_data": "One-second BBH waveforms and Gaussian white noise;14080 training and14960 test examples as explicitly stated.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {},
+          "metric_and_value": "Classification/generalization and feature-response experiments.",
+          "name": "Generated-data classification",
+          "scope": "No observed-event recovery or time-based search FAR inferred."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 4,
+              "quote": "通常，池化操作有最大化、平均化和随机性等方式．在图像处理领域，最大化池化对纹\n理提取更好，平均化池化对背景保留更好，随机池化会有更强的泛化能力．由于原始数据的低信噪比特点，会\n使得引力波波形特征显著地淹没在噪声中，所以为了保证信息最大限度的不损失同时又能提高训练学习的\n效率，神经网络模型整体采用平均池化操作．通过不同池化方式下模型性能的对比，发现在平均化池化下隐\n藏层对于已学到特征的微小变化具有更优秀的抗噪性，对特征也更加敏感\n［５０］．此外，池化层的滑动核窗口大\n小会比通常的图像分类问题中稍大一些．因此，选取的池化层核大小为１６，步长为２"
+            },
+            {
+              "pdf_page": 5,
+              "quote": "把特定双黑洞系统的引力波波形与模拟的高斯白噪声叠加，经过整理成为有监督标签的数据集．在构造\n训练集数据的过程中，取双黑洞系统中的一个黑洞质量为ｍ１＝５　\nＭｓｕｎ，７　\nＭｓｕｎ，９　\nＭｓｕｎ，…，７５　\nＭｓｕｎ；另一个系统\n参数根据双黑洞系统的质量比ｑ＝ｍ２\nｍ１\n从１到１０间隔０．\n１采样，并在５　\nＭｓｕｎ～７５　\nＭｓｕｎ之间取值得到另一个黑\n洞质量ｍ２．共计产生７０４个引力波形．类似地，为了构造测试数据集取ｍ１＝４　\nＭｓｕｎ，６　\nＭｓｕｎ，８　\nＭｓｕｎ，…，７４　\nＭｓｕｎ，\n也共计产生７４８个引力波形．这１　４４０个引力波形所对应的双黑洞质量参数分布如图３所示．然后，保持由此\n分别生成的７０４和７４８个引力波波形的相对振幅，在其中每一个波形上分别加入１０组模拟高斯白噪声得到\n７　０４０个训练数据和７　４８０个测试数据．为了保证训练数据集在训练过程中可以平衡的学习到样本的标识信\n息，再分别模拟了７　０４０和７　４８０个不含引力波信号的纯高斯白噪声数据加入到训练集中．这样一共得到１４\n０８０个训练样本和１４　９６０个测试样本．最后，将训练数据的１４　０８０个样本的顺序随机打乱．这样就完成了制\n备输入到神经网络模型的训练数据集和测试数据集．"
+            }
+          ],
+          "model_type": "cnn",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-11T08:27:52.456644+00:00",
+          "source": {
+            "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
+            "pdf_pages": 15,
+            "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
+            "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "Native evidence remains in Chinese;public summary is English. The directly specified component waveform/sample counts are used without adopting the source’s inconsistent aggregate1440waveform sentence."
+      ],
+      "old_public_summary": "This paper explores applying deep learning (specifically convolutional neural networks) to gravitational wave data analysis as a potential alternative to traditional matched filtering methods, demonstrating promising results in detection speed and accuracy using simulated binary black hole merger signals in Gaussian white noise.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "A convolutional classifier is trained on one-second BBH waveforms mixed with simulated Gaussian white noise. The stated datasets contain 14,080 training and 14,960 test examples, including balanced signal/noise classes. The study uses average pooling and examines parameter-domain generalization, feature maps and occlusion. Its variance-based SNR definition differs from matched-filter optimal SNR, so the numerical SNR axis should not be compared directly with matched-filter detection thresholds.",
+      "review_id": "P20E-E09",
+      "review_scope": "Targeted public quantitative claim and model-role/architecture review, not a fresh whole-paper review or numerical reproduction.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T08:27:52.456644+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
+        "pdf_pages": 15,
+        "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
+        "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
+      },
+      "summary_source_sha256": "f387fed7c4170918f488a68c3e77ae56c5817f94182025bd955facd2b60e3949",
+      "target_pages_read": [
+        4,
+        5,
+        7
+      ],
+      "title": "Initial Study on the Application of Deep Learning to the Gravitational Wave Data Analysis"
+    },
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2018CaoInitialstudyapplication",
+            "source": {
+              "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
+              "pdf_pages": 15,
+              "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
+              "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
+            },
+            "pdf_page": 4,
+            "quote": "通常，池化操作有最大化、平均化和随机性等方式．在图像处理领域，最大化池化对纹\n理提取更好，平均化池化对背景保留更好，随机池化会有更强的泛化能力．由于原始数据的低信噪比特点，会\n使得引力波波形特征显著地淹没在噪声中，所以为了保证信息最大限度的不损失同时又能提高训练学习的\n效率，神经网络模型整体采用平均池化操作．通过不同池化方式下模型性能的对比，发现在平均化池化下隐\n藏层对于已学到特征的微小变化具有更优秀的抗噪性，对特征也更加敏感\n［５０］．此外，池化层的滑动核窗口大\n小会比通常的图像分类问题中稍大一些．因此，选取的池化层核大小为１６，步长为２",
+            "reviewed_at": "2026-12-11T08:27:52.456644+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2018CaoInitialstudyapplication",
+            "source": {
+              "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
+              "pdf_pages": 15,
+              "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
+              "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
+            },
+            "pdf_page": 5,
+            "quote": "把特定双黑洞系统的引力波波形与模拟的高斯白噪声叠加，经过整理成为有监督标签的数据集．在构造\n训练集数据的过程中，取双黑洞系统中的一个黑洞质量为ｍ１＝５　\nＭｓｕｎ，７　\nＭｓｕｎ，９　\nＭｓｕｎ，…，７５　\nＭｓｕｎ；另一个系统\n参数根据双黑洞系统的质量比ｑ＝ｍ２\nｍ１\n从１到１０间隔０．\n１采样，并在５　\nＭｓｕｎ～７５　\nＭｓｕｎ之间取值得到另一个黑\n洞质量ｍ２．共计产生７０４个引力波形．类似地，为了构造测试数据集取ｍ１＝４　\nＭｓｕｎ，６　\nＭｓｕｎ，８　\nＭｓｕｎ，…，７４　\nＭｓｕｎ，\n也共计产生７４８个引力波形．这１　４４０个引力波形所对应的双黑洞质量参数分布如图３所示．然后，保持由此\n分别生成的７０４和７４８个引力波波形的相对振幅，在其中每一个波形上分别加入１０组模拟高斯白噪声得到\n７　０４０个训练数据和７　４８０个测试数据．为了保证训练数据集在训练过程中可以平衡的学习到样本的标识信\n息，再分别模拟了７　０４０和７　４８０个不含引力波信号的纯高斯白噪声数据加入到训练集中．这样一共得到１４\n０８０个训练样本和１４　９６０个测试样本．最后，将训练数据的１４　０８０个样本的顺序随机打乱．这样就完成了制\n备输入到神经网络模型的训练数据集和测试数据集．",
+            "reviewed_at": "2026-12-11T08:27:52.456644+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "citation": {
+      "status": "not_matched",
+      "citation_count": null,
+      "source": "OpenAlex",
+      "checked_at": "2026-12-13T01:45:17+00:00"
+    },
+    "bibtex": "@article{2018CaoInitialstudyapplication,\n  title = {Initial Study on the Application of Deep Learning to the Gravitational Wave Data Analysis},\n  author = {Zhoujian Cao and He Wang and Jianyang Zhu},\n  year = {2018},\n  doi = {10.16366/j.cnki.1000-2367.2018.02.005},\n  journal = {Journal of Henan Normal University (Natural Science Edition)},\n  volume = {46},\n  number = {2},\n  pages = {26-39},\n  publisher = {Henan Normal University},\n  url = {https://www.htu.edu.cn/nature/2023/0822/c19793a280854/page.htm}\n}"
+  },
+  {
     "entry_id": "doi:10.1103/physrevd.97.104049",
     "title": "Black-hole kicks from numerical-relativity surrogate models",
     "authors": [
@@ -487107,383 +487516,6 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.2991/ijcis.11.1.43,\n  title = {Computational Intelligence in Astronomy: A Survey},\n  author = {Ke Wang and Ping Guo and Fusheng Yu and Lingzi Duan and Yu-Ping Wang and Hui Du},\n  year = {2018},\n  doi = {10.2991/ijcis.11.1.43},\n  journal = {International Journal of Computational Intelligence Systems},\n  volume = {11},\n  number = {1},\n  pages = {575},\n  publisher = {Springer Science and Business Media LLC},\n  url = {https://doi.org/10.2991/ijcis.11.1.43}\n}"
-  },
-  {
-    "entry_id": "2018CaoInitialstudyapplication",
-    "title": "Initial Study on the Application of Deep Learning to the Gravitational Wave Data Analysis",
-    "authors": [
-      "Cao, Zhoujian",
-      "He, Wang",
-      "Zhu, Jianyang"
-    ],
-    "author_names": [
-      "Zhoujian Cao",
-      "Wang He",
-      "Jianyang Zhu"
-    ],
-    "year": 2018,
-    "date": "",
-    "abstract": "",
-    "arxiv_id": null,
-    "doi": "10.16366/j.cnki.1000-2367.2018.02.005",
-    "bibliographic_aliases": [
-      {
-        "doi": "10.16366/j.cnki.1000-2367.2018.02.005",
-        "identity_basis": "verified_author_profile_and_bibliographic_reconciliation",
-        "identity_verified": true,
-        "source": "orcid",
-        "title": "Initial study on the application of deep learning to the Gravitational Wave data analysis"
-      }
-    ],
-    "url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005.",
-    "journal": "Journal of Henan Normal University",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "This paper trains a convolutional neural network to classify simulated binary-black-hole gravitational waves against Gaussian white noise. It describes the network, EOB–NR waveform dataset, optimization and tests across signal strengths, providing a direct GW deep-learning application under the research/application route. Broader claims about finding signals beyond theoretical templates remain prospective rather than demonstrated generality.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "Supervised one-dimensional CNN classification, trained with backpropagation and minibatch SGD; feature-map and occlusion analyses examine learned signal features.",
-      "gw_connection": "Classification of nonspinning, circular BBH waveforms added to simulated Gaussian white noise for a simplified LIGO-like task.",
-      "limitations": [
-        "The experiments use idealized detector response, selected BBH parameters and white-noise simulations rather than real detector data.",
-        "The paper's SNR definition differs from matched-filter SNR.",
-        "Training/test parameter differences within the selected waveform construction do not establish cross-family or beyond-GR detection.",
-        "Publisher layout/issue confirmed locally; no external comparison or explicit version-of-record designation inferred."
-      ],
-      "authority": "user",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T14:01:10+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
-        "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018",
-        "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
-        "pdf_pages": 15
-      },
-      "evidence": [
-        {
-          "purpose": "Actual GW/noise training-data construction",
-          "pdf_page": 5,
-          "quote": "把特定双黑洞系统的引力波波形与模拟的高斯白噪声叠加，经过整理成为有监督标签的数据集．"
-        },
-        {
-          "purpose": "Actual model fitting",
-          "pdf_page": 6,
-          "quote": "通过模型反复迭代学习并更新卷积神经网络模型中的参数，使损失函数的值逐渐逼近最小\n值．"
-        },
-        {
-          "purpose": "SNR interpretation limitation",
-          "pdf_page": 5,
-          "quote": "注意这里信噪比的定义不同于引力波数据处理中匹配滤波信噪比的定义"
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "astrophysical_sources",
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "denoising",
-        "detection"
-      ],
-      "model_types": [
-        "cnn"
-      ],
-      "confidence": 0.85
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.cnn",
-      "secondary": []
-    },
-    "summary": "A convolutional classifier is trained on one-second BBH waveforms mixed with simulated Gaussian white noise. The stated datasets contain 14,080 training and 14,960 test examples, including balanced signal/noise classes. The study uses average pooling and examines parameter-domain generalization, feature maps and occlusion. Its variance-based SNR definition differs from matched-filter optimal SNR, so the numerical SNR axis should not be compared directly with matched-filter detection thresholds.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "bbh"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "bbh",
-        "source": "registered_research_object",
-        "value": "compact_binary.bbh"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "unverified",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "2018CaoInitialstudyapplication",
-      "reviewed_at": "2026-12-04T14:01:10+00:00",
-      "source": {
-        "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
-        "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018",
-        "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
-        "pdf_pages": 15
-      },
-      "evidence_status": "full_text",
-      "authority": "user",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2018,
-    "first_publication": {
-      "date": "2018",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2018-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "generic",
-        "basis": "registered_detector",
-        "entry_id": "2018CaoInitialstudyapplication",
-        "registered_value": "generic"
-      }
-    ],
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data",
-        "astrophysical_sources"
-      ],
-      "task_types": [
-        "detection",
-        "denoising"
-      ]
-    },
-    "detector_scope_review": {
-      "decisions": {
-        "taiji": {
-          "decision": "exclude",
-          "evidence": [
-            {
-              "pdf_page": 1,
-              "quote": "于引力波的物理学和天文学研究在２０１６\n年以来发展也异常迅速．现在，除了比较成熟的ＬＩＧＯ型地面引力波探测器外，脉冲星计时观测计划（比如\nＦＡＳＴ的其中一部分科学任务，ＳＫＡ计划等）蓬勃发展．空间引力波探测器ｅＬＩＳＡ被列为欧空局的Ｌ３计划，\n检验ｅＬＩＳＡ实验技术的卫星ＬＩＳＡ　Ｐａｔｈｆｉｎｄｅｒ运行非常成功\n［８］．中国也在积极探讨太极\n［９－１０］、天琴\n［１１］等引力\n波探测计划．\n影响引力波探测能力的因素包括硬件灵敏度和波源的理论模型．在既定硬件灵敏度的基础上，辅助以好\n的理论模型可以通过匹配滤波技术（ｍａｔｃｈｅｄ　ｆｉｌｔｅｒｉｎｇ）把埋在噪声下的引力波信号挖出来．引力波的成功探\n测是实验技术进步和理论研究突破结合的产物．ＧＷ１５０９１４实验的数据处理中，有效单体数值相对论（ＥＯＢ－\nＮＲ）模型挖出噪声下的引力波信号，达到５．\n１σ 的置信度，同时还反演出其引力波源是并合双黑洞，给出了该\n双黑洞的质量、自旋等信息，实现了对引力波源的天文观测\n［１２－１４］．\n虽然匹配滤波技术在引力波弱信号提取和波源信息反演方面都工作得非常成功，但它具有一个很大的\n弱点以及一个潜在的隐患．匹配滤波方法的巨大计算量导致数据处理速度很慢．以ＬＩＧＯ的数据处理为例，\n匹配滤波方法对一例引力波事件的数据处理时间在月的量级，所以它完全不能用来做引力波后续观测的天\n　　收稿日期：２０１８－０１－１７．\n　　基金项目：国家自然科学基金（１１６２２５４６；１１６９００２３）\n　　作者简介（通信作者）：曹周键（１９７８－），男，重庆人，北京师范大学教授，博士生导师，国家优青，主要研究数值相对论与引\n力波天文学，Ｅ－ｍａｉｌ：ｚｊｃａｏ＠ａｍｔ．\nａｃ．\nｃｎ．"
-            }
-          ],
-          "reason_en": "Background mission list in Chinese; actual experiment uses ground-detector data.",
-          "usage": "incidental_or_unestablished"
-        },
-        "tianqin": {
-          "decision": "exclude",
-          "evidence": [
-            {
-              "pdf_page": 1,
-              "quote": "文学研究在２０１６\n年以来发展也异常迅速．现在，除了比较成熟的ＬＩＧＯ型地面引力波探测器外，脉冲星计时观测计划（比如\nＦＡＳＴ的其中一部分科学任务，ＳＫＡ计划等）蓬勃发展．空间引力波探测器ｅＬＩＳＡ被列为欧空局的Ｌ３计划，\n检验ｅＬＩＳＡ实验技术的卫星ＬＩＳＡ　Ｐａｔｈｆｉｎｄｅｒ运行非常成功\n［８］．中国也在积极探讨太极\n［９－１０］、天琴\n［１１］等引力\n波探测计划．\n影响引力波探测能力的因素包括硬件灵敏度和波源的理论模型．在既定硬件灵敏度的基础上，辅助以好\n的理论模型可以通过匹配滤波技术（ｍａｔｃｈｅｄ　ｆｉｌｔｅｒｉｎｇ）把埋在噪声下的引力波信号挖出来．引力波的成功探\n测是实验技术进步和理论研究突破结合的产物．ＧＷ１５０９１４实验的数据处理中，有效单体数值相对论（ＥＯＢ－\nＮＲ）模型挖出噪声下的引力波信号，达到５．\n１σ 的置信度，同时还反演出其引力波源是并合双黑洞，给出了该\n双黑洞的质量、自旋等信息，实现了对引力波源的天文观测\n［１２－１４］．\n虽然匹配滤波技术在引力波弱信号提取和波源信息反演方面都工作得非常成功，但它具有一个很大的\n弱点以及一个潜在的隐患．匹配滤波方法的巨大计算量导致数据处理速度很慢．以ＬＩＧＯ的数据处理为例，\n匹配滤波方法对一例引力波事件的数据处理时间在月的量级，所以它完全不能用来做引力波后续观测的天\n　　收稿日期：２０１８－０１－１７．\n　　基金项目：国家自然科学基金（１１６２２５４６；１１６９００２３）\n　　作者简介（通信作者）：曹周键（１９７８－），男，重庆人，北京师范大学教授，博士生导师，国家优青，主要研究数值相对论与引\n力波天文学，Ｅ－ｍａｉｌ：ｚｊｃａｏ＠ａｍｔ．\nａｃ．\nｃｎ．"
-            }
-          ],
-          "reason_en": "Background mission list in Chinese; actual experiment uses ground-detector data.",
-          "usage": "incidental_or_unestablished"
-        }
-      },
-      "entry_id": "2018CaoInitialstudyapplication",
-      "review_method": "manual source-context review; all candidate occurrences and selected method/experiment sections; not a new scientific performance audit",
-      "reviewed_at": "2026-12-09",
-      "schema_version": 1,
-      "source": {
-        "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
-        "pdf_pages": 15,
-        "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
-        "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
-      },
-      "title": "Initial Study on the Application of Deep Learning to the Gravitational Wave Data Analysis"
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
-      }
-    ],
-    "performance_review": {
-      "additional_models": [],
-      "admission_changed": false,
-      "claim_status": "scoped_correction",
-      "entry_id": "2018CaoInitialstudyapplication",
-      "evidence": [
-        {
-          "native_end_offset": 287,
-          "native_page_text_sha256": "a099167d1eaead5364d732a50bfaad7ee04f436ec0bfb2fcb112241ee6bddf2b",
-          "native_start_offset": 14,
-          "pdf_page": 4,
-          "purpose": "Actual average pooling configuration.",
-          "quote": "通常，池化操作有最大化、平均化和随机性等方式．在图像处理领域，最大化池化对纹\n理提取更好，平均化池化对背景保留更好，随机池化会有更强的泛化能力．由于原始数据的低信噪比特点，会\n使得引力波波形特征显著地淹没在噪声中，所以为了保证信息最大限度的不损失同时又能提高训练学习的\n效率，神经网络模型整体采用平均池化操作．通过不同池化方式下模型性能的对比，发现在平均化池化下隐\n藏层对于已学到特征的微小变化具有更优秀的抗噪性，对特征也更加敏感\n［５０］．此外，池化层的滑动核窗口大\n小会比通常的图像分类问题中稍大一些．因此，选取的池化层核大小为１６，步长为２"
-        },
-        {
-          "native_end_offset": 709,
-          "native_page_text_sha256": "bf7ea0d31a999eb681c8ce0cb638fbf744ac7fed0fa468efa759981cfaa7a724",
-          "native_start_offset": 173,
-          "pdf_page": 5,
-          "purpose": "Data generation and explicit train/test sample counts.",
-          "quote": "把特定双黑洞系统的引力波波形与模拟的高斯白噪声叠加，经过整理成为有监督标签的数据集．在构造\n训练集数据的过程中，取双黑洞系统中的一个黑洞质量为ｍ１＝５　\nＭｓｕｎ，７　\nＭｓｕｎ，９　\nＭｓｕｎ，…，７５　\nＭｓｕｎ；另一个系统\n参数根据双黑洞系统的质量比ｑ＝ｍ２\nｍ１\n从１到１０间隔０．\n１采样，并在５　\nＭｓｕｎ～７５　\nＭｓｕｎ之间取值得到另一个黑\n洞质量ｍ２．共计产生７０４个引力波形．类似地，为了构造测试数据集取ｍ１＝４　\nＭｓｕｎ，６　\nＭｓｕｎ，８　\nＭｓｕｎ，…，７４　\nＭｓｕｎ，\n也共计产生７４８个引力波形．这１　４４０个引力波形所对应的双黑洞质量参数分布如图３所示．然后，保持由此\n分别生成的７０４和７４８个引力波波形的相对振幅，在其中每一个波形上分别加入１０组模拟高斯白噪声得到\n７　０４０个训练数据和７　４８０个测试数据．为了保证训练数据集在训练过程中可以平衡的学习到样本的标识信\n息，再分别模拟了７　０４０和７　４８０个不含引力波信号的纯高斯白噪声数据加入到训练集中．这样一共得到１４\n０８０个训练样本和１４　９６０个测试样本．最后，将训练数据的１４　０８０个样本的顺序随机打乱．这样就完成了制\n备输入到神经网络模型的训练数据集和测试数据集．"
-        },
-        {
-          "native_end_offset": 962,
-          "native_page_text_sha256": "bf7ea0d31a999eb681c8ce0cb638fbf744ac7fed0fa468efa759981cfaa7a724",
-          "native_start_offset": 850,
-          "pdf_page": 5,
-          "purpose": "Explicit warning that SNR definition differs from matched-filter SNR.",
-          "quote": "注意这里定义的信噪比与目前引力波数据处理中用的匹配滤波信噪比（ｍａｔｃｈｅｄ　ｓｉｇｎａｌ　ｔｏ　ｎｏｉｓｅ　ｒａｔｉｏ）是不\n同的\n［１，１２－１３，３７］．训练数据集和测试数据集包含引力波信号部分信噪比的分布如图５所示．"
-        },
-        {
-          "native_end_offset": 650,
-          "native_page_text_sha256": "77eec2eb32b85445d86de3c313dbce558d6a53b891115ba7fc08075de97e9abf",
-          "native_start_offset": 545,
-          "pdf_page": 7,
-          "purpose": "Feature representation interpretation study.",
-          "quote": "在卷积神经网络中，特征的提取和分类识别都是自动学习的．深度神经网络工作原理的可解释性问题至\n今仍是未解决\n［５９］．对卷积神经网络可解释性研究\n［６０］不仅会对神经网络效率的保证，以及模型性能的提升是\n有必要的"
-        }
-      ],
-      "experiments": [
-        {
-          "denominator_or_baseline": "Prepared balanced signal/noise examples;source SNR differs from matched-filter optimal SNR.",
-          "evaluation_data": "One-second BBH waveforms and Gaussian white noise;14080 training and14960 test examples as explicitly stated.",
-          "evidence_indices": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "independence": {
-            "event": "unverified",
-            "noise_period": "unverified",
-            "tuning_data": "unverified",
-            "waveform_family": "unverified"
-          },
-          "independence_notes": {},
-          "metric_and_value": "Classification/generalization and feature-response experiments.",
-          "name": "Generated-data classification",
-          "scope": "No observed-event recovery or time-based search FAR inferred."
-        }
-      ],
-      "model_usage": [
-        {
-          "evidence": [
-            {
-              "pdf_page": 4,
-              "quote": "通常，池化操作有最大化、平均化和随机性等方式．在图像处理领域，最大化池化对纹\n理提取更好，平均化池化对背景保留更好，随机池化会有更强的泛化能力．由于原始数据的低信噪比特点，会\n使得引力波波形特征显著地淹没在噪声中，所以为了保证信息最大限度的不损失同时又能提高训练学习的\n效率，神经网络模型整体采用平均池化操作．通过不同池化方式下模型性能的对比，发现在平均化池化下隐\n藏层对于已学到特征的微小变化具有更优秀的抗噪性，对特征也更加敏感\n［５０］．此外，池化层的滑动核窗口大\n小会比通常的图像分类问题中稍大一些．因此，选取的池化层核大小为１６，步长为２"
-            },
-            {
-              "pdf_page": 5,
-              "quote": "把特定双黑洞系统的引力波波形与模拟的高斯白噪声叠加，经过整理成为有监督标签的数据集．在构造\n训练集数据的过程中，取双黑洞系统中的一个黑洞质量为ｍ１＝５　\nＭｓｕｎ，７　\nＭｓｕｎ，９　\nＭｓｕｎ，…，７５　\nＭｓｕｎ；另一个系统\n参数根据双黑洞系统的质量比ｑ＝ｍ２\nｍ１\n从１到１０间隔０．\n１采样，并在５　\nＭｓｕｎ～７５　\nＭｓｕｎ之间取值得到另一个黑\n洞质量ｍ２．共计产生７０４个引力波形．类似地，为了构造测试数据集取ｍ１＝４　\nＭｓｕｎ，６　\nＭｓｕｎ，８　\nＭｓｕｎ，…，７４　\nＭｓｕｎ，\n也共计产生７４８个引力波形．这１　４４０个引力波形所对应的双黑洞质量参数分布如图３所示．然后，保持由此\n分别生成的７０４和７４８个引力波波形的相对振幅，在其中每一个波形上分别加入１０组模拟高斯白噪声得到\n７　０４０个训练数据和７　４８０个测试数据．为了保证训练数据集在训练过程中可以平衡的学习到样本的标识信\n息，再分别模拟了７　０４０和７　４８０个不含引力波信号的纯高斯白噪声数据加入到训练集中．这样一共得到１４\n０８０个训练样本和１４　９６０个测试样本．最后，将训练数据的１４　０８０个样本的顺序随机打乱．这样就完成了制\n备输入到神经网络模型的训练数据集和测试数据集．"
-            }
-          ],
-          "model_type": "cnn",
-          "review_status": "source_reviewed",
-          "reviewed_at": "2026-12-11T08:27:52.456644+00:00",
-          "source": {
-            "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
-            "pdf_pages": 15,
-            "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
-            "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
-          },
-          "usage_role": "actual_use"
-        }
-      ],
-      "notes": [
-        "Native evidence remains in Chinese;public summary is English. The directly specified component waveform/sample counts are used without adopting the source’s inconsistent aggregate1440waveform sentence."
-      ],
-      "old_public_summary": "This paper explores applying deep learning (specifically convolutional neural networks) to gravitational wave data analysis as a potential alternative to traditional matched filtering methods, demonstrating promising results in detection speed and accuracy using simulated binary black hole merger signals in Gaussian white noise.",
-      "original_analysis_and_P3_preserved": true,
-      "previous_projected_model_usage": [
-        {
-          "evidence": [],
-          "evidence_status": "unreviewed",
-          "model_type": "cnn",
-          "usage_roles": [
-            "unreviewed"
-          ]
-        }
-      ],
-      "replacement_summary": "A convolutional classifier is trained on one-second BBH waveforms mixed with simulated Gaussian white noise. The stated datasets contain 14,080 training and 14,960 test examples, including balanced signal/noise classes. The study uses average pooling and examines parameter-domain generalization, feature maps and occlusion. Its variance-based SNR definition differs from matched-filter optimal SNR, so the numerical SNR axis should not be compared directly with matched-filter detection thresholds.",
-      "review_id": "P20E-E09",
-      "review_scope": "Targeted public quantitative claim and model-role/architecture review, not a fresh whole-paper review or numerical reproduction.",
-      "review_status": "manual_source_reviewed",
-      "reviewed_at": "2026-12-11T08:27:52.456644+00:00",
-      "schema_version": 1,
-      "source": {
-        "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
-        "pdf_pages": 15,
-        "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
-        "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
-      },
-      "summary_source_sha256": "f387fed7c4170918f488a68c3e77ae56c5817f94182025bd955facd2b60e3949",
-      "target_pages_read": [
-        4,
-        5,
-        7
-      ],
-      "title": "Initial Study on the Application of Deep Learning to the Gravitational Wave Data Analysis"
-    },
-    "model_usage": [
-      {
-        "model_type": "cnn",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2018CaoInitialstudyapplication",
-            "source": {
-              "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
-              "pdf_pages": 15,
-              "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
-              "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
-            },
-            "pdf_page": 4,
-            "quote": "通常，池化操作有最大化、平均化和随机性等方式．在图像处理领域，最大化池化对纹\n理提取更好，平均化池化对背景保留更好，随机池化会有更强的泛化能力．由于原始数据的低信噪比特点，会\n使得引力波波形特征显著地淹没在噪声中，所以为了保证信息最大限度的不损失同时又能提高训练学习的\n效率，神经网络模型整体采用平均池化操作．通过不同池化方式下模型性能的对比，发现在平均化池化下隐\n藏层对于已学到特征的微小变化具有更优秀的抗噪性，对特征也更加敏感\n［５０］．此外，池化层的滑动核窗口大\n小会比通常的图像分类问题中稍大一些．因此，选取的池化层核大小为１６，步长为２",
-            "reviewed_at": "2026-12-11T08:27:52.456644+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2018CaoInitialstudyapplication",
-            "source": {
-              "asset_id": "sha256:48d2e637edfeac2983f50bf72f01464aa5472bd33f5fded365086cdb516a2452",
-              "pdf_pages": 15,
-              "source_url": "https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005",
-              "source_version_id": "doi:10.16366/j.cnki.1000-2367.2018.02.005:journal-layout-2018"
-            },
-            "pdf_page": 5,
-            "quote": "把特定双黑洞系统的引力波波形与模拟的高斯白噪声叠加，经过整理成为有监督标签的数据集．在构造\n训练集数据的过程中，取双黑洞系统中的一个黑洞质量为ｍ１＝５　\nＭｓｕｎ，７　\nＭｓｕｎ，９　\nＭｓｕｎ，…，７５　\nＭｓｕｎ；另一个系统\n参数根据双黑洞系统的质量比ｑ＝ｍ２\nｍ１\n从１到１０间隔０．\n１采样，并在５　\nＭｓｕｎ～７５　\nＭｓｕｎ之间取值得到另一个黑\n洞质量ｍ２．共计产生７０４个引力波形．类似地，为了构造测试数据集取ｍ１＝４　\nＭｓｕｎ，６　\nＭｓｕｎ，８　\nＭｓｕｎ，…，７４　\nＭｓｕｎ，\n也共计产生７４８个引力波形．这１　４４０个引力波形所对应的双黑洞质量参数分布如图３所示．然后，保持由此\n分别生成的７０４和７４８个引力波波形的相对振幅，在其中每一个波形上分别加入１０组模拟高斯白噪声得到\n７　０４０个训练数据和７　４８０个测试数据．为了保证训练数据集在训练过程中可以平衡的学习到样本的标识信\n息，再分别模拟了７　０４０和７　４８０个不含引力波信号的纯高斯白噪声数据加入到训练集中．这样一共得到１４\n０８０个训练样本和１４　９６０个测试样本．最后，将训练数据的１４　０８０个样本的顺序随机打乱．这样就完成了制\n备输入到神经网络模型的训练数据集和测试数据集．",
-            "reviewed_at": "2026-12-11T08:27:52.456644+00:00"
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
-    },
-    "bibtex": "@article{2018CaoInitialstudyapplication,\n  title = {Initial Study on the Application of Deep Learning to the Gravitational Wave Data Analysis},\n  author = {Zhoujian Cao and Wang He and Jianyang Zhu},\n  year = {2018},\n  doi = {10.16366/j.cnki.1000-2367.2018.02.005},\n  journal = {Journal of Henan Normal University},\n  url = {https://doi.org/10.16366/j.cnki.1000-2367.2018.02.005.}\n}"
   },
   {
     "entry_id": "bahaadini2018machine",
@@ -488864,384 +488896,6 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.1093/mnras/sty548,\n  title = {Reduced order modelling in searches for continuous gravitational waves – I. Barycentring time delays},\n  author = {M. Pitkin and S. Doolan and L. McMenamin and K. Wette},\n  year = {2018},\n  doi = {10.1093/mnras/sty548},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  volume = {476},\n  number = {4},\n  pages = {4510-4519},\n  publisher = {Oxford University Press (OUP)},\n  url = {https://openresearch-repository.anu.edu.au/bitstreams/b508f958-4b05-4a76-b5e9-db4dee8ab822/download}\n}"
-  },
-  {
-    "entry_id": "cuoco2018strategy",
-    "title": "Strategy for Signal Classification to Improve Data Quality for Advanced Detectors Gravitational-Wave Searches",
-    "authors": [
-      "Cuoco, Elena"
-    ],
-    "author_names": [
-      "Elena Cuoco"
-    ],
-    "year": 2018,
-    "date": "",
-    "abstract": "Noise of non-astrophysical origin contaminates science data taken by the Advanced Laser Interferometer Gravitational-wave Observatory and Advanced Virgo gravitational-wave detectors. Characterization of instrumental and environmental noise transients has proven critical in identifying false positives in the first aLIGO observing run O1. In this talk, we present three algorithms designed for the automatic classification of non-astrophysical transients in advanced detectors. Principal Component Analysis for Transients (PCAT) and an adaptation of LALInference Burst (PC-LIB) are based on Principal Component Analysis. The third algorithm is a combination of a glitch finder called Wavelet Detection Filter (WDF) and unsupervised machine learning techniques for classification.",
-    "arxiv_id": null,
-    "doi": "10.1393/ncc/i2017-17124-4",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.1393/ncc/i2017-17124-4.",
-    "journal": "Conf. Paper.",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "This work applies machine learning classifiers to categorize non-astrophysical noise transients in Advanced LIGO and Virgo gravitational-wave detectors. Three methods are developed and tested: PCAT and WDF-ML both use Gaussian Mixture Model classifiers on reduced feature representations, while PC-LIB adapts Bayesian model selection with principal components for classification.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "Gaussian Mixture Model (GMM) classifiers, Principal Component Analysis (PCA), and Spectral Embedding are used for automatic classification of glitch waveforms in detector data.",
-      "gw_connection": "The methods classify noise transients in Advanced LIGO and Virgo detector data to improve data quality for gravitational-wave searches by identifying false positives.",
-      "limitations": [
-        "PC-LIB requires pre-existing labeled examples and can only classify transient types that have occurred before",
-        "Performance tested on simulated data and ER7 engineering run data, not full observing runs",
-        "Some methods miss a fraction of transients or achieve slightly lower classification accuracy on certain detector data"
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:37:03+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
-      "source": {
-        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4",
-        "pdf_pages": 5
-      },
-      "evidence": [
-        {
-          "purpose": "Machine learning methods used for classification",
-          "pdf_page": 2,
-          "quote": "the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types"
-        },
-        {
-          "purpose": "Application to gravitational-wave detector noise characterization",
-          "pdf_page": 1,
-          "quote": "Paterna (Val`encia), Spain\nreceived 14 June 2017\nSummary. — Noise of non-astrophysical origin contaminates science data taken by\nthe Advanced Laser Interferometer Gravitational-wave Observatory and Advanced\nVirgo gravitational-wave detectors. Characterization of instrumental and environ-\nmental noise transients has proven critical in identifying false positives in the ﬁrst\naLIGO observing run O1. In this talk, we present three algorithms designed for\nthe automatic classiﬁcation of non-astrophysical"
-        },
-        {
-          "purpose": "GMM classifier application in PCAT",
-          "pdf_page": 2,
-          "quote": "each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].\n2.2. PC-LIB. – LALInference Burst (LIB) is a Bayesian parameter estimation and\nmodel selection tool, which uses a sine-Gaussian signal model to estimate parameters\nof"
-        },
-        {
-          "purpose": "Machine learning in WDF-ML method",
-          "pdf_page": 3,
-          "quote": "PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].\n3. – Results\n3.1. Tests on simulated data. – To test and compare these methods we create a\nsimulated data set in aLIGO Gaussian noise [9].\nAs example, we report the results\non data set containing 1000"
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "detector_characterization",
-        "detector_data"
-      ],
-      "task_types": [
-        "anomaly_detection",
-        "data_quality",
-        "detection"
-      ],
-      "model_types": [
-        "gaussian_mixture",
-        "pca",
-        "spectral_embedding"
-      ],
-      "confidence": 0.95
-    },
-    "registered_models": {},
-    "summary": "The paper presents three automated algorithms (PCAT, PC-LIB, and WDF-ML) for classifying non-astrophysical noise transients in Advanced LIGO and Virgo gravitational-wave detectors to improve data quality and reduce false positives.",
-    "detector": [
-      "ligo",
-      "pta",
-      "virgo"
-    ],
-    "signal_type": [
-      "burst",
-      "glitch"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "burst",
-        "source": "registered_signal_type",
-        "value": "burst"
-      },
-      {
-        "signal": "glitch",
-        "source": "registered_research_object",
-        "value": "data_quality.glitch"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "unverified",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "cuoco2018strategy",
-      "reviewed_at": "2026-12-04T17:37:03+00:00",
-      "source": {
-        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4",
-        "pdf_pages": 5
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2018,
-    "first_publication": {
-      "date": "2018",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2018-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "ligo",
-        "basis": "registered_detector",
-        "entry_id": "cuoco2018strategy",
-        "registered_value": "ligo"
-      },
-      {
-        "label": "pta",
-        "basis": "registered_detector",
-        "entry_id": "cuoco2018strategy",
-        "registered_value": "pulsar_timing"
-      },
-      {
-        "label": "virgo",
-        "basis": "registered_detector",
-        "entry_id": "cuoco2018strategy",
-        "registered_value": "virgo"
-      }
-    ],
-    "original_labels": {
-      "research_objects": [
-        "detector_data",
-        "detector_characterization"
-      ],
-      "task_types": [
-        "classification",
-        "anomaly_detection",
-        "data_quality"
-      ],
-      "detector": [
-        "ligo",
-        "virgo",
-        "pulsar_timing"
-      ],
-      "model_types": [
-        "classical_ml"
-      ]
-    },
-    "model_review": {
-      "normalizing_flow": false,
-      "reason": "The executed comparison uses identified Gaussian-mixture classifiers with PCA/spectral representations,not an unspecified classical family. PCATand WDF-MLactually classify transients using Gaussian-mixture models on reduced features. PCAis actually used in PCATand WDF-MLrepresentations;separate GMMclassification supplies the independently qualifying method. WDF-MLactually reduces wavelet-coefficient dimension using spectral embedding before GMMclassification.",
-      "basis": "registered_pdf",
-      "scope": "model_labels_only"
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "gaussian_mixture",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "2.1. PCAT. – PCAT uses a technique called Principal Component Analysis (PCA)\nthat allows for dimensional reduction of large data sets [9, 14]. In the ﬁrst stage of the\nPCAT analysis, the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
-        "pdf_page": 2,
-        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-      },
-      {
-        "model_type": "gaussian_mixture",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
-        "pdf_page": 3,
-        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-      },
-      {
-        "model_type": "gaussian_mixture",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "To test and compare these methods we create a\nsimulated data set in aLIGO Gaussian noise [9].\nAs example, we report the results\non data set containing 1000 sine Gaussian waveforms and 1000 Gaussian waveforms in\nsimulated Gaussian noise.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
-        "pdf_page": 3,
-        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-      },
-      {
-        "model_type": "pca",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "2.1. PCAT. – PCAT uses a technique called Principal Component Analysis (PCA)\nthat allows for dimensional reduction of large data sets [9, 14]. In the ﬁrst stage of the\nPCAT analysis, the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
-        "pdf_page": 2,
-        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-      },
-      {
-        "model_type": "pca",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
-        "pdf_page": 3,
-        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-      },
-      {
-        "model_type": "spectral_embedding",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
-        "pdf_page": 3,
-        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "gaussian_mixture",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "cuoco2018strategy",
-            "source": {
-              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-            },
-            "pdf_page": 2,
-            "quote": "2.1. PCAT. – PCAT uses a technique called Principal Component Analysis (PCA)\nthat allows for dimensional reduction of large data sets [9, 14]. In the ﬁrst stage of the\nPCAT analysis, the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].",
-            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "cuoco2018strategy",
-            "source": {
-              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-            },
-            "pdf_page": 3,
-            "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
-            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "cuoco2018strategy",
-            "source": {
-              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-            },
-            "pdf_page": 3,
-            "quote": "To test and compare these methods we create a\nsimulated data set in aLIGO Gaussian noise [9].\nAs example, we report the results\non data set containing 1000 sine Gaussian waveforms and 1000 Gaussian waveforms in\nsimulated Gaussian noise.",
-            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "pca",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "cuoco2018strategy",
-            "source": {
-              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-            },
-            "pdf_page": 2,
-            "quote": "2.1. PCAT. – PCAT uses a technique called Principal Component Analysis (PCA)\nthat allows for dimensional reduction of large data sets [9, 14]. In the ﬁrst stage of the\nPCAT analysis, the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].",
-            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "cuoco2018strategy",
-            "source": {
-              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-            },
-            "pdf_page": 3,
-            "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
-            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "spectral_embedding",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "cuoco2018strategy",
-            "source": {
-              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
-              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
-              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
-            },
-            "pdf_page": 3,
-            "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
-            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 2,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W2768468123",
-      "source_title": "Strategy for signal classification to improve data quality for Advanced Detectors gravitational-wave searches",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T06:19:45+00:00"
-    },
-    "bibtex": "@article{cuoco2018strategy,\n  title = {Strategy for Signal Classification to Improve Data Quality for Advanced Detectors Gravitational-Wave Searches},\n  author = {Elena Cuoco},\n  year = {2018},\n  doi = {10.1393/ncc/i2017-17124-4},\n  journal = {Conf. Paper.},\n  url = {https://doi.org/10.1393/ncc/i2017-17124-4.}\n}"
   },
   {
     "entry_id": "cuoco2018wavelet",
@@ -493817,6 +493471,428 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.1103/physrevd.97.023004,\n  title = {Searching for the full symphony of black hole binary mergers},\n  author = {I. Harry and J. Calderón Bustillo and A. Nitz},\n  year = {2018},\n  eprint = {1709.09181},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.97.023004},\n  journal = {Physical Review D},\n  volume = {97},\n  number = {2},\n  eid = {023004},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/1709.09181v2}\n}"
+  },
+  {
+    "entry_id": "cuoco2018strategy",
+    "title": "Strategy for Signal Classification to Improve Data Quality for Advanced Detectors Gravitational-Wave Searches",
+    "authors": [
+      "Elena Cuoco",
+      "Jade Powell",
+      "Alejandro Torres-Forné",
+      "Ryan Lynch",
+      "Daniele Trifirò",
+      "Marco Cavaglià",
+      "Ik Siong Heng",
+      "José A. Font"
+    ],
+    "author_names": [
+      "Elena Cuoco",
+      "Jade Powell",
+      "Alejandro Torres-Forné",
+      "Ryan Lynch",
+      "Daniele Trifirò",
+      "Marco Cavaglià",
+      "Ik Siong Heng",
+      "José A. Font"
+    ],
+    "year": 2017,
+    "date": "2017-09-14",
+    "abstract": "Noise of non-astrophysical origin contaminates science data taken by the Advanced Laser Interferometer Gravitational-wave Observatory and Advanced Virgo gravitational-wave detectors. Characterization of instrumental and environmental noise transients has proven critical in identifying false positives in the first aLIGO observing run O1. In this talk, we present three algorithms designed for the automatic classification of non-astrophysical transients in advanced detectors. Principal Component Analysis for Transients (PCAT) and an adaptation of LALInference Burst (PC-LIB) are based on Principal Component Analysis. The third algorithm is a combination of a glitch finder called Wavelet Detection Filter (WDF) and unsupervised machine learning techniques for classification.",
+    "arxiv_id": null,
+    "doi": "10.1393/ncc/i2017-17124-4",
+    "bibliographic_aliases": [],
+    "url": "https://www.sif.it/riviste/sif/ncc/econtents/2017/040/03/article/16",
+    "journal": "Il Nuovo Cimento C",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "doi": "10.1393/ncc/i2017-17124-4",
+      "journal": "Il Nuovo Cimento C",
+      "publisher": "Società Italiana di Fisica",
+      "volume": "40",
+      "issue": "3",
+      "pages": "1-5",
+      "article_number": "124",
+      "date": "2017-09-14",
+      "year": 2017,
+      "date_precision": "day",
+      "status": "published",
+      "stage": "issue_assigned",
+      "dates": {
+        "published-online": "2017-09-14"
+      },
+      "source_url": "https://www.sif.it/riviste/sif/ncc/econtents/2017/040/03/article/16",
+      "checked_at": "2026-12-15T07:13:09.986835+00:00",
+      "identity_basis": "registered_pdf_exact_doi_title_author_and_publisher",
+      "source_kind": "reviewed_publisher",
+      "source_review_entry_id": "cuoco2018strategy",
+      "source_review_sha256": "0e37f8169c548e76b79c097e66393b2708bf157ee4dc6137ce9c6b9c8a091c71"
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.95,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This work applies machine learning classifiers to categorize non-astrophysical noise transients in Advanced LIGO and Virgo gravitational-wave detectors. Three methods are developed and tested: PCAT and WDF-ML both use Gaussian Mixture Model classifiers on reduced feature representations, while PC-LIB adapts Bayesian model selection with principal components for classification.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Gaussian Mixture Model (GMM) classifiers, Principal Component Analysis (PCA), and Spectral Embedding are used for automatic classification of glitch waveforms in detector data.",
+      "gw_connection": "The methods classify noise transients in Advanced LIGO and Virgo detector data to improve data quality for gravitational-wave searches by identifying false positives.",
+      "limitations": [
+        "PC-LIB requires pre-existing labeled examples and can only classify transient types that have occurred before",
+        "Performance tested on simulated data and ER7 engineering run data, not full observing runs",
+        "Some methods miss a fraction of transients or achieve slightly lower classification accuracy on certain detector data"
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T17:37:03+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "model_assisted_source_review",
+      "source": {
+        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4",
+        "pdf_pages": 5
+      },
+      "evidence": [
+        {
+          "purpose": "Machine learning methods used for classification",
+          "pdf_page": 2,
+          "quote": "the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types"
+        },
+        {
+          "purpose": "Application to gravitational-wave detector noise characterization",
+          "pdf_page": 1,
+          "quote": "Paterna (Val`encia), Spain\nreceived 14 June 2017\nSummary. — Noise of non-astrophysical origin contaminates science data taken by\nthe Advanced Laser Interferometer Gravitational-wave Observatory and Advanced\nVirgo gravitational-wave detectors. Characterization of instrumental and environ-\nmental noise transients has proven critical in identifying false positives in the ﬁrst\naLIGO observing run O1. In this talk, we present three algorithms designed for\nthe automatic classiﬁcation of non-astrophysical"
+        },
+        {
+          "purpose": "GMM classifier application in PCAT",
+          "pdf_page": 2,
+          "quote": "each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].\n2.2. PC-LIB. – LALInference Burst (LIB) is a Bayesian parameter estimation and\nmodel selection tool, which uses a sine-Gaussian signal model to estimate parameters\nof"
+        },
+        {
+          "purpose": "Machine learning in WDF-ML method",
+          "pdf_page": 3,
+          "quote": "PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].\n3. – Results\n3.1. Tests on simulated data. – To test and compare these methods we create a\nsimulated data set in aLIGO Gaussian noise [9].\nAs example, we report the results\non data set containing 1000"
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "detector_characterization",
+        "detector_data"
+      ],
+      "task_types": [
+        "anomaly_detection",
+        "data_quality",
+        "detection"
+      ],
+      "model_types": [
+        "gaussian_mixture",
+        "pca",
+        "spectral_embedding"
+      ],
+      "confidence": 0.95
+    },
+    "registered_models": {},
+    "summary": "The paper presents three automated algorithms (PCAT, PC-LIB, and WDF-ML) for classifying non-astrophysical noise transients in Advanced LIGO and Virgo gravitational-wave detectors to improve data quality and reduce false positives.",
+    "detector": [
+      "ligo",
+      "pta",
+      "virgo"
+    ],
+    "signal_type": [
+      "burst",
+      "glitch"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "burst",
+        "source": "registered_signal_type",
+        "value": "burst"
+      },
+      {
+        "signal": "glitch",
+        "source": "registered_research_object",
+        "value": "data_quality.glitch"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "bibliographic_author_provenance": {
+      "original_imported_authors": [
+        "Cuoco, Elena"
+      ],
+      "source_review_entry_id": "cuoco2018strategy",
+      "source_review_sha256": "0e37f8169c548e76b79c097e66393b2708bf157ee4dc6137ce9c6b9c8a091c71"
+    },
+    "bibliographic_year": 2017,
+    "publication_status": "published",
+    "publication_venue": "Il Nuovo Cimento C, 40, 3, 1-5, 124",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "cuoco2018strategy",
+      "reviewed_at": "2026-12-04T17:37:03+00:00",
+      "source": {
+        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4",
+        "pdf_pages": 5
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "first_publication": {
+      "date": "2017-09-14",
+      "precision": "day",
+      "source": "recorded_publication_date",
+      "sort_key": "2017-09-14"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "cuoco2018strategy",
+        "registered_value": "ligo"
+      },
+      {
+        "label": "pta",
+        "basis": "registered_detector",
+        "entry_id": "cuoco2018strategy",
+        "registered_value": "pulsar_timing"
+      },
+      {
+        "label": "virgo",
+        "basis": "registered_detector",
+        "entry_id": "cuoco2018strategy",
+        "registered_value": "virgo"
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "detector_data",
+        "detector_characterization"
+      ],
+      "task_types": [
+        "classification",
+        "anomaly_detection",
+        "data_quality"
+      ],
+      "detector": [
+        "ligo",
+        "virgo",
+        "pulsar_timing"
+      ],
+      "model_types": [
+        "classical_ml"
+      ]
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The executed comparison uses identified Gaussian-mixture classifiers with PCA/spectral representations,not an unspecified classical family. PCATand WDF-MLactually classify transients using Gaussian-mixture models on reduced features. PCAis actually used in PCATand WDF-MLrepresentations;separate GMMclassification supplies the independently qualifying method. WDF-MLactually reduces wavelet-coefficient dimension using spectral embedding before GMMclassification.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "2.1. PCAT. – PCAT uses a technique called Principal Component Analysis (PCA)\nthat allows for dimensional reduction of large data sets [9, 14]. In the ﬁrst stage of the\nPCAT analysis, the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+      },
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "To test and compare these methods we create a\nsimulated data set in aLIGO Gaussian noise [9].\nAs example, we report the results\non data set containing 1000 sine Gaussian waveforms and 1000 Gaussian waveforms in\nsimulated Gaussian noise.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+      },
+      {
+        "model_type": "pca",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "2.1. PCAT. – PCAT uses a technique called Principal Component Analysis (PCA)\nthat allows for dimensional reduction of large data sets [9, 14]. In the ﬁrst stage of the\nPCAT analysis, the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
+        "pdf_page": 2,
+        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+      },
+      {
+        "model_type": "pca",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+      },
+      {
+        "model_type": "spectral_embedding",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T01:38:06.708240+00:00",
+        "pdf_page": 3,
+        "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+        "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+        "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "gaussian_mixture",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "cuoco2018strategy",
+            "source": {
+              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+            },
+            "pdf_page": 2,
+            "quote": "2.1. PCAT. – PCAT uses a technique called Principal Component Analysis (PCA)\nthat allows for dimensional reduction of large data sets [9, 14]. In the ﬁrst stage of the\nPCAT analysis, the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].",
+            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "cuoco2018strategy",
+            "source": {
+              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+            },
+            "pdf_page": 3,
+            "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
+            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "cuoco2018strategy",
+            "source": {
+              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+            },
+            "pdf_page": 3,
+            "quote": "To test and compare these methods we create a\nsimulated data set in aLIGO Gaussian noise [9].\nAs example, we report the results\non data set containing 1000 sine Gaussian waveforms and 1000 Gaussian waveforms in\nsimulated Gaussian noise.",
+            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "pca",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "cuoco2018strategy",
+            "source": {
+              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+            },
+            "pdf_page": 2,
+            "quote": "2.1. PCAT. – PCAT uses a technique called Principal Component Analysis (PCA)\nthat allows for dimensional reduction of large data sets [9, 14]. In the ﬁrst stage of the\nPCAT analysis, the data are downsampled to 8192 Hz, whitened and high-pass ﬁltered\nat 10 Hz. Then PCA is applied to all of the noise transients found by the ETG in all the\nanalyzed segments of data.\nA projection of the original waveforms on to the Principal Components (PCs) allows\nfor the calculation of scale factors for each PC called PC coeﬃcients. Noise transients of\ndiﬀerent types are separated in the PC coeﬃcient parameter space. This allows PCAT to\nclassify the transients by applying a Gaussian Mixture Model (GMM) machine learning\nclassiﬁer to the PC coeﬃcients [15].",
+            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "cuoco2018strategy",
+            "source": {
+              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+            },
+            "pdf_page": 3,
+            "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
+            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "spectral_embedding",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "cuoco2018strategy",
+            "source": {
+              "asset_id": "sha256:f2649010ba7928e120a35d45e7c90c0667652225008cba56ff6177d55b82da2b",
+              "source_version_id": "doi:10.1393/ncc/i2017-17124-4:local-layout-sha256-f2649010ba79",
+              "source_url": "https://doi.org/10.1393/ncc/i2017-17124-4"
+            },
+            "pdf_page": 3,
+            "quote": "2.3. WDF-ML. – Wavelet detection ﬁlter (WDF) is the ETG [13] used by WDF-ML\nmethod. The data are ﬁrstly down-sampled and then whitened using parameters esti-\nmated at the beginning of each locked segment. After whitening, a wavelet-transform is\napplied, using a bank of wavelets, as described in [9].\nThe wavelet coeﬃcients identiﬁed by the WDF-ML ETG are further cleaned using a\nwavelet de-noising procedure where only wavelet coeﬃcients above the noise level are re-\ntained [9]. WDF-ML produces a list of wavelet coeﬃcients, frequency, duration and SNR\nfor each transient. The dimensions of the wavelet coeﬃcients are then reduced by apply-\ning PCA and Spectral Embedding [20,21]. The transient classiﬁcation is then performed\nby applying a machine learning (ML) unsupervised algorithm, the GMM classiﬁer, to\nthe reduced wavelet coeﬃcients [15].",
+            "reviewed_at": "2026-12-12T01:38:06.708240+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "citation": {
+      "status": "matched",
+      "citation_count": 2,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W2768468123",
+      "source_title": "Strategy for signal classification to improve data quality for Advanced Detectors gravitational-wave searches",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-10T06:19:45+00:00"
+    },
+    "bibtex": "@article{cuoco2018strategy,\n  title = {Strategy for Signal Classification to Improve Data Quality for Advanced Detectors Gravitational-Wave Searches},\n  author = {Elena Cuoco and Jade Powell and Alejandro Torres-Forné and Ryan Lynch and Daniele Trifirò and Marco Cavaglià and Ik Siong Heng and José A. Font},\n  year = {2017},\n  doi = {10.1393/ncc/i2017-17124-4},\n  journal = {Il Nuovo Cimento C},\n  volume = {40},\n  number = {3},\n  pages = {1-5},\n  eid = {124},\n  publisher = {Società Italiana di Fisica},\n  url = {https://www.sif.it/riviste/sif/ncc/econtents/2017/040/03/article/16}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevd.96.124041",
