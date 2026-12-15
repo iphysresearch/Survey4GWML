@@ -134640,7 +134640,7 @@
     "institution": null,
     "publication": {
       "article_number": "063041",
-      "checked_at": "2026-12-15T09:40:31+00:00",
+      "checked_at": "2026-12-15T10:58:44+00:00",
       "date": "2025-09-22",
       "dates": {
         "published": "2025-09-22",
@@ -443084,6 +443084,370 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.1051/0004-6361/201937014,\n  title = {Deep Horizon: A machine learning network that recovers accreting black hole parameters},\n  author = {Jeffrey van der Gucht and J. Davelaar and L. Hendriks and O. Porth and H. Olivares and Y. Mizuno and C. Fromm and H. Falcke},\n  year = {2020},\n  doi = {10.1051/0004-6361/201937014},\n  journal = {Astronomy &amp; Astrophysics},\n  volume = {636},\n  pages = {A94},\n  publisher = {EDP Sciences},\n  url = {https://doi.org/10.1051/0004-6361/201937014}\n}"
+  },
+  {
+    "entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+    "title": "Gravitational Waves from Coalescing Binaries",
+    "authors": [
+      "Stanislav Babak"
+    ],
+    "author_names": [
+      "Stanislav Babak"
+    ],
+    "year": 2020,
+    "date": "",
+    "abstract": "This book is to help post-graduate students to get into gravitational wave astronomy. We assume the knowledge of General Relativity theory, though we will concentrate on the physics and often omit mathematically strict derivations. We provide references to already existing literature where possible, this helps us to see a broad picture, skipping the details. The uniqueness of this book is in that it covers three frequency bands and three major world-wide eﬀorts to detect gravitational waves. The LIGO and Virgo scientific collaboration has detected first gravitational waves and the merger of black holes become now almost a routine. We do expect many discov- eries yet to come, especially in the joined gravitational and electromagnetic observations. LISA, the space-based gravitational wave observatory, will be launched around 2034 and will be able to detect thousands of GW sources in the milli-Hz band. Pulsar timing array observations have accumulated 20-years’ worth of data and we expected detection of GWs in the nano-Hz band within the next decade. We describe the gravitational wave sources and data analysis techniques in each frequency band.",
+    "arxiv_id": null,
+    "doi": "10.2200/s00961ed1v01y201910wav001",
+    "bibliographic_aliases": [],
+    "url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+    "journal": null,
+    "entry_type": "book",
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "review",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "The data-analysis chapter explains genetic-algorithm and particle-swarm searches for gravitational-wave source parameters, including likelihood-based fitness,population updates and convergence.",
+      "eligibility_route": "discussion",
+      "document_role": "review",
+      "ai_ml_role": "Substantive technical discussion of evolutionary/genetic search and particle-swarm optimization in dedicated subsections 3.3.2–3.3.3; model roles are discussion. Ordinary MCMC, nested sampling and analytic statistics are not the qualifying basis.",
+      "gw_connection": "Chapter 3 explicitly formulates optimization of GW template/source-parameter likelihoods, and the genetic/PSO subsections explain parameter populations, fitness and update rules,then attribute GW applications to primary studies.",
+      "limitations": [
+        "The source review establishes the dedicated Chapter 3 discussion and its cited GW applications; it does not assert a new independent benchmark or manual coverage of all 117 physical pages."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-15T10:18:38+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:f81471d68207101fe180a7d16944f2e02d9b691bb3b37ee62ec39092937496eb",
+        "source_version_id": "doi:10.2200/s00961ed1v01y201910wav001:original2020book-snapshot-117pp",
+        "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+        "pdf_pages": 117
+      },
+      "evidence": [
+        {
+          "purpose": "GW likelihood/template search is the explicit setting for the substantive algorithm subsections",
+          "pdf_page": 55,
+          "quote": "In the frequentist approach we want to ﬁnd a maximum of the likelihood ratio. We have shown\nthat for a certain form of GW template3 we can analytically maximize the likelihood over some\nparameters. However, for other parameters we need to perform a numerical search for a max-\nimum, this is often referred to as optimization problem. In this section we describe the most\npopular optimization methods used in the GW data analysis."
+        },
+        {
+          "purpose": "Named evolutionary method evolves parameter populations toward higher quality",
+          "pdf_page": 57,
+          "quote": "3.3.2\nGENETIC ALGORITHM\nGenetic algorithm is a widely used optimization technique. The main idea here is to evolve the\npopulation of points in the parameter space to the state with a better “quality.” It is similar to\nDarwin’s natural selection theory:"
+        },
+        {
+          "purpose": "GW likelihood fitness,selection,breeding,mutation and elitism are explicitly explained",
+          "pdf_page": 58,
+          "quote": "• Fitness (or goodness): this is the logarithm of a likelihood ratio, log L, better organisms\nshould have higher log L.\n• Generation: current position (distribution) of points fE\u0012ig.k/, we evolve fE\u0012ig from kth gen-\neration to k C 1.\nEvolution of a colony is deﬁned by a set of rules for (i) selection for breeding, (ii) breeding,\n(iii) mutation, (iv) elitism, and (v) accelerators."
+        },
+        {
+          "purpose": "Dedicated PSO explanation with individual and global likelihood best points",
+          "pdf_page": 60,
+          "quote": "3.3.3\nPARTICLE SWARM OPTIMIZATION\nThis is another method borrowed from nature. I like describing it using a swarm of bees as an\nexample. Every morning bees ﬂy from a hive in search of a ﬂower ﬁeld. Each bee during the\nday performs random ﬂights coming across “good” and/or “bad” spots in the ﬁeld (many ﬂowers\nor no ﬂowers). So, the ith bee has found during the day its own “best spot;” in terms of data\nanalysis, it has found the point in the parameter space E\u0012b\ni with the highest log-likelihood. In\nthe evening all bees share information about their ﬁndings and they identify the “best global\nspot” E\u0012g D maxi.log L.E\u0012b\ni //. This information is updated every day,"
+        },
+        {
+          "purpose": "Concrete GW use is attributed to previous research,not to a new experiment in this book",
+          "pdf_page": 61,
+          "quote": "helps to run the search several times with diﬀerent initial state. This approach was used in GW\ndata analysis several times [131, 148] and proved to be relatively successful for rather simple\nlikelihood surfaces."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "cbc",
+        "gw_signals"
+      ],
+      "task_types": [
+        "detection",
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "evolutionary_algorithm",
+        "particle_swarm_optimization"
+      ],
+      "inference_methods": []
+    },
+    "registered_models": {},
+    "summary": "A gravitational-wave methods book explains genetic and particle-swarm optimization of source-parameter likelihoods alongside analytic detection statistics and Bayesian inference.",
+    "detector": [
+      "ligo",
+      "lisa",
+      "pta",
+      "virgo"
+    ],
+    "signal_type": [
+      "cbc"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "cbc",
+        "source": "registered_signal_type",
+        "value": "cbc"
+      }
+    ],
+    "bibliographic_metadata": {
+      "dates": {},
+      "identity_evidence": [
+        {
+          "native_end_offset": 61,
+          "native_page_text_sha256": "62dc1380e18bc8ea0dd1aab83a105c8fc710d5432ef4f204d7c8df2be4c0ddc9",
+          "native_start_offset": 0,
+          "pdf_page": 1,
+          "purpose": "Actual cover title and author",
+          "quote": "Gravitational \nWaves from\nCoalescing Binaries\nStanislav Babak"
+        },
+        {
+          "native_end_offset": 187,
+          "native_page_text_sha256": "5c1d9773b687af62a33a1a33d10e5800cb707939ed9932237fd88be14157fef2",
+          "native_start_offset": 122,
+          "pdf_page": 5,
+          "purpose": "Native series entry with original2020year",
+          "quote": "Gravitational Waves from Coalescing Binaries\nStanislav Babak\n2020"
+        },
+        {
+          "native_end_offset": 540,
+          "native_page_text_sha256": "c61a3345af18874e2cfc531944b8a0bed3984d9fdd9f8a84778f5dd206dd01bf",
+          "native_start_offset": 333,
+          "pdf_page": 6,
+          "purpose": "Original book title,author,threeISBNs and exact old DOI; no substitution of2022Springer edition",
+          "quote": "Gravitational Waves from Coalescing Binaries\nStanislav Babak\nwww.morganclaypool.com\nISBN: 9781681737003\npaperback\nISBN: 9781681737010\nebook\nISBN: 9781681737027\nhardcover\nDOI 10.2200/S00961ED1V01Y201910WAV001"
+        },
+        {
+          "native_end_offset": 22,
+          "native_page_text_sha256": "468801b74ced7d5987aab5d24fa83856e818a20df3e5487f81f09c78e5f443d3",
+          "native_start_offset": 0,
+          "pdf_page": 117,
+          "purpose": "Final printed page reaches107",
+          "quote": "107\nAuthor’s Biography"
+        }
+      ],
+      "isbn": "9781681737010",
+      "numbered_body_pages": 107,
+      "original_2020_DOI": "10.2200/s00961ed1v01y201910wav001",
+      "physical_PDF_pages": 117,
+      "publication_type": "book",
+      "publication_year": 2020,
+      "publisher": "Morgan & Claypool Publishers",
+      "reissue_relation_unverified": true,
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-15T10:20:37.306502+00:00",
+      "source": {
+        "asset_id": "sha256:f81471d68207101fe180a7d16944f2e02d9b691bb3b37ee62ec39092937496eb",
+        "edition_identity": {
+          "basis": "repository_snapshot",
+          "identity_evidence": [
+            {
+              "native_end_offset": 61,
+              "native_page_text_sha256": "62dc1380e18bc8ea0dd1aab83a105c8fc710d5432ef4f204d7c8df2be4c0ddc9",
+              "native_start_offset": 0,
+              "pdf_page": 1,
+              "purpose": "Actual cover title and author",
+              "quote": "Gravitational \nWaves from\nCoalescing Binaries\nStanislav Babak"
+            },
+            {
+              "native_end_offset": 187,
+              "native_page_text_sha256": "5c1d9773b687af62a33a1a33d10e5800cb707939ed9932237fd88be14157fef2",
+              "native_start_offset": 122,
+              "pdf_page": 5,
+              "purpose": "Native series entry with original2020year",
+              "quote": "Gravitational Waves from Coalescing Binaries\nStanislav Babak\n2020"
+            },
+            {
+              "native_end_offset": 540,
+              "native_page_text_sha256": "c61a3345af18874e2cfc531944b8a0bed3984d9fdd9f8a84778f5dd206dd01bf",
+              "native_start_offset": 333,
+              "pdf_page": 6,
+              "purpose": "Original book title,author,threeISBNs and exact old DOI; no substitution of2022Springer edition",
+              "quote": "Gravitational Waves from Coalescing Binaries\nStanislav Babak\nwww.morganclaypool.com\nISBN: 9781681737003\npaperback\nISBN: 9781681737010\nebook\nISBN: 9781681737027\nhardcover\nDOI 10.2200/S00961ED1V01Y201910WAV001"
+            },
+            {
+              "native_end_offset": 22,
+              "native_page_text_sha256": "468801b74ced7d5987aab5d24fa83856e818a20df3e5487f81f09c78e5f443d3",
+              "native_start_offset": 0,
+              "pdf_page": 117,
+              "purpose": "Final printed page reaches107",
+              "quote": "107\nAuthor’s Biography"
+            }
+          ],
+          "source": {
+            "asset_id": "sha256:f81471d68207101fe180a7d16944f2e02d9b691bb3b37ee62ec39092937496eb",
+            "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+            "source_version_id": "doi:10.2200/s00961ed1v01y201910wav001:original2020book-snapshot-117pp"
+          }
+        },
+        "pdf_pages": 117,
+        "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+        "source_version_id": "doi:10.2200/s00961ed1v01y201910wav001:original2020book-snapshot-117pp",
+        "version_basis": "actual_internal_DOI_title_author_copyright_and_ISBN",
+        "version_caveat": "Original2020Morgan&Claypool book PDF snapshot. Do not assume identical pagination or bytes with2022Springer reissue; no new edition relation registered."
+      },
+      "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf"
+    },
+    "publisher": "Morgan & Claypool Publishers",
+    "isbn": "9781681737010",
+    "bibliographic_year": 2020,
+    "publication_status": "unverified",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+      "reviewed_at": "2026-12-15T10:18:38+00:00",
+      "source": {
+        "asset_id": "sha256:f81471d68207101fe180a7d16944f2e02d9b691bb3b37ee62ec39092937496eb",
+        "source_version_id": "doi:10.2200/s00961ed1v01y201910wav001:original2020book-snapshot-117pp",
+        "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+        "pdf_pages": 117
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "first_publication": {
+      "date": "2020",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2020-00-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+        "registered_value": "ligo"
+      },
+      {
+        "label": "lisa",
+        "basis": "registered_detector",
+        "entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+        "registered_value": "lisa"
+      },
+      {
+        "label": "pta",
+        "basis": "registered_detector",
+        "entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+        "registered_value": "pta"
+      },
+      {
+        "label": "virgo",
+        "basis": "registered_detector",
+        "entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+        "registered_value": "virgo"
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "gw_signals",
+        "cbc"
+      ],
+      "task_types": [
+        "parameter_estimation",
+        "detection"
+      ],
+      "detector": [
+        "ligo",
+        "virgo",
+        "lisa",
+        "pta"
+      ]
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "evolutionary_algorithm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "particle_swarm_optimization",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "evolutionary_algorithm",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+            "source": {
+              "asset_id": "sha256:f81471d68207101fe180a7d16944f2e02d9b691bb3b37ee62ec39092937496eb",
+              "source_version_id": "doi:10.2200/s00961ed1v01y201910wav001:original2020book-snapshot-117pp",
+              "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+              "pdf_pages": 117
+            },
+            "pdf_page": 57,
+            "quote": "3.3.2\nGENETIC ALGORITHM\nGenetic algorithm is a widely used optimization technique. The main idea here is to evolve the\npopulation of points in the parameter space to the state with a better “quality.” It is similar to\nDarwin’s natural selection theory:",
+            "reviewed_at": "2026-12-15T10:15:58.675972+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+            "source": {
+              "asset_id": "sha256:f81471d68207101fe180a7d16944f2e02d9b691bb3b37ee62ec39092937496eb",
+              "source_version_id": "doi:10.2200/s00961ed1v01y201910wav001:original2020book-snapshot-117pp",
+              "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+              "pdf_pages": 117
+            },
+            "pdf_page": 58,
+            "quote": "• Fitness (or goodness): this is the logarithm of a likelihood ratio, log L, better organisms\nshould have higher log L.\n• Generation: current position (distribution) of points fE\u0012ig.k/, we evolve fE\u0012ig from kth gen-\neration to k C 1.\nEvolution of a colony is deﬁned by a set of rules for (i) selection for breeding, (ii) breeding,\n(iii) mutation, (iv) elitism, and (v) accelerators.",
+            "reviewed_at": "2026-12-15T10:15:58.675972+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "particle_swarm_optimization",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+            "source": {
+              "asset_id": "sha256:f81471d68207101fe180a7d16944f2e02d9b691bb3b37ee62ec39092937496eb",
+              "source_version_id": "doi:10.2200/s00961ed1v01y201910wav001:original2020book-snapshot-117pp",
+              "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+              "pdf_pages": 117
+            },
+            "pdf_page": 60,
+            "quote": "3.3.3\nPARTICLE SWARM OPTIMIZATION\nThis is another method borrowed from nature. I like describing it using a swarm of bees as an\nexample. Every morning bees ﬂy from a hive in search of a ﬂower ﬁeld. Each bee during the\nday performs random ﬂights coming across “good” and/or “bad” spots in the ﬁeld (many ﬂowers\nor no ﬂowers). So, the ith bee has found during the day its own “best spot;” in terms of data\nanalysis, it has found the point in the parameter space E\u0012b\ni with the highest log-likelihood. In\nthe evening all bees share information about their ﬁndings and they identify the “best global\nspot” E\u0012g D maxi.log L.E\u0012b\ni //. This information is updated every day,",
+            "reviewed_at": "2026-12-15T10:15:58.675972+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "doi:10.2200/s00961ed1v01y201910wav001",
+            "source": {
+              "asset_id": "sha256:f81471d68207101fe180a7d16944f2e02d9b691bb3b37ee62ec39092937496eb",
+              "source_version_id": "doi:10.2200/s00961ed1v01y201910wav001:original2020book-snapshot-117pp",
+              "source_url": "https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf",
+              "pdf_pages": 117
+            },
+            "pdf_page": 61,
+            "quote": "helps to run the search several times with diﬀerent initial state. This approach was used in GW\ndata analysis several times [131, 148] and proved to be relatively successful for rather simple\nlikelihood surfaces.",
+            "reviewed_at": "2026-12-15T10:15:58.675972+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@book{doi:10.2200/s00961ed1v01y201910wav001,\n  title = {Gravitational Waves from Coalescing Binaries},\n  author = {Stanislav Babak},\n  year = {2020},\n  doi = {10.2200/s00961ed1v01y201910wav001},\n  publisher = {Morgan & Claypool Publishers},\n  isbn = {9781681737010},\n  url = {https://iphysresearch.github.io/blog/file/2020Babak-GravitationalWavesCoalescing.pdf}\n}"
   },
   {
     "entry_id": "coughlin2020lessons",
