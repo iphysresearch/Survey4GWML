@@ -134593,6 +134593,292 @@
     "bibtex": "@article{arxiv:2505.00657,\n  title = {Joint inference for gravitational wave signals and glitches using a data-informed glitch model},\n  author = {A. Malz and J. Veitch},\n  year = {2025},\n  eprint = {2505.00657},\n  archivePrefix = {arXiv},\n  doi = {10.1103/fp4b-mvzx},\n  journal = {Physical Review D},\n  volume = {112},\n  number = {2},\n  eid = {024071},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2505.00657}\n}"
   },
   {
+    "entry_id": "doi:10.15488/22564",
+    "title": "Pipeline for searching and fitting instrumental glitches in LISA data",
+    "authors": [
+      "M. Muratore",
+      "J. Gair",
+      "Olaf Hartwig",
+      "Michael L. Katz",
+      "A. Toubiana"
+    ],
+    "author_names": [
+      "M. Muratore",
+      "J. Gair",
+      "Olaf Hartwig",
+      "Michael L. Katz",
+      "A. Toubiana"
+    ],
+    "year": 2025,
+    "date": "",
+    "abstract": "Instrumental artifacts, such as glitches, can significantly compromise the scientific output of the Laser Interferometer Space Antenna (LISA). Our methodology employs advanced Bayesian techniques, including reversible jump Markov chain Monte Carlo and parallel tempering to find and characterize glitches and astrophysical signals. The robustness of the pipeline is demonstrated through its ability to simultaneously handle diverse glitch morphologies and it is validated with a “Spritz”-type dataset from the LISA Data Challenge. Our approach enables accurate inference on massive black hole binaries, while simultaneously characterizing both instrumental artifacts and noise. These results present a significant development in strategies for differentiating between instrumental noise and astrophysical signals, which will ultimately improve the accuracy and reliability of source population analyses with LISA.",
+    "arxiv_id": "2505.19870",
+    "doi": "10.1103/1sj2-219n",
+    "bibliographic_aliases": [
+      {
+        "authors": [
+          "M. Muratore",
+          "J. Gair",
+          "Olaf Hartwig",
+          "Michael L. Katz",
+          "A. Toubiana"
+        ],
+        "doi": "10.15488/22564",
+        "identity_basis": "official_repository_and_exact_journal_PDF_and_Crossref_preprint_relation",
+        "identity_verified": true,
+        "relation": "repository DOI for the same work; stable entry ID retained",
+        "reviewed_at": "2026-12-15T09:10:54.002773+00:00",
+        "source_review": "data/curation/source-LISA-pipeline-journal-20261215/identity-and-publication-readback.json",
+        "source_review_sha256": "99d00dafab8db86388b8ff16561184d3ec9ebdf0bc83f814685ab50b2404dedf",
+        "title": "Pipeline for searching and fitting instrumental glitches in LISA data",
+        "year": 2025
+      }
+    ],
+    "url": "https://arxiv.org/pdf/2505.19870v4",
+    "journal": "Physical Review D",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": "063041",
+      "checked_at": "2026-12-15T09:23:50+00:00",
+      "date": "2025-09-22",
+      "dates": {
+        "published": "2025-09-22",
+        "published-online": "2025-09-22"
+      },
+      "doi": "10.1103/1sj2-219n",
+      "identity_basis": "doi_title_author",
+      "issue": "6",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/1sj2-219n",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "112",
+      "year": 2025
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "The LISA glitch pipeline fits Gaussian mixture models to posterior samples to construct proposal distributions for joint inference of instrumental glitches, noise and massive black hole binary signals.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Actual unsupervised Gaussian-mixture density fitting of glitch posterior samples supplies mode-specific covariance proposals; the shapelet signal model and RJ-MCMC alone are not classified as ML.",
+      "gw_connection": "Instrumental glitch characterization and joint massive black hole binary inference in simulated LISA data.",
+      "limitations": [
+        "The learned density model adapts sampling proposals; it is not a neural waveform generator or astrophysical glitch classifier.",
+        "The study uses simplified simulated LISA data and does not establish on-orbit validation.",
+        "Supplementary derivations were not comprehensively read, and no numerical replication was performed."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
+      "reviewed_at": "2026-12-05T17:03:41+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
+        "source_version_id": "arxiv:2505.19870v4",
+        "source_url": "https://arxiv.org/pdf/2505.19870v4",
+        "pdf_pages": 41
+      },
+      "evidence": [
+        {
+          "purpose": "The actual inference algorithm fits a Gaussian mixture to represent glitch posterior groups and build proposal covariances.",
+          "pdf_page": 9,
+          "quote": "The core idea behind\nthis move is to group glitches based on their mean\ninjection time values and compute corresponding distri-\nbutions for glitch parameters using a Gaussian Mixture\nModel (GMM). This approach leverages covariance\nmatrices specific to each glitch group."
+        },
+        {
+          "purpose": "Explicit sample-based fitting of mixture means and covariances distinguishes this component from ordinary physical shapelet fitting.",
+          "pdf_page": 9,
+          "quote": "2. Covariance Calculation:\nBased on the identified\nnumber of clusters, a GMM is fitted to the data.\nThe GMM provides the mean and covariance for\neach cluster, capturing the local structure of the\nposterior around each glitch4.\nThese parameters\nare then utilised in the in-model move, enabling"
+        },
+        {
+          "purpose": "The fitted-proposal mechanism is actually used in joint inference of the simulated LISA data, with adaptation stopped before reported samples.",
+          "pdf_page": 25,
+          "quote": "We consider the same in-model and out-of-model moves\n-that were used during the first search phase- for the\nglitches. The in-model moves get updated every 20 iter-\nations up to a total of 50000 iterations. We also incorpo-\nrate the covariance matrices computed from the three\nestimated glitches -during the search phase- to define\nan additional reversible jump move proposal (see sec-\ntion IV A 2) which proposes the birth or death of a glitch\nbased on those identified during the search. To be on the\nsafe side, we still allow 40% of proposed glitch parame-\nters to be drawn from the full prior range, ensuring that\nwe do not miss any potential glitches.\nInstead, for the in-model Gaussian move proposal of the\nMBHB we estimate the covariance matrix using samples\nfrom the MBHB parameter posteriors obtained during\nthe search phase.\nFinally, we initialise the MCMC walkers using samples\nfound during the search phase, and we estimate the pa-\nrameters of the noise, signal, and glitches simultaneously\nfollowing a Gibbs sampling approach [67].\nThe posteriors for the MBHB are shown in Figs. 19, for\nthe three glitches are shown in Figs. 20,21,22 and for the\nnoise parameters in Fig. 23. The MBHB has an SNR\nof 1522 while the glitches have SNRs of around 300. For\nall the posteriors, we only plot the last 500 samples of\neach walker, as we consider the previous samples, where\nwe perform recursive updates of the in-model moves, as\na burn-in period."
+        }
+      ]
+    },
+    "classification": {
+      "inference_methods": [
+        "mcmc"
+      ],
+      "model_types": [
+        "gmm"
+      ],
+      "research_objects": [
+        "compact_binary_coalescence",
+        "glitch"
+      ],
+      "task_types": [
+        "characterization",
+        "parameter_estimation"
+      ]
+    },
+    "registered_models": {},
+    "summary": "A LISA analysis pipeline combines physical glitch templates with sample fitted Gaussian mixture proposals and joint Bayesian inference of instrumental noise and massive black hole binary signals.",
+    "detector": [
+      "lisa"
+    ],
+    "signal_type": [
+      "glitch"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "glitch",
+        "source": "explicit_title_target",
+        "value": "Pipeline for searching and fitting instrumental glitches in LISA data"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 112, 6, 063041",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.15488/22564",
+      "reviewed_at": "2026-12-05T17:03:41+00:00",
+      "source": {
+        "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
+        "source_version_id": "arxiv:2505.19870v4",
+        "source_url": "https://arxiv.org/pdf/2505.19870v4",
+        "pdf_pages": 41
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2025,
+    "first_publication": {
+      "date": "2025-05",
+      "precision": "month",
+      "source": "arxiv_identifier_month",
+      "sort_key": "2025-05-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "lisa",
+        "basis": "full_text_scope_review",
+        "entry_id": "doi:10.15488/22564",
+        "usage": "simulation",
+        "source_version_id": "arxiv:2505.19870v4",
+        "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
+        "pdf_pages": [
+          14
+        ]
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "glitch",
+        "compact_binary_coalescence"
+      ]
+    },
+    "detector_scope_review": {
+      "decisions": {
+        "lisa": {
+          "decision": "include",
+          "evidence": [
+            {
+              "pdf_page": 14,
+              "quote": "MBHB signal at redshift 4, with\nSNR 1152, in noisy data. The choice of the MBHB is\ndriven by Fig. 3.5 of [2], which shows the typical SNRs\nand redshift of MBHB sources expected in LISA, as well\nas Fig. 3 in [1].\nThe MBHB priors used for this analysis are given in\nTable\nIII. Uniform distributions are used on parame-\nters {log10(Mt), q, a1, a2, dL, φref, λd, ψ, tref}.\nThe prior\non total mass is log-uniform, and we express the masses\nas dimensionless multiples of the solar mass M⊙. For the\ninclination, we use a uniform prior in cos ι between -1\nand 1, while the prior on the ecliptic latitude is uniform\nin sin βd.\nWe choose the injection time for each of the three glitches\nto maximize the impact of the glitch on the MBHB pa-\nrameter estimation, following the procedure described in\n[113]. The idea is to maximize the overlap bet"
+            }
+          ],
+          "reason_en": "The source explicitly targets LISA data analysis, sensitivity, mission-specific noise/response or a dedicated LISA-method discussion. Toy models and forecasts remain simulations/discussion, not observed LISA data.",
+          "usage": "simulation"
+        }
+      },
+      "entry_id": "doi:10.15488/22564",
+      "review_method": "manual source-context review of registered LISA label; all LISA/eLISA/LDC/MLDC occurrences retrieved and selected method sections read; no new performance audit",
+      "reviewed_at": "2026-12-09",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
+        "pdf_pages": 41,
+        "source_url": "https://arxiv.org/pdf/2505.19870v4",
+        "source_version_id": "arxiv:2505.19870v4"
+      },
+      "title": "Pipeline for searching and fitting instrumental glitches in LISA data"
+    },
+    "inference_methods": [
+      "mcmc"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "gmm",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "gmm",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.15488/22564",
+            "source": {
+              "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
+              "source_url": "https://arxiv.org/pdf/2505.19870v4",
+              "source_version_id": "arxiv:2505.19870v4"
+            },
+            "pdf_page": 9,
+            "quote": "The core idea behind\nthis move is to group glitches based on their mean\ninjection time values and compute corresponding distri-\nbutions for glitch parameters using a Gaussian Mixture\nModel (GMM). This approach leverages covariance\nmatrices specific to each glitch group.",
+            "reviewed_at": "2026-12-05T17:02:02.674319+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.15488/22564",
+            "source": {
+              "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
+              "source_url": "https://arxiv.org/pdf/2505.19870v4",
+              "source_version_id": "arxiv:2505.19870v4"
+            },
+            "pdf_page": 9,
+            "quote": "2. Covariance Calculation:\nBased on the identified\nnumber of clusters, a GMM is fitted to the data.\nThe GMM provides the mean and covariance for\neach cluster, capturing the local structure of the\nposterior around each glitch4.\nThese parameters\nare then utilised in the in-model move, enabling",
+            "reviewed_at": "2026-12-05T17:02:02.674319+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.15488/22564",
+            "source": {
+              "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
+              "source_url": "https://arxiv.org/pdf/2505.19870v4",
+              "source_version_id": "arxiv:2505.19870v4"
+            },
+            "pdf_page": 25,
+            "quote": "We consider the same in-model and out-of-model moves\n-that were used during the first search phase- for the\nglitches. The in-model moves get updated every 20 iter-\nations up to a total of 50000 iterations. We also incorpo-\nrate the covariance matrices computed from the three\nestimated glitches -during the search phase- to define\nan additional reversible jump move proposal (see sec-\ntion IV A 2) which proposes the birth or death of a glitch\nbased on those identified during the search. To be on the\nsafe side, we still allow 40% of proposed glitch parame-\nters to be drawn from the full prior range, ensuring that\nwe do not miss any potential glitches.\nInstead, for the in-model Gaussian move proposal of the\nMBHB we estimate the covariance matrix using samples\nfrom the MBHB parameter posteriors obtained during\nthe search phase.\nFinally, we initialise the MCMC walkers using samples\nfound during the search phase, and we estimate the pa-\nrameters of the noise, signal, and glitches simultaneously\nfollowing a Gibbs sampling approach [67].\nThe posteriors for the MBHB are shown in Figs. 19, for\nthe three glitches are shown in Figs. 20,21,22 and for the\nnoise parameters in Fig. 23. The MBHB has an SNR\nof 1522 while the glitches have SNRs of around 300. For\nall the posteriors, we only plot the last 500 samples of\neach walker, as we consider the previous samples, where\nwe perform recursive updates of the in-model moves, as\na burn-in period.",
+            "reviewed_at": "2026-12-05T17:02:02.674319+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "citation": {
+      "status": "matched",
+      "citation_count": 19,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W4414407965",
+      "source_title": "Pipeline for searching and fitting instrumental glitches in LISA data",
+      "match_basis": "exact_title_and_author",
+      "checked_at": "2026-12-07T17:16:04+00:00"
+    },
+    "bibtex": "@article{doi:10.15488/22564,\n  title = {Pipeline for searching and fitting instrumental glitches in LISA data},\n  author = {M. Muratore and J. Gair and Olaf Hartwig and Michael L. Katz and A. Toubiana},\n  year = {2025},\n  eprint = {2505.19870},\n  archivePrefix = {arXiv},\n  doi = {10.1103/1sj2-219n},\n  journal = {Physical Review D},\n  volume = {112},\n  number = {6},\n  eid = {063041},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2505.19870v4}\n}"
+  },
+  {
     "entry_id": "arxiv:2504.21087",
     "title": "Fast and accurate parameter estimation of high-redshift sources with the Einstein Telescope",
     "authors": [
@@ -157174,253 +157460,6 @@
       "checked_at": "2026-12-07T17:16:04+00:00"
     },
     "bibtex": "@article{doi:10.1103/drsl-n3wz,\n  title = {Long road to alignment: Measuring black hole spin orientation with expanding gravitational-wave datasets},\n  author = {S. Vitale and M. Mould},\n  year = {2025},\n  doi = {10.1103/drsl-n3wz},\n  journal = {Physical Review D},\n  volume = {112},\n  number = {8},\n  eid = {083015},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2505.14875v2}\n}"
-  },
-  {
-    "entry_id": "doi:10.15488/22564",
-    "title": "Pipeline for searching and fitting instrumental glitches in LISA data",
-    "authors": [
-      "M. Muratore",
-      "J. Gair",
-      "Olaf Hartwig",
-      "Michael L. Katz",
-      "A. Toubiana"
-    ],
-    "author_names": [
-      "M. Muratore",
-      "J. Gair",
-      "Olaf Hartwig",
-      "Michael L. Katz",
-      "A. Toubiana"
-    ],
-    "year": 2025,
-    "date": "",
-    "abstract": "Instrumental artifacts, such as glitches, can significantly compromise the scientific output of the Laser Interferometer Space Antenna (LISA). Our methodology employs advanced Bayesian techniques, including reversible jump Markov chain Monte Carlo and parallel tempering to find and characterize glitches and astrophysical signals. The robustness of the pipeline is demonstrated through its ability to simultaneously handle diverse glitch morphologies and it is validated with a “Spritz”-type dataset from the LISA Data Challenge. Our approach enables accurate inference on massive black hole binaries, while simultaneously characterizing both instrumental artifacts and noise. These results present a significant development in strategies for differentiating between instrumental noise and astrophysical signals, which will ultimately improve the accuracy and reliability of source population analyses with LISA.",
-    "arxiv_id": null,
-    "doi": "10.15488/22564",
-    "bibliographic_aliases": [],
-    "url": "https://arxiv.org/pdf/2505.19870v4",
-    "journal": null,
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "The LISA glitch pipeline fits Gaussian mixture models to posterior samples to construct proposal distributions for joint inference of instrumental glitches, noise and massive black hole binary signals.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "Actual unsupervised Gaussian-mixture density fitting of glitch posterior samples supplies mode-specific covariance proposals; the shapelet signal model and RJ-MCMC alone are not classified as ML.",
-      "gw_connection": "Instrumental glitch characterization and joint massive black hole binary inference in simulated LISA data.",
-      "limitations": [
-        "The learned density model adapts sampling proposals; it is not a neural waveform generator or astrophysical glitch classifier.",
-        "The study uses simplified simulated LISA data and does not establish on-orbit validation.",
-        "Supplementary derivations were not comprehensively read, and no numerical replication was performed."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "reviewed_at": "2026-12-05T17:03:41+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
-        "source_version_id": "arxiv:2505.19870v4",
-        "source_url": "https://arxiv.org/pdf/2505.19870v4",
-        "pdf_pages": 41
-      },
-      "evidence": [
-        {
-          "purpose": "The actual inference algorithm fits a Gaussian mixture to represent glitch posterior groups and build proposal covariances.",
-          "pdf_page": 9,
-          "quote": "The core idea behind\nthis move is to group glitches based on their mean\ninjection time values and compute corresponding distri-\nbutions for glitch parameters using a Gaussian Mixture\nModel (GMM). This approach leverages covariance\nmatrices specific to each glitch group."
-        },
-        {
-          "purpose": "Explicit sample-based fitting of mixture means and covariances distinguishes this component from ordinary physical shapelet fitting.",
-          "pdf_page": 9,
-          "quote": "2. Covariance Calculation:\nBased on the identified\nnumber of clusters, a GMM is fitted to the data.\nThe GMM provides the mean and covariance for\neach cluster, capturing the local structure of the\nposterior around each glitch4.\nThese parameters\nare then utilised in the in-model move, enabling"
-        },
-        {
-          "purpose": "The fitted-proposal mechanism is actually used in joint inference of the simulated LISA data, with adaptation stopped before reported samples.",
-          "pdf_page": 25,
-          "quote": "We consider the same in-model and out-of-model moves\n-that were used during the first search phase- for the\nglitches. The in-model moves get updated every 20 iter-\nations up to a total of 50000 iterations. We also incorpo-\nrate the covariance matrices computed from the three\nestimated glitches -during the search phase- to define\nan additional reversible jump move proposal (see sec-\ntion IV A 2) which proposes the birth or death of a glitch\nbased on those identified during the search. To be on the\nsafe side, we still allow 40% of proposed glitch parame-\nters to be drawn from the full prior range, ensuring that\nwe do not miss any potential glitches.\nInstead, for the in-model Gaussian move proposal of the\nMBHB we estimate the covariance matrix using samples\nfrom the MBHB parameter posteriors obtained during\nthe search phase.\nFinally, we initialise the MCMC walkers using samples\nfound during the search phase, and we estimate the pa-\nrameters of the noise, signal, and glitches simultaneously\nfollowing a Gibbs sampling approach [67].\nThe posteriors for the MBHB are shown in Figs. 19, for\nthe three glitches are shown in Figs. 20,21,22 and for the\nnoise parameters in Fig. 23. The MBHB has an SNR\nof 1522 while the glitches have SNRs of around 300. For\nall the posteriors, we only plot the last 500 samples of\neach walker, as we consider the previous samples, where\nwe perform recursive updates of the in-model moves, as\na burn-in period."
-        }
-      ]
-    },
-    "classification": {
-      "inference_methods": [
-        "mcmc"
-      ],
-      "model_types": [
-        "gmm"
-      ],
-      "research_objects": [
-        "compact_binary_coalescence",
-        "glitch"
-      ],
-      "task_types": [
-        "characterization",
-        "parameter_estimation"
-      ]
-    },
-    "registered_models": {},
-    "summary": "A LISA analysis pipeline combines physical glitch templates with sample fitted Gaussian mixture proposals and joint Bayesian inference of instrumental noise and massive black hole binary signals.",
-    "detector": [
-      "lisa"
-    ],
-    "signal_type": [
-      "glitch"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "glitch",
-        "source": "explicit_title_target",
-        "value": "Pipeline for searching and fitting instrumental glitches in LISA data"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "unverified",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "doi:10.15488/22564",
-      "reviewed_at": "2026-12-05T17:03:41+00:00",
-      "source": {
-        "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
-        "source_version_id": "arxiv:2505.19870v4",
-        "source_url": "https://arxiv.org/pdf/2505.19870v4",
-        "pdf_pages": 41
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-05-inclusive-gw-ml-scope-boundaries",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2025,
-    "first_publication": {
-      "date": "2025",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2025-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "lisa",
-        "basis": "full_text_scope_review",
-        "entry_id": "doi:10.15488/22564",
-        "usage": "simulation",
-        "source_version_id": "arxiv:2505.19870v4",
-        "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
-        "pdf_pages": [
-          14
-        ]
-      }
-    ],
-    "original_labels": {
-      "research_objects": [
-        "glitch",
-        "compact_binary_coalescence"
-      ]
-    },
-    "detector_scope_review": {
-      "decisions": {
-        "lisa": {
-          "decision": "include",
-          "evidence": [
-            {
-              "pdf_page": 14,
-              "quote": "MBHB signal at redshift 4, with\nSNR 1152, in noisy data. The choice of the MBHB is\ndriven by Fig. 3.5 of [2], which shows the typical SNRs\nand redshift of MBHB sources expected in LISA, as well\nas Fig. 3 in [1].\nThe MBHB priors used for this analysis are given in\nTable\nIII. Uniform distributions are used on parame-\nters {log10(Mt), q, a1, a2, dL, φref, λd, ψ, tref}.\nThe prior\non total mass is log-uniform, and we express the masses\nas dimensionless multiples of the solar mass M⊙. For the\ninclination, we use a uniform prior in cos ι between -1\nand 1, while the prior on the ecliptic latitude is uniform\nin sin βd.\nWe choose the injection time for each of the three glitches\nto maximize the impact of the glitch on the MBHB pa-\nrameter estimation, following the procedure described in\n[113]. The idea is to maximize the overlap bet"
-            }
-          ],
-          "reason_en": "The source explicitly targets LISA data analysis, sensitivity, mission-specific noise/response or a dedicated LISA-method discussion. Toy models and forecasts remain simulations/discussion, not observed LISA data.",
-          "usage": "simulation"
-        }
-      },
-      "entry_id": "doi:10.15488/22564",
-      "review_method": "manual source-context review of registered LISA label; all LISA/eLISA/LDC/MLDC occurrences retrieved and selected method sections read; no new performance audit",
-      "reviewed_at": "2026-12-09",
-      "schema_version": 1,
-      "source": {
-        "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
-        "pdf_pages": 41,
-        "source_url": "https://arxiv.org/pdf/2505.19870v4",
-        "source_version_id": "arxiv:2505.19870v4"
-      },
-      "title": "Pipeline for searching and fitting instrumental glitches in LISA data"
-    },
-    "inference_methods": [
-      "mcmc"
-    ],
-    "model_provenance": [
-      {
-        "model_type": "gmm",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "gmm",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "doi:10.15488/22564",
-            "source": {
-              "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
-              "source_url": "https://arxiv.org/pdf/2505.19870v4",
-              "source_version_id": "arxiv:2505.19870v4"
-            },
-            "pdf_page": 9,
-            "quote": "The core idea behind\nthis move is to group glitches based on their mean\ninjection time values and compute corresponding distri-\nbutions for glitch parameters using a Gaussian Mixture\nModel (GMM). This approach leverages covariance\nmatrices specific to each glitch group.",
-            "reviewed_at": "2026-12-05T17:02:02.674319+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "doi:10.15488/22564",
-            "source": {
-              "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
-              "source_url": "https://arxiv.org/pdf/2505.19870v4",
-              "source_version_id": "arxiv:2505.19870v4"
-            },
-            "pdf_page": 9,
-            "quote": "2. Covariance Calculation:\nBased on the identified\nnumber of clusters, a GMM is fitted to the data.\nThe GMM provides the mean and covariance for\neach cluster, capturing the local structure of the\nposterior around each glitch4.\nThese parameters\nare then utilised in the in-model move, enabling",
-            "reviewed_at": "2026-12-05T17:02:02.674319+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "doi:10.15488/22564",
-            "source": {
-              "asset_id": "sha256:0fbb32f24413f7d8f84e03f1feb58172e79efc311ccd7a4088464fb88f0da943",
-              "source_url": "https://arxiv.org/pdf/2505.19870v4",
-              "source_version_id": "arxiv:2505.19870v4"
-            },
-            "pdf_page": 25,
-            "quote": "We consider the same in-model and out-of-model moves\n-that were used during the first search phase- for the\nglitches. The in-model moves get updated every 20 iter-\nations up to a total of 50000 iterations. We also incorpo-\nrate the covariance matrices computed from the three\nestimated glitches -during the search phase- to define\nan additional reversible jump move proposal (see sec-\ntion IV A 2) which proposes the birth or death of a glitch\nbased on those identified during the search. To be on the\nsafe side, we still allow 40% of proposed glitch parame-\nters to be drawn from the full prior range, ensuring that\nwe do not miss any potential glitches.\nInstead, for the in-model Gaussian move proposal of the\nMBHB we estimate the covariance matrix using samples\nfrom the MBHB parameter posteriors obtained during\nthe search phase.\nFinally, we initialise the MCMC walkers using samples\nfound during the search phase, and we estimate the pa-\nrameters of the noise, signal, and glitches simultaneously\nfollowing a Gibbs sampling approach [67].\nThe posteriors for the MBHB are shown in Figs. 19, for\nthe three glitches are shown in Figs. 20,21,22 and for the\nnoise parameters in Fig. 23. The MBHB has an SNR\nof 1522 while the glitches have SNRs of around 300. For\nall the posteriors, we only plot the last 500 samples of\neach walker, as we consider the previous samples, where\nwe perform recursive updates of the in-model moves, as\na burn-in period.",
-            "reviewed_at": "2026-12-05T17:02:02.674319+00:00"
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 19,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4414407965",
-      "source_title": "Pipeline for searching and fitting instrumental glitches in LISA data",
-      "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-07T17:16:04+00:00"
-    },
-    "bibtex": "@article{doi:10.15488/22564,\n  title = {Pipeline for searching and fitting instrumental glitches in LISA data},\n  author = {M. Muratore and J. Gair and Olaf Hartwig and Michael L. Katz and A. Toubiana},\n  year = {2025},\n  doi = {10.15488/22564},\n  url = {https://arxiv.org/pdf/2505.19870v4}\n}"
   },
   {
     "entry_id": "doi:10.1007/s42484-025-00244-w",
