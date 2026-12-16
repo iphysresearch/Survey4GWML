@@ -188261,13 +188261,32 @@
     "date": "",
     "abstract": "We present a rapid stellar core-collapse waveform emulator built using a deep convolutional generative adversarial network (DCGAN). The DCGAN was trained on the Richers textitet al.citerichers:2017waveform catalogue to learn the structure of rotating stellar core-collapse gravitational-wave signals and generate realistic waveforms. We show that the DCGAN learns the distribution of the training data reasonably well, and that the waveform emulator produces signals that appear to have the key features of core-collapse, bounce, early post-bounce, and ringdown oscillations of the early proto-neutron star. The pre-trained DCGAN can therefore be used as a phenomenological model for rotating stellar core-collapse gravitational-waves.",
     "arxiv_id": "2408.02895",
-    "doi": null,
+    "doi": "10.1103/physrevd.110.104055",
     "bibliographic_aliases": [],
     "url": "http://arxiv.org/abs/2408.02895",
-    "journal": "ArXiv",
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "104055",
+      "checked_at": "2026-12-16T14:11:57.973275+00:00",
+      "date": "2024-11-22",
+      "dates": {
+        "published": "2024-11-22",
+        "published-online": "2024-11-22"
+      },
+      "doi": "10.1103/physrevd.110.104055",
+      "identity_basis": "doi_title_author",
+      "issue": "10",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.110.104055",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "110",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 1.0,
     "document_role": "primary_research",
@@ -188356,8 +188375,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2024-08-06",
     "arxiv_date_source": "https://arxiv.org/abs/2408.02895v3",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 110, 104055 (2024)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 110, 10, 104055",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -188531,12 +188550,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 6,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W4404635839",
+      "source_title": "Generative adversarial network for stellar core-collapse gravitational waves",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-16T14:14:01+00:00"
     },
-    "bibtex": "@article{eccleston2024generative,\n  title = {A Generative Adversarial Network for Stellar Core-Collapse Gravitational-Waves},\n  author = {Tarin Eccleston and Matthew C. Edwards},\n  year = {2024},\n  eprint = {2408.02895},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2408.02895}\n}"
+    "bibtex": "@article{eccleston2024generative,\n  title = {A Generative Adversarial Network for Stellar Core-Collapse Gravitational-Waves},\n  author = {Tarin Eccleston and Matthew C. Edwards},\n  year = {2024},\n  eprint = {2408.02895},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.110.104055},\n  journal = {Physical Review D},\n  volume = {110},\n  number = {10},\n  eid = {104055},\n  publisher = {American Physical Society (APS)},\n  url = {http://arxiv.org/abs/2408.02895}\n}"
   },
   {
     "entry_id": "2024MageeAcceleratedsignaltonoiseratio",
@@ -220888,13 +220910,32 @@
     "date": "",
     "abstract": "Gravitational wave (GW) astronomy has opened new frontiers in understanding the cosmos, while the integration of artificial intelligence (AI) in science promises to revolutionize data analysis methodologies. However, a significant gap exists, as there is currently no dedicated platform that enables scientists to develop, test, and evaluate AI algorithms efficiently. To address this gap, we introduce GWAI, a pioneering AI-centered software platform designed for gravitational wave data analysis. GWAI contains a three-layered architecture that emphasizes simplicity, modularity, and flexibility, covering the entire analysis pipeline. GWAI aims to accelerate scientific discoveries, bridging the gap between advanced AI techniques and astrophysical research.",
     "arxiv_id": "2402.02825",
-    "doi": null,
+    "doi": "10.1016/j.softx.2024.101930",
     "bibliographic_aliases": [],
     "url": "http://arxiv.org/abs/2402.02825",
-    "journal": "ArXiv",
+    "journal": "SoftwareX",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "101930",
+      "checked_at": "2026-12-16T14:12:05.101515+00:00",
+      "date": "2024-12",
+      "dates": {
+        "published": "2024-12",
+        "published-print": "2024-12"
+      },
+      "doi": "10.1016/j.softx.2024.101930",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "SoftwareX",
+      "pages": "101930",
+      "publisher": "Elsevier BV",
+      "source_url": "https://api.crossref.org/works/10.1016/j.softx.2024.101930",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "28",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "application",
@@ -220989,8 +221030,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2024-02-05",
     "arxiv_date_source": "https://arxiv.org/abs/2402.02825v2",
-    "publication_status": "unverified",
-    "reported_journal_reference": "SoftwareX 28, 101930 (2024)",
+    "publication_status": "published",
+    "publication_venue": "SoftwareX, 28, 101930",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -221078,12 +221119,15 @@
     "model_usage": [],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 3,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W4403480267",
+      "source_title": "GWAI: Artificial intelligence platform for enhanced gravitational wave data analysis",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-16T14:14:01+00:00"
     },
-    "bibtex": "@article{2024ZhaoGWAIHarnessingArtificial,\n  title = {GWAI: Harnessing Artificial Intelligence for Enhancing Gravitational Wave Data Analysis},\n  author = {Tianyu Zhao and Yue Zhou and Ruijun Shi and Zhoujian Cao and Zhixiang Ren},\n  year = {2024},\n  eprint = {2402.02825},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2402.02825}\n}"
+    "bibtex": "@article{2024ZhaoGWAIHarnessingArtificial,\n  title = {GWAI: Harnessing Artificial Intelligence for Enhancing Gravitational Wave Data Analysis},\n  author = {Tianyu Zhao and Yue Zhou and Ruijun Shi and Zhoujian Cao and Zhixiang Ren},\n  year = {2024},\n  eprint = {2402.02825},\n  archivePrefix = {arXiv},\n  doi = {10.1016/j.softx.2024.101930},\n  journal = {SoftwareX},\n  volume = {28},\n  pages = {101930},\n  eid = {101930},\n  publisher = {Elsevier BV},\n  url = {http://arxiv.org/abs/2402.02825}\n}"
   },
   {
     "entry_id": "arxiv:2402.03054",
@@ -242863,13 +242907,32 @@
     "date": "",
     "abstract": "GW200129 is claimed to be the first-ever observation of the spin-disk orbital precession detected with gravitational waves (GWs) from an individual binary system. However, this claim warrants a cautious evaluation because the GW event coincided with a broadband noise disturbance in LIGO Livingston caused by the 45 MHz electro-optic modulator system. In this paper, we present a state-of-the-art neural network that is able to model and mitigate the broadband noise from the LIGO Livingston interferometer. We also demonstrate that our neural network mitigates the noise better than the algorithm used by the LIGO-Virgo-KAGRA collaboration. Finally, we re-analyse GW200129 with the improved data quality and show that the evidence for precession is still observed.",
     "arxiv_id": "2311.09921",
-    "doi": null,
+    "doi": "10.1103/physrevd.109.062006",
     "bibliographic_aliases": [],
     "url": "http://arxiv.org/abs/2311.09921",
-    "journal": "ArXiv",
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "062006",
+      "checked_at": "2026-12-16T14:12:01.439450+00:00",
+      "date": "2024-03-18",
+      "dates": {
+        "published": "2024-03-18",
+        "published-online": "2024-03-18"
+      },
+      "doi": "10.1103/physrevd.109.062006",
+      "identity_basis": "doi_title_author",
+      "issue": "6",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.109.062006",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "109",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -242947,8 +243010,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2023-11-16",
     "arxiv_date_source": "https://arxiv.org/abs/2311.09921v2",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 109, 062006 (2024)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 109, 6, 062006",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -242967,7 +243030,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2023,
+    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2023-11-16",
       "precision": "day",
@@ -243318,12 +243381,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 55,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W4392915880",
+      "source_title": "Revisiting the evidence for precession in GW200129 with machine learning noise mitigation",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-16T14:14:01+00:00"
     },
-    "bibtex": "@article{2023MacasRevisitingGW200129machine,\n  title = {Revisiting GW200129 with Machine Learning Noise Mitigation: It Is (Still) Precessing},\n  author = {Ronaldas Macas and Andrew Lundgren and Gregory Ashton},\n  year = {2023},\n  eprint = {2311.09921},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2311.09921}\n}"
+    "bibtex": "@article{2023MacasRevisitingGW200129machine,\n  title = {Revisiting GW200129 with Machine Learning Noise Mitigation: It Is (Still) Precessing},\n  author = {Ronaldas Macas and Andrew Lundgren and Gregory Ashton},\n  year = {2024},\n  eprint = {2311.09921},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.109.062006},\n  journal = {Physical Review D},\n  volume = {109},\n  number = {6},\n  eid = {062006},\n  publisher = {American Physical Society (APS)},\n  url = {http://arxiv.org/abs/2311.09921}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevd.110.122002",
@@ -246861,24 +246927,55 @@
     "entry_id": "excel_row_376",
     "title": "A New Approach to Template Banks of Gravitational Waves with Higher Harmonics: Reducing Matched-Filtering Cost by over an Order of Magnitude",
     "authors": [
-      "Wadekar, Digvijay, Tejaswi Venumadhav, Ajit Kumar Mehta, Javier Roulet, Seth Olsen, Jonathan Mushkin, Barak Zackay,",
+      "Digvijay Wadekar",
+      "Tejaswi Venumadhav",
+      "Ajit Kumar Mehta",
+      "Javier Roulet",
+      "Seth Olsen",
+      "Jonathan Mushkin",
+      "Barak Zackay",
       "Matias Zaldarriaga"
     ],
     "author_names": [
-      "Digvijay, Tejaswi Venumadhav, Ajit Kumar Mehta, Javier Roulet, Seth Olsen, Jonathan Mushkin, Barak Zackay, Wadekar",
+      "Digvijay Wadekar",
+      "Tejaswi Venumadhav",
+      "Ajit Kumar Mehta",
+      "Javier Roulet",
+      "Seth Olsen",
+      "Jonathan Mushkin",
+      "Barak Zackay",
       "Matias Zaldarriaga"
     ],
     "year": 2023,
     "date": "",
     "abstract": "",
     "arxiv_id": "2310.15233",
-    "doi": null,
+    "doi": "10.1103/physrevd.110.084035",
     "bibliographic_aliases": [],
     "url": "http://arxiv.org/abs/2310.15233",
-    "journal": "ArXiv",
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "084035",
+      "checked_at": "2026-12-16T14:12:08.552453+00:00",
+      "date": "2024-10-15",
+      "dates": {
+        "published": "2024-10-15",
+        "published-online": "2024-10-15"
+      },
+      "doi": "10.1103/physrevd.110.084035",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.110.084035",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "110",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -246964,10 +247061,20 @@
       }
     ],
     "bibliographic_metadata": null,
+    "bibliographic_author_provenance": {
+      "original_imported_authors": [
+        "Wadekar, Digvijay, Tejaswi Venumadhav, Ajit Kumar Mehta, Javier Roulet, Seth Olsen, Jonathan Mushkin, Barak Zackay,",
+        "Matias Zaldarriaga"
+      ],
+      "source_review_entry_id": "excel_row_376",
+      "source_review_sha256": "75a4674c1db891adc5d82a0d3b7144894bdfbaa71612d0d3cdc3cecb3249e441",
+      "correction_sha256": "01a7be604d0737772c894234dad8b27543ddfe3eb26ddbb90cae1e6388e923f7",
+      "reviewed_at": "2026-12-16T14:15:57+00:00"
+    },
     "arxiv_first_published": "2023-10-23",
     "arxiv_date_source": "https://arxiv.org/abs/2310.15233v2",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 110, 084035 (2024)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 110, 8, 084035",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -246986,7 +247093,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2023,
+    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2023-10-23",
       "precision": "day",
@@ -247082,12 +247189,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 25,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W4403714865",
+      "source_title": "New approach to template banks of gravitational waves with higher harmonics: Reducing matched-filtering cost by over an order of magnitude",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-16T14:14:01+00:00"
     },
-    "bibtex": "@article{excel_row_376,\n  title = {A New Approach to Template Banks of Gravitational Waves with Higher Harmonics: Reducing Matched-Filtering Cost by over an Order of Magnitude},\n  author = {Digvijay, Tejaswi Venumadhav, Ajit Kumar Mehta, Javier Roulet, Seth Olsen, Jonathan Mushkin, Barak Zackay, Wadekar and Matias Zaldarriaga},\n  year = {2023},\n  eprint = {2310.15233},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2310.15233}\n}"
+    "bibtex": "@article{excel_row_376,\n  title = {A New Approach to Template Banks of Gravitational Waves with Higher Harmonics: Reducing Matched-Filtering Cost by over an Order of Magnitude},\n  author = {Digvijay Wadekar and Tejaswi Venumadhav and Ajit Kumar Mehta and Javier Roulet and Seth Olsen and Jonathan Mushkin and Barak Zackay and Matias Zaldarriaga},\n  year = {2024},\n  eprint = {2310.15233},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.110.084035},\n  journal = {Physical Review D},\n  volume = {110},\n  number = {8},\n  eid = {084035},\n  publisher = {American Physical Society (APS)},\n  url = {http://arxiv.org/abs/2310.15233}\n}"
   },
   {
     "entry_id": "2023CerinoHyperparameteroptimizationhpgreedy",
@@ -416183,13 +416293,32 @@
     "date": "",
     "abstract": "A KL-divergence objective of the joint distribution of data and labels allows to unify supervised learning, VAEs and semi-supervised learning under one umbrella of variational inference. This viewpoint has several advantages. For VAEs, it clarifies the interpretation of encoder and decoder parts. For supervised learning, it re-iterates that the training procedure approximates the true posterior over labels and can always be viewed as approximate likelihood-free inference. This is typically not discussed, even though the derivation is well-known in the literature. In the context of semi-supervised learning it motivates an extended supervised scheme which allows to calculate a goodness-of-fit p-value using posterior predictive simulations. Flow-based networks with a standard normal base distribution are crucial. We discuss how they allow to rigorously define coverage for arbitrary joint posteriors on $^n$ $^m$, which encompasses posteriors over directions. Finally, systematic uncertainties are naturally included in the variational viewpoint. With the three ingredients of (1) systematics, (2) coverage and (3) goodness-of-fit, flow-based neural networks have the potential to replace a large part of the statistical toolbox of the contemporary high-energy physicist.",
     "arxiv_id": "2008.05825",
-    "doi": "",
+    "doi": "10.1140/epjc/s10052-024-12473-7",
     "bibliographic_aliases": [],
     "url": "",
-    "journal": "arXiv preprint arXiv:2008.05825",
+    "journal": "The European Physical Journal C",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "163",
+      "checked_at": "2026-12-16T14:12:12.013633+00:00",
+      "date": "2024-02-16",
+      "dates": {
+        "published": "2024-02-16",
+        "published-online": "2024-02-16"
+      },
+      "doi": "10.1140/epjc/s10052-024-12473-7",
+      "identity_basis": "doi_title_author",
+      "issue": "2",
+      "journal": "The European Physical Journal C",
+      "pages": null,
+      "publisher": "Springer Science and Business Media LLC",
+      "source_url": "https://api.crossref.org/works/10.1140/epjc/s10052-024-12473-7",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "84",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 0.85,
     "document_role": "primary_research",
@@ -416271,8 +416400,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2020-08-13",
     "arxiv_date_source": "https://arxiv.org/abs/2008.05825v5",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Eur. Phys. J. C 84, 163 (2024)",
+    "publication_status": "published",
+    "publication_venue": "The European Physical Journal C, 84, 2, 163",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -416291,7 +416420,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2020,
+    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2020-08-13",
       "precision": "day",
@@ -416715,14 +416844,14 @@
     "model_usage_corrections": [],
     "citation": {
       "status": "matched",
-      "citation_count": 3,
+      "citation_count": 9,
       "source": "OpenAlex",
-      "source_url": "https://openalex.org/W3048942426",
-      "source_title": "Unifying supervised learning and VAEs - automating statistical inference in high-energy physics.",
-      "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-10T06:19:45+00:00"
+      "source_url": "https://openalex.org/W4391885109",
+      "source_title": "Unifying supervised learning and VAEs: coverage, systematics and goodness-of-fit in normalizing-flow based neural network models for astro-particle reconstructions",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-16T14:14:01+00:00"
     },
-    "bibtex": "@article{Glusenkamp2020gtr,\n  title = {Unifying Supervised Learning and VAEs -- Automating Statistical Inference in High-Energy Physics},\n  author = {Thorsten Gl\\\"usenkamp},\n  year = {2020},\n  eprint = {2008.05825},\n  archivePrefix = {arXiv},\n  journal = {arXiv preprint arXiv:2008.05825}\n}"
+    "bibtex": "@article{Glusenkamp2020gtr,\n  title = {Unifying Supervised Learning and VAEs -- Automating Statistical Inference in High-Energy Physics},\n  author = {Thorsten Gl\\\"usenkamp},\n  year = {2024},\n  eprint = {2008.05825},\n  archivePrefix = {arXiv},\n  doi = {10.1140/epjc/s10052-024-12473-7},\n  journal = {The European Physical Journal C},\n  volume = {84},\n  number = {2},\n  eid = {163},\n  publisher = {Springer Science and Business Media LLC}\n}"
   },
   {
     "entry_id": "green2021Complete",
