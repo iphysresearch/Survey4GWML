@@ -7,7 +7,7 @@
     <title>Survey4GWML — Gravitational Wave Machine Learning Literature Database</title>
     <meta name="description" content="A curated database of research on gravitational-wave detection and analysis using machine learning, with methods, validation evidence and registered PDF sources.">
 
-    <meta name="reader-index" content="7a0a8d432decdbcf6727601453fef37b230e68c7e8a9cf503e81737e67c7ddde">
+    <meta name="reader-index" content="919561902605a55b0da2a11d7187e6e83afb260137e303406fc234a77f3e9c66">
     <!-- Empty service settings enable email drafts. Topic alerts always stay in this browser. -->
     <meta name="feedback-api" content="https://survey4gwml-feedback.iphysresearch.workers.dev">
     <meta name="feedback-turnstile-key" content="0x4AAAAAAG0aRRxEpeQDHUm-">
@@ -333,6 +333,9 @@
         .modal__section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--site-line); }
         .modal__section h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--site-muted); margin-bottom: 8px; font-weight: 650; }
         .modal__section p { font-size: 0.95rem; line-height: 1.6; }
+        /* MathJax clips this duplicate MathML for assistive technologies.
+           Keep its inline box inside the last word without altering visible glyphs. */
+        #modalBody mjx-assistive-mml[display="inline"] { width: 1px !important; }
         .inclusion-rationale { scroll-margin-top: 20px; }
         .inclusion-rationale, .inclusion-rationale a { overflow-wrap: anywhere; }
         .inclusion-rationale__meta { color: var(--site-muted); font-size: .8rem !important; }
@@ -744,7 +747,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '848c29b40f8c97ae';
+        const DATA_VERSION = 'ef297d95d3b50bd4';
 
         async function loadData() {
             console.log("=== Loading data ===");

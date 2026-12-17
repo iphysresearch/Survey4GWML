@@ -101361,14 +101361,14 @@
       "L. Naso"
     ],
     "year": 2025,
-    "date": "",
+    "date": "2026-05-01",
     "abstract": "Complex inference tasks, such as those encountered in Pulsar Timing Array (PTA) data analysis, rely on Bayesian frameworks. The high-dimensional parameter space and the strong interdependencies among astrophysical, pulsar noise, and nuisance parameters introduce significant challenges for efficient learning and robust inference. These challenges are emblematic of broader issues in decision science, where model over-parameterization and prior sensitivity can compromise both computational tractability and the reliability of the results. We address these issues in the framework of hierarchical Bayesian modeling by introducing a reparameterization strategy. Our approach employs Normalizing Flows (NFs) to decorrelate the parameters governing hierarchical priors from those of astrophysical interest. The use of NF-based mappings provides both the flexibility to realize the reparametrization and the tractability to preserve proper probability densities. We further adopt i-nessai, a flow-guided nested sampler, to accelerate exploration of complex posteriors. This unified use of NFs improves statistical robustness and computational efficiency, providing a principled methodology for addressing hierarchical Bayesian inference in PTA analysis.",
     "arxiv_id": "2511.03667",
     "doi": "10.1007/978-3-032-21811-7_17",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/abs/2511.03667",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -101452,7 +101452,37 @@
     ],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Decision Sciences",
+      "conference": "DSA ISC 2025",
+      "dates": {
+        "issued": "2026",
+        "published": "2026",
+        "published-online": "2026-05-01",
+        "published-print": "2026"
+      },
+      "doi": "10.1007/978-3-032-21811-7_17",
+      "isbn": "9783032218117",
+      "pages": "243--258",
+      "publication_type": "book_chapter_in_conference_proceedings",
+      "publication_year": 2026,
+      "publisher": "Springer Nature Switzerland",
+      "registry_fingerprint": "39596d5b817d177570baf0aef3a44a9a85b4dfe7816a77b392feebf14e7bf2bc",
+      "review_receipt": "data/curation/publication-book-parts-20261217/PTA-reading.json",
+      "review_sha256": "42a2fd34fc4ee2a52cd293491f80613060ec8a2f96aef6d3477cd9545020f869",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-17T15:18:45.932183+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "series": "Lecture Notes in Computer Science",
+      "series_volume": "16405",
+      "source_url": "https://api.crossref.org/works/10.1007/978-3-032-21811-7_17",
+      "title": "Addressing Prior Dependence in Hierarchical Bayesian Modeling for PTA Data Analysis I: Methodology and Implementation"
+    },
+    "booktitle": "Decision Sciences",
+    "publisher": "Springer Nature Switzerland",
+    "pages": "243--258",
+    "isbn": "9783032218117",
+    "bibliographic_year": 2026,
     "arxiv_first_published": "2025-11-05",
     "arxiv_date_source": "https://arxiv.org/abs/2511.03667v1",
     "publication_status": "unverified",
@@ -101474,7 +101504,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2025,
     "first_publication": {
       "date": "2025-11-05",
       "precision": "day",
@@ -101622,7 +101651,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-10T06:19:45+00:00"
     },
-    "bibtex": "@article{arxiv:2511.03667,\n  title = {Addressing Prior Dependence in Hierarchical Bayesian Modeling for PTA Data Analysis I: Methodology and Implementation},\n  author = {Luigi D'Amico and Eleonora Villa and Fatima Modica Bittordo and Aldo Barca and Francesco Alì and M. Meneghetti and L. Naso},\n  year = {2025},\n  eprint = {2511.03667},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-3-032-21811-7_17},\n  url = {https://arxiv.org/abs/2511.03667}\n}"
+    "bibtex": "@incollection{arxiv:2511.03667,\n  title = {Addressing Prior Dependence in Hierarchical Bayesian Modeling for PTA Data Analysis I: Methodology and Implementation},\n  author = {Luigi D'Amico and Eleonora Villa and Fatima Modica Bittordo and Aldo Barca and Francesco Alì and M. Meneghetti and L. Naso},\n  year = {2026},\n  eprint = {2511.03667},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-3-032-21811-7_17},\n  booktitle = {Decision Sciences},\n  pages = {243--258},\n  publisher = {Springer Nature Switzerland},\n  isbn = {9783032218117},\n  url = {https://arxiv.org/abs/2511.03667}\n}"
   },
   {
     "entry_id": "arxiv:2511.03842",
@@ -148027,7 +148056,7 @@
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2502.03523v2",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -148095,7 +148124,31 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Encyclopedia of Astrophysics",
+      "dates": {
+        "issued": "2026",
+        "published": "2026",
+        "published-print": "2026"
+      },
+      "doi": "10.1016/b978-0-443-21439-4.00115-2",
+      "pages": "570--591",
+      "publication_type": "book_chapter",
+      "publication_year": 2026,
+      "publisher": "Elsevier",
+      "registry_fingerprint": "717f03cf4d331d53eb114837796ac23dba79959c1dd9bce432dcf9469f3b9cad",
+      "review_receipt": "data/curation/publication-book-parts-20261217/Breivik-reading.json",
+      "review_sha256": "74fe04938db5fdf4a544dad05b3bfed93e9d56b993e14614bb6f727549fce9e4",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-17T15:19:59.861404+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "source_url": "https://api.crossref.org/works/10.1016/b978-0-443-21439-4.00115-2",
+      "title": "Population synthesis of gravitational wave sources"
+    },
+    "booktitle": "Encyclopedia of Astrophysics",
+    "publisher": "Elsevier",
+    "pages": "570--591",
+    "bibliographic_year": 2026,
     "arxiv_first_published": "2025-02-05",
     "arxiv_date_source": "https://arxiv.org/abs/2502.03523",
     "publication_status": "unverified",
@@ -148117,7 +148170,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2025,
     "first_publication": {
       "date": "2025-02-05",
       "precision": "day",
@@ -148211,7 +148263,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1016/b978-0-443-21439-4.00115-2,\n  title = {Population Synthesis of Gravitational Wave Sources},\n  author = {K. Breivik},\n  year = {2025},\n  eprint = {2502.03523},\n  archivePrefix = {arXiv},\n  doi = {10.1016/b978-0-443-21439-4.00115-2},\n  url = {https://arxiv.org/pdf/2502.03523v2}\n}"
+    "bibtex": "@incollection{doi:10.1016/b978-0-443-21439-4.00115-2,\n  title = {Population Synthesis of Gravitational Wave Sources},\n  author = {K. Breivik},\n  year = {2026},\n  eprint = {2502.03523},\n  archivePrefix = {arXiv},\n  doi = {10.1016/b978-0-443-21439-4.00115-2},\n  booktitle = {Encyclopedia of Astrophysics},\n  pages = {570--591},\n  publisher = {Elsevier},\n  url = {https://arxiv.org/pdf/2502.03523v2}\n}"
   },
   {
     "entry_id": "doi:10.1103/h6rl-mcjm",
@@ -210291,14 +210343,14 @@
       "A. L. Miller"
     ],
     "year": 2024,
-    "date": "",
+    "date": "2025-05-01",
     "abstract": "Gravitational waves from inspiraling sub-solar mass compact objects would provide almost definitive evidence for the existence of primordial black holes. In this chapter, we explain why these exotic objects are interesting candidates for current and future gravitational-wave observatories, and provide detailed explanations of how they are searched for. We describe one method, matched filtering, to search for binaries with masses between $[0.01,1]M_\\odot$. Furthermore, since signals from inspiraling planetary- and asteroid-mass mass compact binaries ($[10^{-9},10^{-2}]M_\\odot$) would spend hours to years in the detector frequency band, we explain the novel pattern recognition techniques that have been developed to search for them. Finally, we describe extreme mass ratio inspiral (EMRI) systems, and how these will be searched for in future space-based detectors. For all mass regimes, we comment on the prospects for detection.",
     "arxiv_id": "2404.11601",
     "doi": "10.1007/978-981-97-8887-3_18",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2404.11601v1",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -210367,7 +210419,35 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Primordial Black Holes",
+      "dates": {
+        "issued": "2025",
+        "published": "2025",
+        "published-online": "2025-05-01",
+        "published-print": "2025"
+      },
+      "doi": "10.1007/978-981-97-8887-3_18",
+      "isbn": "9789819788873",
+      "pages": "467--494",
+      "publication_type": "book_chapter",
+      "publication_year": 2025,
+      "publisher": "Springer Nature Singapore",
+      "registry_fingerprint": "289706ebd91f425c6e53b6a06444202e881fd971cd27939d56283b063b0bc738",
+      "review_receipt": "data/curation/publication-book-parts-20261217/Miller-reading.json",
+      "review_sha256": "187dcb9152432cf44253efe83b94c18230fa3e183a6c2392f093d302e00b9da6",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-17T15:19:25.296720+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "series": "Springer Series in Astrophysics and Cosmology",
+      "source_url": "https://api.crossref.org/works/10.1007/978-981-97-8887-3_18",
+      "title": "Gravitational Waves from Sub-Solar Mass Primordial Black Holes"
+    },
+    "booktitle": "Primordial Black Holes",
+    "publisher": "Springer Nature Singapore",
+    "pages": "467--494",
+    "isbn": "9789819788873",
+    "bibliographic_year": 2025,
     "arxiv_first_published": "2024-04-17",
     "arxiv_date_source": "https://arxiv.org/abs/2404.11601",
     "publication_status": "unverified",
@@ -210390,7 +210470,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2024-04-17",
       "precision": "day",
@@ -210498,7 +210577,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1007/978-981-97-8887-3_18,\n  title = {Gravitational waves from sub-solar mass primordial black holes},\n  author = {A. L. Miller},\n  year = {2024},\n  eprint = {2404.11601},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-981-97-8887-3_18},\n  url = {https://arxiv.org/pdf/2404.11601v1}\n}"
+    "bibtex": "@incollection{doi:10.1007/978-981-97-8887-3_18,\n  title = {Gravitational waves from sub-solar mass primordial black holes},\n  author = {A. L. Miller},\n  year = {2025},\n  eprint = {2404.11601},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-981-97-8887-3_18},\n  booktitle = {Primordial Black Holes},\n  pages = {467--494},\n  publisher = {Springer Nature Singapore},\n  isbn = {9789819788873},\n  url = {https://arxiv.org/pdf/2404.11601v1}\n}"
   },
   {
     "entry_id": "arxiv:2404.11583",
@@ -222313,14 +222392,14 @@
       "A. Hall"
     ],
     "year": 2024,
-    "date": "",
+    "date": "2025-05-01",
     "abstract": "The detection of gravitational waves (GWs) from binary black hole (BBH) coalescences by the LIGO-Virgo-KAGRA (LVK) Collaboration has raised fundamental questions about the genesis of these events. In this chapter, we explore the possibility that PBHs, proposed candidates for dark matter, may serve as the progenitors of the BBHs observed by LVK. Employing a Bayesian analysis, we constrain the PBH model using the LVK third GW Transient Catalog (GWTC-3), revealing that stellar-mass PBHs cannot dominate cold dark matter. Considering a mixed population of astrophysical black holes (ABHs) and PBHs, we determine that approximately $1/4$ of the detectable events in the GWTC-3 can be attributed to PBH binaries. We also forecast detectable event rate distributions for PBH and ABH binaries by the third-generation ground-based GW detectors, such as the Einstein Telescope, offering a potential avenue to distinguish PBHs from ABHs based on their distinct redshift evolutions.",
     "arxiv_id": "2402.03934",
     "doi": "10.1007/978-981-97-8887-3_25",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2402.03934v1",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -222394,7 +222473,35 @@
     ],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Primordial Black Holes",
+      "dates": {
+        "issued": "2025",
+        "published": "2025",
+        "published-online": "2025-05-01",
+        "published-print": "2025"
+      },
+      "doi": "10.1007/978-981-97-8887-3_25",
+      "isbn": "9789819788873",
+      "pages": "617--650",
+      "publication_type": "book_chapter",
+      "publication_year": 2025,
+      "publisher": "Springer Nature Singapore",
+      "registry_fingerprint": "866fdc31c52ab69dacf94eb5fc8350275cc4aa28185e3b073ffdea16d7c73a58",
+      "review_receipt": "data/curation/publication-book-parts-20261217/Chen-reading.json",
+      "review_sha256": "70b998d4a1231d5428885e367b59503fa4614df160079c98857100303aba2824",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-17T15:19:41.484129+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "series": "Springer Series in Astrophysics and Cosmology",
+      "source_url": "https://api.crossref.org/works/10.1007/978-981-97-8887-3_25",
+      "title": "Confronting Primordial Black Holes with LIGO-Virgo-KAGRA and the Einstein Telescope"
+    },
+    "booktitle": "Primordial Black Holes",
+    "publisher": "Springer Nature Singapore",
+    "pages": "617--650",
+    "isbn": "9789819788873",
+    "bibliographic_year": 2025,
     "arxiv_first_published": "2024-02-06",
     "arxiv_date_source": "https://arxiv.org/abs/2402.03934",
     "publication_status": "unverified",
@@ -222417,7 +222524,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2024-02-06",
       "precision": "day",
@@ -222476,7 +222582,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1007/978-981-97-8887-3_25,\n  title = {Confronting primordial black holes with LIGO-Virgo-KAGRA and the Einstein Telescope},\n  author = {Zu-Cheng Chen and A. Hall},\n  year = {2024},\n  eprint = {2402.03934},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-981-97-8887-3_25},\n  url = {https://arxiv.org/pdf/2402.03934v1}\n}"
+    "bibtex": "@incollection{doi:10.1007/978-981-97-8887-3_25,\n  title = {Confronting primordial black holes with LIGO-Virgo-KAGRA and the Einstein Telescope},\n  author = {Zu-Cheng Chen and A. Hall},\n  year = {2025},\n  eprint = {2402.03934},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-981-97-8887-3_25},\n  booktitle = {Primordial Black Holes},\n  pages = {617--650},\n  publisher = {Springer Nature Singapore},\n  isbn = {9789819788873},\n  url = {https://arxiv.org/pdf/2402.03934v1}\n}"
   },
   {
     "entry_id": "2024ZhaoGWAIHarnessingArtificial",
@@ -271861,14 +271967,14 @@
       "Frans Pretorius"
     ],
     "year": 2023,
-    "date": "",
+    "date": "2023-12-15",
     "abstract": "We review the state of the field of gravitational wave astrophysics, framing the challenges, current observations, and future prospects within the context of the predictions of Einstein's theory of general relativity.",
     "arxiv_id": "2306.03797",
-    "doi": null,
+    "doi": "10.4171/icm2022/168",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2306.03797v1",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -271938,7 +272044,34 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "International Congress of Mathematicians 2022",
+      "book_volume": "2",
+      "dates": {
+        "issued": "2023-12-15",
+        "published": "2023-12-15",
+        "published-print": "2023-12-15"
+      },
+      "doi": "10.4171/icm2022/168",
+      "isbn": "9783985475605",
+      "pages": "652--676",
+      "publication_type": "book_chapter_in_conference_proceedings",
+      "publication_year": 2023,
+      "publisher": "EMS Press",
+      "registry_fingerprint": "729982f18a4eb7b61b84fe91520faff261fc42e3ccd88d212198ffc1032ee212",
+      "review_receipt": "data/curation/publication-book-parts-20261217/Pretorius-reading.json",
+      "review_sha256": "0153c68e4faecf0b78c0eb82260f48a5f37a836aef631695c0315a63609967d3",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-17T15:10:42.090679+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "source_url": "https://ems.press/content/book-chapter-files/33141",
+      "title": "A survey of gravitational waves"
+    },
+    "booktitle": "International Congress of Mathematicians 2022",
+    "publisher": "EMS Press",
+    "pages": "652--676",
+    "isbn": "9783985475605",
+    "bibliographic_year": 2023,
     "arxiv_first_published": "2023-06-06",
     "arxiv_date_source": "https://arxiv.org/abs/2306.03797",
     "publication_status": "unverified",
@@ -271960,7 +272093,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2023,
     "first_publication": {
       "date": "2023-06-06",
       "precision": "day",
@@ -272027,14 +272159,14 @@
     "model_usage_corrections": [],
     "citation": {
       "status": "matched",
-      "citation_count": 4,
+      "citation_count": 5,
       "source": "OpenAlex",
       "source_url": "https://openalex.org/W4389775300",
       "source_title": "A survey of gravitational waves",
-      "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-15T13:43:58+00:00"
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-17T15:21:02.025870+00:00"
     },
-    "bibtex": "@article{arxiv:2306.03797,\n  title = {A Survey of Gravitational Waves},\n  author = {Frans Pretorius},\n  year = {2023},\n  eprint = {2306.03797},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2306.03797v1}\n}"
+    "bibtex": "@incollection{arxiv:2306.03797,\n  title = {A Survey of Gravitational Waves},\n  author = {Frans Pretorius},\n  year = {2023},\n  eprint = {2306.03797},\n  archivePrefix = {arXiv},\n  doi = {10.4171/icm2022/168},\n  booktitle = {International Congress of Mathematicians 2022},\n  pages = {652--676},\n  publisher = {EMS Press},\n  isbn = {9783985475605},\n  url = {https://arxiv.org/pdf/2306.03797v1}\n}"
   },
   {
     "entry_id": "doi:10.1088/1475-7516/2023/11/086",
@@ -351029,14 +351161,14 @@
       "M. Coughlin"
     ],
     "year": 2021,
-    "date": "",
+    "date": "2022-02-18",
     "abstract": "Astronomical surveys continue to provide unprecedented insights into the time-variable Universe and will remain the source of groundbreaking discoveries for years to come. However, their data throughput has overwhelmed the ability to manually synthesize alerts for devising and coordinating necessary follow-up with limited resources. The advent of Rubin Observatory, with alert volumes an order of magnitude higher at otherwise sparse cadence, presents an urgent need to overhaul existing human-centered protocols in favor of machine-directed infrastructure for conducting science inference and optimally planning expensive follow-up observations. We present the first implementation of autonomous real-time science-driven follow-up using value iteration to perform sequential experiment design. We demonstrate it for strategizing photometric augmentation of Zwicky Transient Facility Type Ia supernova light-curves given the goal of minimizing SALT2 parameter uncertainties. We find a median improvement of 2-6% for SALT2 parameters and 3-11% for photometric redshift with 2-7 additional data points in g, r and/or i compared to random augmentation. The augmentations are automatically strategized to complete gaps and for resolving phases with high constraining power (e.g. around peaks). We suggest that such a technique can deliver higher impact during the era of Rubin Observatory for precision cosmology at high redshift and can serve as the foundation for the development of general-purpose resource allocation systems.",
     "arxiv_id": "2112.05897",
     "doi": "10.1007/978-3-030-96600-3_5",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2112.05897v2",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -351109,7 +351241,37 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Big-Data-Analytics in Astronomy, Science, and Engineering",
+      "conference": "BDA 2021",
+      "dates": {
+        "issued": "2022",
+        "published": "2022",
+        "published-online": "2022-02-18",
+        "published-print": "2022"
+      },
+      "doi": "10.1007/978-3-030-96600-3_5",
+      "isbn": "9783030966003",
+      "pages": "59--72",
+      "publication_type": "book_chapter_in_conference_proceedings",
+      "publication_year": 2022,
+      "publisher": "Springer International Publishing",
+      "registry_fingerprint": "5acb80d8c3e450349ccda4e259b6f4bfc9996bf1322a00637c810e348b3fb477",
+      "review_receipt": "data/curation/publication-book-parts-20261217/Sravan-reading.json",
+      "review_sha256": "425eab30688195b8b1fa14e859ecea6c700d6cbc7651aa8b91337a90d43aa6ec",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-17T15:19:33.747911+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "series": "Lecture Notes in Computer Science",
+      "series_volume": "13167",
+      "source_url": "https://api.crossref.org/works/10.1007/978-3-030-96600-3_5",
+      "title": "Autonomous Real-Time Science-Driven Follow-up of Survey Transients"
+    },
+    "booktitle": "Big-Data-Analytics in Astronomy, Science, and Engineering",
+    "publisher": "Springer International Publishing",
+    "pages": "59--72",
+    "isbn": "9783030966003",
+    "bibliographic_year": 2022,
     "arxiv_first_published": "2021-12-11",
     "arxiv_date_source": "https://arxiv.org/abs/2112.05897",
     "publication_status": "unverified",
@@ -351131,7 +351293,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2021,
     "first_publication": {
       "date": "2021-12-11",
       "precision": "day",
@@ -351231,7 +351392,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1007/978-3-030-96600-3_5,\n  title = {Autonomous Real-Time Science-Driven Follow-up of Survey Transients},\n  author = {N. Sravan and M. Graham and C. Fremling and M. Coughlin},\n  year = {2021},\n  eprint = {2112.05897},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-3-030-96600-3_5},\n  url = {https://arxiv.org/pdf/2112.05897v2}\n}"
+    "bibtex": "@incollection{doi:10.1007/978-3-030-96600-3_5,\n  title = {Autonomous Real-Time Science-Driven Follow-up of Survey Transients},\n  author = {N. Sravan and M. Graham and C. Fremling and M. Coughlin},\n  year = {2022},\n  eprint = {2112.05897},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-3-030-96600-3_5},\n  booktitle = {Big-Data-Analytics in Astronomy, Science, and Engineering},\n  pages = {59--72},\n  publisher = {Springer International Publishing},\n  isbn = {9783030966003},\n  url = {https://arxiv.org/pdf/2112.05897v2}\n}"
   },
   {
     "entry_id": "doi:10.1088/1361-6382/ac7507",
@@ -402757,14 +402918,14 @@
       "H. Nakano"
     ],
     "year": 2020,
-    "date": "",
+    "date": "2021-08-13",
     "abstract": "To enable detection and maximise the physics output of gravitational wave observations from compact binary systems, it is crucial the availability of accurate waveform models. The present work aims at giving an overview for non-experts of the (inspiral) waveforms used in the gravitational wave data analysis for compact binary coalescence. We first provide the essential elements of gravitational radiation physics within a simple Newtonian orbital dynamics and the linearized gravity theory, describing the adiabatic approximation applied to binary systems: the key element to construct the theoretical gravitational waveforms in practice. We next lay out the gravitational waveforms in the post-Newtonian approximation to General Relativity, and highlight the basic input for the inspiral waveform of the slowly evolving, spinning, nonprecessing, quasicircular binary black holes, namely, post-Newtonian energy, fluxes and the (absorption-corrected) balance equation. The post-Newtonian inspiral templates are then presented both in the time and frequency domain. Finally, including the merger and subsequent ringdown phase, we briefly survey the two families of the full waveform models of compact binary mergers currently implemented in LSC Algorithm Library Simulation: the effective-one-body approach and the phenomenological frequency domain model.",
     "arxiv_id": "2012.01350",
     "doi": "10.1007/978-981-15-4702-7_31-1",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2012.01350v2",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -402830,7 +402991,32 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Handbook of Gravitational Wave Astronomy",
+      "dates": {
+        "issued": "2021",
+        "published": "2021",
+        "published-online": "2021-08-13",
+        "published-print": "2021"
+      },
+      "doi": "10.1007/978-981-15-4702-7_31-1",
+      "pages": "1--49",
+      "publication_type": "book_chapter",
+      "publication_year": 2021,
+      "publisher": "Springer Singapore",
+      "registry_fingerprint": "18ea38ba01080fcb27d9affc2b6757508b3da5114984b72467829baa418c6156",
+      "review_receipt": "data/curation/publication-book-parts-20261217/Isoyama-reading.json",
+      "review_sha256": "4598b1f5ba47df0550763e9278ed7810e64c8f07b432a1028019f3f8327649b7",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-17T15:20:09.352606+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "source_url": "https://api.crossref.org/works/10.1007/978-981-15-4702-7_31-1",
+      "title": "Post-Newtonian Templates for Gravitational Waves from Compact Binary Inspirals"
+    },
+    "booktitle": "Handbook of Gravitational Wave Astronomy",
+    "publisher": "Springer Singapore",
+    "pages": "1--49",
+    "bibliographic_year": 2021,
     "arxiv_first_published": "2020-12-02",
     "arxiv_date_source": "https://arxiv.org/abs/2012.01350",
     "publication_status": "unverified",
@@ -402852,7 +403038,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2020,
     "first_publication": {
       "date": "2020-12-02",
       "precision": "day",
@@ -402977,7 +403162,7 @@
       "match_basis": "exact_title_and_author",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1007/978-981-15-4702-7_31-1,\n  title = {Post-Newtonian Templates for Gravitational Waves from Compact Binary Inspirals},\n  author = {Soichiro Isoyama and R. Sturani and H. Nakano},\n  year = {2020},\n  eprint = {2012.01350},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-981-15-4702-7_31-1},\n  url = {https://arxiv.org/pdf/2012.01350v2}\n}"
+    "bibtex": "@incollection{doi:10.1007/978-981-15-4702-7_31-1,\n  title = {Post-Newtonian Templates for Gravitational Waves from Compact Binary Inspirals},\n  author = {Soichiro Isoyama and R. Sturani and H. Nakano},\n  year = {2021},\n  eprint = {2012.01350},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-981-15-4702-7_31-1},\n  booktitle = {Handbook of Gravitational Wave Astronomy},\n  pages = {1--49},\n  publisher = {Springer Singapore},\n  url = {https://arxiv.org/pdf/2012.01350v2}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevd.103.063006",
@@ -461635,6 +461820,393 @@
     "bibtex": "@article{doi:10.1088/1361-6382/ab745f,\n  title = {Analytic waveforms for eccentric gravitational wave bursts},\n  author = {N. Loutrel},\n  year = {2020},\n  eprint = {1909.02143},\n  archivePrefix = {arXiv},\n  doi = {10.1088/1361-6382/ab745f},\n  journal = {Classical and Quantum Gravity},\n  volume = {37},\n  number = {7},\n  pages = {075008},\n  publisher = {IOP Publishing},\n  url = {https://arxiv.org/pdf/1909.02143v2}\n}"
   },
   {
+    "entry_id": "doi:10.1007/978-3-030-29516-5_64",
+    "title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning",
+    "authors": [
+      "Lavika Goel",
+      "J. Mukherjee"
+    ],
+    "author_names": [
+      "Lavika Goel",
+      "J. Mukherjee"
+    ],
+    "year": 2019,
+    "date": "2019-08-24",
+    "abstract": "",
+    "arxiv_id": null,
+    "doi": "10.1007/978-3-030-29516-5_64",
+    "bibliographic_aliases": [],
+    "url": "https://doi.org/10.1007/978-3-030-29516-5_64",
+    "journal": null,
+    "entry_type": "incollection",
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This study trains a CNN to classify six types of transient noise in LIGO spectrograms drawn from open detector data and Gravity Spy archives. It evaluates network configurations and image preprocessing for GW detector characterization.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Supervised convolutional image classification learns filters and multiclass outputs using categorical cross-entropy and RMSprop; architecture and image-processing variants are compared.",
+      "gw_connection": "The actual task classifies LIGO detector glitches—Blip, Scratchy, Whistle, Koi Fish, Helix and low-frequency burst—to support GW data quality.",
+      "limitations": [
+        "Reported image accuracy uses the chapter's train/validation split and tuning experiments; event-level or observing-period independence and an untouched final test set are not established.",
+        "The completed experiment is glitch-image classification. Astrophysical GW signal detection and unsupervised discovery of new glitch classes are future extensions.",
+        "Spectrogram color and rendering encode class-relevant information; classification accuracy is not an end-to-end detector sensitivity or observing-time false-alarm metric.",
+        "The pinned PDF contains 12 physical pages corresponding to printed pages 848–859. The chapter header advertises 848–860, and citations 19–26 continue beyond the available reference page; printed page 860 is absent. All quoted method/result/conclusion pages are present, but the file is not claimed to be a complete chapter copy."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T17:39:16+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
+        "source_version_id": "doi:10.1007/978-3-030-29516-5_64",
+        "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "Actual CNN learning method",
+          "pdf_page": 4,
+          "quote": "But\nduring training, our CNN will learn values for its ﬁlters."
+        },
+        {
+          "purpose": "Recorded LIGO and Gravity Spy data source",
+          "pdf_page": 3,
+          "quote": "The spectrograms have been obtained from the open source LIGO data using their\ntoolkits and APIs. A python script is used to download and post process the high-level\ndata to visual spectrographs."
+        },
+        {
+          "purpose": "Completed classifier experiment",
+          "pdf_page": 7,
+          "quote": "The overall accuracy of our preliminary 4-layer network (Fig. 6) comes to be about\n99.70% (Fig. 7), conﬁrming the suitability of a CNN model for our databank and task."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "detector_noise"
+      ],
+      "task_types": [
+        "noise_characterization"
+      ],
+      "model_types": [
+        "cnn"
+      ]
+    },
+    "registered_models": {},
+    "summary": "A shallow CNN classifies six LIGO glitch morphologies from spectrogram images and compares preprocessing and network settings. The original network reports 99.70% validation accuracy and loss 0.046. Alternative configurations and color/threshold transformations have separate reported scores. The dataset description specifies training and validation partitions; the source’s later “test accuracy” tables do not by themselves establish a separately held-out test set.",
+    "detector": [
+      "ligo"
+    ],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": {
+      "book_title": "Intelligent Systems and Applications",
+      "conference": "IntelliSys 2019",
+      "dates": {
+        "issued": "2019-08-24",
+        "published": "2019-08-24",
+        "published-online": "2019-08-24",
+        "published-print": "2020"
+      },
+      "doi": "10.1007/978-3-030-29516-5_64",
+      "isbn": "9783030295165",
+      "pages": "848--860",
+      "publication_type": "book_chapter_in_conference_proceedings",
+      "publication_year": 2020,
+      "publisher": "Springer International Publishing",
+      "registry_fingerprint": "349889241e66b367d3288b9e5a715623a3d72f1e201171a944d1067878dd8bc9",
+      "review_receipt": "data/curation/publication-book-parts-20261217/Goel-reading.json",
+      "review_sha256": "133142a49df744f94ef9ed76a5e7ee220212c41ad67a0f91d654847aaa883548",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-17T15:18:58.094764+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "series": "Advances in Intelligent Systems and Computing",
+      "series_volume": "1037",
+      "source_url": "https://api.crossref.org/works/10.1007/978-3-030-29516-5_64",
+      "title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning"
+    },
+    "booktitle": "Intelligent Systems and Applications",
+    "publisher": "Springer International Publishing",
+    "pages": "848--860",
+    "isbn": "9783030295165",
+    "bibliographic_year": 2020,
+    "publication_status": "unverified",
+    "validation_type": "ligo_spectrogram_validation_selection_independence_unverified",
+    "experiment_type": [
+      "spectrogram_classification"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "not_applicable",
+      "waveform_family": "not_applicable",
+      "tuning_data": "unverified"
+    },
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.1007/978-3-030-29516-5_64",
+      "reviewed_at": "2026-12-04T17:39:16+00:00",
+      "source": {
+        "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
+        "source_version_id": "doi:10.1007/978-3-030-29516-5_64",
+        "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
+        "pdf_pages": 12
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "first_publication": {
+      "date": "2019-08-24",
+      "precision": "day",
+      "source": "recorded_publication_date",
+      "sort_key": "2019-08-24"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "explicit_title_target",
+        "entry_id": "doi:10.1007/978-3-030-29516-5_64",
+        "title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning"
+      },
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "doi:10.1007/978-3-030-29516-5_64",
+        "registered_value": "ligo"
+      }
+    ],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "translations": {
+      "summary": {
+        "language": "en",
+        "operation": "translation_only",
+        "source_sha256": "b66c40191cfad4c53abc7841db0b4abc8861c4f49f8b7e4c24a04aa477f8124c"
+      }
+    },
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "doi:10.1007/978-3-030-29516-5_64",
+      "evidence": [
+        {
+          "native_end_offset": 237,
+          "native_page_text_sha256": "67e95c1bb3b42ed8f9f9d1f1a874f665854fb09ba3959de46639855b85c9fe5d",
+          "native_start_offset": 114,
+          "pdf_page": 3,
+          "purpose": "Six target glitch classes.",
+          "quote": "For our study, we chose 6 commonly observed glitches: The Blip, Scratchy,\nWhistle, Koi Fish, Helix and Low frequency burst."
+        },
+        {
+          "native_end_offset": 125,
+          "native_page_text_sha256": "fe35d07d18eefd13b713d00153eeb67c06ca0821175dcde6aad0a78c5bd479e8",
+          "native_start_offset": 47,
+          "pdf_page": 4,
+          "purpose": "Declared train/validation split.",
+          "quote": "A simple script was used to split the\ndata into training and validations sets."
+        },
+        {
+          "native_end_offset": 1649,
+          "native_page_text_sha256": "767809ec682f6c0ff7a64f3ac6ea0aa331a9b295e23173f555a97a253af7f4f8",
+          "native_start_offset": 1466,
+          "pdf_page": 7,
+          "purpose": "Actual two-convolution-block network.",
+          "quote": "The architecture, as described, consists of two convolutional “blocks” each with\nConvolutional, ReLu and Pooling layers will now be tuned to determine better models\nfor the LIGO data."
+        },
+        {
+          "native_end_offset": 284,
+          "native_page_text_sha256": "a0bbf5a0bae99c9638274c821f0972cb6bcc79557cab8fda925d7908b98d2ba5",
+          "native_start_offset": 197,
+          "pdf_page": 8,
+          "purpose": "Validation score and loss.",
+          "quote": "Revisiting our original network, we got a validation accuracy of 99.70% and loss 0.046."
+        },
+        {
+          "native_end_offset": 277,
+          "native_page_text_sha256": "b55e96c1e98be5d2575d23b487f571a75d17e8a3a446f6e69f2e9a1bf87efbe4",
+          "native_start_offset": 0,
+          "pdf_page": 9,
+          "purpose": "Alternative model table uses test label without a new split description.",
+          "quote": "Table 2. Optimizing Conv2D parameters-Model 2\nLayer\nNumber Size\nConvolution\n64\n3 \u0003 3\nActivation (Relu) -\nPooling (Max)\n-\n2 \u0003 2 (stride:2)\nConvolution\n128\n2 \u0003 2\nActivation (Relu) -\nPooling (Max)\n-\n2 \u0003 2 (stride:2)\nTest accuracy: 99.31%\nRemarks: accuracy decreases, but better ﬁt"
+        },
+        {
+          "native_end_offset": 1048,
+          "native_page_text_sha256": "fbed1cb105dbce4e584bd493b659edbafe9e3166c1d6fa4b338883cb614b5c2a",
+          "native_start_offset": 831,
+          "pdf_page": 10,
+          "purpose": "Separate image-preprocessing comparison scores.",
+          "quote": "Table 4.\nFig. 9. Image processing operations\nTable 4. Color corrections and threshold operations\nCase\nAccuracy\nThreshold\n98.4%\nDilated\n94.1%\nLabelled\n99.6%\nGrayscale\n99.55%\nRGB\n99.70%\nHSV\n97.71%\nHSV + Grayscale 96.69%"
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Validation examples; no independently established test denominator.",
+          "evaluation_data": "Spectrograms of six glitch types, with documented train/validation partitions.",
+          "evidence_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {},
+          "metric_and_value": "99.70% validation accuracy;loss0.046.",
+          "name": "Original shallow CNN",
+          "scope": "Glitch image classification, not GW signal detection."
+        },
+        {
+          "denominator_or_baseline": "Source-labelled table scores; experimental split/tuning independence not newly established.",
+          "evaluation_data": "Same image dataset with architecture or image transformations.",
+          "evidence_indices": [
+            4,
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {},
+          "metric_and_value": "Alternative convolution model99.31%;threshold98.4%,dilation94.1%,RGB99.70%.",
+          "name": "Configuration and preprocessing comparison",
+          "scope": "Comparative reported scores, not a new independent benchmark."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 7,
+              "quote": "The architecture, as described, consists of two convolutional “blocks” each with\nConvolutional, ReLu and Pooling layers will now be tuned to determine better models\nfor the LIGO data."
+            },
+            {
+              "pdf_page": 8,
+              "quote": "Revisiting our original network, we got a validation accuracy of 99.70% and loss 0.046."
+            }
+          ],
+          "model_type": "cnn",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-11T01:23:37.023448+00:00",
+          "source": {
+            "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
+            "pdf_pages": 12,
+            "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
+            "source_version_id": "doi:10.1007/978-3-030-29516-5_64"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [],
+      "old_public_summary": "Construct custom shallow CNN and compare effects of threshold, dilation, and segmentation preprocessing on LIGO spectrograms. The text documents training and validation splits of LIGO spectrograms; independent test set provenance is not verified. Page eight explicitly reports shallow model validation accuracy of 99.70% and loss of 0.046.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "A shallow CNN classifies six LIGO glitch morphologies from spectrogram images and compares preprocessing and network settings. The original network reports 99.70% validation accuracy and loss 0.046. Alternative configurations and color/threshold transformations have separate reported scores. The dataset description specifies training and validation partitions; the source’s later “test accuracy” tables do not by themselves establish a separately held-out test set.",
+      "review_id": "P20C-C16",
+      "review_scope": "Targeted public quantitative claim and model-role/architecture review, not a fresh whole-paper review or numerical reproduction.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-11T01:23:37.023448+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
+        "pdf_pages": 12,
+        "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
+        "source_version_id": "doi:10.1007/978-3-030-29516-5_64"
+      },
+      "summary_source_sha256": "147b2ff1c148508b5ae94b2deda2d5e613628607ce2a5849e4e1792be6085972",
+      "target_pages_read": [
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning"
+    },
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1007/978-3-030-29516-5_64",
+            "source": {
+              "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
+              "pdf_pages": 12,
+              "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
+              "source_version_id": "doi:10.1007/978-3-030-29516-5_64"
+            },
+            "pdf_page": 7,
+            "quote": "The architecture, as described, consists of two convolutional “blocks” each with\nConvolutional, ReLu and Pooling layers will now be tuned to determine better models\nfor the LIGO data.",
+            "reviewed_at": "2026-12-11T01:23:37.023448+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1007/978-3-030-29516-5_64",
+            "source": {
+              "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
+              "pdf_pages": 12,
+              "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
+              "source_version_id": "doi:10.1007/978-3-030-29516-5_64"
+            },
+            "pdf_page": 8,
+            "quote": "Revisiting our original network, we got a validation accuracy of 99.70% and loss 0.046.",
+            "reviewed_at": "2026-12-11T01:23:37.023448+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "citation": {
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W2969277515",
+      "source_title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-10T06:19:45+00:00"
+    },
+    "bibtex": "@incollection{doi:10.1007/978-3-030-29516-5_64,\n  title = {Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning},\n  author = {Lavika Goel and J. Mukherjee},\n  year = {2020},\n  doi = {10.1007/978-3-030-29516-5_64},\n  booktitle = {Intelligent Systems and Applications},\n  pages = {848--860},\n  publisher = {Springer International Publishing},\n  isbn = {9783030295165},\n  url = {https://doi.org/10.1007/978-3-030-29516-5_64}\n}"
+  },
+  {
     "entry_id": "arxiv:1908.03013",
     "title": "Application of the independent component analysis to the iKAGRA data",
     "authors": [
@@ -478214,364 +478786,6 @@
       "checked_at": "2026-12-13T01:45:17+00:00"
     },
     "bibtex": "@inproceedings{deligiannidis2019case,\n  title = {Case Study: Skymap Data Analysis},\n  author = {Leonidas Deligiannidis and Chen-Hsiang Yu and Mira Yun and Hongsheng Wu},\n  year = {2019},\n  booktitle = {Proceedings of the 2019 International Conference on Artificial Intelligence (ICAI'19)},\n  pages = {54--59},\n  publisher = {CSREA Press},\n  isbn = {1-60132-501-0}\n}"
-  },
-  {
-    "entry_id": "doi:10.1007/978-3-030-29516-5_64",
-    "title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning",
-    "authors": [
-      "Lavika Goel",
-      "J. Mukherjee"
-    ],
-    "author_names": [
-      "Lavika Goel",
-      "J. Mukherjee"
-    ],
-    "year": 2019,
-    "date": "",
-    "abstract": "",
-    "arxiv_id": null,
-    "doi": "10.1007/978-3-030-29516-5_64",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.1007/978-3-030-29516-5_64",
-    "journal": null,
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": null,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "This study trains a CNN to classify six types of transient noise in LIGO spectrograms drawn from open detector data and Gravity Spy archives. It evaluates network configurations and image preprocessing for GW detector characterization.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "Supervised convolutional image classification learns filters and multiclass outputs using categorical cross-entropy and RMSprop; architecture and image-processing variants are compared.",
-      "gw_connection": "The actual task classifies LIGO detector glitches—Blip, Scratchy, Whistle, Koi Fish, Helix and low-frequency burst—to support GW data quality.",
-      "limitations": [
-        "Reported image accuracy uses the chapter's train/validation split and tuning experiments; event-level or observing-period independence and an untouched final test set are not established.",
-        "The completed experiment is glitch-image classification. Astrophysical GW signal detection and unsupervised discovery of new glitch classes are future extensions.",
-        "Spectrogram color and rendering encode class-relevant information; classification accuracy is not an end-to-end detector sensitivity or observing-time false-alarm metric.",
-        "The pinned PDF contains 12 physical pages corresponding to printed pages 848–859. The chapter header advertises 848–860, and citations 19–26 continue beyond the available reference page; printed page 860 is absent. All quoted method/result/conclusion pages are present, but the file is not claimed to be a complete chapter copy."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:39:16+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
-        "source_version_id": "doi:10.1007/978-3-030-29516-5_64",
-        "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
-        "pdf_pages": 12
-      },
-      "evidence": [
-        {
-          "purpose": "Actual CNN learning method",
-          "pdf_page": 4,
-          "quote": "But\nduring training, our CNN will learn values for its ﬁlters."
-        },
-        {
-          "purpose": "Recorded LIGO and Gravity Spy data source",
-          "pdf_page": 3,
-          "quote": "The spectrograms have been obtained from the open source LIGO data using their\ntoolkits and APIs. A python script is used to download and post process the high-level\ndata to visual spectrographs."
-        },
-        {
-          "purpose": "Completed classifier experiment",
-          "pdf_page": 7,
-          "quote": "The overall accuracy of our preliminary 4-layer network (Fig. 6) comes to be about\n99.70% (Fig. 7), conﬁrming the suitability of a CNN model for our databank and task."
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "detector_noise"
-      ],
-      "task_types": [
-        "noise_characterization"
-      ],
-      "model_types": [
-        "cnn"
-      ]
-    },
-    "registered_models": {},
-    "summary": "A shallow CNN classifies six LIGO glitch morphologies from spectrogram images and compares preprocessing and network settings. The original network reports 99.70% validation accuracy and loss 0.046. Alternative configurations and color/threshold transformations have separate reported scores. The dataset description specifies training and validation partitions; the source’s later “test accuracy” tables do not by themselves establish a separately held-out test set.",
-    "detector": [
-      "ligo"
-    ],
-    "signal_type": [],
-    "signal_type_provenance": [],
-    "bibliographic_metadata": null,
-    "publication_status": "unverified",
-    "validation_type": "ligo_spectrogram_validation_selection_independence_unverified",
-    "experiment_type": [
-      "spectrogram_classification"
-    ],
-    "independence": {
-      "event": "unverified",
-      "noise_period": "not_applicable",
-      "waveform_family": "not_applicable",
-      "tuning_data": "unverified"
-    },
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "doi:10.1007/978-3-030-29516-5_64",
-      "reviewed_at": "2026-12-04T17:39:16+00:00",
-      "source": {
-        "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
-        "source_version_id": "doi:10.1007/978-3-030-29516-5_64",
-        "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
-        "pdf_pages": 12
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2019,
-    "first_publication": {
-      "date": "2019",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2019-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "ligo",
-        "basis": "explicit_title_target",
-        "entry_id": "doi:10.1007/978-3-030-29516-5_64",
-        "title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning"
-      },
-      {
-        "label": "ligo",
-        "basis": "registered_detector",
-        "entry_id": "doi:10.1007/978-3-030-29516-5_64",
-        "registered_value": "ligo"
-      }
-    ],
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      }
-    ],
-    "translations": {
-      "summary": {
-        "language": "en",
-        "operation": "translation_only",
-        "source_sha256": "b66c40191cfad4c53abc7841db0b4abc8861c4f49f8b7e4c24a04aa477f8124c"
-      }
-    },
-    "performance_review": {
-      "additional_models": [],
-      "admission_changed": false,
-      "claim_status": "scoped_correction",
-      "entry_id": "doi:10.1007/978-3-030-29516-5_64",
-      "evidence": [
-        {
-          "native_end_offset": 237,
-          "native_page_text_sha256": "67e95c1bb3b42ed8f9f9d1f1a874f665854fb09ba3959de46639855b85c9fe5d",
-          "native_start_offset": 114,
-          "pdf_page": 3,
-          "purpose": "Six target glitch classes.",
-          "quote": "For our study, we chose 6 commonly observed glitches: The Blip, Scratchy,\nWhistle, Koi Fish, Helix and Low frequency burst."
-        },
-        {
-          "native_end_offset": 125,
-          "native_page_text_sha256": "fe35d07d18eefd13b713d00153eeb67c06ca0821175dcde6aad0a78c5bd479e8",
-          "native_start_offset": 47,
-          "pdf_page": 4,
-          "purpose": "Declared train/validation split.",
-          "quote": "A simple script was used to split the\ndata into training and validations sets."
-        },
-        {
-          "native_end_offset": 1649,
-          "native_page_text_sha256": "767809ec682f6c0ff7a64f3ac6ea0aa331a9b295e23173f555a97a253af7f4f8",
-          "native_start_offset": 1466,
-          "pdf_page": 7,
-          "purpose": "Actual two-convolution-block network.",
-          "quote": "The architecture, as described, consists of two convolutional “blocks” each with\nConvolutional, ReLu and Pooling layers will now be tuned to determine better models\nfor the LIGO data."
-        },
-        {
-          "native_end_offset": 284,
-          "native_page_text_sha256": "a0bbf5a0bae99c9638274c821f0972cb6bcc79557cab8fda925d7908b98d2ba5",
-          "native_start_offset": 197,
-          "pdf_page": 8,
-          "purpose": "Validation score and loss.",
-          "quote": "Revisiting our original network, we got a validation accuracy of 99.70% and loss 0.046."
-        },
-        {
-          "native_end_offset": 277,
-          "native_page_text_sha256": "b55e96c1e98be5d2575d23b487f571a75d17e8a3a446f6e69f2e9a1bf87efbe4",
-          "native_start_offset": 0,
-          "pdf_page": 9,
-          "purpose": "Alternative model table uses test label without a new split description.",
-          "quote": "Table 2. Optimizing Conv2D parameters-Model 2\nLayer\nNumber Size\nConvolution\n64\n3 \u0003 3\nActivation (Relu) -\nPooling (Max)\n-\n2 \u0003 2 (stride:2)\nConvolution\n128\n2 \u0003 2\nActivation (Relu) -\nPooling (Max)\n-\n2 \u0003 2 (stride:2)\nTest accuracy: 99.31%\nRemarks: accuracy decreases, but better ﬁt"
-        },
-        {
-          "native_end_offset": 1048,
-          "native_page_text_sha256": "fbed1cb105dbce4e584bd493b659edbafe9e3166c1d6fa4b338883cb614b5c2a",
-          "native_start_offset": 831,
-          "pdf_page": 10,
-          "purpose": "Separate image-preprocessing comparison scores.",
-          "quote": "Table 4.\nFig. 9. Image processing operations\nTable 4. Color corrections and threshold operations\nCase\nAccuracy\nThreshold\n98.4%\nDilated\n94.1%\nLabelled\n99.6%\nGrayscale\n99.55%\nRGB\n99.70%\nHSV\n97.71%\nHSV + Grayscale 96.69%"
-        }
-      ],
-      "experiments": [
-        {
-          "denominator_or_baseline": "Validation examples; no independently established test denominator.",
-          "evaluation_data": "Spectrograms of six glitch types, with documented train/validation partitions.",
-          "evidence_indices": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "independence": {
-            "event": "unverified",
-            "noise_period": "unverified",
-            "tuning_data": "unverified",
-            "waveform_family": "unverified"
-          },
-          "independence_notes": {},
-          "metric_and_value": "99.70% validation accuracy;loss0.046.",
-          "name": "Original shallow CNN",
-          "scope": "Glitch image classification, not GW signal detection."
-        },
-        {
-          "denominator_or_baseline": "Source-labelled table scores; experimental split/tuning independence not newly established.",
-          "evaluation_data": "Same image dataset with architecture or image transformations.",
-          "evidence_indices": [
-            4,
-            5
-          ],
-          "independence": {
-            "event": "unverified",
-            "noise_period": "unverified",
-            "tuning_data": "unverified",
-            "waveform_family": "unverified"
-          },
-          "independence_notes": {},
-          "metric_and_value": "Alternative convolution model99.31%;threshold98.4%,dilation94.1%,RGB99.70%.",
-          "name": "Configuration and preprocessing comparison",
-          "scope": "Comparative reported scores, not a new independent benchmark."
-        }
-      ],
-      "model_usage": [
-        {
-          "evidence": [
-            {
-              "pdf_page": 7,
-              "quote": "The architecture, as described, consists of two convolutional “blocks” each with\nConvolutional, ReLu and Pooling layers will now be tuned to determine better models\nfor the LIGO data."
-            },
-            {
-              "pdf_page": 8,
-              "quote": "Revisiting our original network, we got a validation accuracy of 99.70% and loss 0.046."
-            }
-          ],
-          "model_type": "cnn",
-          "review_status": "source_reviewed",
-          "reviewed_at": "2026-12-11T01:23:37.023448+00:00",
-          "source": {
-            "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
-            "pdf_pages": 12,
-            "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
-            "source_version_id": "doi:10.1007/978-3-030-29516-5_64"
-          },
-          "usage_role": "actual_use"
-        }
-      ],
-      "notes": [],
-      "old_public_summary": "Construct custom shallow CNN and compare effects of threshold, dilation, and segmentation preprocessing on LIGO spectrograms. The text documents training and validation splits of LIGO spectrograms; independent test set provenance is not verified. Page eight explicitly reports shallow model validation accuracy of 99.70% and loss of 0.046.",
-      "original_analysis_and_P3_preserved": true,
-      "previous_projected_model_usage": [
-        {
-          "evidence": [],
-          "evidence_status": "unreviewed",
-          "model_type": "cnn",
-          "usage_roles": [
-            "unreviewed"
-          ]
-        }
-      ],
-      "replacement_summary": "A shallow CNN classifies six LIGO glitch morphologies from spectrogram images and compares preprocessing and network settings. The original network reports 99.70% validation accuracy and loss 0.046. Alternative configurations and color/threshold transformations have separate reported scores. The dataset description specifies training and validation partitions; the source’s later “test accuracy” tables do not by themselves establish a separately held-out test set.",
-      "review_id": "P20C-C16",
-      "review_scope": "Targeted public quantitative claim and model-role/architecture review, not a fresh whole-paper review or numerical reproduction.",
-      "review_status": "manual_source_reviewed",
-      "reviewed_at": "2026-12-11T01:23:37.023448+00:00",
-      "schema_version": 1,
-      "source": {
-        "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
-        "pdf_pages": 12,
-        "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
-        "source_version_id": "doi:10.1007/978-3-030-29516-5_64"
-      },
-      "summary_source_sha256": "147b2ff1c148508b5ae94b2deda2d5e613628607ce2a5849e4e1792be6085972",
-      "target_pages_read": [
-        3,
-        4,
-        7,
-        8,
-        9,
-        10
-      ],
-      "title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning"
-    },
-    "model_usage": [
-      {
-        "model_type": "cnn",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "doi:10.1007/978-3-030-29516-5_64",
-            "source": {
-              "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
-              "pdf_pages": 12,
-              "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
-              "source_version_id": "doi:10.1007/978-3-030-29516-5_64"
-            },
-            "pdf_page": 7,
-            "quote": "The architecture, as described, consists of two convolutional “blocks” each with\nConvolutional, ReLu and Pooling layers will now be tuned to determine better models\nfor the LIGO data.",
-            "reviewed_at": "2026-12-11T01:23:37.023448+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "doi:10.1007/978-3-030-29516-5_64",
-            "source": {
-              "asset_id": "sha256:eda973e9620515e95d093e6f66179cd93fb6d3faaccb55acd3010119c2c02ff1",
-              "pdf_pages": 12,
-              "source_url": "https://doi.org/10.1007/978-3-030-29516-5_64",
-              "source_version_id": "doi:10.1007/978-3-030-29516-5_64"
-            },
-            "pdf_page": 8,
-            "quote": "Revisiting our original network, we got a validation accuracy of 99.70% and loss 0.046.",
-            "reviewed_at": "2026-12-11T01:23:37.023448+00:00"
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 0,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W2969277515",
-      "source_title": "Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T06:19:45+00:00"
-    },
-    "bibtex": "@article{doi:10.1007/978-3-030-29516-5_64,\n  title = {Characterizing High Level LIGO Gravitational Wave Data Using Deep Learning},\n  author = {Lavika Goel and J. Mukherjee},\n  year = {2019},\n  doi = {10.1007/978-3-030-29516-5_64},\n  url = {https://doi.org/10.1007/978-3-030-29516-5_64}\n}"
   },
   {
     "entry_id": "luo2020extraction",
