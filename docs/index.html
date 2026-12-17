@@ -7,6 +7,12 @@
     <title>Survey4GWML — Gravitational Wave Machine Learning Literature Database</title>
     <meta name="description" content="A curated database of research on gravitational-wave detection and analysis using machine learning, with methods, validation evidence and registered PDF sources.">
 
+    <meta name="reader-index" content="7a0a8d432decdbcf6727601453fef37b230e68c7e8a9cf503e81737e67c7ddde">
+    <!-- Empty service settings enable email drafts. Topic alerts always stay in this browser. -->
+    <meta name="feedback-api" content="https://survey4gwml-feedback.iphysresearch.workers.dev">
+    <meta name="feedback-turnstile-key" content="0x4AAAAAAG0aRRxEpeQDHUm-">
+    <link rel="stylesheet" href="assets/feedback.css?v=2f69b2ece42cef00">
+
     <!-- MathJax for LaTeX rendering -->
     <script>
         window.MathJax = {
@@ -226,6 +232,7 @@
         }
         .paper__links { font-size: 0.85rem; color: var(--site-muted); }
         .paper__links a { margin-right: 14px; }
+        body:not(.feedback-ready) [data-feedback-paper] { display: none; }
 
         /* Charts */
         .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
@@ -530,7 +537,7 @@
                 <p id="inclusionCoverage" style="margin-bottom: 12px;"></p>
                 <p style="margin-bottom: 12px;">Daily monitoring covers gr-qc and all astro-ph categories. The collection includes original methods, applications of established AI/ML models, and documents discussing AI/ML in gravitational-wave science. Source versions and page references support curation; publication metadata is checked against arXiv and Crossref.</p>
                 <details id="collectionPolicy" class="collection-policy" data-policy-version="2026-12-08-gw-ml-focused-collection"><summary>Collection scope and inclusion criteria</summary><div class="collection-policy__body"><p>Survey4GWML collects research and applications with a substantive GW–AI/ML focus, and reviews and forward-looking works that substantively treat this topic. Algorithmic novelty and new experimental results are not universal requirements.</p><ul><li><strong>Research and applications.</strong> Include both new methods and applications of established AI/ML models to gravitational-wave problems. Direct use of a mature model is eligible; a new architecture or substantial algorithmic modification is not required. The qualifying ML application must be a substantive part of the work’s contribution, rather than an incidental dependency in a general observational report.</li><li><strong>Reviews and forward-looking documents.</strong> Reviews, white papers, roadmaps and proposals are eligible for substantive treatment of GW–AI/ML, even without a new algorithm or experiment. Broad astronomy or physics overviews are excluded when ML appears only incidentally; a bibliography citation or isolated concrete ML example alone is insufficient.</li><li><strong>Scientific and methodological scope.</strong> Coverage includes detection, inference, waveform modeling, detector characterization, populations, multimessenger studies and related GW physics. Neural networks, hidden Markov models, symbolic regression, learned surrogates, support vector machines (SVM) and gradient-boosted trees such as XGBoost are AI/ML methods. Established SVM or XGBoost applications are eligible without a new algorithm. Real data, simulations, reference waveforms and relevant physical observables are valid settings.</li><li><strong>Traceable evidence.</strong> Normal automatic admission requires an identifiable full text, its registered PDF version and source passages with page numbers. Research records document the method used and the corresponding GW analysis. Discussion documents cite the relevant GW and AI/ML discussion; they are not required to supply experimental evidence.</li><li><strong>Validation context.</strong> Inclusion does not endorse every claim. Classification, simulated injections, actual searches and known-event fits are described separately. Missing information about data splits, tuning or independent evaluation is marked unverified. Plans and reviews are labeled as discussion, not as completed validation.</li><li><strong>Publication status and deduplication.</strong> Preprints, journal and conference papers, doctoral dissertations, master’s and bachelor’s theses, and relevant written reports are eligible when they establish a GW–AI/ML use or substantive discussion. There is no citation-count, venue or year threshold. Standalone presentation slides, seminar decks and course slide decks are excluded; an associated thesis or paper is assessed separately. Preprint and published versions are linked and deduplicated. A DOI alone does not establish journal publication.</li><li><strong>Exclusions, pending cases and editorial decisions.</strong> Exclude work without a GW–AI/ML connection, including ordinary physical modeling or standard numerical inference with no AI/ML use or discussion. Missing full text or unresolved scope is tracked for review. Explicit editorial inclusion decisions are retained, with any missing full-text evidence clearly identified.</li><li><strong>Adjacent black-hole, gravity and cosmology research.</strong> General black-hole formation, static-metric solvers or non-GW cosmological inference are excluded when their GW connection is only introductory motivation or a passing citation. A concrete GW–AI/ML application or substantive explanation of a GW–AI/ML use is required; a new GW experiment is not required for a genuine discussion.</li><li><strong>Signal processing and numerical inference.</strong> Per-record EMD/HHT/tvf-EMD, ordinary local least-squares tracking, fixed Hough voting, Burg/LSL whitening, Wiener filters and routine recursive spectral estimation do not by themselves establish AI/ML. An additional qualifying learned component or substantive GW–AI/ML discussion can make a work eligible. Singular value decomposition (SVD), including a basis fitted to a waveform ensemble, does not by itself establish AI/ML eligibility. Ordinary SVD/empirical-interpolation representations with spline or polynomial coefficient fits alone are not an admission basis. SVM (support vector machines) remains an eligible ML method. A work using SVD alongside an independently evidenced qualifying AI/ML component or substantive GW–AI/ML discussion remains eligible; do not transfer Gaussian-process evidence from a remnant model to a different waveform model.</li><li><strong>Differentiable physical optimization.</strong> Automatic differentiation, gradient updates or simulated annealing used only to fit physical waveform parameters do not by themselves establish an AI/ML application. The work needs an identifiable qualifying AI/ML component or substantive GW–AI/ML discussion; using a machine-learning software library alone is insufficient.</li><li><strong>Discussion must identify a concrete AI/ML use.</strong> A brief statement that ML searches exist is insufficient without explaining a concrete learned input/output, method component or scientifically motivated AI/ML use in GW science. A BayesWave-only future workflow without an identified qualifying learning component is also insufficient. A short passage may establish the method within a substantively GW–ML-focused contribution; algorithmic novelty and a completed experiment are not universal requirements. An isolated passage in a broad catalogue or overview is insufficient on its own. A list of GW task names or a transferability example in a review of another field does not by itself establish substantive GW–AI/ML discussion; the text must explain a concrete GW–ML method, component, learned input/output or scientific use. This does not exclude cross-domain work with an actual GW experiment or substantive GW–ML methodological discussion.</li><li><strong>Independent qualifying basis.</strong> GP/GPR (including Gaussian-process regression, Gaussian-process priors, GP waveform/remnant surrogates and GP-based population models), PCA and SVD do not independently establish collection eligibility. Their combinations, such as GP plus PCA or GP plus SVD, are also insufficient on their own. Retain a work when the source establishes another qualifying AI/ML use or substantive GW–AI/ML discussion, such as neural networks, normalizing flows, SVM, tree-based learning or HMM. Merely citing another model or relabeling GP/PCA as generic machine learning is insufficient. This is a collection-scope boundary, not a claim that GP or PCA are scientifically invalid or outside machine learning. The rule applies to research, applications, theses and discussion documents; no new experiment is required for a genuine independent discussion.</li><li><strong>Substantive GW–ML focus.</strong> GW–AI/ML must be a substantive subject or a central method studied, applied or evaluated by the work. Exclude general event catalogues, collaboration observation reports, detector-performance summaries and broad astronomy/physics overviews when their AI/ML connection is only an auxiliary pipeline component, imported ML-derived catalogue measurement, optional disabled module, background comparison or incidental outlook. A concrete ML sentence alone does not override this focus requirement. Retain research on established ML applications and reviews, theses or plans with substantive GW–ML treatment; neither a new algorithm nor a new experiment is required. Judge the actual contribution, not author count, collaboration authorship, title keywords, citation count or publication venue. Ordinary physical mixture fits, posterior-density smoothing or routine statistical proposals in a physics analysis are not by themselves a GW–ML-focused contribution; papers studying density estimation as their GW learning/classification method remain eligible.</li></ul><p class="collection-policy__date">Policy updated <time datetime="2026-12-08">2026-12-08</time>.</p></div></details>
-                <p style="margin-bottom: 12px;">The database is maintained by <a href="https://iphysresearch.github.io/hewang-group/">He Wang's research group</a> at <a href="https://ictp-ap.org/" target="_blank" rel="noopener">ICTP-AP</a>, <a href="https://www.ucas.ac.cn/" target="_blank" rel="noopener">UCAS</a>. For questions or contributions, contact <a href="mailto:hewang@ucas.ac.cn">hewang@ucas.ac.cn</a>.</p>
+                <p style="margin-bottom: 12px;">The database is maintained by <a href="https://iphysresearch.github.io/hewang-group/">He Wang's research group</a> at <a href="https://ictp-ap.org/" target="_blank" rel="noopener">ICTP-AP</a>, <a href="https://www.ucas.ac.cn/" target="_blank" rel="noopener">UCAS</a>. For questions or contributions, contact <a id="feedback-contact" href="mailto:hewang@ucas.ac.cn">hewang@ucas.ac.cn</a>.</p>
                 <p style="margin-bottom: 12px;">The earlier static survey and reading guide was archived on <time datetime="2026-12-01">1 December 2026</time>. It is preserved as a historical snapshot: <a href="https://iphysresearch.github.io/Survey4GWML/archive/2026-12-01/">open the archived survey</a>.</p>
                 <p>Source code and data: <a href="https://github.com/iphysresearch/Survey4GWML" target="_blank">github.com/iphysresearch/Survey4GWML</a></p>
             </div>
@@ -562,6 +569,171 @@
         </div>
     </div>
 
+    <button type="button" id="feedback-launcher" aria-haspopup="dialog" aria-controls="feedback-dialog" aria-label="Ask, follow papers or send feedback" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17H3V4H21V17H12L6 21V17Z M7 10h2l1-3 3 7 1-4h3"/></svg>
+        <span>Ask &amp; feedback</span><b id="feedback-unread" hidden></b>
+    </button>
+
+    <dialog id="feedback-dialog" class="mathjax_ignore" aria-labelledby="feedback-heading">
+        <div class="feedback-header">
+            <svg viewBox="0 0 36 30" aria-hidden="true"><path d="M1 15H5Q7 10 9 15T13 15Q15 4 17 15T21 15Q23 -9 25 15T29 15Q30 9 32 15H35"/></svg>
+            <h2 id="feedback-heading">Survey4GWML</h2>
+            <button type="button" id="feedback-close" aria-label="Close feedback">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div class="feedback-content">
+            <div id="feedback-home">
+                <p class="feedback-prompt" tabindex="-1"><strong>How can we help?</strong>
+                    <span id="feedback-intro"></span>
+                </p>
+                <div id="feedback-reader" hidden>
+                    <button type="button" id="feedback-open-ask">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3zM6 11h3l1-3 3 6 1-3h4"/></svg>
+                        Ask the catalogue
+                    </button>
+                    <button type="button" id="feedback-open-alerts">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3zM10 20q2 2 4 0"/></svg>
+                        Paper alerts
+                    </button>
+                </div>
+                <button type="button" data-feedback-kind="correction">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4L20 8L8 20H4ZM13 7L17 11"/></svg>
+                    <span>Report a correction<small>Flag a problem with an entry</small></span>
+                </button>
+                <button type="button" data-feedback-kind="suggestion">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19V21H5ZM8 8H16M12 12V18M9 15H15"/></svg>
+                    <span>Suggest a paper<small>Share an arXiv ID, DOI or link</small></span>
+                </button>
+                <button type="button" data-feedback-kind="publication">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11A8 8 0 0 1 18 6L20 9M20 4V9H15M20 13A8 8 0 0 1 6 18L4 15M4 20V15H9"/></svg>
+                    <span>Update a publication<small>Add a DOI, journal or newer version</small></span>
+                </button>
+                <button type="button" data-feedback-kind="other">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V17H11L5 21V17H3ZM7 9H17M7 13H13"/></svg>
+                    <span>Leave a message<small>Site issues, questions and ideas</small></span>
+                </button>
+                <button type="button" id="feedback-resume" hidden>Resume draft</button>
+                <button type="button" id="feedback-last" hidden>View latest receipt</button>
+            </div>
+
+            <section id="feedback-ask" hidden>
+                <div class="reader-nav">
+                    <button type="button" data-reader-home>‹ All topics</button>
+                    <button type="button" id="feedback-clear" hidden>Clear chat</button>
+                </div>
+                <p class="feedback-prompt" tabindex="-1"><strong>Ask the catalogue</strong>
+                    Search by topic, year, DOI or arXiv ID. Your questions stay in this tab.
+                </p>
+                <div id="feedback-examples">
+                    <button type="button">Latest LISA papers</button>
+                    <button type="button">How many BBH papers in 2025?</button>
+                    <button type="button">Which papers use CNNs for detection?</button>
+                </div>
+                <div id="feedback-chat" role="log" aria-label="Catalogue answers"></div>
+                <form id="feedback-query" autocomplete="off">
+                    <input id="feedback-question" maxlength="400" required aria-label="Ask the catalogue" placeholder="Ask in English or Chinese" dir="auto">
+                    <button type="submit" aria-label="Ask question">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+                    </button>
+                </form>
+                <small id="feedback-snapshot"></small>
+            </section>
+
+            <section id="feedback-alerts" hidden>
+                <button type="button" data-reader-home>‹ All topics</button>
+                <p class="feedback-prompt" tabindex="-1"><strong>New paper alerts</strong>
+                    <span>Choose topics to see new matches when you return. Your choices stay in this browser and are lost if you clear site data.</span>
+                </p>
+                <div id="feedback-new-works" hidden></div>
+                <form id="feedback-follow" autocomplete="off">
+                    <fieldset>
+                        <div id="feedback-topics"><fieldset><legend>Tasks</legend><label><input type="checkbox" name="topic" value="detection"><span>Detection</span></label><label><input type="checkbox" name="topic" value="parameter_estimation"><span>Parameter estimation</span></label><label><input type="checkbox" name="topic" value="waveform_modeling"><span>Waveform modeling</span></label><label><input type="checkbox" name="topic" value="data_quality"><span>Data quality &amp; noise</span></label></fieldset><fieldset><legend>Sources &amp; signals</legend><label><input type="checkbox" name="topic" value="bbh"><span>Binary black holes</span></label><label><input type="checkbox" name="topic" value="bns"><span>Binary neutron stars</span></label><label><input type="checkbox" name="topic" value="emri"><span>EMRIs</span></label><label><input type="checkbox" name="topic" value="stochastic"><span>Stochastic backgrounds</span></label></fieldset><fieldset><legend>Detectors</legend><label><input type="checkbox" name="topic" value="lisa"><span>LISA</span></label><label><input type="checkbox" name="topic" value="taiji"><span>Taiji</span></label><label><input type="checkbox" name="topic" value="tianqin"><span>TianQin</span></label><label><input type="checkbox" name="topic" value="pta"><span>Pulsar timing arrays</span></label><label><input type="checkbox" name="topic" value="lvk"><span>LIGO · Virgo · KAGRA</span></label></fieldset><fieldset><legend>Models</legend><label><input type="checkbox" name="topic" value="cnn"><span>CNNs</span></label><label><input type="checkbox" name="topic" value="normalizing_flow"><span>Normalizing flows</span></label><label><input type="checkbox" name="topic" value="transformer"><span>Transformers</span></label></fieldset></div>
+                        <p id="feedback-follow-error" role="alert" hidden></p>
+                        <button type="submit" id="feedback-follow-submit" class="feedback-primary">Follow in this browser</button>
+                    </fieldset>
+                </form>
+                <p id="feedback-follow-result" role="status" tabindex="-1"></p>
+                <button type="button" id="feedback-manage" hidden>Change topics</button>
+                <button type="button" id="feedback-forget" hidden>Stop following in this browser</button>
+            </section>
+
+            <form id="feedback-form" autocomplete="off" hidden>
+                <fieldset>
+                    <button type="button" id="feedback-back">‹ All topics</button>
+                    <p class="feedback-prompt" tabindex="-1"><strong id="feedback-topic"></strong>
+                        <span id="feedback-prompt"></span>
+                    </p>
+                    <div id="feedback-picker" hidden>
+                        <label for="feedback-search">Which paper?</label>
+                        <input id="feedback-search" type="search" placeholder="Title, arXiv ID or DOI" maxlength="250" aria-controls="feedback-results">
+                        <div id="feedback-results" aria-live="polite"></div>
+                    </div>
+                    <div id="feedback-paper" hidden>
+                        <strong id="feedback-title"></strong>
+                        <small id="feedback-ids"></small>
+                        <button type="button" id="feedback-change">Change paper</button>
+                        <button type="button" id="feedback-switch"></button>
+                    </div>
+                    <label id="feedback-field-label" hidden>What needs correcting?
+                        <select id="feedback-field">
+                            <option>AI-generated summary</option>
+                            <option>Classification</option>
+                            <option>Why included</option>
+                            <option>Authors or title</option>
+                            <option>BibTeX or DOI</option>
+                            <option>Abstract</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label><span id="feedback-message-label">Your message</span>
+                        <textarea id="feedback-message" dir="auto" rows="4" maxlength="4000" required></textarea>
+                    </label>
+                    <div id="feedback-duplicate" hidden>
+                        <p role="status"></p>
+                        <button type="button" id="feedback-update">Update this publication</button>
+                        <button type="button" id="feedback-correct">Report a correction</button>
+                    </div>
+                    <label id="feedback-email-label" hidden>Contact email for the team (optional)
+                        <input id="feedback-email" type="email" maxlength="254" autocomplete="email">
+                    </label>
+                    <label class="feedback-trap" aria-hidden="true">Leave this blank
+                        <input id="feedback-website" tabindex="-1" autocomplete="off">
+                    </label>
+                    <small id="feedback-privacy"></small>
+                    <div id="feedback-challenge"></div>
+                    <p id="feedback-error" role="alert" hidden></p>
+                    <button type="submit" class="feedback-primary" id="feedback-submit"></button>
+                    <button type="button" id="feedback-fallback" hidden>Prepare email instead</button>
+                </fieldset>
+            </form>
+
+            <div id="feedback-draft" hidden>
+                <button type="button" id="feedback-edit">‹ Edit message</button>
+                <p class="feedback-prompt" tabindex="-1"><strong>Email draft ready</strong>
+                    Nothing has been sent. Send this draft from your email account to <span id="feedback-address"></span>.
+                </p>
+                <label>Message to copy<textarea id="feedback-body" rows="7" readonly></textarea></label>
+                <small id="feedback-long" hidden>This draft may be too long for an email link. Copy it and paste it into the email body.</small>
+                <button type="button" id="feedback-copy">Copy message</button>
+                <a class="feedback-primary" id="feedback-mailto">Open email app</a>
+            </div>
+
+            <div id="feedback-sent" hidden>
+                <p class="feedback-prompt" tabindex="-1"><strong>Feedback received</strong>
+                    Your reference is <b id="feedback-id"></b>. <span id="feedback-ack"></span>
+                </p>
+                <p>Save your private link to check replies and add information. Anyone with this link can access your request.</p>
+                <a id="feedback-receipt" class="feedback-primary" target="_blank" rel="noopener noreferrer">Open private receipt</a>
+                <button type="button" id="feedback-copy-link">Copy private link</button>
+                <button type="button" id="feedback-new">New message</button>
+            </div>
+            <p id="feedback-status" role="status"></p>
+        </div>
+    </dialog>
+    <script src="assets/catalogue-answers.js?v=55ead9d6824fd3b2"></script>
+    <script src="assets/reader.js?v=0ca855aa63bd7186"></script>
+    <script src="assets/feedback.js?v=83850c29aacc5d64"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script src="assets/chart-export.js?v=762089d7f4389736"></script>
     <script>
@@ -572,7 +744,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = '3e0a580096905c6b';
+        const DATA_VERSION = '848c29b40f8c97ae';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -609,6 +781,11 @@
             renderStatisticsTables();
             renderRankings();
             window.SurveyChartExport?.attach({charts: chartInstances, statistics});
+            try {
+                window.SurveyFeedback?.attach(allPapers, DATA_VERSION);
+            } catch {
+                console.warn('Feedback unavailable. See About for the contact address.');
+            }
             setupRankingAlignment();
             document.getElementById('loading').style.display = 'none';
                 console.log('=== Initialize complete ===');
@@ -691,6 +868,7 @@
                         ${p.arxiv_id ? `<a href="https://arxiv.org/abs/${p.arxiv_id}" target="_blank">arXiv:${p.arxiv_id}</a>` : ''}
                         ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank">DOI</a>` : ''}
                         <a href="#" onclick="shareLink('${p.entry_id.replace(/'/g, "\\'")}'); return false;">Share</a>
+                        <button type="button" data-feedback-paper="${escapeHTML(p.entry_id)}" aria-haspopup="dialog">Report a correction</button>
                     </div>
                 </li>
             `).join('');
@@ -1175,6 +1353,7 @@
                 <div class="paper__links">
                     ${paper.arxiv_id ? `<a href="https://arxiv.org/abs/${escapeHTML(paper.arxiv_id)}" target="_blank" rel="noopener">arXiv:${escapeHTML(paper.arxiv_id)}</a>` : ''}
                     ${paper.doi ? `<a href="https://doi.org/${escapeHTML(paper.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}
+                    <button type="button" data-feedback-paper="${escapeHTML(paper.entry_id)}" aria-haspopup="dialog">Report a correction</button>
                 </div>
 
                 ${renderInclusionRationale(paper)}
