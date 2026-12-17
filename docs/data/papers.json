@@ -60251,12 +60251,44 @@
     "abstract": "A common task in physics and astronomy is studying which of the competing hypotheses the data prefer. This is usually done by computing the Bayes factor between the two hypotheses, and either interpreting it in terms of the posterior odds or as a ranking statistic for a frequentist p-value test. Here we describe a relationship between the Bayes factor and its distributions under the two competing hypotheses, called the Bayes factor-Bayes factor (B-B) relationship, expressed as a diagnostic plot. Using examples from gravitational wave (GW) astronomy, we demonstrate how the B-B plot can validate the accuracy of Bayes factor calculations. The B-B relationship may also be useful for estimating background distributions of the Bayes factor at low computational cost, even analytically in some cases. We apply this technique in the context of wave-optics lensing of GWs, extrapolating the background distribution from GWTC4 to put a rough bound of $\\lesssim 4.1 \\sigma$ on the statistical significance of GW231123.",
     "arxiv_id": "2605.10333",
     "doi": "10.1103/wv11-h53b",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2605.10333v2",
+        "asset_id": "sha256:bbd1ccecd4ff5a7782e3249c3a819b118c098b6c03296a96efa25cd307120449",
+        "doi": "10.1103/wv11-h53b",
+        "identity_basis": "INSPIRE 3154273 assigns the short title to APS and the title beginning B-B plot to the exact arXiv work. The unique single-author v2 byline and the description of the diagnostic Bayes factor plot support the link to the same DOI.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Barsode-identity.json",
+        "identity_receipt_sha256": "bd80353ddb4663ef31ce4d00ca0f65aeef531b303a03339c1e93cc25c78c6228",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/wv11-h53b",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2605.10333v2",
+        "title": "Tool for accurate model selection using Bayes factors"
+      }
+    ],
     "url": "https://arxiv.org/abs/2605.10333",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "064045",
+      "checked_at": "2026-12-17T13:30:44.243255+00:00",
+      "date": "2026-09-09",
+      "dates": {
+        "published": "2026-09-09",
+        "published-online": "2026-09-09"
+      },
+      "doi": "10.1103/wv11-h53b",
+      "identity_basis": "doi_title_author",
+      "issue": "6",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/wv11-h53b",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "114",
+      "year": 2026
+    },
     "is_relevant": true,
     "relevance_confidence": 0.92,
     "document_role": "primary_research",
@@ -60364,8 +60396,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-05-11",
     "arxiv_date_source": "https://arxiv.org/abs/2605.10333",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 114, 064045 - Published 9 September, 2026",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 114, 6, 064045",
     "validation_type": "simulated_injection",
     "experiment_type": [
       "known_event_demo",
@@ -60878,7 +60910,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-10T06:19:45+00:00"
     },
-    "bibtex": "@article{arxiv:2605.10333,\n  title = {B-B plot: A Tool for Accurate Model Selection Using Bayes factors},\n  author = {Ankur Barsode},\n  year = {2026},\n  eprint = {2605.10333},\n  archivePrefix = {arXiv},\n  doi = {10.1103/wv11-h53b},\n  url = {https://arxiv.org/abs/2605.10333}\n}"
+    "bibtex": "@article{arxiv:2605.10333,\n  title = {B-B plot: A Tool for Accurate Model Selection Using Bayes factors},\n  author = {Ankur Barsode},\n  year = {2026},\n  eprint = {2605.10333},\n  archivePrefix = {arXiv},\n  doi = {10.1103/wv11-h53b},\n  journal = {Physical Review D},\n  volume = {114},\n  number = {6},\n  eid = {064045},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2605.10333}\n}"
   },
   {
     "entry_id": "arxiv:2605.11280v2",
@@ -71078,12 +71110,44 @@
     "abstract": "The galaxy catalog dark siren method aims to infer cosmological parameters from gravitational waves (GWs) without an electromagnetic counterpart by statistically marginalizing over possible host galaxies. The cross-correlation of GW sources and galaxies is a promising avenue for cosmological inference without requiring observed host galaxies, by leveraging 2-point statistics. We provide a detailed guide to the cross-correlation method, clarifying its relationship to standard dark siren techniques as well as the assumptions necessary to be able to use this formalism on GW data. We show that a 2x2 point cross-correlation analysis extends the angular part of the galaxy catalog method transformed to harmonic space, in which the unknown galaxy field is marginalized over rather than treated as fixed and uniform. Combined with the spectral sirens method, which encodes information from the GW rate evolution, mass distribution, and selection effects, one can perform an inference that leverages the joint constraining power of all dark siren methods. We also present a strategy to rigorously fold GW measurement errors into the likelihood. Using this method, we show that with a 2 Einstein Telescope + 1 Cosmic Explorer setup, the GW--galaxy cross-correlation part alone can jointly measure $H_0$ and $\\Omega_{m, 0}$ to $1\\%$ and $5\\%$ precision with just 2 years of data, demonstrating its potential as a precise and scalable inference technique in the next generation of GW and galaxy surveys. This is in contrast with canonical hierarchical Bayesian population inference techniques, which are known to scale poorly with the precision and catalog size expected of next-generation GW experiments. Because the cross-correlation method implicitly requires large-number statistics, a GW--galaxy cross-correlation measurement is not possible with current GW catalogs.",
     "arxiv_id": "2603.13053",
     "doi": "10.1103/295h-s6ss",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2603.13053v3",
+        "asset_id": "sha256:1578a1419a82423f4f4d911c094c31f03742f9ce8640f650178d8ef6ee4d4cdc",
+        "doi": "10.1103/295h-s6ss",
+        "identity_basis": "INSPIRE 3129151 identifies APS and arXiv title variants differing by A, and the same DOI, for the same two authors. The registered v3 byline, title, galaxy-catalog dark siren task and arXiv page stamp agree. The manuscript date of 19 October differs from the v3 stamp of 16 October and is not used as a publication date.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Cheng-identity.json",
+        "identity_receipt_sha256": "c76b94706c56adfd192b9a057544ce90643a6d27bdbdcab7e7ce69843b7069f4",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/295h-s6ss",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2603.13053v3",
+        "title": "Unified harmonic framework for dark siren cosmology"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2603.13053v3",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "123514",
+      "checked_at": "2026-12-17T13:23:28.363309+00:00",
+      "date": "2026-12-01",
+      "dates": {
+        "published": "2026-12-01",
+        "published-online": "2026-12-01"
+      },
+      "doi": "10.1103/295h-s6ss",
+      "identity_basis": "doi_title_author",
+      "issue": "12",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/295h-s6ss",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "114",
+      "year": 2026
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -71153,8 +71217,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-03-13",
     "arxiv_date_source": "https://arxiv.org/abs/2603.13053",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 114 (2026), 123514",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 114, 12, 123514",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -71203,7 +71267,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{arxiv:2603.13053,\n  title = {A unified harmonic framework for dark siren cosmology},\n  author = {April Qiu Cheng and Jonathan Gair},\n  year = {2026},\n  eprint = {2603.13053},\n  archivePrefix = {arXiv},\n  doi = {10.1103/295h-s6ss},\n  url = {https://arxiv.org/pdf/2603.13053v3}\n}"
+    "bibtex": "@article{arxiv:2603.13053,\n  title = {A unified harmonic framework for dark siren cosmology},\n  author = {April Qiu Cheng and Jonathan Gair},\n  year = {2026},\n  eprint = {2603.13053},\n  archivePrefix = {arXiv},\n  doi = {10.1103/295h-s6ss},\n  journal = {Physical Review D},\n  volume = {114},\n  number = {12},\n  eid = {123514},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2603.13053v3}\n}"
   },
   {
     "entry_id": "arxiv:2603.12032",
@@ -73453,13 +73517,45 @@
     "date": "",
     "abstract": "The gravitational-wave (GW) detections reported by the LIGO-Virgo-KAGRA (LVK) collaboration have so far been consistent with quasi-circular compact binary coalescences (CBCs). Nevertheless, a small fraction of binaries driven to merge through dynamical interactions in dense stellar environments or in field triples may retain measurable orbital eccentricity when entering the sensitive frequency band of LVK detectors. Confident measurement of eccentricity in the LVK band would provide strong evidence for such dynamically driven mergers; however, eccentric gravitational-waveform models are computationally expensive, and performing production-level inference on all detected signals is not an efficient use of resources when eccentric signals are expected to be rare. An intermediate step between detection and analysis, in which the signal is assessed for the potential presence of eccentricity, could provide quick recommendations for which signals should undergo full eccentric inference. We apply the wavelet scattering transform (WST) to a large set of synthetic waveforms in realistic noise and assess its discriminatory power using simple linear and shallow neural-network classifiers. We find that the WST representation enables effective discrimination between eccentric and quasi-circular binaries and provides a compact multi-scale representation of GW signals. Our approach achieves ~64% percent detection accuracy at a false alarm rate of 10%, with an AUC of 0.844 and an average precision of 0.876. We also examine the ability of our classifiers to distinguish eccentricity from spin-induced precession and find robust performance across a range of spin-precession magnitudes.",
     "arxiv_id": "2602.24079",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/fpzz-8mzh",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2602.24079v2",
+        "asset_id": "sha256:de41e8f0f2ca6910eeb7580d99d5121ba70f8e2516308fe978a8ebc456761734",
+        "doi": "10.1103/fpzz-8mzh",
+        "identity_basis": "INSPIRE 3124289 attributes the title starting with The to arXiv and the shorter form to APS. The three names interleaved with affiliations on v2 agree with the DOI and archive record in order. Both concern classification of eccentricity with the wavelet scattering transform. Keep the raw accented first surname and the dated manuscript separate from the version stamp.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Canizares-identity.json",
+        "identity_receipt_sha256": "da8bced615699556d7f2c06fad77eecd0e8a636a1630f75a600c4da3e25392cc",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/fpzz-8mzh",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2602.24079v2",
+        "title": "Shape of eccentricity: Rapid classification of eccentric binaries with the wavelet scattering transform"
+      }
+    ],
     "url": "https://arxiv.org/abs/2602.24079",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "083010",
+      "checked_at": "2026-12-17T13:30:22.156748+00:00",
+      "date": "2026-10-05",
+      "dates": {
+        "published": "2026-10-05",
+        "published-online": "2026-10-05"
+      },
+      "doi": "10.1103/fpzz-8mzh",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/fpzz-8mzh",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "114",
+      "year": 2026
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -73548,8 +73644,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-02-27",
     "arxiv_date_source": "https://arxiv.org/abs/2602.24079",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 114, 083010, 2026",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 114, 8, 083010",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -73732,14 +73828,14 @@
     "model_usage_corrections": [],
     "citation": {
       "status": "matched",
-      "citation_count": 0,
+      "citation_count": 1,
       "source": "OpenAlex",
-      "source_url": "https://openalex.org/W7167419898",
-      "source_title": "The Shape of Eccentricity: Rapid Classification of Eccentric Binaries with the Wavelet Scattering Transform",
-      "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-10T06:19:45+00:00"
+      "source_url": "https://openalex.org/W7133207534",
+      "source_title": "Shape of eccentricity: Rapid classification of eccentric binaries with the wavelet scattering transform",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{arxiv:2602.24079,\n  title = {The Shape of Eccentricity: Rapid Classification of Eccentric Binaries with the Wavelet Scattering Transform},\n  author = {P. Cañizares and Seppe J. Staelens and I. Romero-Shaw},\n  year = {2026},\n  eprint = {2602.24079},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2602.24079}\n}"
+    "bibtex": "@article{arxiv:2602.24079,\n  title = {The Shape of Eccentricity: Rapid Classification of Eccentric Binaries with the Wavelet Scattering Transform},\n  author = {P. Cañizares and Seppe J. Staelens and I. Romero-Shaw},\n  year = {2026},\n  eprint = {2602.24079},\n  archivePrefix = {arXiv},\n  doi = {10.1103/fpzz-8mzh},\n  journal = {Physical Review D},\n  volume = {114},\n  number = {8},\n  eid = {083010},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2602.24079}\n}"
   },
   {
     "entry_id": "arxiv:2602.23460v1",
@@ -78398,12 +78494,44 @@
     "abstract": "Detecting the stochastic gravitational wave background (SGWB) from our Universe under the inflationary era is one of the primary scientific objectives of DECi-hertz Interferometer Gravitational wave Observatory (DECIGO), a space-borne gravitational wave detector sensitive in the 0.1Hz frequency band. This frequency band is dominated by the gravitational waves from inspiraling compact object binaries. Subtracting these signals is necessary to search for the primordial SGWB. In this paper, we assess the feasibility of the subtraction of such binary signals by employing the population model inferred from the latest gravitational wave event catalogue of the LIGO-Virgo-KAGRA Collaboration. We find that the projection scheme, which was originally proposed by Cutler&Harms (2005), is necessary to reduce the binary signals to the level where DECIGO can detect the primordial background.",
     "arxiv_id": "2601.18378",
     "doi": "10.1103/vvg3-6vt2",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2601.18378v3",
+        "asset_id": "sha256:48926bbf6b88661d4f6acf9cc1853d3c97dbbf0050f2d434f7d5f301638fc1e8",
+        "doi": "10.1103/vvg3-6vt2",
+        "identity_basis": "INSPIRE 3111483 connects both titles, the sole author, DOI and archive work. The journal uses the before astrophysical. The registered v3 page labels the report RESCEU-3/26 and discusses compact binary foreground subtraction for DECIGO.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Yamamoto-identity.json",
+        "identity_receipt_sha256": "a09a9e55a7baf20b396406af4390e40bc40d3975e2abdba154c307221761fea3",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/vvg3-6vt2",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2601.18378v3",
+        "title": "Assessing the astrophysical foreground subtraction in DECIGO using compact binary populations inferred from the first part of the LIGO-Virgo-KAGRA’s fourth observation run"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2601.18378v3",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "043065",
+      "checked_at": "2026-12-17T13:31:39.138688+00:00",
+      "date": "2026-08-25",
+      "dates": {
+        "published": "2026-08-25",
+        "published-online": "2026-08-25"
+      },
+      "doi": "10.1103/vvg3-6vt2",
+      "identity_basis": "doi_title_author",
+      "issue": "4",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/vvg3-6vt2",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "114",
+      "year": 2026
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -78479,8 +78607,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-01-26",
     "arxiv_date_source": "https://arxiv.org/abs/2601.18378",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 114, 043065 (2026)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 114, 4, 043065",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -78595,7 +78723,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1103/vvg3-6vt2,\n  title = {Assessing astrophysical foreground subtraction in DECIGO using compact binary populations inferred from the first part of the LIGO-Virgo-KAGRA’s fourth observation run},\n  author = {T. Yamamoto},\n  year = {2026},\n  eprint = {2601.18378},\n  archivePrefix = {arXiv},\n  doi = {10.1103/vvg3-6vt2},\n  url = {https://arxiv.org/pdf/2601.18378v3}\n}"
+    "bibtex": "@article{doi:10.1103/vvg3-6vt2,\n  title = {Assessing astrophysical foreground subtraction in DECIGO using compact binary populations inferred from the first part of the LIGO-Virgo-KAGRA’s fourth observation run},\n  author = {T. Yamamoto},\n  year = {2026},\n  eprint = {2601.18378},\n  archivePrefix = {arXiv},\n  doi = {10.1103/vvg3-6vt2},\n  journal = {Physical Review D},\n  volume = {114},\n  number = {4},\n  eid = {043065},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2601.18378v3}\n}"
   },
   {
     "entry_id": "arxiv:2601.18683",
@@ -79103,12 +79231,44 @@
     "abstract": "A primary bottleneck in modern FFT-based matched-filter searches for gravitational waves from compact binary coalescences is not raw processor throughput, but available memory bandwidth. Standard frequency-domain implementations, such as the FINDCHIRP algorithm, rely on streaming long template waveforms and data from main memory, which leads to significant processor stalling when template durations exceed cache capacities. In this work, we introduce \\textit{Ratio-Filter Dechirping} as a solution, an algorithmic restructuring of the matched filter that transforms the operation from a memory-bound Fast Fourier Transform (FFT) into a cache-efficient, compute-bound Finite Impulse Response (FIR) convolution. By utilizing a reference template to remove common orbital phase evolution, we produce slowly changing frequency-domain ratios that can be accurately implemented as short FIR filters. This method delivers a measured speedup of $8\\times$ for the core filtering loop used in offline searches and should enable $>10\\times$ for low-latency analysis. We find that this approach generalizes to a variety of searches that include physical features such as finite size effects, eccentricity, and precession. By dramatically reducing the computational cost of matched filtering, this approach enables the expansion of searches into dense or high-dimensional parameter spaces, such as those for eccentric or subsolar-mass signals, that are already limited by available computing budgets. Furthermore, this framework provides a natural path for hardware acceleration on GPU architectures.",
     "arxiv_id": "2601.18835",
     "doi": "10.1103/k21q-wp8f",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2601.18835v1",
+        "asset_id": "sha256:604bab1126f9bb91723306fdca939cd10ce2ac29cd3387141b0aba2e1dc9c93e",
+        "doi": "10.1103/k21q-wp8f",
+        "identity_basis": "INSPIRE 3112059 associates the APS short form and the arXiv title mentioning the memory wall and FFTs with the same DOI, archive identifier, and all three authors. Both corresponding abstracts and the registered v1 page describe restructuring the matched filter by ratio-filter dechirping.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Nitz-identity.json",
+        "identity_receipt_sha256": "4d1112b5d8de10f3e82b004b566a44031fc9cae51e2323ea6f274732e0d953cc",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/k21q-wp8f",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2601.18835v1",
+        "title": "Beyond FINDCHIRP for gravitational-wave matched-filter searches with ratio-filter dechirping"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2601.18835v1",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "082003",
+      "checked_at": "2026-12-17T13:31:16.144572+00:00",
+      "date": "2026-04-22",
+      "dates": {
+        "published": "2026-04-22",
+        "published-online": "2026-04-22"
+      },
+      "doi": "10.1103/k21q-wp8f",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/k21q-wp8f",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "113",
+      "year": 2026
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -79179,8 +79339,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-01-25",
     "arxiv_date_source": "https://arxiv.org/abs/2601.18835",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 113, 082003 (2026)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 113, 8, 082003",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -79254,7 +79414,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1103/k21q-wp8f,\n  title = {Beyond FINDCHIRP: Breaking the memory wall and optimal FFTs for Gravitational-Wave Matched-Filter Searches with Ratio-Filter Dechirping},\n  author = {A. Nitz and Keisi Kacanja and K. Soni},\n  year = {2026},\n  eprint = {2601.18835},\n  archivePrefix = {arXiv},\n  doi = {10.1103/k21q-wp8f},\n  url = {https://arxiv.org/pdf/2601.18835v1}\n}"
+    "bibtex": "@article{doi:10.1103/k21q-wp8f,\n  title = {Beyond FINDCHIRP: Breaking the memory wall and optimal FFTs for Gravitational-Wave Matched-Filter Searches with Ratio-Filter Dechirping},\n  author = {A. Nitz and Keisi Kacanja and K. Soni},\n  year = {2026},\n  eprint = {2601.18835},\n  archivePrefix = {arXiv},\n  doi = {10.1103/k21q-wp8f},\n  journal = {Physical Review D},\n  volume = {113},\n  number = {8},\n  eid = {082003},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2601.18835v1}\n}"
   },
   {
     "entry_id": "arxiv:2601.17882v1",
@@ -95394,12 +95554,44 @@
     "abstract": "Gravitational waves from binary black hole mergers allow us to test General Relativity in the strong-field, high-curvature regime. However, existing gravitational waves-based tests for this have so far assumed non-eccentric signal sources, limiting their range of applicability. In this work, we present pTEOBResumS, a new parametrized inspiral-merger-ringdown model for null tests of General Relativity incorporating both orbital eccentricity and spin precession, building on the effective-one-body model TEOBResumS-Dal\\'i. We introduce parametrized deviations from General Relativity both in the inspiral and the merger-ringdown regimes. We validate the model through parameter estimation of synthetic signals generated with the model itself or from numerical simulations, including of systems featuring physics beyond General Relativity. We thus establish the model's consistency, demonstrate its capability to identify effects beyond General Relativity, and gauge the impact of eccentricity on the recovery of deviation parameters. We then analyze a set of binary black hole events from the first three LIGO-Virgo-KAGRA observing runs, under either the eccentric, spin-aligned or precessing, quasi-circular hypotheses, searching for deviations in the remnant black hole's fundamental quasi-normal mode. We find no statistically significant evidence for such deviations in any of the events. We combine single event results either by multiplying likelihoods, or via a hierarchical procedure;consistent with previous works, we infer a mild preference for longer quasi-normal mode damping times than expected, though the limited event sample and potential systematics reduce the significance of this finding. We find no support for orbital eccentricity among the events, save for GW200129. An eccentric description is strongly favored for this event, although this result could be influenced by data quality issues.",
     "arxiv_id": "2511.19593",
     "doi": "10.1103/b11s-s7bk",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2511.19593v2",
+        "asset_id": "sha256:a8378c93df753c381b41ef9467d41b2e42dfb899261b6eedb044f8b339b18d57",
+        "doi": "10.1103/b11s-s7bk",
+        "identity_basis": "INSPIRE 3086351 connects the reordered APS and v2 preprint titles by DOI, arXiv stem, all seven authors and the same named pTEOBResumS model in the two abstracts. The v2 native text gives Nicol´o with a separate acute mark, versus the grave accent in metadata. Preserve the literal page and raw names. This identity review makes no claim about a second title under the same preprint ID.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Chiaramello-identity.json",
+        "identity_receipt_sha256": "1ffc61414ead0c90bb5d7b0fcdf40b6b586a2e7e062e996ec4faf9f64e56e758",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/b11s-s7bk",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2511.19593v2",
+        "title": "Theory-agnostic tests of general relativity with a new parametrized model for gravitational waves from eccentric, precessing binary black holes"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2511.19593v2",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "044004",
+      "checked_at": "2026-12-17T13:32:11.094446+00:00",
+      "date": "2026-08-03",
+      "dates": {
+        "published": "2026-08-03",
+        "published-online": "2026-08-03"
+      },
+      "doi": "10.1103/b11s-s7bk",
+      "identity_basis": "doi_title_author",
+      "issue": "4",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/b11s-s7bk",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "114",
+      "year": 2026
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -95479,8 +95671,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2025-11-24",
     "arxiv_date_source": "https://arxiv.org/abs/2511.19593",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 114 (2026), 044004",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 114, 4, 044004",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -95499,7 +95691,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2025,
+    "bibliographic_year": 2026,
     "first_publication": {
       "date": "2025-11-24",
       "precision": "day",
@@ -95574,7 +95766,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1103/b11s-s7bk,\n  title = {Parametrized model for gravitational waves from eccentric, precessing binary black holes: theory-agnostic tests of General Relativity with pTEOBResumS},\n  author = {D. Chiaramello and N. Cibrario and J. Lange and Koustav Chandra and R. Gamba and R. Bonino and A. Nagar},\n  year = {2025},\n  eprint = {2511.19593},\n  archivePrefix = {arXiv},\n  doi = {10.1103/b11s-s7bk},\n  url = {https://arxiv.org/pdf/2511.19593v2}\n}"
+    "bibtex": "@article{doi:10.1103/b11s-s7bk,\n  title = {Parametrized model for gravitational waves from eccentric, precessing binary black holes: theory-agnostic tests of General Relativity with pTEOBResumS},\n  author = {D. Chiaramello and N. Cibrario and J. Lange and Koustav Chandra and R. Gamba and R. Bonino and A. Nagar},\n  year = {2026},\n  eprint = {2511.19593},\n  archivePrefix = {arXiv},\n  doi = {10.1103/b11s-s7bk},\n  journal = {Physical Review D},\n  volume = {114},\n  number = {4},\n  eid = {044004},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2511.19593v2}\n}"
   },
   {
     "entry_id": "arxiv:2511.16861v1",
@@ -96112,13 +96304,45 @@
     "date": "2025-11-19",
     "abstract": "The LIGO-Virgo-KAGRA collaboration uses multiple independent search pipelines to detect gravitational waves, often resulting in multiple triggers (g-events) for a single astrophysical source. These triggers are grouped into superevents, raising a critical question for multimessenger astronomy: which g-event provides the most accurate sky localization for electromagnetic follow-up? Currently, the g-event with the highest signal-to-noise ratio (SNR) is selected, under the assumption that it should provide the best estimators of the source's parameters, including its location on the sky. Analysis of simulated signals reveals systematic deviations from this expectation. In particular, a false-alarm rate (FAR)-based selector performs slightly better than the SNR-based method, but introduces pipeline biases. We present a neural network-based selector trained on simulated signals to identify the g-event with the minimum searched area -- a metric quantifying localization accuracy. The network uses information (detector SNRs, FAR, and chirp mass) from all of the triggers associated with each astrophysical source and is designed to be pipeline-agnostic. Our results show that the neural network outperforms both traditional selectors, achieving a mean searched area ~2% smaller than the SNR-based selector. Unlike FAR-based selection, the neural network preserves the underlying distribution of pipeline contributions, avoiding systematic biases toward specific pipelines. The network can be trained in approximately one minute on a few thousand events and performs event selection instantaneously, making it suitable for low-latency applications. These results demonstrate that machine learning can enhance multimessenger astronomy capabilities while maintaining fairness across detection pipelines. We recommend implementing this approach for future observing runs.",
     "arxiv_id": "2511.14997v2",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/hsh6-64f4",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2511.14997v2",
+        "asset_id": "sha256:f0c2150b85156d05f7e4a279e7f91e1348370992f0d4ebc254ac2702a7ee50da",
+        "doi": "10.1103/hsh6-64f4",
+        "identity_basis": "INSPIRE 3084800 lists the arXiv title with A and the APS form without it. The registered v2 physical page 1 agrees with the APS form and all three authors. The abstract begins on physical page 2 and identifies the neural selector for the minimum searched area.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Baral-identity.json",
+        "identity_receipt_sha256": "9c824220a72641dd6a2def1c11012b39d9b0fd79c03808b3de0483012dc7d611",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/hsh6-64f4",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2511.14997v2",
+        "title": "Neural network approach to preferred event selection for low-latency gravitational-wave alerts"
+      }
+    ],
     "url": null,
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "063044",
+      "checked_at": "2026-12-17T13:36:22.747690+00:00",
+      "date": "2026-09-22",
+      "dates": {
+        "published": "2026-09-22",
+        "published-online": "2026-09-22"
+      },
+      "doi": "10.1103/hsh6-64f4",
+      "identity_basis": "doi_title_author",
+      "issue": "6",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/hsh6-64f4",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "114",
+      "year": 2026
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -96207,8 +96431,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2025-11-19",
     "arxiv_date_source": "https://arxiv.org/abs/2511.14997v2",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 114, 063044 (2026)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 114, 6, 063044",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -96227,7 +96451,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2025,
+    "bibliographic_year": 2026,
     "first_publication": {
       "date": "2025-11-19",
       "precision": "day",
@@ -96344,12 +96568,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 0,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W7203936189",
+      "source_title": "Neural network approach to preferred event selection for low-latency gravitational-wave alerts",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{arxiv:2511.14997v2,\n  title = {A Neural Network Approach to Preferred Event Selection for Low-Latency Gravitational-Wave Alerts},\n  author = {Pratyusava Baral and Cody Messick and Patrick Brady},\n  year = {2025},\n  eprint = {2511.14997v2},\n  archivePrefix = {arXiv}\n}"
+    "bibtex": "@article{arxiv:2511.14997v2,\n  title = {A Neural Network Approach to Preferred Event Selection for Low-Latency Gravitational-Wave Alerts},\n  author = {Pratyusava Baral and Cody Messick and Patrick Brady},\n  year = {2026},\n  eprint = {2511.14997v2},\n  archivePrefix = {arXiv},\n  doi = {10.1103/hsh6-64f4},\n  journal = {Physical Review D},\n  volume = {114},\n  number = {6},\n  eid = {063044},\n  publisher = {American Physical Society (APS)}\n}"
   },
   {
     "entry_id": "arxiv:2511.15796",
@@ -125312,12 +125539,44 @@
     "abstract": "Measurement of deviations in the Kerr metric using gravitational wave (GW) observations will provide a clear signal of new Physics. Previous studies have developed multiple parameterizations (e.g. ``bumpy\"spacetime) to characterize such deviations in extreme mass ratio inspirals (EMRI) and employed analyses based on the Fisher information matrix (FIM) formalism to quantify the constraining power of space-borne GW detectors like LISA and Tianqin, e.g., achieving a constraint sensitivity levels of $10^{-4} \\sim 10^{-2}$ on the dimensionless bumpy parameter $\\delta \\tilde{Q}$ under varying source configurations in analytical kluge waveform for LISA. In this paper, we advance prior analyses by integrating particle swarm optimization (PSO) with matched filtering under a restricted parameter search range to enforce a high probability of convergence for PSO. Our results reveal a significant number of degenerate peaks in the likelihood function over the signal parameter space with values that exceed the injected one. This extreme level of degeneracy arises from the involvement of the additional bumpy parameter $\\delta \\tilde{Q}$ in the parameter space and introduces systematic errors in parameter estimation. We show that these systematic errors can be mitigated using information contained in the ensemble of degenerate peaks, thereby restoring the reliability of astrophysical inferences about EMRI systems from GW observations. This study highlights the critical importance of accounting for such degeneracies, which are absent in FIM-based analyses, and points out future directions for improving EMRI data analysis.",
     "arxiv_id": "2506.21955",
     "doi": "10.1103/ng1f-ml7m",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2506.21955v2",
+        "asset_id": "sha256:ea3853a96f8e0bc32fe0cb169c100770c2883335b2ab0cf88a9df625fb7a5c0f",
+        "doi": "10.1103/ng1f-ml7m",
+        "identity_basis": "INSPIRE 2939484 provides APS and multiple arXiv titles for this same archive identifier. The actual v2 form uses Deviation of Kerr Metric. The APS form uses deviations from the Kerr metric. Both specify the bumpy model, particle swarm optimization and EMRI setting, and all four authors match.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Zou-identity.json",
+        "identity_receipt_sha256": "512452b1dee1b1acedef091ddbd0690390af64e5eacfd5aed23338eeafa86f7e",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/ng1f-ml7m",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2506.21955v2",
+        "title": "Constraining deviations from the Kerr metric via a bumpy parametrization and particle swarm optimization in extreme mass-ratio inspirals"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2506.21955v2",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "084075",
+      "checked_at": "2026-12-17T13:31:50.935390+00:00",
+      "date": "2025-10-29",
+      "dates": {
+        "published": "2025-10-29",
+        "published-online": "2025-10-29"
+      },
+      "doi": "10.1103/ng1f-ml7m",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/ng1f-ml7m",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "112",
+      "year": 2025
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -125397,8 +125656,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2025-06-27",
     "arxiv_date_source": "https://arxiv.org/abs/2506.21955",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 112, 084075 Published 29 October, 2025",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 112, 8, 084075",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -125571,7 +125830,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1103/ng1f-ml7m,\n  title = {Constraining the Deviation of Kerr Metric via Bumpy Parameterization and Particle Swarm Optimization in Extreme Mass-Ratio Inspirals},\n  author = {Xiao-Bo Zou and Xingyu Zhong and W. Han and Soumya D. Mohanty},\n  year = {2025},\n  eprint = {2506.21955},\n  archivePrefix = {arXiv},\n  doi = {10.1103/ng1f-ml7m},\n  url = {https://arxiv.org/pdf/2506.21955v2}\n}"
+    "bibtex": "@article{doi:10.1103/ng1f-ml7m,\n  title = {Constraining the Deviation of Kerr Metric via Bumpy Parameterization and Particle Swarm Optimization in Extreme Mass-Ratio Inspirals},\n  author = {Xiao-Bo Zou and Xingyu Zhong and W. Han and Soumya D. Mohanty},\n  year = {2025},\n  eprint = {2506.21955},\n  archivePrefix = {arXiv},\n  doi = {10.1103/ng1f-ml7m},\n  journal = {Physical Review D},\n  volume = {112},\n  number = {8},\n  eid = {084075},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2506.21955v2}\n}"
   },
   {
     "entry_id": "doi:10.3847/1538-4357/ae2319",
@@ -126418,12 +126677,44 @@
     "abstract": "We present Bayesian inference results from an extensive injection-recovery campaign to test the validity of three state of the art quasicircular gravitational waveform models: SEOBNRv5PHM, henom, henom, the latter with the SpinTaylorT4 implementation for its precession dynamics. We analyze 35 strongly precessing binary black hole numerical relativity simulations with all available harmonic content. Ten simulations have a mass ratio of 4:1 and five, mass ratio of 8:1. Overall, we find that SEOBNRv5PHM is the most consistent model to numerical relativity, with the majority of true source properties lying within the inferred 90% credible interval. However, we find that none of the models can reliably infer the true source properties for binaries with mass ratio 8:1 systems. We additionally conduct inspiral-merger-ringdown (IMR) consistency tests to determine if our chosen state of the art waveform models infer consistent properties when analysing only the inspiral (low frequency) and ringdown (high frequency) portions of the signal. For the simulations considered in this work, we find that the IMR consistency test depends on the frequency that separates the inspiral and ringdown regimes. For two sensible choices of the cutoff frequency, we report that henom can produce false GR deviations. Meanwhile, we find that henom is the most reliable model under the IMR consistency test. Finally, we reanalyze the same 35 simulations, but this time we incorporate model accuracy into our Bayesian inference. Consistent with the work in Hoy Incorporating model accuracy into gravitational-wave Bayesian inference, ., we find that this approach generally yields more accurate inferred properties for binary black holes with less biases compared to methods that combine model-dependent posterior distributions based on their evidence, or with equal weight.",
     "arxiv_id": "2506.19990",
     "doi": "10.1103/rkgr-psrt",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2506.19990v2",
+        "asset_id": "sha256:d52da2e6fc7dc2584e93d97136a8c58445684dd6f2ffee06fbd8985f4a884e0d",
+        "doi": "10.1103/rkgr-psrt",
+        "identity_basis": "INSPIRE 2938779 binds the longer Waging a Campaign title and shorter APS title to this archive work, with the same 35 simulations and three waveform models. The PDF and INSPIRE give Sarp Akçay while the archive metadata uses a TeX cedilla. All three authors match in order. Preserve slash versus hyphen in the original forms.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Akcay-identity.json",
+        "identity_receipt_sha256": "2c2158e437fa9c87acf06b013c39e3b44aa7c0b8e4f47feb5e6a4af5def2d518",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/rkgr-psrt",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2506.19990v2",
+        "title": "Results from an injection and recovery study involving 35 numerical relativity simulations and three waveform models"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2506.19990v2",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "084032",
+      "checked_at": "2026-12-17T13:37:09.622968+00:00",
+      "date": "2025-10-14",
+      "dates": {
+        "published": "2025-10-14",
+        "published-online": "2025-10-14"
+      },
+      "doi": "10.1103/rkgr-psrt",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/rkgr-psrt",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "112",
+      "year": 2025
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -126494,8 +126785,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2025-06-24",
     "arxiv_date_source": "https://arxiv.org/abs/2506.19990",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Physical Review D 112, 084032, 2025",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 112, 8, 084032",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -126591,7 +126882,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1103/rkgr-psrt,\n  title = {Waging a Campaign: Results from an Injection/Recovery Study involving 35 numerical Relativity Simulations and three Waveform Models},\n  author = {S. Akçay and C. Hoy and Jake Mac Uilliam},\n  year = {2025},\n  eprint = {2506.19990},\n  archivePrefix = {arXiv},\n  doi = {10.1103/rkgr-psrt},\n  url = {https://arxiv.org/pdf/2506.19990v2}\n}"
+    "bibtex": "@article{doi:10.1103/rkgr-psrt,\n  title = {Waging a Campaign: Results from an Injection/Recovery Study involving 35 numerical Relativity Simulations and three Waveform Models},\n  author = {S. Akçay and C. Hoy and Jake Mac Uilliam},\n  year = {2025},\n  eprint = {2506.19990},\n  archivePrefix = {arXiv},\n  doi = {10.1103/rkgr-psrt},\n  journal = {Physical Review D},\n  volume = {112},\n  number = {8},\n  eid = {084032},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2506.19990v2}\n}"
   },
   {
     "entry_id": "arxiv:2506.17618v1",
@@ -139094,12 +139385,44 @@
     "abstract": "We present 5, an accurate and fast gravitational-waveform model for quasicircular, spinning, nonprecessing binary neutron stars (BNSs) within the effective-one-body (EOB) formalism. It builds on the binary–black-hole approximant 5 and, compared to its predecessor 4, it (i) incorporates recent high-order post-Newtonian results in the inspiral, including higher-order adiabatic tidal contributions, spin-induced multipoles and dynamical tides for spin-aligned neutron stars, (ii) includes the gravitational modes (ℓ,|m|)=(2,2),(3,3),(2,1),(4,4),(5,5),(3,2), and (4,3), (iii) has a time of merger calibrated to BNS numerical-relativity (NR) simulations, (iv) accurately models the premerger (2,2) mode through a novel phenomenological ansatz, and (v) is 100 to 1000 times faster than its predecessor model for BNS systems with total mass M≥2M⊙. Thus, 5 can be used in Bayesian parameter estimation, which we perform for two BNS events observed by the LIGO-Virgo collaboration, GW170817 and GW190425. The model accurately reproduces and NR waveforms with errors comparable to or lower than the intrinsic NR uncertainty. We validate the model against the other state-of-the-art BNS waveform models 3 and and find differences only for highly spinning and highly tidally deformable BNSs, where there is no NR coverage and the models employ different spin prescriptions. Our model serves as a foundation for the development of subsequent waveform models with matter that incorporate further effects, such as spin precession and eccentricity, to be employed for upcoming observing runs of the LIGO-Virgo-KAGRA collaboration and future facilities on the ground.",
     "arxiv_id": "2503.18934",
     "doi": "10.1103/d3ns-h77x",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2503.18934v2",
+        "asset_id": "sha256:7ab2ac06293678558b69a84af4859ff4b283607dbf53c12cb759746b5aa43229",
+        "doi": "10.1103/d3ns-h77x",
+        "identity_basis": "INSPIRE 2903856 explicitly links the title using matter(s) and the APS form using matter to one DOI and the same arXiv work. All three v2 authors agree in order. The shared named waveform model and spin-aligned neutron star system identify the contribution. Keep the preprint capitalization of SEOBNRv5THM.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Haberland-identity.json",
+        "identity_receipt_sha256": "74fce12843e7be6a0bf282e7df617fc3c3997cc6e73cc8e08282ef7b0411c1cd",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/d3ns-h77x",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2503.18934v2",
+        "title": "Modeling matter in seobnrv5thm: Generating fast and accurate effective-one-body waveforms for spin-aligned binary neutron stars"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2503.18934v2",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "084024",
+      "checked_at": "2026-12-17T13:30:57.984612+00:00",
+      "date": "2025-10-09",
+      "dates": {
+        "published": "2025-10-09",
+        "published-online": "2025-10-09"
+      },
+      "doi": "10.1103/d3ns-h77x",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/d3ns-h77x",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "112",
+      "year": 2025
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -139179,7 +139502,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2025-03-24",
     "arxiv_date_source": "https://arxiv.org/abs/2503.18934",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 112, 8, 084024",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -139296,7 +139620,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1103/d3ns-h77x,\n  title = {Modeling matter(s) in SEOBNRv5THM: Generating fast and accurate effective-one-body waveforms for spin-aligned binary neutron stars},\n  author = {M. Haberland and A. Buonanno and J. Steinhoff},\n  year = {2025},\n  eprint = {2503.18934},\n  archivePrefix = {arXiv},\n  doi = {10.1103/d3ns-h77x},\n  url = {https://arxiv.org/pdf/2503.18934v2}\n}"
+    "bibtex": "@article{doi:10.1103/d3ns-h77x,\n  title = {Modeling matter(s) in SEOBNRv5THM: Generating fast and accurate effective-one-body waveforms for spin-aligned binary neutron stars},\n  author = {M. Haberland and A. Buonanno and J. Steinhoff},\n  year = {2025},\n  eprint = {2503.18934},\n  archivePrefix = {arXiv},\n  doi = {10.1103/d3ns-h77x},\n  journal = {Physical Review D},\n  volume = {112},\n  number = {8},\n  eid = {084024},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2503.18934v2}\n}"
   },
   {
     "entry_id": "arxiv:2503.15773",
@@ -147946,13 +148270,45 @@
     "date": "2025-01-30",
     "abstract": "Gravitational wave (GW) detectors, such as LIGO, Virgo, and KAGRA, detect faint signals from distant astrophysical events. However, their high sensitivity also makes them susceptible to background noise, which can obscure these signals. This noise often includes transient artifacts called 'glitches', that can mimic genuine astrophysical signals or mask their true characteristics. In this study, we present DeepExtractor, a deep learning framework that is designed to reconstruct signals and glitches with power exceeding interferometer noise, regardless of their source. We design DeepExtractor to model the inherent noise distribution of GW detectors, following conventional assumptions that the noise is Gaussian and stationary over short time scales. It operates by predicting and subtracting the noise component of the data, retaining only the clean reconstruction of signal or glitch. We focus on applications related to glitches and validate DeepExtractor's effectiveness through three experiments: (1) reconstructing simulated glitches injected into simulated detector noise, (2) comparing its performance with the state-of-the-art BayesWave algorithm, and (3) analyzing real data from the Gravity Spy dataset to demonstrate effective glitch subtraction from LIGO strain data. We further demonstrate its potential by reconstructing three real GW events from LIGO's third observing run, without being trained on GW waveforms. Our proposed model achieves a median mismatch of only 0.9% for simulated glitches, outperforming several deep learning baselines. Additionally, DeepExtractor surpasses BayesWave in glitch recovery, offering a dramatic computational speedup by reconstructing one glitch sample in approximately 0.1 seconds on a CPU, compared to BayesWave's processing time of approximately one hour per glitch.",
     "arxiv_id": "2501.18423v3",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/s91m-c2jw",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2501.18423v3",
+        "asset_id": "sha256:5bc5c7628004dd49dadb7ecaf7e62535968db6ae8a0d7e5bf853db5a05312d7a",
+        "doi": "10.1103/s91m-c2jw",
+        "identity_basis": "The actual v3 prints the APS title, whereas arXiv metadata and the imported form prefix it with DeepExtractor. The text explicitly identifies that framework. INSPIRE 2874224 ties both titles to these seven authors, archive identifier and journal DOI.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Dooney-identity.json",
+        "identity_receipt_sha256": "117636d359d5f4d17af0c8ee1ae45dbc2efb387a122100d2a0c20bb662441714",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/s91m-c2jw",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2501.18423v3",
+        "title": "Time-domain reconstruction of signals and glitches in gravitational wave data with deep learning"
+      }
+    ],
     "url": null,
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "044022",
+      "checked_at": "2026-12-17T13:35:51.412974+00:00",
+      "date": "2025-08-13",
+      "dates": {
+        "published": "2025-08-13",
+        "published-online": "2025-08-13"
+      },
+      "doi": "10.1103/s91m-c2jw",
+      "identity_basis": "doi_title_author",
+      "issue": "4",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/s91m-c2jw",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "112",
+      "year": 2025
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -148053,8 +148409,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2025-01-30",
     "arxiv_date_source": "https://arxiv.org/abs/2501.18423v3",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 112, 044022 (2025)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 112, 4, 044022",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -148280,12 +148636,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 11,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W4411477228",
+      "source_title": "Time-domain reconstruction of signals and glitches in gravitational wave data with deep learning",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{arxiv:2501.18423v3,\n  title = {DeepExtractor: Time-domain reconstruction of signals and glitches in gravitational wave data with deep learning},\n  author = {Tom Dooney and Harsh Narola and Stefano Bromuri and R. Lyana Curier and Chris Van Den Broeck and Sarah Caudill and Daniel Stanley Tan},\n  year = {2025},\n  eprint = {2501.18423v3},\n  archivePrefix = {arXiv}\n}"
+    "bibtex": "@article{arxiv:2501.18423v3,\n  title = {DeepExtractor: Time-domain reconstruction of signals and glitches in gravitational wave data with deep learning},\n  author = {Tom Dooney and Harsh Narola and Stefano Bromuri and R. Lyana Curier and Chris Van Den Broeck and Sarah Caudill and Daniel Stanley Tan},\n  year = {2025},\n  eprint = {2501.18423v3},\n  archivePrefix = {arXiv},\n  doi = {10.1103/s91m-c2jw},\n  journal = {Physical Review D},\n  volume = {112},\n  number = {4},\n  eid = {044022},\n  publisher = {American Physical Society (APS)}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevd.111.104053",
@@ -214333,13 +214692,45 @@
     "date": "",
     "abstract": "We propose a self-supervised learning model to denoise gravitational wave (GW) signals in the time series strain data without relying on waveform information. Denoising GW data is a crucial intermediate process for machine-learning-based data analysis techniques, as it can simplify the model for downstream tasks such as detections and parameter estimations. We use the blind-spot neural network and train it with whitened strain data with GW signals injected as both input data and target. Under the assumption of a Gaussian noise model, our model successfully denoises 38% of GW signals from binary black hole mergers in H1 data and 49% of signals in L1 data detected in the O1, O2, and O3 observation runs with an overlap greater than 0.5. We also test the model's potential to extract glitch features and loud inspiral compact binary coalescence signals a few seconds before the merger.",
     "arxiv_id": "2403.04350",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/physrevd.111.063520",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2403.04350v2",
+        "asset_id": "sha256:0dab23be7e920eeef3e1f6d18aa9623fe84f9c49e5bb6be724a6c3db4225d764",
+        "doi": "10.1103/physrevd.111.063520",
+        "identity_basis": "The registered v2 first page and APS title start with Extracting, while the arXiv and imported titles start with Extract. INSPIRE 2766235 explicitly records both for the same archive stem, DOI and two authors. The v2 abstract specifies the self-supervised blind-spot approach on whitened strain.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Lin-identity.json",
+        "identity_receipt_sha256": "931d4ddfed925187db425cb13708775f1ea087393534118a0d28d4c59af458bc",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/PhysRevD.111.063520",
+        "identity_verified": true,
+        "source_version_id": "sv:arxiv-2403.04350v2",
+        "title": "Extracting non-Gaussian features in gravitational wave observation data using self-supervised learning"
+      }
+    ],
     "url": "http://arxiv.org/abs/2403.04350",
-    "journal": "ArXiv",
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "063520",
+      "checked_at": "2026-12-17T13:36:36.325280+00:00",
+      "date": "2025-03-07",
+      "dates": {
+        "published": "2025-03-07",
+        "published-online": "2025-03-07"
+      },
+      "doi": "10.1103/physrevd.111.063520",
+      "identity_basis": "doi_title_author",
+      "issue": "6",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.111.063520",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "111",
+      "year": 2025
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -214453,7 +214844,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2024-03-07",
     "arxiv_date_source": "https://arxiv.org/abs/2403.04350v2",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 111, 6, 063520",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -214472,7 +214864,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2024,
+    "bibliographic_year": 2025,
     "first_publication": {
       "date": "2024-03-07",
       "precision": "day",
@@ -214701,12 +215093,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 3,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W4408226373",
+      "source_title": "Extracting non-Gaussian features in gravitational wave observation data using self-supervised learning",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{lin2024Extract,\n  title = {Extract Non-Gaussian Features in Gravitational Wave Observation Data Using Self-Supervised Learning},\n  author = {Yu-Chiung Lin and Albert K. H. Kong},\n  year = {2024},\n  eprint = {2403.04350},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2403.04350}\n}"
+    "bibtex": "@article{lin2024Extract,\n  title = {Extract Non-Gaussian Features in Gravitational Wave Observation Data Using Self-Supervised Learning},\n  author = {Yu-Chiung Lin and Albert K. H. Kong},\n  year = {2025},\n  eprint = {2403.04350},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.111.063520},\n  journal = {Physical Review D},\n  volume = {111},\n  number = {6},\n  eid = {063520},\n  publisher = {American Physical Society (APS)},\n  url = {http://arxiv.org/abs/2403.04350}\n}"
   },
   {
     "entry_id": "arxiv:2403.02994v1",
@@ -241470,13 +241865,45 @@
     "date": "",
     "abstract": "Detecting stochastic gravitational wave backgrounds (SGWBs) with The Laser Interferometer Space Antenna (LISA) is among the mission science objectives. Disentangling SGWBs of astrophysical and cosmological origin is a challenging task, further complicated by the noise level uncertainties. In this study, we introduce a Bayesian methodology to infer upon SGWBs, taking inspiration from Gaussian stochastic processes. We investigate the suitability of the approach for signal of unknown spectral shape. We do by discretely exploring the model hyperparameters, a first step towards a more efficient transdimensional exploration. We apply the proposed method to a representative astrophysical scenario: the inference on the astrophysical foreground of Extreme Mass Ratio Inspirals, recently estimated incitePozzoli2023. We find the algorithm to be capable of recovering the injected signal even with large priors, while simultaneously providing estimate of the noise level.",
     "arxiv_id": "2311.12111",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/physrevd.109.083029",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2311.12111v1",
+        "asset_id": "sha256:d4fd1db33aa20640184d27191aee2ab9f879a9db7323be985b1f746b32eec1d8",
+        "doi": "10.1103/physrevd.109.083029",
+        "identity_basis": "The signed arXiv v1 identifies the LISA stochastic-background inference problem and Gaussian stochastic processes. INSPIRE 2724934 links the two forms with and without the initial A and hyphen to that identifier and the same APS DOI. The five authors agree in order. This is solely bibliographic evidence.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Pozzoli-identity.json",
+        "identity_receipt_sha256": "a1f802d7de4f51fad8b7b086cc2715ba627fe76b010e694e9450f83dca791971",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/PhysRevD.109.083029",
+        "identity_verified": true,
+        "source_version_id": "sv:arxiv-2311.12111v1",
+        "title": "Weakly parametric approach to stochastic background inference in LISA"
+      }
+    ],
     "url": "http://arxiv.org/abs/2311.12111",
-    "journal": "ArXiv",
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "083029",
+      "checked_at": "2026-12-17T13:22:45.763556+00:00",
+      "date": "2024-04-22",
+      "dates": {
+        "published": "2024-04-22",
+        "published-online": "2024-04-22"
+      },
+      "doi": "10.1103/physrevd.109.083029",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.109.083029",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "109",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -241577,7 +242004,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2023-11-20",
     "arxiv_date_source": "https://arxiv.org/abs/2311.12111v1",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 109, 8, 083029",
     "p3_evidence": [
       {
         "kind": "method",
@@ -241614,7 +242042,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2023,
+    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2023-11-20",
       "precision": "day",
@@ -241770,12 +242198,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 33,
       "source": "OpenAlex",
-      "checked_at": "2026-12-15T13:43:58+00:00"
+      "source_url": "https://openalex.org/W4395011810",
+      "source_title": "Weakly parametric approach to stochastic background inference in LISA",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{2023Pozzoliweaklyparametricapproachstochastic,\n  title = {A Weakly-Parametric Approach to Stochastic Background Inference in LISA},\n  author = {Federico Pozzoli and Riccardo Buscicchio and Christopher J. Moore and Francesco Haardt and Alberto Sesana},\n  year = {2023},\n  eprint = {2311.12111},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2311.12111}\n}"
+    "bibtex": "@article{2023Pozzoliweaklyparametricapproachstochastic,\n  title = {A Weakly-Parametric Approach to Stochastic Background Inference in LISA},\n  author = {Federico Pozzoli and Riccardo Buscicchio and Christopher J. Moore and Francesco Haardt and Alberto Sesana},\n  year = {2024},\n  eprint = {2311.12111},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.109.083029},\n  journal = {Physical Review D},\n  volume = {109},\n  number = {8},\n  eid = {083029},\n  publisher = {American Physical Society (APS)},\n  url = {http://arxiv.org/abs/2311.12111}\n}"
   },
   {
     "entry_id": "2023MouldCalibratingsignaltonoiseratio",
@@ -304969,13 +305400,45 @@
     "date": "",
     "abstract": "Gravitational wave bursts are transient signals distinct from compact binary mergers that arise from a wide variety of astrophysical phenomena. Because most of these phenomena are poorly modeled, the use of traditional search methods such as matched filtering is excluded. Bursts include short ($$<$$10 seconds) and long (from 10 to a few hundreds of seconds) duration signals for which the detection is constrained by environmental and instrumental transient noises called glitches. Glitches contaminate burst searches, reducing the amount of useful data and limiting the sensitivity of current algorithms. It is therefore of primordial importance to locate and distinguish them from potential burst signals. In this paper, we propose to train a convolutional neural network to detect glitches in the time-frequency space of the cross-correlated LIGO noise. We show that our network is retrieving more than 95$%$ of the glitches while being trained only on a subset of the existing glitch classes highlighting the sensitivity of the network to completely new glitch classes.",
     "arxiv_id": "2210.04588",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/physrevd.107.024007",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2210.04588v2",
+        "asset_id": "sha256:4f7a5f6be838147a14489de03d2c36bd5ae098fe11ceaa56d28d2ac500a58abe",
+        "doi": "10.1103/physrevd.107.024007",
+        "identity_basis": "INSPIRE 2163331 gives the arXiv title with A and the APS title without it, one author and the same publication DOI for both sources. The registered v2 page identifies the author, the preprint and the CNN applied to glitches in cross-correlated LIGO noise. This alias links the names of one work while maintaining separate editions.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Boudart-identity.json",
+        "identity_receipt_sha256": "9ebc61f8aa16f02d3e1a80b5b73ccdedb4c914f16410f315bf4c274349cc3f3b",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/PhysRevD.107.024007",
+        "identity_verified": true,
+        "source_version_id": "sv:arxiv-2210.04588v2",
+        "title": "Convolutional neural network to distinguish glitches from minute-long gravitational wave transients"
+      }
+    ],
     "url": "http://arxiv.org/abs/2210.04588",
-    "journal": "ArXiv",
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "024007",
+      "checked_at": "2026-12-17T13:22:27.199702+00:00",
+      "date": "2023-01-09",
+      "dates": {
+        "published": "2023-01-09",
+        "published-online": "2023-01-09"
+      },
+      "doi": "10.1103/physrevd.107.024007",
+      "identity_basis": "doi_title_author",
+      "issue": "2",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.107.024007",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "107",
+      "year": 2023
+    },
     "is_relevant": true,
     "relevance_confidence": 0.98,
     "document_role": "primary_research",
@@ -305082,7 +305545,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2022-10-10",
     "arxiv_date_source": "https://arxiv.org/abs/2210.04588v2",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 107, 2, 024007",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -305101,7 +305565,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2022,
+    "bibliographic_year": 2023,
     "first_publication": {
       "date": "2022-10-10",
       "precision": "day",
@@ -305340,12 +305804,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 14,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W4313829378",
+      "source_title": "Convolutional neural network to distinguish glitches from minute-long gravitational wave transients",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{2022Boudartconvolutionalneuralnetwork,\n  title = {A Convolutional Neural Network to Distinguish Glitches from Minute-Long Gravitational Wave Transients},\n  author = {Vincent Boudart},\n  year = {2022},\n  eprint = {2210.04588},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2210.04588}\n}"
+    "bibtex": "@article{2022Boudartconvolutionalneuralnetwork,\n  title = {A Convolutional Neural Network to Distinguish Glitches from Minute-Long Gravitational Wave Transients},\n  author = {Vincent Boudart},\n  year = {2023},\n  eprint = {2210.04588},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.107.024007},\n  journal = {Physical Review D},\n  volume = {107},\n  number = {2},\n  eid = {024007},\n  publisher = {American Physical Society (APS)},\n  url = {http://arxiv.org/abs/2210.04588}\n}"
   },
   {
     "entry_id": "doi:10.1140/epjc/s10052-023-11233-3",
@@ -309500,7 +309967,7 @@
   },
   {
     "entry_id": "2022BayleyRapidparameterestimation",
-    "title": "Rapid Parameter Estimation for an All-Sky Continuous Gravitational Wave Search Using Conditional Varitational Auto-Encoders",
+    "title": "Rapid parameter estimation for an all-sky continuous gravitational wave search using conditional variational auto-encoders",
     "authors": [
       "Bayley, Joe",
       "Messenger, Chris",
@@ -309515,13 +309982,46 @@
     "date": "",
     "abstract": "",
     "arxiv_id": "2209.02031",
-    "doi": "10.1103/PhysRevD.106.083022",
-    "bibliographic_aliases": [],
+    "doi": "10.1103/physrevd.106.083022",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2209.02031v2",
+        "asset_id": "sha256:e875ba8012d77dc9b3f8c87354008de78451e630b6850742d01e489046046601",
+        "doi": "10.1103/physrevd.106.083022",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_receipt": "data/curation/publication-APS-20261217/Bayley-identity.json",
+        "identity_receipt_sha256": "15994fd9eade9bfff3b83353364385652ba8cdd08f964d213dcc6a713992d8fe",
+        "identity_source_url": "https://eprints.gla.ac.uk/287312/",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2209.02031v2",
+        "source_version_id": "sv:arxiv-2209.02031v2",
+        "title": "Rapid parameter estimation for an all-sky continuous gravitational wave search using conditional variational auto-encoders"
+      }
+    ],
     "url": "https://doi.org/10.1103/PhysRevD.106.083022",
     "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "083022",
+      "checked_at": "2026-12-17T13:25:04.729870+00:00",
+      "date": "2022-10-26",
+      "dates": {
+        "published": "2022-10-26",
+        "published-online": "2022-10-26"
+      },
+      "doi": "10.1103/physrevd.106.083022",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.106.083022",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "106",
+      "year": 2022
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -309625,9 +310125,59 @@
       }
     ],
     "bibliographic_metadata": null,
+    "bibliographic_title_provenance": {
+      "original_imported_title": "Rapid Parameter Estimation for an All-Sky Continuous Gravitational Wave Search Using Conditional Varitational Auto-Encoders",
+      "verified_title": "Rapid parameter estimation for an all-sky continuous gravitational wave search using conditional variational auto-encoders",
+      "correction_sha256": "5783ff3ca693044d8812e54e48e4cf405c0b34c52f0cdf4702c722163c3f3ba0",
+      "reviewed_at": "2026-12-17T13:46:55.445725+00:00",
+      "review_method": "manual_registered_pdf_bibliographic_identity_review",
+      "source": {
+        "asset_id": "sha256:e875ba8012d77dc9b3f8c87354008de78451e630b6850742d01e489046046601",
+        "pdf_pages": 14,
+        "source_url": "https://arxiv.org/pdf/2209.02031v2",
+        "source_version_id": "sv:arxiv-2209.02031v2"
+      },
+      "evidence": [
+        {
+          "kind": "title",
+          "native_end_offset": 123,
+          "native_page_text_sha256": "987fc6cf3c62d2d23f51cc89efb68970bee0ae1ffff69d6852bf6380707174be",
+          "native_start_offset": 0,
+          "pdf_page": 1,
+          "quote": "Rapid parameter estimation for an all-sky continuous gravitational wave search using\nconditional varitational auto-encoders"
+        },
+        {
+          "kind": "authors",
+          "native_end_offset": 171,
+          "native_page_text_sha256": "987fc6cf3c62d2d23f51cc89efb68970bee0ae1ffff69d6852bf6380707174be",
+          "native_start_offset": 124,
+          "pdf_page": 1,
+          "quote": "Joe Bayley,1 Chris Messenger,1 and Graham Woan1"
+        },
+        {
+          "kind": "internal_version",
+          "native_end_offset": 5563,
+          "native_page_text_sha256": "987fc6cf3c62d2d23f51cc89efb68970bee0ae1ffff69d6852bf6380707174be",
+          "native_start_offset": 5545,
+          "pdf_page": 1,
+          "quote": "arXiv:2209.02031v2"
+        }
+      ],
+      "official_metadata_sha256": "ad951436228a67c48f4902314fa2cb7b589eed606627d3113dc9941dcf45141b",
+      "legacy_title_is_a_historical_publication_title": "unverified",
+      "publisher_title_correction": {
+        "url": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.106.083022",
+        "doi": "10.1103/physrevd.106.083022",
+        "published": "2022-10-26",
+        "corrected": "2022-12-22",
+        "archive_title": "Rapid parameter estimation for an all-sky continuous gravitational wave search using conditional varitational auto-encoders",
+        "proof_sha256": "014cbbc2b37253952bb19f4a8555374f75152867d1d7147127be3a210466305a"
+      }
+    },
     "arxiv_first_published": "2022-09-05",
     "arxiv_date_source": "https://arxiv.org/abs/2209.02031v2",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 106, 8, 083022",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -309979,9 +310529,9 @@
       "source_url": "https://openalex.org/W4307563098",
       "source_title": "Rapid parameter estimation for an all-sky continuous gravitational wave search using conditional variational auto-encoders",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-10T06:19:45+00:00"
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{2022BayleyRapidparameterestimation,\n  title = {Rapid Parameter Estimation for an All-Sky Continuous Gravitational Wave Search Using Conditional Varitational Auto-Encoders},\n  author = {Joe Bayley and Chris Messenger and Graham Woan},\n  year = {2022},\n  eprint = {2209.02031},\n  archivePrefix = {arXiv},\n  doi = {10.1103/PhysRevD.106.083022},\n  journal = {Physical Review D},\n  url = {https://doi.org/10.1103/PhysRevD.106.083022}\n}"
+    "bibtex": "@article{2022BayleyRapidparameterestimation,\n  title = {Rapid parameter estimation for an all-sky continuous gravitational wave search using conditional variational auto-encoders},\n  author = {Joe Bayley and Chris Messenger and Graham Woan},\n  year = {2022},\n  eprint = {2209.02031},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.106.083022},\n  journal = {Physical Review D},\n  volume = {106},\n  number = {8},\n  eid = {083022},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.106.083022}\n}"
   },
   {
     "entry_id": "arxiv:2209.01091",
@@ -332416,12 +332966,44 @@
     "abstract": "Gravitational-wave (GW) data contains non-Gaussian noise transients called\"glitches\". During the third LIGO-Virgo observing run about 24% of all gravitational-wave candidates were in the vicinity of a glitch, while even more events could be affected in future observing runs due to increasing detector sensitivity. This poses a problem since glitches can affect the estimation of GW source parameters, including sky localisation, which is crucial to identify an electromagnetic (EM) counterpart. In this paper we present a study that estimates how much sky localisation is affected by a nearby glitch in low latency. We injected binary black hole (BBH), binary neutron star (BNS) and neutron star-black hole (NSBH) signals into data containing three different classes of glitches: blips, thunderstorms and fast scatterings. The impact of these glitches was assessed by estimating the number of tile pointings that a telescope would need to search over until the true sky location of an event is observed. We found that blip glitches affect the localisation of BBH mergers the most; in the most extreme cases a BBH event is completely missed even by a 20 deg$^2$ field-of-view (FOV) telescope. Thunderstorm glitches have the biggest impact on BBH and NSBH events, especially if there is no third interferometer, while BNS events appear to be not affected. Fast scattering glitches impact low latency localisation only for NSBH signals. For two-interferometer network small (FOV=1 deg$^2$) and large (FOV=20 deg$^2$) telescopes are affected, whereas three-interferometer localisation bias is small enough not to affect large (FOV=20 deg$^2$) telescopes.",
     "arxiv_id": "2202.00344",
     "doi": "10.1103/physrevd.105.103021",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2202.00344v2",
+        "asset_id": "sha256:f4467bd0135821b67c6595fd0e4ee9062030fefa45c5dc4b4bb8c0e752cf0dcd",
+        "doi": "10.1103/physrevd.105.103021",
+        "identity_basis": "INSPIRE 2023715 ties the arXiv spelling localisation to the APS spelling localization. All nine names and their order, the DOI and the exact arXiv stem agree. The v2 opening concerns proximity of glitches to gravitational-wave candidates in O3.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Macas-identity.json",
+        "identity_receipt_sha256": "940d8f82e42381978ff6b06f822fd434422524081d1f96160bcb39ea78fbe505",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/PhysRevD.105.103021",
+        "identity_verified": true,
+        "source_version_id": "arxiv:2202.00344v2",
+        "title": "Impact of noise transients on low latency gravitational-wave event localization"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2202.00344v2",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "103021",
+      "checked_at": "2026-12-17T13:31:28.246389+00:00",
+      "date": "2022-05-19",
+      "dates": {
+        "published": "2022-05-19",
+        "published-online": "2022-05-19"
+      },
+      "doi": "10.1103/physrevd.105.103021",
+      "identity_basis": "doi_title_author",
+      "issue": "10",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.105.103021",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "105",
+      "year": 2022
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -332493,8 +333075,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2022-02-01",
     "arxiv_date_source": "https://arxiv.org/abs/2202.00344",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 105 (2022) 103021",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 105, 10, 103021",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -332590,7 +333172,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{doi:10.1103/physrevd.105.103021,\n  title = {Impact of noise transients on low latency gravitational-wave event localisation},\n  author = {R. Macas and Joshua Pooley and L. Nuttall and D. Davis and M. Dyer and Y. Lecoeuche and J. Lyman and J. McIver and K. Rink},\n  year = {2022},\n  eprint = {2202.00344},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.105.103021},\n  url = {https://arxiv.org/pdf/2202.00344v2}\n}"
+    "bibtex": "@article{doi:10.1103/physrevd.105.103021,\n  title = {Impact of noise transients on low latency gravitational-wave event localisation},\n  author = {R. Macas and Joshua Pooley and L. Nuttall and D. Davis and M. Dyer and Y. Lecoeuche and J. Lyman and J. McIver and K. Rink},\n  year = {2022},\n  eprint = {2202.00344},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.105.103021},\n  journal = {Physical Review D},\n  volume = {105},\n  number = {10},\n  eid = {103021},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2202.00344v2}\n}"
   },
   {
     "entry_id": "doi:10.1088/1475-7516/2022/09/012",
@@ -473050,46 +473632,79 @@
   },
   {
     "entry_id": "arxiv:1901.07038",
-    "title": "The Physics of Eccentric Binary Black Hole Mergers. A Numerical Relativity Perspective",
+    "title": "Physics of eccentric binary black hole mergers: A numerical relativity perspective",
     "authors": [
-      "E. Huerta",
-      "R. Haas",
+      "E. A. Huerta",
+      "Roland Haas",
       "Sarah Habib",
       "Anushri Gupta",
       "Adam Rebei",
       "Vishnu Chavva",
       "Daniel Johnson",
-      "S. Rosofsky",
-      "E. Wessel",
-      "B. Agarwal",
-      "Di Luo",
-      "W. Ren"
+      "Shawn Rosofsky",
+      "Erik Wessel",
+      "Bhanu Agarwal",
+      "Diyu Luo",
+      "Wei Ren"
     ],
     "author_names": [
-      "E. Huerta",
-      "R. Haas",
+      "E. A. Huerta",
+      "Roland Haas",
       "Sarah Habib",
       "Anushri Gupta",
       "Adam Rebei",
       "Vishnu Chavva",
       "Daniel Johnson",
-      "S. Rosofsky",
-      "E. Wessel",
-      "B. Agarwal",
-      "Di Luo",
-      "W. Ren"
+      "Shawn Rosofsky",
+      "Erik Wessel",
+      "Bhanu Agarwal",
+      "Diyu Luo",
+      "Wei Ren"
     ],
     "year": 2019,
     "date": "",
     "abstract": "Gravitational wave observations of eccentric binary black hole mergers will provide unequivocal evidence for the formation of these systems through dynamical assembly in dense stellar environments. The study of these astrophysically motivated sources is timely in view of electromagnetic observations, consistent with the existence of stellar mass black holes in the globular cluster M22 and in the Galactic center, and the proven detection capabilities of ground-based gravitational wave detectors. In order to get insights into the physics of these objects in the dynamical, strong-field gravity regime, we present a catalog of 89 numerical relativity waveforms that describe binary systems of non-spinning black holes with mass-ratios $1\\leq q \\leq 10$, and initial eccentricities as high as $e_0=0.18$ fifteen cycles before merger. We use this catalog to quantify the loss of energy and angular momentum through gravitational radiation, and the astrophysical properties of the black hole remnant, including its final mass and spin, and recoil velocity. We discuss the implications of these results for gravitational wave source modeling, and the design of algorithms to search for and identify eccentric binary black hole mergers in realistic detection scenarios.",
     "arxiv_id": "1901.07038",
     "doi": "10.1103/physrevd.100.064003",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "1901.07038v2",
+        "asset_id": "sha256:bae5c637f584a887981ef6bc2a3da85923f6d293aa1b50e57716b6ffcae052d9",
+        "doi": "10.1103/physrevd.100.064003",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_receipt": "data/curation/publication-APS-20261217/Huerta-identity.json",
+        "identity_receipt_sha256": "bf8322d6203187dd64de8d4e665472d2c70d689f50b0f08085441953fe47330a",
+        "identity_source_url": "https://arxiv.org/abs/1901.07038v2",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/1901.07038v2",
+        "source_version_id": "arxiv:1901.07038v2",
+        "title": "Physics of eccentric binary black hole mergers: A numerical relativity perspective"
+      }
+    ],
     "url": "https://arxiv.org/pdf/1901.07038v2",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "064003",
+      "checked_at": "2026-12-17T13:20:34.646284+00:00",
+      "date": "2019-09-04",
+      "dates": {
+        "published": "2019-09-04",
+        "published-online": "2019-09-04"
+      },
+      "doi": "10.1103/physrevd.100.064003",
+      "identity_basis": "doi_title_author",
+      "issue": "6",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.100.064003",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "100",
+      "year": 2019
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -473165,10 +473780,71 @@
       }
     ],
     "bibliographic_metadata": null,
+    "bibliographic_title_provenance": {
+      "original_imported_title": "The Physics of Eccentric Binary Black Hole Mergers. A Numerical Relativity Perspective",
+      "verified_title": "Physics of eccentric binary black hole mergers: A numerical relativity perspective",
+      "correction_sha256": "c342769b0d51978ed3e7aeee22e286a5c77213790b1cf135958e8222fcabaa35",
+      "reviewed_at": "2026-12-17T13:46:55.451414+00:00",
+      "review_method": "manual_registered_pdf_bibliographic_identity_review",
+      "source": {
+        "asset_id": "sha256:bae5c637f584a887981ef6bc2a3da85923f6d293aa1b50e57716b6ffcae052d9",
+        "pdf_pages": 13,
+        "source_url": "https://arxiv.org/pdf/1901.07038v2",
+        "source_version_id": "arxiv:1901.07038v2"
+      },
+      "evidence": [
+        {
+          "kind": "title",
+          "native_end_offset": 82,
+          "native_page_text_sha256": "5d961c82dc6c0ebb3d8ee65d9f95e1dffac6c32c5f379279ba190177bf185937",
+          "native_start_offset": 0,
+          "pdf_page": 1,
+          "quote": "Physics of eccentric binary black hole mergers: A numerical relativity perspective"
+        },
+        {
+          "kind": "authors",
+          "native_end_offset": 291,
+          "native_page_text_sha256": "5d961c82dc6c0ebb3d8ee65d9f95e1dffac6c32c5f379279ba190177bf185937",
+          "native_start_offset": 83,
+          "pdf_page": 1,
+          "quote": "E. A. Huerta,1, 2 Roland Haas,1 Sarah Habib,1, 3 Anushri Gupta,1, 2 Adam Rebei,1, 4 Vishnu Chavva,1, 3\nDaniel Johnson,1, 5 Shawn Rosofsky,1, 3 Erik Wessel,1, 6 Bhanu Agarwal,1, 7 Diyu Luo,1, 8 and Wei Ren1, 9"
+        },
+        {
+          "kind": "internal_version",
+          "native_end_offset": 5562,
+          "native_page_text_sha256": "5d961c82dc6c0ebb3d8ee65d9f95e1dffac6c32c5f379279ba190177bf185937",
+          "native_start_offset": 5544,
+          "pdf_page": 1,
+          "quote": "arXiv:1901.07038v2"
+        }
+      ],
+      "official_metadata_sha256": "0fb0a00394d4d001654929cf7c9bc89da0933cd3709a2d08675f66a7bfa44ae2",
+      "legacy_title_is_a_historical_publication_title": "unverified"
+    },
+    "bibliographic_author_provenance": {
+      "original_imported_authors": [
+        "E. Huerta",
+        "R. Haas",
+        "Sarah Habib",
+        "Anushri Gupta",
+        "Adam Rebei",
+        "Vishnu Chavva",
+        "Daniel Johnson",
+        "S. Rosofsky",
+        "E. Wessel",
+        "B. Agarwal",
+        "Di Luo",
+        "W. Ren"
+      ],
+      "source_review_entry_id": "arxiv:1901.07038",
+      "source_review_sha256": "6a25e436d68ff9d296746df1b8f197f9a4dd655ede7cade83bd7511e8629ba3c",
+      "correction_sha256": "94b1fc7a057010cad5131bb926fddd4ae3a75cdcacc9e271a519302ad1f1e12f",
+      "reviewed_at": "2026-12-17T13:43:30.510472+00:00"
+    },
     "arxiv_first_published": "2019-01-21",
     "arxiv_date_source": "https://arxiv.org/abs/1901.07038",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D 100, 064003 (2019)",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 100, 6, 064003",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -473236,14 +473912,14 @@
     "model_usage_corrections": [],
     "citation": {
       "status": "matched",
-      "citation_count": 70,
+      "citation_count": 71,
       "source": "OpenAlex",
       "source_url": "https://openalex.org/W2911477261",
       "source_title": "Physics of eccentric binary black hole mergers: A numerical relativity perspective",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{arxiv:1901.07038,\n  title = {The Physics of Eccentric Binary Black Hole Mergers. A Numerical Relativity Perspective},\n  author = {E. Huerta and R. Haas and Sarah Habib and Anushri Gupta and Adam Rebei and Vishnu Chavva and Daniel Johnson and S. Rosofsky and E. Wessel and B. Agarwal and Di Luo and W. Ren},\n  year = {2019},\n  eprint = {1901.07038},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.100.064003},\n  url = {https://arxiv.org/pdf/1901.07038v2}\n}"
+    "bibtex": "@article{arxiv:1901.07038,\n  title = {Physics of eccentric binary black hole mergers: A numerical relativity perspective},\n  author = {E. A. Huerta and Roland Haas and Sarah Habib and Anushri Gupta and Adam Rebei and Vishnu Chavva and Daniel Johnson and Shawn Rosofsky and Erik Wessel and Bhanu Agarwal and Diyu Luo and Wei Ren},\n  year = {2019},\n  eprint = {1901.07038},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.100.064003},\n  journal = {Physical Review D},\n  volume = {100},\n  number = {6},\n  eid = {064003},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/1901.07038v2}\n}"
   },
   {
     "entry_id": "doi:10.1088/1361-6382/ab2e14",
@@ -481213,12 +481889,44 @@
     "abstract": "We describe a method to detect gravitational waves lasting O(hours −days) emitted by young,\nisolated neutron stars, such as those that could form after a supernova or a binary neutron star\nmerger, using advanced LIGO/Virgo data. The method is based on a generalization of the Frequen-\ncyHough (FH), a pipeline that performs hierarchical searches for continuous gravitational waves by\nmapping points in the time/frequency plane of the detector to lines in the frequency/spindown plane\nof the source. We show that signals whose spindowns are related to their frequencies by a power\nlaw can be transformed to coordinates where the behavior of these signals is always linear, and\ncan therefore be searched for by the FH. We estimate the sensitivity of our search across diﬀerent\nbraking indices, and describe the portion of the parameter space we could explore in a search using\nvarying fast Fourier Transform (FFT) lengths.",
     "arxiv_id": "1810.09784",
     "doi": "10.1103/physrevd.98.102004",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "1810.09784v1",
+        "asset_id": "sha256:22bd3a1e845c379a293a87bee0c359f8054741ec190ef022deeb7cfa60619e17",
+        "doi": "10.1103/physrevd.98.102004",
+        "identity_basis": "The PDF and direct APS author list both print Akshat Singhal in position twelve. The arXiv and INSPIRE 1700128 metadata instead have Signhal. Preserve this discrepancy. The two title forms, thirteen names in the same order, archive identifier, DOI and the generalized frequency-Hough method for isolated neutron stars establish the publication link. No source byline was replaced.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Miller-identity.json",
+        "identity_receipt_sha256": "b43ddd2b22297bd20a416989e88160babbbdfa29b25a655501de703ec5f11709",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/PhysRevD.98.102004",
+        "identity_verified": true,
+        "source_version_id": "arxiv:1810.09784v1",
+        "title": "Method to search for long duration gravitational wave transients from isolated neutron stars using the generalized frequency-Hough transform"
+      }
+    ],
     "url": "https://arxiv.org/pdf/1810.09784v1",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "102004",
+      "checked_at": "2026-12-17T13:35:12.412068+00:00",
+      "date": "2018-11-08",
+      "dates": {
+        "published": "2018-11-08",
+        "published-online": "2018-11-08"
+      },
+      "doi": "10.1103/physrevd.98.102004",
+      "identity_basis": "doi_title_author",
+      "issue": "10",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.98.102004",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "98",
+      "year": 2018
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -481281,8 +481989,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2018-10-23",
     "arxiv_date_source": "https://arxiv.org/abs/1810.09784",
-    "publication_status": "unverified",
-    "reported_journal_reference": "Phys. Rev. D (2018) 98, 102004",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 98, 10, 102004",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -481376,7 +482084,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
-    "bibtex": "@article{s2:9cb9765b11c367b2754ea926917597dfa1d7f98d,\n  title = {A method to search for long duration gravitational wave transients from isolated neutron stars using the generalized FrequencyHough},\n  author = {Andrew Miller and Pia Astone and Sabrina D’Antonio and Sergio Frasca and Giuseppe Intini and Iuri La Rosa and Paola Leaci and Simone Mastrogiovanni and Federico Muciaccia and Cristiano Palomba and Ornella J. Piccinni and Akshat Singhal and Bernard F. Whiting},\n  year = {2018},\n  eprint = {1810.09784},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.98.102004},\n  url = {https://arxiv.org/pdf/1810.09784v1}\n}"
+    "bibtex": "@article{s2:9cb9765b11c367b2754ea926917597dfa1d7f98d,\n  title = {A method to search for long duration gravitational wave transients from isolated neutron stars using the generalized FrequencyHough},\n  author = {Andrew Miller and Pia Astone and Sabrina D’Antonio and Sergio Frasca and Giuseppe Intini and Iuri La Rosa and Paola Leaci and Simone Mastrogiovanni and Federico Muciaccia and Cristiano Palomba and Ornella J. Piccinni and Akshat Singhal and Bernard F. Whiting},\n  year = {2018},\n  eprint = {1810.09784},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.98.102004},\n  journal = {Physical Review D},\n  volume = {98},\n  number = {10},\n  eid = {102004},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/1810.09784v1}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevd.99.084042",
@@ -508938,13 +509646,45 @@
     "date": "",
     "abstract": "Broadband noise in gravitational wave (GW) detectors, also known as triggers, can often be a deterrant to the efficiency with which astrophysical search pipelines detect sources. It is important to understand their instrumental or environmental origin so that they could be eliminated or accounted for in the data. Since the number of triggers is large, data mining approaches such as clustering and classification are useful tools for this task. Classification of triggers based on a handful of discrete properties has been done in the past. A rich information content is available in the waveform or 'shape' of the triggers that has had a rather restricted exploration so far. This paper presents a new way to classify triggers deriving information from both trigger waveforms as well as their discrete physical properties using a sequential combination of the Longest Common Sub-Sequence (LCSS) and LCSS coupled with Fast Time Series Evaluation (FTSE) for waveform classification and the multidimensional hierarchical classification (MHC) analysis for the grouping based on physical properties. A generalized k-means algorithm is used with the LCSS (and LCSS+FTSE) for clustering the triggers using a validity measure to determine the correct number of clusters in absence of any prior knowledge. The results have been demonstrated by simulations and by application to a segment of real LIGO data from the sixth science run.",
     "arxiv_id": "1201.4400v1",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/physrevd.86.023004",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "1201.4400v1",
+        "asset_id": "sha256:3f29f85ece04f062de5b50eedc27678388234c085549295573370b0c218f8146",
+        "doi": "10.1103/physrevd.86.023004",
+        "identity_basis": "The registered v1 uses all three initials on its first page. The APS record prints exactly that byline and omits the initial A in the title. INSPIRE 1085489 identifies the full names and the exact archive stem, volume and article number. The printed abstract concerns trigger classification for broadband detector noise.",
+        "identity_receipt": "data/curation/publication-APS-20261217/Mukherjee-identity.json",
+        "identity_receipt_sha256": "fc0966f3346167d88d40c19fbd9371f705fa2ff6bbeb01a705c06fb433161f3b",
+        "identity_source_url": "https://inspirehep.net/api/doi/10.1103/PhysRevD.86.023004",
+        "identity_verified": true,
+        "source_version_id": "arxiv:1201.4400v1",
+        "title": "New approach to time domain classification of broadband noise in gravitational wave data"
+      }
+    ],
     "url": null,
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "023004",
+      "checked_at": "2026-12-17T13:34:40.531893+00:00",
+      "date": "2012-07-30",
+      "dates": {
+        "published": "2012-07-30",
+        "published-online": "2012-07-30"
+      },
+      "doi": "10.1103/physrevd.86.023004",
+      "identity_basis": "doi_title_author",
+      "issue": "2",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.86.023004",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "86",
+      "year": 2012
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -509027,7 +509767,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2012-01-20",
     "arxiv_date_source": "https://arxiv.org/abs/1201.4400v1",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 86, 2, 023004",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -509206,12 +509947,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 1,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W2091553593",
+      "source_title": "New approach to time domain classification of broadband noise in gravitational wave data",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-17T13:44:30.561413+00:00"
     },
-    "bibtex": "@article{arxiv:1201.4400v1,\n  title = {A New Approach to Time Domain Classification of Broadband Noise in Gravitational Wave Data},\n  author = {Soma Mukherjee and Papia Rizwan and Rahul Biswas},\n  year = {2012},\n  eprint = {1201.4400v1},\n  archivePrefix = {arXiv}\n}"
+    "bibtex": "@article{arxiv:1201.4400v1,\n  title = {A New Approach to Time Domain Classification of Broadband Noise in Gravitational Wave Data},\n  author = {Soma Mukherjee and Papia Rizwan and Rahul Biswas},\n  year = {2012},\n  eprint = {1201.4400v1},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.86.023004},\n  journal = {Physical Review D},\n  volume = {86},\n  number = {2},\n  eid = {023004},\n  publisher = {American Physical Society (APS)}\n}"
   },
   {
     "entry_id": "graff2012bayesian",
