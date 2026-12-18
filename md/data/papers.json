@@ -78185,6 +78185,369 @@
     "bibtex": "@article{arxiv:2601.21231v1,\n  title = {Data-Driven Generation of Neutron Star Equations of State Using Variational Autoencoders},\n  author = {Alex Ross and Tianqi Zhao and Sanjay Reddy},\n  year = {2026},\n  eprint = {2601.21231v1},\n  archivePrefix = {arXiv}\n}"
   },
   {
+    "entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+    "title": "Forecasting constraints on cosmology and modified gravitational-wave propagation by combining strongly lensed gravitational waves and galaxy surveys",
+    "authors": [
+      "Anson Chen",
+      "Jun Zhang"
+    ],
+    "author_names": [
+      "Anson Chen",
+      "Jun Zhang"
+    ],
+    "year": 2026,
+    "date": "2026-01-29",
+    "abstract": "Gravitational lensing of gravitational wave (GW) will become the next frontier in studying cosmology and gravity. While time-delay cosmography using quadruply lensed GW events associated with optical images of the lens systems can provide precise measurement of the Hubble constant ($H_0$), they are considered to be much rarer than doubly lensed events. In this work, we analyze time-delay cosmography with doubly lensed GW events for the first time. We generate mock doubly lensed GW events with designed sensitivity of the LIGO-Virgo-KAGRA (LVK) O5 network, with LIGO post-O5 upgrade, and with Einstein Telescope (ET) + Cosmic Explorer (CE) respectively, and select the events that can be associated with future galaxy surveys. Over 1000 realizations, we find an average of $\\sim 0.2(2.3)$ qualified events with the LVK O5(post-O5) network. Whereas with the ET+CE network, we find an average of 80.9 qualified events over 100 realizations. Using the Singular Isothermal Sphere (SIS) lens model, we forecast the constraints on cosmological parameters and modified GW propagation by combining time-delay cosmography and the standard siren approach. The average posterior gives a constraint on $H_0$ with a relative uncertainty of $14\\%$, $10\\%$ and $0.42\\%$ in the $\\Lambda$CDM model for the LVK O5, LVK post-O5, and ET+CE network, respectively. While the LVK network gives uninformative constraints on the $(w_0,w_a)$ dynamical dark energy model, the ET+CE network yields a moderate constraint of $w_0=-1.02^{+0.31}_{-0.25}$ and $w_a=0.39^{+1.01}_{-1.55}$. In addition, our method can provide precise constraints on modified GW propagation effects jointly with $H_0$.",
+    "arxiv_id": "2601.21820",
+    "doi": "10.1103/prcx-d577",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2601.21820",
+        "doi": "10.1103/prcx-d577",
+        "earlier_title_source": "https://arxiv.org/abs/2601.21820v2",
+        "edition_history": {
+          "path": "data/curation/source-gw-required-20261218/H11349-editions.json",
+          "sha256": "f9d8bee1282de849566ec8eca8e100cc3924d34464f4c7ef7e2c90328d3fa4a6"
+        },
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2601.21820v3",
+        "title": "Forecasting Constraints on Cosmology and Modified Gravitational-wave Propagation by Strongly Lensed Gravitational Waves Associating with Galaxy Surveys"
+      }
+    ],
+    "url": "https://arxiv.org/pdf/2601.21820v3",
+    "journal": "Physical Review D",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": "123535",
+      "checked_at": "2026-12-18T11:38:32+00:00",
+      "date": "2026-06-17",
+      "dates": {
+        "published": "2026-06-17",
+        "published-online": "2026-06-17"
+      },
+      "doi": "10.1103/prcx-d577",
+      "identity_basis": "doi_title_author",
+      "issue": "12",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/prcx-d577",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "113",
+      "year": 2026
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "The authors use a normalizing flow in Nessai to estimate chirp mass, mass ratio, luminosity distance, inclination and lens impact parameter jointly from two simulated LVK signals. The distance and impact parameter enter the cosmological forecast.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Nessai uses normalizing flows in nested sampling within Bilby to draw posterior samples in the joint LVK waveform analysis.",
+      "gw_connection": "Joint parameter estimation for two strongly lensed signals from each resolvable binary black hole merger in simulated LVK observations.",
+      "limitations": [
+        "The analysis assumes a correctly identified lens system and fixes the other waveform parameters. Figure 2 illustrates one simulated O5 event.",
+        "The paper reports no independent calibration test for these five parameters. Separation by event, noise period, waveform family and tuning data remains unverified.",
+        "The public scripts contain several configurations. The exact run that generated the figure has not been established.",
+        "The Einstein Telescope and Cosmic Explorer forecast uses Fisher errors. The flow attribution applies only to LVK waveform inference."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-18T11:21:06+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:0580c833a9f624a56569bb97c06dda7999fd2026e7a6daaef7b4a9f26f3367ee",
+        "source_version_id": "arxiv:2601.21820v3",
+        "source_url": "https://arxiv.org/pdf/2601.21820v3",
+        "pdf_pages": 16
+      },
+      "evidence": [
+        {
+          "purpose": "LVK inference target and data",
+          "pdf_page": 7,
+          "quote": "For each resolvable lensed event detected by LVK, we\nperform waveform parameter estimation (PE) jointly for\nthe two signal images."
+        },
+        {
+          "purpose": "Named normalising-flow sampler and references",
+          "pdf_page": 7,
+          "quote": "Finally, the posterior sam-\nples are inferred with nessai [96, 97], which incorporates\nnormalising flows in nested sampling within the Bilby\npackage [98]."
+        },
+        {
+          "purpose": "Simulated O5 posterior, sampler and parameters",
+          "pdf_page": 7,
+          "quote": "FIG. 2: Posterior samples from joint re-analysis of one\nof the mock doubly lensed GW events detected by LVK\nO5 network using nessai nested sampling in Bilby.\nThe estimated parameters include chirp mass Mc[M⊙],\nmass ratio q, GW luminosity distance dGW\nL\n[Gpc],\ninclination angle ι, and impact parameter y. The\norange lines show the injected values for parameters."
+        },
+        {
+          "purpose": "Limited parameter recovery",
+          "pdf_page": 7,
+          "quote": "we run joint PE on 5 param-\neters while fixing the rest as a proof of principle"
+        },
+        {
+          "purpose": "Simulated network and sensitivities",
+          "pdf_page": 5,
+          "quote": "We assume that the O5 detector network\nconsists of LIGO Observatory at Livingston (L1) and\nHanford (H1), Virgo (V1) and KAGRA (K1), with their\ndesigned sensitivity curves6 [88] that we implement in\nGWSim."
+        },
+        {
+          "purpose": "Post-O5 assumptions",
+          "pdf_page": 5,
+          "quote": "For the post-O5 detector network, we assume\nthat LIGO India (A1) will join detections with LIGO de-\nsigned sensitivity, so that there are 5 detectors in total.\nWe also assume that post-O5 upgrades will be installed\nin L1 and H1 with the A# sensitivity7."
+        },
+        {
+          "purpose": "Simulated binary black hole population",
+          "pdf_page": 6,
+          "quote": "We generate the mock binary black hole (BBH) merger\nevents using the “Powerlaw + Double Peak” black hole\nmass distribution model and the Madau-Dickinson red-\nshift evolution model, which are used in GWTC-4 cos-\nmology paper [12]."
+        },
+        {
+          "purpose": "Waveform family, magnification, phase and spin assumptions",
+          "pdf_page": 7,
+          "quote": "We first generate the unlensed waveform signal in fre-\nquency domain using the IMRPhenomXPHM waveform [95],\nand then create the two lensed signal images magnified\nby µ±(y) with equation (2.10) and a Morse phase differ-\nence of π/2 between images. In reality, the Morse phase\ndepends on the type of observed images, but we assume\nthat the true Morse phase is found by phase difference\nbetween images from individual PE, and we use π/2 for\nall events for simplicity. For simplicity, we generate spin-\nfree waveforms."
+        },
+        {
+          "purpose": "Event products used in the forecast",
+          "pdf_page": 5,
+          "quote": "By joint re-analysis of the two images of\nlensed GWs, we can obtain the posterior samples of the\ntrue dGW\nL\nand the impact parameter y of lensed events."
+        },
+        {
+          "purpose": "Posterior summaries used for the forecast",
+          "pdf_page": 7,
+          "quote": "tained the observables and their uncertainties from the\nmean and the standard deviation of the posterior sam-\nples, respectively."
+        },
+        {
+          "purpose": "Fisher calculation for future detectors",
+          "pdf_page": 8,
+          "quote": "We thus perform Fisher ma-\ntrix analysis to forecast the uncertainty of the wave-\nform parameters for the ET+CE events"
+        },
+        {
+          "purpose": "Comparison restriction",
+          "pdf_page": 8,
+          "quote": "our ET+CE forecasts cannot be com-\npared to our LVK forecasts directly, since we use Fisher\nmatrix to approximate parameter errors for ET+CE in-\nstead of Bayesian inference."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "binary_black_hole",
+        "gravitational_lensing"
+      ],
+      "task_types": [
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "normalizing_flow"
+      ],
+      "inference_methods": [
+        "bayesian_inference",
+        "nested_sampling"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Chen and Zhang jointly infer five parameters from two simulated gravitational-wave images of a lensed binary black hole. For the LVK simulations they use Nessai, a nested sampler with normalizing flows. The separate Einstein Telescope and Cosmic Explorer forecast uses a Fisher approximation.",
+    "detector": [
+      "kagra",
+      "ligo",
+      "virgo"
+    ],
+    "signal_type": [
+      "bbh",
+      "lensed"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "bbh",
+        "source": "registered_signal_type",
+        "value": "bbh"
+      },
+      {
+        "signal": "bbh",
+        "source": "registered_research_object",
+        "value": "binary_black_hole"
+      },
+      {
+        "signal": "lensed",
+        "source": "registered_research_object",
+        "value": "gravitational_lensing"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-01-29",
+    "arxiv_date_source": "https://arxiv.org/abs/2601.21820v3",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 113, 12, 123535",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2601.21820v3",
+      "url": "https://arxiv.org/pdf/2601.21820v3"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Joint inference for a simulated LVK image pair",
+        "evaluation_data": "Two magnified images of a spin-free IMRPhenomXPHM binary black hole signal with a fixed relative Morse phase in a simulated LVK network.",
+        "metrics": "Joint posterior for five parameters with injected values overlaid. Marginal means and standard deviations supply observables and uncertainties.",
+        "denominator": "Figure 2 shows one O5 image pair. Other parameters are fixed. The number of independent calibration trials is unverified.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+      "reviewed_at": "2026-12-18T11:21:06+00:00",
+      "source": {
+        "asset_id": "sha256:0580c833a9f624a56569bb97c06dda7999fd2026e7a6daaef7b4a9f26f3367ee",
+        "source_version_id": "arxiv:2601.21820v3",
+        "source_url": "https://arxiv.org/pdf/2601.21820v3",
+        "pdf_pages": 16
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [
+        {
+          "entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+          "field": "analysis.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+          "field": "raw.metadata.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+          "field": "document_role",
+          "value": "primary_research"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-01-29",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-01-29"
+    },
+    "detector_provenance": [
+      {
+        "label": "kagra",
+        "basis": "registered_detector",
+        "entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+        "registered_value": "kagra"
+      },
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+        "registered_value": "ligo"
+      },
+      {
+        "label": "virgo",
+        "basis": "registered_detector",
+        "entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+        "registered_value": "virgo"
+      }
+    ],
+    "original_labels": {
+      "detector": [
+        "ligo",
+        "virgo",
+        "kagra"
+      ]
+    },
+    "inference_methods": [
+      "bayesian_inference",
+      "nested_sampling"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "normalizing_flow",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "normalizing_flow",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+            "source": {
+              "asset_id": "sha256:0580c833a9f624a56569bb97c06dda7999fd2026e7a6daaef7b4a9f26f3367ee",
+              "pdf_pages": 16,
+              "source_version_id": "arxiv:2601.21820v3",
+              "source_url": "https://arxiv.org/pdf/2601.21820v3"
+            },
+            "pdf_page": 7,
+            "quote": "For each resolvable lensed event detected by LVK, we\nperform waveform parameter estimation (PE) jointly for\nthe two signal images.",
+            "reviewed_at": "2026-12-18T11:00:22+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+            "source": {
+              "asset_id": "sha256:0580c833a9f624a56569bb97c06dda7999fd2026e7a6daaef7b4a9f26f3367ee",
+              "pdf_pages": 16,
+              "source_version_id": "arxiv:2601.21820v3",
+              "source_url": "https://arxiv.org/pdf/2601.21820v3"
+            },
+            "pdf_page": 7,
+            "quote": "Finally, the posterior sam-\nples are inferred with nessai [96, 97], which incorporates\nnormalising flows in nested sampling within the Bilby\npackage [98].",
+            "reviewed_at": "2026-12-18T11:00:22+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "s2:9b46e6960be16fe00cf17753e805c0fca29b8742",
+            "source": {
+              "asset_id": "sha256:0580c833a9f624a56569bb97c06dda7999fd2026e7a6daaef7b4a9f26f3367ee",
+              "pdf_pages": 16,
+              "source_version_id": "arxiv:2601.21820v3",
+              "source_url": "https://arxiv.org/pdf/2601.21820v3"
+            },
+            "pdf_page": 7,
+            "quote": "FIG. 2: Posterior samples from joint re-analysis of one\nof the mock doubly lensed GW events detected by LVK\nO5 network using nessai nested sampling in Bilby.\nThe estimated parameters include chirp mass Mc[M⊙],\nmass ratio q, GW luminosity distance dGW\nL\n[Gpc],\ninclination angle ι, and impact parameter y. The\norange lines show the injected values for parameters.",
+            "reviewed_at": "2026-12-18T11:00:22+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@article{s2:9b46e6960be16fe00cf17753e805c0fca29b8742,\n  title = {Forecasting constraints on cosmology and modified gravitational-wave propagation by combining strongly lensed gravitational waves and galaxy surveys},\n  author = {Anson Chen and Jun Zhang},\n  year = {2026},\n  eprint = {2601.21820},\n  archivePrefix = {arXiv},\n  doi = {10.1103/prcx-d577},\n  journal = {Physical Review D},\n  volume = {113},\n  number = {12},\n  eid = {123535},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2601.21820v3}\n}"
+  },
+  {
     "entry_id": "arxiv:2601.21630",
     "title": "Leveraging rapid parameter estimates for efficient gravitational-wave Bayesian inference via posterior repartitioning",
     "authors": [
@@ -152626,7 +152989,7 @@
     "institution": null,
     "publication": {
       "article_number": "122007",
-      "checked_at": "2026-12-18T10:55:50+00:00",
+      "checked_at": "2026-12-18T11:38:31+00:00",
       "date": "2026-06-25",
       "dates": {
         "published": "2026-06-25",
@@ -161141,7 +161504,7 @@
     "institution": null,
     "publication": {
       "article_number": "022003",
-      "checked_at": "2026-12-18T10:55:50+00:00",
+      "checked_at": "2026-12-18T11:38:31+00:00",
       "date": "2025-07-15",
       "dates": {
         "published": "2025-07-15",
@@ -169613,7 +169976,7 @@
     "institution": null,
     "publication": {
       "article_number": "084044",
-      "checked_at": "2026-12-18T10:55:50+00:00",
+      "checked_at": "2026-12-18T11:38:31+00:00",
       "date": "2025-04-17",
       "dates": {
         "published": "2025-04-17",
@@ -242883,7 +243246,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-18T10:55:49+00:00",
+      "checked_at": "2026-12-18T11:38:30+00:00",
       "date": "2025",
       "dates": {
         "published": "2025",
@@ -503430,7 +503793,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-18T10:55:51+00:00",
+      "checked_at": "2026-12-18T11:38:32+00:00",
       "date": "2017-02-25",
       "dates": {
         "published": "2017-02-25",
