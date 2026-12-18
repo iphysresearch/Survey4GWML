@@ -152626,7 +152626,7 @@
     "institution": null,
     "publication": {
       "article_number": "122007",
-      "checked_at": "2026-12-18T03:24:55+00:00",
+      "checked_at": "2026-12-18T04:58:54+00:00",
       "date": "2026-06-25",
       "dates": {
         "published": "2026-06-25",
@@ -161141,7 +161141,7 @@
     "institution": null,
     "publication": {
       "article_number": "022003",
-      "checked_at": "2026-12-18T03:24:55+00:00",
+      "checked_at": "2026-12-18T04:58:54+00:00",
       "date": "2025-07-15",
       "dates": {
         "published": "2025-07-15",
@@ -169613,7 +169613,7 @@
     "institution": null,
     "publication": {
       "article_number": "084044",
-      "checked_at": "2026-12-18T03:24:54+00:00",
+      "checked_at": "2026-12-18T04:58:54+00:00",
       "date": "2025-04-17",
       "dates": {
         "published": "2025-04-17",
@@ -242883,7 +242883,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-18T03:24:54+00:00",
+      "checked_at": "2026-12-18T04:58:53+00:00",
       "date": "2025",
       "dates": {
         "published": "2025",
@@ -464918,7 +464918,7 @@
     ],
     "year": 2019,
     "date": "",
-    "abstract": "Among the astrophysical sources in the Advanced Laser Interferometer Gravitational-Wave Observatory (LIGO) and Advanced Virgo detectors' frequency band are rotating non-axisymmetric neutron stars emitting long-lasting, almost-monochromatic gravitational waves. Searches for these continuous gravitational-wave signals are usually performed in long stretches of data in a matched-filter framework e.g. the -statistic method. In an all-sky search for a priori unknown sources, a large number of templates are matched against the data using a pre-defined grid of variables (the gravitational-wave frequency and its derivatives, sky coordinates), subsequently producing a collection of candidate signals, corresponding to the grid points at which the signal reaches a pre-defined signal-to-noise threshold. An astrophysical signature of the signal is encoded in the multi-dimensional vector distribution of the candidate signals. In the first work of this kind, we apply a deep learning approach to classify the distributions. We consider three basic classes: Gaussian noise, astrophysical gravitational-wave signal, and a constant-frequency detector artifact (`stationary line'), the two latter injected into the Gaussian noise. 1D and 2D versions of a convolutional neural network classifier are implemented, trained and tested on a broad range of signal frequencies. We demonstrate that these implementations correctly classify the instances of data at various signal-to-noise ratios and signal frequencies, while also showing concept generalization i.e. satisfactory performance at previously unseen frequencies. In addition we discuss the deficiencies, computational requirements and possible applications of these implementations.",
+    "abstract": "Among the astrophysical sources in the Advanced Laser Interferometer Gravitational-Wave Observatory (LIGO) and Advanced Virgo detectors' frequency band are rotating non-axisymmetric neutron stars emitting long-lasting, almost-monochromatic gravitational waves. Searches for these continuous gravitational-wave signals are usually performed in long stretches of data in a matched-filter framework e.g. the $\\mathcal{F}$-statistic method. In an all-sky search for a priori unknown sources, a large number of templates are matched against the data using a pre-defined grid of variables (the gravitational-wave frequency and its derivatives, sky coordinates), subsequently producing a collection of candidate signals, corresponding to the grid points at which the signal reaches a pre-defined signal-to-noise threshold. An astrophysical signature of the signal is encoded in the multi-dimensional vector distribution of the candidate signals. In the first work of this kind, we apply a deep learning approach to classify the distributions. We consider three basic classes: Gaussian noise, astrophysical gravitational-wave signal, and a constant-frequency detector artifact (`stationary line'), the two latter injected into the Gaussian noise. 1D and 2D versions of a convolutional neural network classifier are implemented, trained and tested on a broad range of signal frequencies. We demonstrate that these implementations correctly classify the instances of data at various signal-to-noise ratios and signal frequencies, while also showing concept generalization i.e. satisfactory performance at previously unseen frequencies. In addition we discuss the deficiencies, computational requirements and possible applications of these implementations.",
     "arxiv_id": "1907.06917",
     "doi": "10.1088/2632-2153/ab86c7",
     "bibliographic_aliases": [
@@ -465248,6 +465248,24 @@
       "source_title": "Convolutional neural network classifier for the output of the time-domain $\\mathcal{F}$-statistic all-sky search for continuous gravitational waves",
       "match_basis": "exact_doi",
       "checked_at": "2026-12-18T02:50:35.002203+00:00"
+    },
+    "bibliographic_abstract_provenance": {
+      "operation": "restore_journal_inline_statistic_symbol",
+      "reviewed_at": "2026-12-18T03:52:11.027157+00:00",
+      "source_url": "https://iopscience.iop.org/article/10.1088/2632-2153/ab86c7",
+      "publisher_response_sha256": "ff2871ee270ebe6be33d4298752707cd2e68f65c899096beaa59de08c8cf88ce",
+      "correction_sha256": "7a06030c6a50b62e46385dce9f4bafd92ad35837360ee8e2878c0892e4febb35",
+      "original_abstract_sha256": "3bf29481c6cd51e886f82082bc9043c1aa1fc75e00c86c385cf51fe9a3b08fad",
+      "source": {
+        "asset_id": "sha256:3045922a9afe47488e057c957e759803d8e03beb212ebdd12ca45c181555fa54",
+        "native_end_offset": 903,
+        "native_page_text_sha256": "ca97950c89f591d6de9c5e0b68b10634c7dad9ee36fca2d2e5e300ea4cb63683",
+        "native_start_offset": 858,
+        "pdf_page": 1,
+        "quote": "ﬁlter framework e.g., the F-statistic method.",
+        "render_sha256": "4b9bd92985adbab1063cd61560e98262a32889a0995c8316e870aa0bc12fb82e",
+        "source_version_id": "sv:arxiv-1907.06917v2"
+      }
     },
     "bibtex": "@article{morawski2020convolutional,\n  title = {Convolutional neural network classifier for the output of the time-domain $\\mathcal{F}$-statistic all-sky search for continuous gravitational waves},\n  author = {Filip Morawski and Michał Bejger and Paweł Ciecieląg},\n  year = {2020},\n  eprint = {1907.06917},\n  archivePrefix = {arXiv},\n  doi = {10.1088/2632-2153/ab86c7},\n  journal = {Machine Learning: Science and Technology},\n  volume = {1},\n  number = {2},\n  pages = {025016},\n  publisher = {IOP Publishing},\n  url = {https://doi.org/10.1088/2632-2153/ab86c7}\n}"
   },
@@ -503412,7 +503430,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-18T03:24:55+00:00",
+      "checked_at": "2026-12-18T04:58:55+00:00",
       "date": "2017-02-25",
       "dates": {
         "published": "2017-02-25",
