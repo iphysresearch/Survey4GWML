@@ -78221,7 +78221,7 @@
     "institution": null,
     "publication": {
       "article_number": "123535",
-      "checked_at": "2026-12-18T11:38:32+00:00",
+      "checked_at": "2026-12-18T14:05:03+00:00",
       "date": "2026-06-17",
       "dates": {
         "published": "2026-06-17",
@@ -152989,7 +152989,7 @@
     "institution": null,
     "publication": {
       "article_number": "122007",
-      "checked_at": "2026-12-18T11:38:31+00:00",
+      "checked_at": "2026-12-18T14:05:02+00:00",
       "date": "2026-06-25",
       "dates": {
         "published": "2026-06-25",
@@ -161504,7 +161504,7 @@
     "institution": null,
     "publication": {
       "article_number": "022003",
-      "checked_at": "2026-12-18T11:38:31+00:00",
+      "checked_at": "2026-12-18T14:05:01+00:00",
       "date": "2025-07-15",
       "dates": {
         "published": "2025-07-15",
@@ -169976,7 +169976,7 @@
     "institution": null,
     "publication": {
       "article_number": "084044",
-      "checked_at": "2026-12-18T11:38:31+00:00",
+      "checked_at": "2026-12-18T14:05:01+00:00",
       "date": "2025-04-17",
       "dates": {
         "published": "2025-04-17",
@@ -243246,7 +243246,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-18T11:38:30+00:00",
+      "checked_at": "2026-12-18T14:05:00+00:00",
       "date": "2025",
       "dates": {
         "published": "2025",
@@ -296982,6 +296982,320 @@
       "checked_at": "2026-12-15T13:43:58+00:00"
     },
     "bibtex": "@article{doi:10.1017/s1743921323001394,\n  title = {How do we design data sets for Machine Learning astronomy?},\n  author = {R. Hlozek},\n  year = {2023},\n  doi = {10.1017/s1743921323001394},\n  journal = {Proceedings of the International Astronomical Union},\n  volume = {19},\n  number = {S368},\n  pages = {11-27},\n  publisher = {Cambridge University Press (CUP)},\n  url = {https://doi.org/10.1017/s1743921323001394}\n}"
+  },
+  {
+    "entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+    "title": "LIGO Scientific Collaboration Program (2023 Edition)",
+    "authors": [
+      "Stefan Ballmer",
+      "Vuk Mandic",
+      "Lisa Barsotti",
+      "Christopher Berry",
+      "Sukanta Bose",
+      "David Keitel",
+      "Zsuzsanna Marka",
+      "David Ottaway",
+      "Jocelyn Read",
+      "Stuart Reid",
+      "Joseph Romano",
+      "Janeen Romie",
+      "Jax Sanders",
+      "Patrick J. Sutton",
+      "David Reitze",
+      "Albert Lazzarini",
+      "Patrick Brady"
+    ],
+    "author_names": [
+      "Stefan Ballmer",
+      "Vuk Mandic",
+      "Lisa Barsotti",
+      "Christopher Berry",
+      "Sukanta Bose",
+      "David Keitel",
+      "Zsuzsanna Marka",
+      "David Ottaway",
+      "Jocelyn Read",
+      "Stuart Reid",
+      "Joseph Romano",
+      "Janeen Romie",
+      "Jax Sanders",
+      "Patrick J. Sutton",
+      "David Reitze",
+      "Albert Lazzarini",
+      "Patrick Brady"
+    ],
+    "year": 2023,
+    "date": "",
+    "abstract": "",
+    "arxiv_id": null,
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+    "journal": null,
+    "entry_type": "misc",
+    "institution": "LIGO Scientific Collaboration",
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "roadmap",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "The LIGO program calls for deep learning research to manage the controls of proposed interferometer topologies. It separately makes machine learning a research priority for tracing and mitigating instrumental noise that limits gravitational-wave searches.",
+      "eligibility_route": "discussion",
+      "document_role": "roadmap",
+      "ai_ml_role": "The program proposes deep learning to optimize interferometer controls and machine learning to investigate sources of instrumental noise.",
+      "gw_connection": "The detector characterization plan aims to identify or mitigate instrumental noise that affects LIGO data and astrophysical searches.",
+      "limitations": [
+        "This roadmap describes research priorities. It reports no trained controller or machine learning experiment for these tasks.",
+        "The plan leaves the model architecture, training data, and evaluation protocol unspecified. It gives no measured sensitivity gain from machine learning."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-18T12:29:03+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:c7d60874a7d7d86c96ee722397a38928a96fa8ac2bfd80f58515ad64dae11b5f",
+        "source_version_id": "repository_snapshot:ligo-dcc-M2300188-v4-20231031-sha256-c7d60874a7d7",
+        "source_url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+        "pdf_pages": 32
+      },
+      "evidence": [
+        {
+          "purpose": "The report describes intended work for the collaboration.",
+          "pdf_page": 3,
+          "quote": "The LSC presents in this program details of its goals, the activities it intends to perform in 2023 and\n86\nbeyond, and the results it intends to deliver to the broader scientific community in pursuit of its mission."
+        },
+        {
+          "purpose": "The motivation is to trace the noise that impairs astrophysical searches.",
+          "pdf_page": 12,
+          "quote": "Develop improved methods to uncover the causes of noise which most impact astrophysical search\n474\nperformance, with the goal of mitigating these causes in the instrument;"
+        },
+        {
+          "purpose": "Software and hardware assessment for GW data analysis and detector characterization.",
+          "pdf_page": 17,
+          "quote": "Optimization of analyses. Identification and assessment of potential new software and hardware\n678\nthat could be used to further optimize gravitational wave data analysis and detector characterisation,\n679\nincluding machine-learning and AI techniques."
+        },
+        {
+          "purpose": "Control complexity motivates deep learning optimization.",
+          "pdf_page": 25,
+          "quote": "The integration of novel topologies will be limited by controls, and parallel re-\n1032\nsearch into controls systems, including deep learning optimization, is necessary to manage the complexity\n1033\nof proposed systems."
+        },
+        {
+          "purpose": "Interferometer technology context in which the authors propose control research.",
+          "pdf_page": 25,
+          "quote": "Areas of focus include speedmeters, enhancing the test masses mechanical\n1037\nresponse to the gravitational waves using dynamical back-action of light, intra-cavity nonlinear devices\n1038\nfor internal modification of quantum states, and high-frequency sensitivity improvement using negative-\n1039\ndispersion medium in the interferometer, with controls systems and deep learning optimization as required\n1040\nfor their implementation."
+        },
+        {
+          "purpose": "The detector characterization program concerns the performance of LIGO instruments.",
+          "pdf_page": 27,
+          "quote": "During and following an observing run, the focus\n1079\nof the group is on improving the performance of the LIGO detectors and the quality of the data from the\n1080\nperspective of the astrophysical analyses."
+        },
+        {
+          "purpose": "Separate planned research on identifying or mitigating instrumental causes of noise.",
+          "pdf_page": 27,
+          "quote": "(D) Machine learning and community science. Research and development of machine learning, com-\n1089\nmunity science and/or new methods to identify and/or mitigate instrumental causes of noise;"
+        },
+        {
+          "purpose": "General outlook on AI in future analyses. No particular search model is specified here.",
+          "pdf_page": 28,
+          "quote": "It should also keep up with the fast development of\n1103\ncomputing and artificial intelligence."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "detector_noise",
+        "gravitational_wave_detector"
+      ],
+      "task_types": [
+        "detector_control",
+        "noise_characterization",
+        "noise_mitigation"
+      ],
+      "model_types": [
+        "machine_learning"
+      ],
+      "inference_methods": []
+    },
+    "registered_models": {},
+    "summary": "The LIGO Scientific Collaboration proposes deep learning to optimize controls for new interferometer designs and machine learning to identify or mitigate instrumental sources of noise.",
+    "detector": [
+      "ligo"
+    ],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": {
+      "catalogue_id": "LIGO-M2300188-v4",
+      "catalogue_sha256": "f0990cbd1dcdfc0e1dbbf50a9d82df1d1b12145a25d41b5fa416db65c5695e21",
+      "date_label": "Final version, as of October 31 2023.",
+      "date_scope": "The date identifies this final version. First public availability is not dated to a day.",
+      "dates": {
+        "final_version": "2023-10-31"
+      },
+      "document_type": "M - Management or Policy",
+      "institution": "LIGO Scientific Collaboration",
+      "pdf_sha256": "c7d60874a7d7d86c96ee722397a38928a96fa8ac2bfd80f58515ad64dae11b5f",
+      "pdf_url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+      "printed_header": "LIGO-M2200183-v2",
+      "publication_type": "program_plan",
+      "publication_year": 2023,
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-18T12:29:03+00:00",
+      "source_url": "https://dcc.ligo.org/LIGO-M2300188/public",
+      "source_version_id": "repository_snapshot:ligo-dcc-M2300188-v4-20231031-sha256-c7d60874a7d7"
+    },
+    "publication_status": "unverified",
+    "validation_type": "discussion_only",
+    "experiment_type": [],
+    "independence": {
+      "event": "not_applicable",
+      "noise_period": "not_applicable",
+      "waveform_family": "not_applicable",
+      "tuning_data": "not_applicable"
+    },
+    "discussion_source": {
+      "version": "repository_snapshot:ligo-dcc-M2300188-v4-20231031-sha256-c7d60874a7d7",
+      "url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+      "pdf_pages": [
+        25,
+        27
+      ],
+      "note": "AI/ML discussion in a gravitational-wave context; no new experiment is required for inclusion."
+    },
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+      "reviewed_at": "2026-12-18T12:29:03+00:00",
+      "source": {
+        "asset_id": "sha256:c7d60874a7d7d86c96ee722397a38928a96fa8ac2bfd80f58515ad64dae11b5f",
+        "source_version_id": "repository_snapshot:ligo-dcc-M2300188-v4-20231031-sha256-c7d60874a7d7",
+        "source_url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+        "pdf_pages": 32
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [
+        {
+          "entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+          "field": "analysis.document_role",
+          "value": "roadmap"
+        },
+        {
+          "entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+          "field": "raw.metadata.document_role",
+          "value": "roadmap"
+        },
+        {
+          "entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+          "field": "document_role",
+          "value": "roadmap"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2023,
+    "first_publication": {
+      "date": "2023",
+      "precision": "year",
+      "source": "recorded_publication_year",
+      "sort_key": "2023-00-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "explicit_title_target",
+        "entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+        "title": "LIGO Scientific Collaboration Program (2023 Edition)"
+      },
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+        "registered_value": "ligo"
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "gravitational_wave_detector",
+        "detector_noise"
+      ]
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "machine_learning",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "machine_learning",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+            "source": {
+              "asset_id": "sha256:c7d60874a7d7d86c96ee722397a38928a96fa8ac2bfd80f58515ad64dae11b5f",
+              "source_url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+              "source_version_id": "repository_snapshot:ligo-dcc-M2300188-v4-20231031-sha256-c7d60874a7d7"
+            },
+            "pdf_page": 25,
+            "quote": "The integration of novel topologies will be limited by controls, and parallel re-\n1032\nsearch into controls systems, including deep learning optimization, is necessary to manage the complexity\n1033\nof proposed systems.",
+            "reviewed_at": "2026-12-18T11:58:26.488812+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+            "source": {
+              "asset_id": "sha256:c7d60874a7d7d86c96ee722397a38928a96fa8ac2bfd80f58515ad64dae11b5f",
+              "source_url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+              "source_version_id": "repository_snapshot:ligo-dcc-M2300188-v4-20231031-sha256-c7d60874a7d7"
+            },
+            "pdf_page": 25,
+            "quote": "Areas of focus include speedmeters, enhancing the test masses mechanical\n1037\nresponse to the gravitational waves using dynamical back-action of light, intra-cavity nonlinear devices\n1038\nfor internal modification of quantum states, and high-frequency sensitivity improvement using negative-\n1039\ndispersion medium in the interferometer, with controls systems and deep learning optimization as required\n1040\nfor their implementation.",
+            "reviewed_at": "2026-12-18T11:58:26.488812+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+            "source": {
+              "asset_id": "sha256:c7d60874a7d7d86c96ee722397a38928a96fa8ac2bfd80f58515ad64dae11b5f",
+              "source_url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+              "source_version_id": "repository_snapshot:ligo-dcc-M2300188-v4-20231031-sha256-c7d60874a7d7"
+            },
+            "pdf_page": 27,
+            "quote": "During and following an observing run, the focus\n1079\nof the group is on improving the performance of the LIGO detectors and the quality of the data from the\n1080\nperspective of the astrophysical analyses.",
+            "reviewed_at": "2026-12-18T11:58:26.488812+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "s2:003fec12d1737600a414385ab28e116e5d39134b",
+            "source": {
+              "asset_id": "sha256:c7d60874a7d7d86c96ee722397a38928a96fa8ac2bfd80f58515ad64dae11b5f",
+              "source_url": "https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf",
+              "source_version_id": "repository_snapshot:ligo-dcc-M2300188-v4-20231031-sha256-c7d60874a7d7"
+            },
+            "pdf_page": 27,
+            "quote": "(D) Machine learning and community science. Research and development of machine learning, com-\n1089\nmunity science and/or new methods to identify and/or mitigate instrumental causes of noise;",
+            "reviewed_at": "2026-12-18T11:58:26.488812+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@misc{s2:003fec12d1737600a414385ab28e116e5d39134b,\n  title = {LIGO Scientific Collaboration Program (2023 Edition)},\n  author = {Stefan Ballmer and Vuk Mandic and Lisa Barsotti and Christopher Berry and Sukanta Bose and David Keitel and Zsuzsanna Marka and David Ottaway and Jocelyn Read and Stuart Reid and Joseph Romano and Janeen Romie and Jax Sanders and Patrick J. Sutton and David Reitze and Albert Lazzarini and Patrick Brady},\n  year = {2023},\n  url = {https://dcc.ligo.org/public/0190/M2300188/004/LSC_Program_2023.pdf}\n}"
   },
   {
     "entry_id": "10134809",
@@ -503793,7 +504107,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-18T11:38:32+00:00",
+      "checked_at": "2026-12-18T14:05:02+00:00",
       "date": "2017-02-25",
       "dates": {
         "published": "2017-02-25",
