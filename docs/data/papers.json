@@ -690,6 +690,8 @@
       }
     ],
     "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-12-16",
+    "arxiv_date_source": "https://arxiv.org/abs/2612.27030",
     "publication_status": "unverified",
     "validation_type": "population_inference",
     "experiment_type": [
@@ -809,7 +811,7 @@
     "first_publication": {
       "date": "2026-12-16",
       "precision": "day",
-      "source": "recorded_publication_date",
+      "source": "cached_arxiv_original_submission",
       "sort_key": "2026-12-16"
     },
     "detector_provenance": [],
@@ -4281,6 +4283,8 @@
     "signal_type": [],
     "signal_type_provenance": [],
     "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-12-16",
+    "arxiv_date_source": "https://arxiv.org/abs/2612.27401",
     "publication_status": "unverified",
     "validation_type": "other",
     "experiment_type": [
@@ -4456,7 +4460,7 @@
     "first_publication": {
       "date": "2026-12-16",
       "precision": "day",
-      "source": "recorded_publication_date",
+      "source": "cached_arxiv_original_submission",
       "sort_key": "2026-12-16"
     },
     "detector_provenance": [
@@ -4820,6 +4824,8 @@
       }
     ],
     "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-12-15",
+    "arxiv_date_source": "https://arxiv.org/abs/2612.25627",
     "publication_status": "unverified",
     "validation_type": "population_inference",
     "experiment_type": [
@@ -4954,7 +4960,7 @@
     "first_publication": {
       "date": "2026-12-15",
       "precision": "day",
-      "source": "recorded_publication_date",
+      "source": "cached_arxiv_original_submission",
       "sort_key": "2026-12-15"
     },
     "detector_provenance": [
@@ -214990,13 +214996,47 @@
     "date": "2024-06-04",
     "abstract": "Time-domain astrophysics continues to grow rapidly, with the inception of new surveys drastically increasing data volumes. Democratised, distributed approaches to training sets for machine learning classifiers are crucial to make the most of this torrent of discovery -- with citizen science approaches proving effective at meeting these requirements. In this paper, we describe the creation of and the initial results from the $\\textit{Kilonova Seekers}$ citizen science project, built to find transient phenomena from the GOTO telescopes in near real-time. $\\textit{Kilonova Seekers}$ launched in July 2023 and received over 600,000 classifications from approximately 2,000 volunteers over the course of the LIGO-Virgo-KAGRA O4a observing run. During this time, the project has yielded 20 discoveries, generated a `gold-standard' training set of 17,682 detections for augmenting deep-learned classifiers, and measured the performance and biases of Zooniverse volunteers on real-bogus classification. This project will continue throughout the lifetime of GOTO, pushing candidates at ever-greater cadence, and directly facilitate the next-generation classification algorithms currently in development.",
     "arxiv_id": "2406.02334v2",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1093/mnras/stae1817",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2406.02334v2",
+        "asset_id": "sha256:1148613a2a95d52a9aca64a409b777d33e8fdc930ba841c3fead01188183675d",
+        "doi": "10.1093/mnras/stae1817",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_receipt": "data/website/publication-edition-source-2406.02334.json",
+        "identity_receipt_sha256": "15f57c9fc0d3e41f62c5a9b13dc168b2db459ff5ec62511bc416de7eea6167e3",
+        "identity_source_url": "https://inspirehep.net/literature/2794559",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2406.02334v2",
+        "source_version_id": "arxiv:2406.02334v2",
+        "title": "Kilonova Seekers: the GOTO project for real-time citizen science in time-domain astrophysics"
+      }
+    ],
     "url": null,
-    "journal": null,
+    "journal": "Monthly Notices of the Royal Astronomical Society",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-19T14:31:17.077474+00:00",
+      "date": "2024-08-21",
+      "dates": {
+        "published": "2024-08-21",
+        "published-online": "2024-08-27",
+        "published-print": "2024-08-21"
+      },
+      "doi": "10.1093/mnras/stae1817",
+      "identity_basis": "doi_title_author",
+      "issue": "2",
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "pages": "2113-2132",
+      "publisher": "Oxford University Press (OUP)",
+      "source_url": "https://api.crossref.org/works/10.1093/mnras/stae1817",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "533",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 0.85,
     "document_role": "application",
@@ -215081,7 +215121,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2024-06-04",
     "arxiv_date_source": "https://arxiv.org/abs/2406.02334v2",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Monthly Notices of the Royal Astronomical Society, 533, 2, 2113-2132",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -215237,12 +215278,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 13,
       "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
+      "source_url": "https://openalex.org/W4401670617",
+      "source_title": "Kilonova Seekers: the GOTO project for real-time citizen science in time-domain astrophysics",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-19T14:38:24.011858+00:00"
     },
-    "bibtex": "@article{arxiv:2406.02334v2,\n  title = {$\\textit{Kilonova Seekers}$: the GOTO project for real-time citizen science in time-domain astrophysics},\n  author = {T. L. Killestein and L. Kelsey and E. Wickens and L. Nuttall and J. Lyman and C. Krawczyk and K. Ackley and M. J. Dyer and F. Jiménez-Ibarra and K. Ulaczyk and D. O'Neill and A. Kumar and D. Steeghs and D. K. Galloway and V. S. Dhillon and P. O'Brien and G. Ramsay and K. Noysena and R. Kotak and R. P. Breton and E. Pallé and D. Pollacco and S. Awiphan and S. Belkin and P. Chote and P. Clark and D. Coppejans and C. Duffy and R. Eyles-Ferris and B. Godson and B. Gompertz and O. Graur and P. Irawati and D. Jarvis and Y. Julakanti and M. R. Kennedy and H. Kuncarayakti and A. Levan and S. Littlefair and M. Magee and S. Mandhai and D. Mata Sánchez and S. Mattila and J. McCormac and J. Mullaney and J. Munday and M. Patel and M. Pursiainen and J. Rana and U. Sawangwit and E. Stanway and R. Starling and B. Warwick and K. Wiersema},\n  year = {2024},\n  eprint = {2406.02334v2},\n  archivePrefix = {arXiv}\n}"
+    "bibtex": "@article{arxiv:2406.02334v2,\n  title = {$\\textit{Kilonova Seekers}$: the GOTO project for real-time citizen science in time-domain astrophysics},\n  author = {T. L. Killestein and L. Kelsey and E. Wickens and L. Nuttall and J. Lyman and C. Krawczyk and K. Ackley and M. J. Dyer and F. Jiménez-Ibarra and K. Ulaczyk and D. O'Neill and A. Kumar and D. Steeghs and D. K. Galloway and V. S. Dhillon and P. O'Brien and G. Ramsay and K. Noysena and R. Kotak and R. P. Breton and E. Pallé and D. Pollacco and S. Awiphan and S. Belkin and P. Chote and P. Clark and D. Coppejans and C. Duffy and R. Eyles-Ferris and B. Godson and B. Gompertz and O. Graur and P. Irawati and D. Jarvis and Y. Julakanti and M. R. Kennedy and H. Kuncarayakti and A. Levan and S. Littlefair and M. Magee and S. Mandhai and D. Mata Sánchez and S. Mattila and J. McCormac and J. Mullaney and J. Munday and M. Patel and M. Pursiainen and J. Rana and U. Sawangwit and E. Stanway and R. Starling and B. Warwick and K. Wiersema},\n  year = {2024},\n  eprint = {2406.02334v2},\n  archivePrefix = {arXiv},\n  doi = {10.1093/mnras/stae1817},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  volume = {533},\n  number = {2},\n  pages = {2113-2132},\n  publisher = {Oxford University Press (OUP)}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevlett.133.131401",
