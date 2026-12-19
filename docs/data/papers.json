@@ -78221,7 +78221,7 @@
     "institution": null,
     "publication": {
       "article_number": "123535",
-      "checked_at": "2026-12-18T23:53:32+00:00",
+      "checked_at": "2026-12-19T00:38:23+00:00",
       "date": "2026-06-17",
       "dates": {
         "published": "2026-06-17",
@@ -152989,7 +152989,7 @@
     "institution": null,
     "publication": {
       "article_number": "122007",
-      "checked_at": "2026-12-18T23:53:31+00:00",
+      "checked_at": "2026-12-19T00:38:21+00:00",
       "date": "2026-06-25",
       "dates": {
         "published": "2026-06-25",
@@ -161504,7 +161504,7 @@
     "institution": null,
     "publication": {
       "article_number": "022003",
-      "checked_at": "2026-12-18T23:53:31+00:00",
+      "checked_at": "2026-12-19T00:38:21+00:00",
       "date": "2025-07-15",
       "dates": {
         "published": "2025-07-15",
@@ -169976,7 +169976,7 @@
     "institution": null,
     "publication": {
       "article_number": "084044",
-      "checked_at": "2026-12-18T23:53:30+00:00",
+      "checked_at": "2026-12-19T00:38:21+00:00",
       "date": "2025-04-17",
       "dates": {
         "published": "2025-04-17",
@@ -243246,7 +243246,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-18T23:53:30+00:00",
+      "checked_at": "2026-12-19T00:38:20+00:00",
       "date": "2025",
       "dates": {
         "published": "2025",
@@ -323742,6 +323742,455 @@
     "bibtex": "@article{2022YamamotoAssessingimpactnonGaussian,\n  title = {Assessing the Impact of Non-Gaussian Noise on Convolutional Neural Networks That Search for Continuous Gravitational Waves},\n  author = {Takahiro S. Yamamoto and Andrew L. Miller and Magdalena Sieniawska and Takahiro Tanaka},\n  year = {2022},\n  eprint = {2206.00882},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.106.024025},\n  journal = {Physical Review D},\n  volume = {106},\n  number = {2},\n  eid = {024025},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.106.024025}\n}"
   },
   {
+    "entry_id": "2023ma",
+    "title": "应用于引力波探测的深度学习网络结构复杂度研究",
+    "authors": [
+      "马存良",
+      "詹超",
+      "嘉明珍",
+      "贺观圣",
+      "李伟军",
+      "易见兵"
+    ],
+    "author_names": [
+      "马存良",
+      "詹超",
+      "嘉明珍",
+      "贺观圣",
+      "李伟军",
+      "易见兵"
+    ],
+    "year": 2022,
+    "date": "2022-06",
+    "abstract": "The application of deep learning to gravitational wave detection has been a research focus in recent years. Matched filtering can be viewed as a single convolutional layer neural network with templates stored in the convolutional kernel parameters, and by increasing the model depth, similar detection performance can be achieved while greatly reducing the number of parameters. Different deep learning gravitational wave detection models with varying convolutional kernel sizes, numbers of convolutional kernels (model width), and numbers of convolutional layers (model depth) are discussed. Additionally, the detection performance of models using batch normalization (BN) before the fully connected layer is investigated, revealing that single convolutional layer models with added BN improve detection accuracy from around 50% to over 90%. The research results provide a potential new method for compressing the number of matched filtering templates, as the BN layer and fully connected layer after matched filtering may significantly reduce the number of matched templates.",
+    "arxiv_id": null,
+    "doi": "10.3969/j.issn.1000-8349.2022.02.07",
+    "bibliographic_aliases": [],
+    "url": "https://shao.cas.cn/twxjz/wzll/202202/",
+    "journal": "天文学进展",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "doi": "10.3969/j.issn.1000-8349.2022.02.07",
+      "journal": "天文学进展",
+      "publisher": "《天文学进展》编辑部",
+      "volume": "40",
+      "issue": "2",
+      "pages": "259-270",
+      "article_number": null,
+      "date": "2022-06",
+      "year": 2022,
+      "date_precision": "month",
+      "status": "published",
+      "stage": "issue_assigned",
+      "dates": {
+        "published-print": "2022-06"
+      },
+      "source_url": "https://shao.cas.cn/twxjz/wzll/202202/",
+      "checked_at": "2026-12-19T00:17:19.671310+00:00",
+      "identity_basis": "registered_pdf_exact_doi_title_author_and_publisher",
+      "source_kind": "reviewed_publisher",
+      "source_review_entry_id": "2023ma",
+      "source_review_sha256": "dc58ef75ea4f80137954d0518ba8a072fa99f9f9d647ee0d83788104afaf55b2"
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.95,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This paper trains convolutional networks of varying depth and width to classify simulated binary-black-hole signals injected into LIGO noise and studies batch normalization.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "CNN convolution/ReLU/pooling modules and a dense softmax output are trained for binary classification; depth, width, kernel size and batch normalization are compared.",
+      "gw_connection": "SEOBNRv4 binary-black-hole waveforms are injected into measured LIGO background noise; detector-noise transfer is also investigated.",
+      "limitations": [
+        "The target signals are simulated injections, not new astrophysical GW detections.",
+        "Cross-detector noise tests do not establish waveform-family, event or tuning-data independence; these remain unverified.",
+        "Classification scores do not certify a low-latency search false-alarm rate or template-bank replacement.",
+        "The pinned source is the June 2022 Progress in Astronomy edition; the existing entry identifier is retained without silently changing bibliographic metadata."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "reviewed_at": "2026-12-04T17:39:17+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
+        "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185",
+        "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "Actual CNN architecture",
+          "pdf_page": 6,
+          "quote": "本文使用的深度学习引力波探测模型包括输入模块、隐藏模块、输出模块。输入模块接\n收白化的应变数据，输出通过全连接和Softmax 激活函数获得二分类的值。隐藏模块通过\n基本单元的堆积构成，基本单元通过卷积、ReLU 激活、最大池化构建，如图2 所示。"
+        },
+        {
+          "purpose": "Simulated GW injection data",
+          "pdf_page": 5,
+          "quote": "信号通过SEOBNRv4 波形近似方法生成。每条训练数据的时间长度为1 s，采样频率为\n4 096 Hz，数据集中引力波波源参数和信噪比参数范围示于表1。图1 展示了两类数据示例，\nClass 0 仅包含探测器噪声，Class 1 为探测器噪声注入引力波信号。在使用SEOBNRv4 模\n型进行双黑洞并合波形仿真时，我们把引力波源距离定为恒定值100 Mpc。但是这个波源距\n离在最终的引力波加噪声合成信号中失去意义，因为双黑洞并合引力波信号在注入到背景\n噪声前，根据预定义好的信噪比进行了缩放处理。"
+        },
+        {
+          "purpose": "Actual model training and tests",
+          "pdf_page": 7,
+          "quote": "调整卷积核大小、模型宽度、模型深度构建深度网络模型，对模型进行训练、测试，表\n5 和表6 列出测试结果。"
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "detector_data",
+        "gw_signals"
+      ],
+      "task_types": [
+        "detection"
+      ],
+      "model_types": [
+        "cnn"
+      ],
+      "confidence": 0.95
+    },
+    "registered_models": {
+      "baselines": [],
+      "primary": "deep_learning.cnn",
+      "secondary": []
+    },
+    "summary": "CNN depth, width and kernel size are compared for simulated SEOBNRv4 BBH injections in real LIGO noise. In the reported single-layer tests, batch normalization raises H1 classification accuracy from about 51% to 94% and L1 accuracy from 50% to 91%. A separate H1-trained/L1-tested example reports 89%, versus 94% in H1.",
+    "detector": [
+      "generic"
+    ],
+    "signal_type": [
+      "cbc"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "cbc",
+        "source": "registered_research_object",
+        "value": "compact_binary.cbc"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "bibliographic_author_provenance": {
+      "original_imported_authors": [
+        "马存良",
+        "詹超",
+        "嘉明珍",
+        "贺观圣",
+        "李伟军",
+        "易见兵"
+      ],
+      "source_review_entry_id": "2023ma",
+      "source_review_sha256": "dc58ef75ea4f80137954d0518ba8a072fa99f9f9d647ee0d83788104afaf55b2"
+    },
+    "bibliographic_year": 2022,
+    "publication_status": "published",
+    "publication_venue": "天文学进展, 40, 2, 259-270",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "2023ma",
+      "reviewed_at": "2026-12-04T17:39:17+00:00",
+      "source": {
+        "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
+        "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185",
+        "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
+        "pdf_pages": 12
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-03-inclusive-gw-ml",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "first_publication": {
+      "date": "2022-06",
+      "precision": "month",
+      "source": "recorded_publication_date",
+      "sort_key": "2022-06-00"
+    },
+    "detector_provenance": [
+      {
+        "label": "generic",
+        "basis": "registered_detector",
+        "entry_id": "2023ma",
+        "registered_value": "generic"
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "gw_signals",
+        "detector_data"
+      ]
+    },
+    "detector_scope_review": {
+      "decisions": {
+        "taiji": {
+          "decision": "exclude",
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "除了地面引力波探测器外，空间引力波探测器也在计划中。空\n间激光干涉引力波探测器探测引力波的频段为10−4 ∼1 Hz，主要探测银河系内大量的双\n白矮星系、极端和中等质量比双星系统等。空间引力波探测器(Laser Interferometer Space\nAntenna, LISA) 被列为欧洲航空局的L3 计划\n[7]，中国天琴\n[8]和太极\n[9]也在规划当中。2019\n年8 月31 日，微重力技术实验卫星“太极1 号”在酒泉卫星发射中心成功发射，各项测试\n结果正常。2019 年12 月20 日，天琴计划的第一颗技术实验卫星，“天琴1 号”在太原卫星\n发射中心成功发射升空。目前引力波探测实验卫星LISA Pathﬁnder、太极1 号、天琴1 号\n都运行非常成功，预计21 世纪30 年代空间引力波探测器将会运行，多频段引力波探测时代\n将会到来。\n引力波探测需要数学、物理学、计算机科学等多学科协同攻关，并且交叉融合\n[10]。\nLIGO 的精度可以达到10−22 量级，在测量的信号中，背景噪声通常大于引力波信号，要通\n过数据分析流水线来搜索信号中的瞬态引力波模式。引力波数据分析流水线包括PyCBC\n[11],\nGstLAL\n[12], SPIIR\n[13]等，在加州理工学院、麻省理工学院、汉福德观测站、利文斯顿观测\n站等约7 万CPU 核心和数千块高性能计算显卡上运行。\n中国、澳洲和美国的科研工作者共同开发的匹配滤波算法SPIIR\n[13]，创造性地由并行\n时间平移的一阶IIR 滤波器构造匹配滤波器，把模板库中的模板映射到大量的时间平移IIR\n滤波器参数，使算法更易于并行和扩展。引力波数据分析流水线有离线和在线两种工作模\n式，后者的数据处理延时可以达到分钟量级。多信使天文学的顺利开展需要更低的计算延\n时，实时探测推断的天空方位可以与电磁探测望远镜共享，以便快速寻找相关方位的电磁\n信号。\n在LIGO 数据处理流水线"
+            }
+          ],
+          "reason_en": "Background mission list in Chinese; actual complexity analysis uses ground-detector signals.",
+          "usage": "incidental_or_unestablished"
+        },
+        "tianqin": {
+          "decision": "exclude",
+          "evidence": [
+            {
+              "pdf_page": 2,
+              "quote": "的引力波信号。除了地面引力波探测器外，空间引力波探测器也在计划中。空\n间激光干涉引力波探测器探测引力波的频段为10−4 ∼1 Hz，主要探测银河系内大量的双\n白矮星系、极端和中等质量比双星系统等。空间引力波探测器(Laser Interferometer Space\nAntenna, LISA) 被列为欧洲航空局的L3 计划\n[7]，中国天琴\n[8]和太极\n[9]也在规划当中。2019\n年8 月31 日，微重力技术实验卫星“太极1 号”在酒泉卫星发射中心成功发射，各项测试\n结果正常。2019 年12 月20 日，天琴计划的第一颗技术实验卫星，“天琴1 号”在太原卫星\n发射中心成功发射升空。目前引力波探测实验卫星LISA Pathﬁnder、太极1 号、天琴1 号\n都运行非常成功，预计21 世纪30 年代空间引力波探测器将会运行，多频段引力波探测时代\n将会到来。\n引力波探测需要数学、物理学、计算机科学等多学科协同攻关，并且交叉融合\n[10]。\nLIGO 的精度可以达到10−22 量级，在测量的信号中，背景噪声通常大于引力波信号，要通\n过数据分析流水线来搜索信号中的瞬态引力波模式。引力波数据分析流水线包括PyCBC\n[11],\nGstLAL\n[12], SPIIR\n[13]等，在加州理工学院、麻省理工学院、汉福德观测站、利文斯顿观测\n站等约7 万CPU 核心和数千块高性能计算显卡上运行。\n中国、澳洲和美国的科研工作者共同开发的匹配滤波算法SPIIR\n[13]，创造性地由并行\n时间平移的一阶IIR 滤波器构造匹配滤波器，把模板库中的模板映射到大量的时间平移IIR\n滤波器参数，使算法更易于并行和扩展。引力波数据分析流水线有离线和在线两种工作模\n式，后者的数据处理延时可以达到分钟量级。多信使天文学的顺利开展需要更低的计算延\n时，实时探测推断的天空方位可以与电磁探测望远镜共享，以便快速寻找相关方位的电磁\n信号。\n在LIGO"
+            }
+          ],
+          "reason_en": "Background mission list in Chinese; actual complexity analysis uses ground-detector signals.",
+          "usage": "incidental_or_unestablished"
+        }
+      },
+      "entry_id": "2023ma",
+      "review_method": "manual source-context review; all candidate occurrences and selected method/experiment sections; not a new scientific performance audit",
+      "reviewed_at": "2026-12-09",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
+        "pdf_pages": 12,
+        "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
+        "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185"
+      },
+      "title": "应用于引力波探测的深度学习网络结构复杂度研究"
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "catalogue_primary",
+        "registered_id": "deep_learning.cnn",
+        "review_status": "registered"
+      }
+    ],
+    "translations": {
+      "summary": {
+        "language": "en",
+        "operation": "translation_only",
+        "source_sha256": "cbc8786649138976103e64856fe1a34aa8ac5c7dc49d9dea0364ff3014badf98"
+      },
+      "abstract": {
+        "language": "en",
+        "operation": "translation_only",
+        "source_sha256": "952b7d4e0150e9020a747b571773de7db1337e851bc15d54a1fedbb0d5230d67"
+      }
+    },
+    "performance_review": {
+      "additional_models": [],
+      "admission_changed": false,
+      "claim_status": "scoped_correction",
+      "entry_id": "2023ma",
+      "evidence": [
+        {
+          "native_end_offset": 901,
+          "native_page_text_sha256": "88953f243b8ca9eca871da23ccd7950a87d276254bb54ff95a39f7e8b7e3f33f",
+          "native_start_offset": 841,
+          "pdf_page": 4,
+          "purpose": "Actual noise/injection task; sentence continues on page5.",
+          "quote": "文中的数据集通过开源程序ggwd 生成\n[18]。数据集包括两类，一类仅包含LIGO 真实\n噪声，另一类包含噪声加引力波"
+        },
+        {
+          "native_end_offset": 361,
+          "native_page_text_sha256": "85646e243ea7a4c6f0da81806483c36f6a73e93091919bb26b389b8313e5bdbf",
+          "native_start_offset": 111,
+          "pdf_page": 5,
+          "purpose": "Synthetic signals rescaled to chosen injection SNR, not meaningful fixed100Mpc detection range.",
+          "quote": "信号通过SEOBNRv4 波形近似方法生成。每条训练数据的时间长度为1 s，采样频率为\n4 096 Hz，数据集中引力波波源参数和信噪比参数范围示于表1。图1 展示了两类数据示例，\nClass 0 仅包含探测器噪声，Class 1 为探测器噪声注入引力波信号。在使用SEOBNRv4 模\n型进行双黑洞并合波形仿真时，我们把引力波源距离定为恒定值100 Mpc。但是这个波源距\n离在最终的引力波加噪声合成信号中失去意义，因为双黑洞并合引力波信号在注入到背景\n噪声前，根据预定义好的信噪比进行了缩放处理。"
+        },
+        {
+          "native_end_offset": 309,
+          "native_page_text_sha256": "a416d593b32fef3389d690cfb4c74888bcb157e5039290dcf3d3115d3233dff6",
+          "native_start_offset": 59,
+          "pdf_page": 6,
+          "purpose": "Actual convolution/ReLU/pooling architecture and BN study.",
+          "quote": "本文使用的深度学习引力波探测模型包括输入模块、隐藏模块、输出模块。输入模块接\n收白化的应变数据，输出通过全连接和Softmax 激活函数获得二分类的值。隐藏模块通过\n基本单元的堆积构成，基本单元通过卷积、ReLU 激活、最大池化构建，如图2 所示。本文\n中讨论的模型的网络复杂度由基本单元中卷积核的大小、卷积核的数量和模型中基本单元\n的数量共3 个参数确定。隐藏层中基本单元的数量可以确定模型的深度，基本单元中卷积核\n的数量可以确定模型的宽度。另外，我们还对最后一层基本单元通过BN 优化进行了研究。"
+        },
+        {
+          "native_end_offset": 614,
+          "native_page_text_sha256": "d751f9d7a0c3296c5b498285add35337ee02f50aec72b5bf224d91299c5d3f5d",
+          "native_start_offset": 547,
+          "pdf_page": 8,
+          "purpose": "H1 single-layer classification comparison.",
+          "quote": "我们发现添加BN 层对深度为1 和2 的引力波探测模型的探测精度\n有很大的提升，如当模型深度为1 时，探测精度由51% 提升到94%。"
+        },
+        {
+          "native_end_offset": 323,
+          "native_page_text_sha256": "5d3d2900a958313dcd0acd690e731853a593c56567f8eea2d2448763d84f0115",
+          "native_start_offset": 153,
+          "pdf_page": 9,
+          "purpose": "L1 within-detector classification comparison.",
+          "quote": "为了探索BN 层对不同深度模型的影响是否与不同探测器的工作状态有关，我们使用\nL1 探测器噪声数据，并采用与上文相同方法对模型进行训练、测试。通过实验，我们得到\n与H1 数据类似的结果。图6 展示了在L1 背景噪声下加入BN 前后引力波探测准确率随模型\n深度的变化，由图可知，单卷积层神经网络在加入BN 后探测准确率由50% 提高到91%。"
+        },
+        {
+          "native_end_offset": 508,
+          "native_page_text_sha256": "5d3d2900a958313dcd0acd690e731853a593c56567f8eea2d2448763d84f0115",
+          "native_start_offset": 345,
+          "pdf_page": 9,
+          "purpose": "Separate H1-trained/L1-evaluated experiment.",
+          "quote": "此外，为了验证加入BN 层后网络模型的泛化能力，我们使用H1 背景噪声数据训练的\n模型来对L1 背景噪声合成的数据进行测试，具体测试结果如图7 所示。我们发现H1 数据\n训练的模型能够应用于L1 数据的探测，但是泛化能力有所降低，如对于单层神经网络在\nH1 数据中的探测准确率为94%，在L1 数据中的探测准确率降低为89%。"
+        }
+      ],
+      "experiments": [
+        {
+          "denominator_or_baseline": "Same single-layer architecture with/without BN; not FAR or population search sensitivity.",
+          "evaluation_data": "Simulated BBH waveforms plus real H1 noise, binary noise/injection classification.",
+          "evidence_indices": [
+            1,
+            2,
+            3
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {},
+          "metric_and_value": "About51% to94% reported classification accuracy.",
+          "name": "H1 single-layer BN comparison",
+          "scope": "Training size selected from multiple sizes; tuning independence not newly certified."
+        },
+        {
+          "denominator_or_baseline": "L1-specific model comparison, distinct from cross-detector evaluation.",
+          "evaluation_data": "Simulated injections in L1 background noise.",
+          "evidence_indices": [
+            4
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {},
+          "metric_and_value": "About50% to91% classification accuracy.",
+          "name": "L1 single-layer BN comparison",
+          "scope": "No measured end-to-end template-bank speedup inferred."
+        },
+        {
+          "denominator_or_baseline": "Different detector noise evaluation; separate from L1-trained91% example.",
+          "evaluation_data": "H1-trained model evaluated on synthetic injections in L1 background.",
+          "evidence_indices": [
+            5
+          ],
+          "independence": {
+            "event": "unverified",
+            "noise_period": "unverified",
+            "tuning_data": "unverified",
+            "waveform_family": "unverified"
+          },
+          "independence_notes": {},
+          "metric_and_value": "89% L1 accuracy versus94% H1 for the cited single-layer model.",
+          "name": "Cross-detector transfer",
+          "scope": "Known detector transfer alone does not prove waveform-family/tuning independence."
+        }
+      ],
+      "model_usage": [
+        {
+          "evidence": [
+            {
+              "pdf_page": 6,
+              "quote": "本文使用的深度学习引力波探测模型包括输入模块、隐藏模块、输出模块。输入模块接\n收白化的应变数据，输出通过全连接和Softmax 激活函数获得二分类的值。隐藏模块通过\n基本单元的堆积构成，基本单元通过卷积、ReLU 激活、最大池化构建，如图2 所示。本文\n中讨论的模型的网络复杂度由基本单元中卷积核的大小、卷积核的数量和模型中基本单元\n的数量共3 个参数确定。隐藏层中基本单元的数量可以确定模型的深度，基本单元中卷积核\n的数量可以确定模型的宽度。另外，我们还对最后一层基本单元通过BN 优化进行了研究。"
+            }
+          ],
+          "model_type": "cnn",
+          "review_status": "source_reviewed",
+          "reviewed_at": "2026-12-10T16:51:11.072641+00:00",
+          "source": {
+            "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
+            "pdf_pages": 12,
+            "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
+            "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185"
+          },
+          "usage_role": "actual_use"
+        }
+      ],
+      "notes": [
+        "Evidence preserves original Chinese; visible replacement summary is English."
+      ],
+      "old_public_summary": "This paper investigates the complexity of deep learning network architectures applied to gravitational wave detection, finding that detection performance can be optimized by adjusting convolutional kernel size, model width, and depth, and that incorporating batch normalization (BN) in single convolutional layer models can improve detection accuracy from 50% to over 90%.",
+      "original_analysis_and_P3_preserved": true,
+      "previous_projected_model_usage": [
+        {
+          "evidence": [],
+          "evidence_status": "unreviewed",
+          "model_type": "cnn",
+          "usage_roles": [
+            "unreviewed"
+          ]
+        }
+      ],
+      "replacement_summary": "CNN depth, width and kernel size are compared for simulated SEOBNRv4 BBH injections in real LIGO noise. In the reported single-layer tests, batch normalization raises H1 classification accuracy from about 51% to 94% and L1 accuracy from 50% to 91%. A separate H1-trained/L1-tested example reports 89%, versus 94% in H1.",
+      "review_id": "P20B-B05",
+      "review_scope": "Targeted public quantitative claim and model-role/architecture review, not a fresh whole-paper review or numerical reproduction.",
+      "review_status": "manual_source_reviewed",
+      "reviewed_at": "2026-12-10T16:51:11.072641+00:00",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
+        "pdf_pages": 12,
+        "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
+        "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185"
+      },
+      "summary_source_sha256": "9623cb54ac9cf548fefd6649deae114c46444e9d1f34d0ab71e0a3c0598b6d63",
+      "target_pages_read": [
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "title": "应用于引力波探测的深度学习网络结构复杂度研究"
+    },
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023ma",
+            "source": {
+              "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
+              "pdf_pages": 12,
+              "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
+              "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185"
+            },
+            "pdf_page": 6,
+            "quote": "本文使用的深度学习引力波探测模型包括输入模块、隐藏模块、输出模块。输入模块接\n收白化的应变数据，输出通过全连接和Softmax 激活函数获得二分类的值。隐藏模块通过\n基本单元的堆积构成，基本单元通过卷积、ReLU 激活、最大池化构建，如图2 所示。本文\n中讨论的模型的网络复杂度由基本单元中卷积核的大小、卷积核的数量和模型中基本单元\n的数量共3 个参数确定。隐藏层中基本单元的数量可以确定模型的深度，基本单元中卷积核\n的数量可以确定模型的宽度。另外，我们还对最后一层基本单元通过BN 优化进行了研究。",
+            "reviewed_at": "2026-12-10T16:51:11.072641+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "citation": {
+      "status": "not_matched",
+      "citation_count": null,
+      "source": "OpenAlex",
+      "checked_at": "2026-12-19T00:21:44.064726+00:00"
+    },
+    "bibtex": "@article{2023ma,\n  title = {应用于引力波探测的深度学习网络结构复杂度研究},\n  author = {马存良 and 詹超 and 嘉明珍 and 贺观圣 and 李伟军 and 易见兵},\n  year = {2022},\n  doi = {10.3969/j.issn.1000-8349.2022.02.07},\n  journal = {天文学进展},\n  volume = {40},\n  number = {2},\n  pages = {259-270},\n  publisher = {《天文学进展》编辑部},\n  url = {https://shao.cas.cn/twxjz/wzll/202202/}\n}"
+  },
+  {
     "entry_id": "2022ThomasAcceleratingmultimodalgravitational",
     "title": "Accelerating Multimodal Gravitational Waveforms from Precessing Compact Binaries with Artificial Neural Networks",
     "authors": [
@@ -350467,420 +350916,6 @@
       "checked_at": "2026-12-10T06:19:45+00:00"
     },
     "bibtex": "@article{2022KatoValidationdenoisingsystem,\n  title = {Validation of Denoising System Using Non-Harmonic Analysis and Denoising Convolutional Neural Network for Removal of Gaussian Noise from Gravitational Waves Observed by LIGO},\n  author = {T. Kato and M. Hasegawa and S. Hirobayashi},\n  year = {2022},\n  doi = {10.1016/j.ascom.2022.100607},\n  journal = {Astronomy and Computing},\n  volume = {40},\n  pages = {100607},\n  eid = {100607},\n  publisher = {Elsevier BV},\n  url = {https://doi.org/10.1016/j.ascom.2022.100607}\n}"
-  },
-  {
-    "entry_id": "2023ma",
-    "title": "应用于引力波探测的深度学习网络结构复杂度研究",
-    "authors": [
-      "马存良",
-      "詹超",
-      "嘉明珍",
-      "贺观圣",
-      "李伟军",
-      "易见兵"
-    ],
-    "author_names": [
-      "马存良",
-      "詹超",
-      "嘉明珍",
-      "贺观圣",
-      "李伟军",
-      "易见兵"
-    ],
-    "year": 2022,
-    "date": "",
-    "abstract": "The application of deep learning to gravitational wave detection has been a research focus in recent years. Matched filtering can be viewed as a single convolutional layer neural network with templates stored in the convolutional kernel parameters, and by increasing the model depth, similar detection performance can be achieved while greatly reducing the number of parameters. Different deep learning gravitational wave detection models with varying convolutional kernel sizes, numbers of convolutional kernels (model width), and numbers of convolutional layers (model depth) are discussed. Additionally, the detection performance of models using batch normalization (BN) before the fully connected layer is investigated, revealing that single convolutional layer models with added BN improve detection accuracy from around 50% to over 90%. The research results provide a potential new method for compressing the number of matched filtering templates, as the BN layer and fully connected layer after matched filtering may significantly reduce the number of matched templates.",
-    "arxiv_id": null,
-    "doi": "",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "天文学进展",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "This paper trains convolutional networks of varying depth and width to classify simulated binary-black-hole signals injected into LIGO noise and studies batch normalization.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "CNN convolution/ReLU/pooling modules and a dense softmax output are trained for binary classification; depth, width, kernel size and batch normalization are compared.",
-      "gw_connection": "SEOBNRv4 binary-black-hole waveforms are injected into measured LIGO background noise; detector-noise transfer is also investigated.",
-      "limitations": [
-        "The target signals are simulated injections, not new astrophysical GW detections.",
-        "Cross-detector noise tests do not establish waveform-family, event or tuning-data independence; these remain unverified.",
-        "Classification scores do not certify a low-latency search false-alarm rate or template-bank replacement.",
-        "The pinned source is the June 2022 Progress in Astronomy edition; the existing entry identifier is retained without silently changing bibliographic metadata."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:39:17+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
-        "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185",
-        "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
-        "pdf_pages": 12
-      },
-      "evidence": [
-        {
-          "purpose": "Actual CNN architecture",
-          "pdf_page": 6,
-          "quote": "本文使用的深度学习引力波探测模型包括输入模块、隐藏模块、输出模块。输入模块接\n收白化的应变数据，输出通过全连接和Softmax 激活函数获得二分类的值。隐藏模块通过\n基本单元的堆积构成，基本单元通过卷积、ReLU 激活、最大池化构建，如图2 所示。"
-        },
-        {
-          "purpose": "Simulated GW injection data",
-          "pdf_page": 5,
-          "quote": "信号通过SEOBNRv4 波形近似方法生成。每条训练数据的时间长度为1 s，采样频率为\n4 096 Hz，数据集中引力波波源参数和信噪比参数范围示于表1。图1 展示了两类数据示例，\nClass 0 仅包含探测器噪声，Class 1 为探测器噪声注入引力波信号。在使用SEOBNRv4 模\n型进行双黑洞并合波形仿真时，我们把引力波源距离定为恒定值100 Mpc。但是这个波源距\n离在最终的引力波加噪声合成信号中失去意义，因为双黑洞并合引力波信号在注入到背景\n噪声前，根据预定义好的信噪比进行了缩放处理。"
-        },
-        {
-          "purpose": "Actual model training and tests",
-          "pdf_page": 7,
-          "quote": "调整卷积核大小、模型宽度、模型深度构建深度网络模型，对模型进行训练、测试，表\n5 和表6 列出测试结果。"
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "detection"
-      ],
-      "model_types": [
-        "cnn"
-      ],
-      "confidence": 0.95
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.cnn",
-      "secondary": []
-    },
-    "summary": "CNN depth, width and kernel size are compared for simulated SEOBNRv4 BBH injections in real LIGO noise. In the reported single-layer tests, batch normalization raises H1 classification accuracy from about 51% to 94% and L1 accuracy from 50% to 91%. A separate H1-trained/L1-tested example reports 89%, versus 94% in H1.",
-    "detector": [
-      "generic"
-    ],
-    "signal_type": [
-      "cbc"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "cbc",
-        "source": "registered_research_object",
-        "value": "compact_binary.cbc"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "unverified",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "2023ma",
-      "reviewed_at": "2026-12-04T17:39:17+00:00",
-      "source": {
-        "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
-        "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185",
-        "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
-        "pdf_pages": 12
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2022,
-    "first_publication": {
-      "date": "2022",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2022-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "generic",
-        "basis": "registered_detector",
-        "entry_id": "2023ma",
-        "registered_value": "generic"
-      }
-    ],
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data"
-      ]
-    },
-    "detector_scope_review": {
-      "decisions": {
-        "taiji": {
-          "decision": "exclude",
-          "evidence": [
-            {
-              "pdf_page": 2,
-              "quote": "除了地面引力波探测器外，空间引力波探测器也在计划中。空\n间激光干涉引力波探测器探测引力波的频段为10−4 ∼1 Hz，主要探测银河系内大量的双\n白矮星系、极端和中等质量比双星系统等。空间引力波探测器(Laser Interferometer Space\nAntenna, LISA) 被列为欧洲航空局的L3 计划\n[7]，中国天琴\n[8]和太极\n[9]也在规划当中。2019\n年8 月31 日，微重力技术实验卫星“太极1 号”在酒泉卫星发射中心成功发射，各项测试\n结果正常。2019 年12 月20 日，天琴计划的第一颗技术实验卫星，“天琴1 号”在太原卫星\n发射中心成功发射升空。目前引力波探测实验卫星LISA Pathﬁnder、太极1 号、天琴1 号\n都运行非常成功，预计21 世纪30 年代空间引力波探测器将会运行，多频段引力波探测时代\n将会到来。\n引力波探测需要数学、物理学、计算机科学等多学科协同攻关，并且交叉融合\n[10]。\nLIGO 的精度可以达到10−22 量级，在测量的信号中，背景噪声通常大于引力波信号，要通\n过数据分析流水线来搜索信号中的瞬态引力波模式。引力波数据分析流水线包括PyCBC\n[11],\nGstLAL\n[12], SPIIR\n[13]等，在加州理工学院、麻省理工学院、汉福德观测站、利文斯顿观测\n站等约7 万CPU 核心和数千块高性能计算显卡上运行。\n中国、澳洲和美国的科研工作者共同开发的匹配滤波算法SPIIR\n[13]，创造性地由并行\n时间平移的一阶IIR 滤波器构造匹配滤波器，把模板库中的模板映射到大量的时间平移IIR\n滤波器参数，使算法更易于并行和扩展。引力波数据分析流水线有离线和在线两种工作模\n式，后者的数据处理延时可以达到分钟量级。多信使天文学的顺利开展需要更低的计算延\n时，实时探测推断的天空方位可以与电磁探测望远镜共享，以便快速寻找相关方位的电磁\n信号。\n在LIGO 数据处理流水线"
-            }
-          ],
-          "reason_en": "Background mission list in Chinese; actual complexity analysis uses ground-detector signals.",
-          "usage": "incidental_or_unestablished"
-        },
-        "tianqin": {
-          "decision": "exclude",
-          "evidence": [
-            {
-              "pdf_page": 2,
-              "quote": "的引力波信号。除了地面引力波探测器外，空间引力波探测器也在计划中。空\n间激光干涉引力波探测器探测引力波的频段为10−4 ∼1 Hz，主要探测银河系内大量的双\n白矮星系、极端和中等质量比双星系统等。空间引力波探测器(Laser Interferometer Space\nAntenna, LISA) 被列为欧洲航空局的L3 计划\n[7]，中国天琴\n[8]和太极\n[9]也在规划当中。2019\n年8 月31 日，微重力技术实验卫星“太极1 号”在酒泉卫星发射中心成功发射，各项测试\n结果正常。2019 年12 月20 日，天琴计划的第一颗技术实验卫星，“天琴1 号”在太原卫星\n发射中心成功发射升空。目前引力波探测实验卫星LISA Pathﬁnder、太极1 号、天琴1 号\n都运行非常成功，预计21 世纪30 年代空间引力波探测器将会运行，多频段引力波探测时代\n将会到来。\n引力波探测需要数学、物理学、计算机科学等多学科协同攻关，并且交叉融合\n[10]。\nLIGO 的精度可以达到10−22 量级，在测量的信号中，背景噪声通常大于引力波信号，要通\n过数据分析流水线来搜索信号中的瞬态引力波模式。引力波数据分析流水线包括PyCBC\n[11],\nGstLAL\n[12], SPIIR\n[13]等，在加州理工学院、麻省理工学院、汉福德观测站、利文斯顿观测\n站等约7 万CPU 核心和数千块高性能计算显卡上运行。\n中国、澳洲和美国的科研工作者共同开发的匹配滤波算法SPIIR\n[13]，创造性地由并行\n时间平移的一阶IIR 滤波器构造匹配滤波器，把模板库中的模板映射到大量的时间平移IIR\n滤波器参数，使算法更易于并行和扩展。引力波数据分析流水线有离线和在线两种工作模\n式，后者的数据处理延时可以达到分钟量级。多信使天文学的顺利开展需要更低的计算延\n时，实时探测推断的天空方位可以与电磁探测望远镜共享，以便快速寻找相关方位的电磁\n信号。\n在LIGO"
-            }
-          ],
-          "reason_en": "Background mission list in Chinese; actual complexity analysis uses ground-detector signals.",
-          "usage": "incidental_or_unestablished"
-        }
-      },
-      "entry_id": "2023ma",
-      "review_method": "manual source-context review; all candidate occurrences and selected method/experiment sections; not a new scientific performance audit",
-      "reviewed_at": "2026-12-09",
-      "schema_version": 1,
-      "source": {
-        "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
-        "pdf_pages": 12,
-        "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
-        "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185"
-      },
-      "title": "应用于引力波探测的深度学习网络结构复杂度研究"
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "legacy_ai_label",
-        "review_status": "not_individually_reverified"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "catalogue_primary",
-        "registered_id": "deep_learning.cnn",
-        "review_status": "registered"
-      }
-    ],
-    "translations": {
-      "summary": {
-        "language": "en",
-        "operation": "translation_only",
-        "source_sha256": "cbc8786649138976103e64856fe1a34aa8ac5c7dc49d9dea0364ff3014badf98"
-      },
-      "abstract": {
-        "language": "en",
-        "operation": "translation_only",
-        "source_sha256": "952b7d4e0150e9020a747b571773de7db1337e851bc15d54a1fedbb0d5230d67"
-      }
-    },
-    "performance_review": {
-      "additional_models": [],
-      "admission_changed": false,
-      "claim_status": "scoped_correction",
-      "entry_id": "2023ma",
-      "evidence": [
-        {
-          "native_end_offset": 901,
-          "native_page_text_sha256": "88953f243b8ca9eca871da23ccd7950a87d276254bb54ff95a39f7e8b7e3f33f",
-          "native_start_offset": 841,
-          "pdf_page": 4,
-          "purpose": "Actual noise/injection task; sentence continues on page5.",
-          "quote": "文中的数据集通过开源程序ggwd 生成\n[18]。数据集包括两类，一类仅包含LIGO 真实\n噪声，另一类包含噪声加引力波"
-        },
-        {
-          "native_end_offset": 361,
-          "native_page_text_sha256": "85646e243ea7a4c6f0da81806483c36f6a73e93091919bb26b389b8313e5bdbf",
-          "native_start_offset": 111,
-          "pdf_page": 5,
-          "purpose": "Synthetic signals rescaled to chosen injection SNR, not meaningful fixed100Mpc detection range.",
-          "quote": "信号通过SEOBNRv4 波形近似方法生成。每条训练数据的时间长度为1 s，采样频率为\n4 096 Hz，数据集中引力波波源参数和信噪比参数范围示于表1。图1 展示了两类数据示例，\nClass 0 仅包含探测器噪声，Class 1 为探测器噪声注入引力波信号。在使用SEOBNRv4 模\n型进行双黑洞并合波形仿真时，我们把引力波源距离定为恒定值100 Mpc。但是这个波源距\n离在最终的引力波加噪声合成信号中失去意义，因为双黑洞并合引力波信号在注入到背景\n噪声前，根据预定义好的信噪比进行了缩放处理。"
-        },
-        {
-          "native_end_offset": 309,
-          "native_page_text_sha256": "a416d593b32fef3389d690cfb4c74888bcb157e5039290dcf3d3115d3233dff6",
-          "native_start_offset": 59,
-          "pdf_page": 6,
-          "purpose": "Actual convolution/ReLU/pooling architecture and BN study.",
-          "quote": "本文使用的深度学习引力波探测模型包括输入模块、隐藏模块、输出模块。输入模块接\n收白化的应变数据，输出通过全连接和Softmax 激活函数获得二分类的值。隐藏模块通过\n基本单元的堆积构成，基本单元通过卷积、ReLU 激活、最大池化构建，如图2 所示。本文\n中讨论的模型的网络复杂度由基本单元中卷积核的大小、卷积核的数量和模型中基本单元\n的数量共3 个参数确定。隐藏层中基本单元的数量可以确定模型的深度，基本单元中卷积核\n的数量可以确定模型的宽度。另外，我们还对最后一层基本单元通过BN 优化进行了研究。"
-        },
-        {
-          "native_end_offset": 614,
-          "native_page_text_sha256": "d751f9d7a0c3296c5b498285add35337ee02f50aec72b5bf224d91299c5d3f5d",
-          "native_start_offset": 547,
-          "pdf_page": 8,
-          "purpose": "H1 single-layer classification comparison.",
-          "quote": "我们发现添加BN 层对深度为1 和2 的引力波探测模型的探测精度\n有很大的提升，如当模型深度为1 时，探测精度由51% 提升到94%。"
-        },
-        {
-          "native_end_offset": 323,
-          "native_page_text_sha256": "5d3d2900a958313dcd0acd690e731853a593c56567f8eea2d2448763d84f0115",
-          "native_start_offset": 153,
-          "pdf_page": 9,
-          "purpose": "L1 within-detector classification comparison.",
-          "quote": "为了探索BN 层对不同深度模型的影响是否与不同探测器的工作状态有关，我们使用\nL1 探测器噪声数据，并采用与上文相同方法对模型进行训练、测试。通过实验，我们得到\n与H1 数据类似的结果。图6 展示了在L1 背景噪声下加入BN 前后引力波探测准确率随模型\n深度的变化，由图可知，单卷积层神经网络在加入BN 后探测准确率由50% 提高到91%。"
-        },
-        {
-          "native_end_offset": 508,
-          "native_page_text_sha256": "5d3d2900a958313dcd0acd690e731853a593c56567f8eea2d2448763d84f0115",
-          "native_start_offset": 345,
-          "pdf_page": 9,
-          "purpose": "Separate H1-trained/L1-evaluated experiment.",
-          "quote": "此外，为了验证加入BN 层后网络模型的泛化能力，我们使用H1 背景噪声数据训练的\n模型来对L1 背景噪声合成的数据进行测试，具体测试结果如图7 所示。我们发现H1 数据\n训练的模型能够应用于L1 数据的探测，但是泛化能力有所降低，如对于单层神经网络在\nH1 数据中的探测准确率为94%，在L1 数据中的探测准确率降低为89%。"
-        }
-      ],
-      "experiments": [
-        {
-          "denominator_or_baseline": "Same single-layer architecture with/without BN; not FAR or population search sensitivity.",
-          "evaluation_data": "Simulated BBH waveforms plus real H1 noise, binary noise/injection classification.",
-          "evidence_indices": [
-            1,
-            2,
-            3
-          ],
-          "independence": {
-            "event": "unverified",
-            "noise_period": "unverified",
-            "tuning_data": "unverified",
-            "waveform_family": "unverified"
-          },
-          "independence_notes": {},
-          "metric_and_value": "About51% to94% reported classification accuracy.",
-          "name": "H1 single-layer BN comparison",
-          "scope": "Training size selected from multiple sizes; tuning independence not newly certified."
-        },
-        {
-          "denominator_or_baseline": "L1-specific model comparison, distinct from cross-detector evaluation.",
-          "evaluation_data": "Simulated injections in L1 background noise.",
-          "evidence_indices": [
-            4
-          ],
-          "independence": {
-            "event": "unverified",
-            "noise_period": "unverified",
-            "tuning_data": "unverified",
-            "waveform_family": "unverified"
-          },
-          "independence_notes": {},
-          "metric_and_value": "About50% to91% classification accuracy.",
-          "name": "L1 single-layer BN comparison",
-          "scope": "No measured end-to-end template-bank speedup inferred."
-        },
-        {
-          "denominator_or_baseline": "Different detector noise evaluation; separate from L1-trained91% example.",
-          "evaluation_data": "H1-trained model evaluated on synthetic injections in L1 background.",
-          "evidence_indices": [
-            5
-          ],
-          "independence": {
-            "event": "unverified",
-            "noise_period": "unverified",
-            "tuning_data": "unverified",
-            "waveform_family": "unverified"
-          },
-          "independence_notes": {},
-          "metric_and_value": "89% L1 accuracy versus94% H1 for the cited single-layer model.",
-          "name": "Cross-detector transfer",
-          "scope": "Known detector transfer alone does not prove waveform-family/tuning independence."
-        }
-      ],
-      "model_usage": [
-        {
-          "evidence": [
-            {
-              "pdf_page": 6,
-              "quote": "本文使用的深度学习引力波探测模型包括输入模块、隐藏模块、输出模块。输入模块接\n收白化的应变数据，输出通过全连接和Softmax 激活函数获得二分类的值。隐藏模块通过\n基本单元的堆积构成，基本单元通过卷积、ReLU 激活、最大池化构建，如图2 所示。本文\n中讨论的模型的网络复杂度由基本单元中卷积核的大小、卷积核的数量和模型中基本单元\n的数量共3 个参数确定。隐藏层中基本单元的数量可以确定模型的深度，基本单元中卷积核\n的数量可以确定模型的宽度。另外，我们还对最后一层基本单元通过BN 优化进行了研究。"
-            }
-          ],
-          "model_type": "cnn",
-          "review_status": "source_reviewed",
-          "reviewed_at": "2026-12-10T16:51:11.072641+00:00",
-          "source": {
-            "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
-            "pdf_pages": 12,
-            "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
-            "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185"
-          },
-          "usage_role": "actual_use"
-        }
-      ],
-      "notes": [
-        "Evidence preserves original Chinese; visible replacement summary is English."
-      ],
-      "old_public_summary": "This paper investigates the complexity of deep learning network architectures applied to gravitational wave detection, finding that detection performance can be optimized by adjusting convolutional kernel size, model width, and depth, and that incorporating batch normalization (BN) in single convolutional layer models can improve detection accuracy from 50% to over 90%.",
-      "original_analysis_and_P3_preserved": true,
-      "previous_projected_model_usage": [
-        {
-          "evidence": [],
-          "evidence_status": "unreviewed",
-          "model_type": "cnn",
-          "usage_roles": [
-            "unreviewed"
-          ]
-        }
-      ],
-      "replacement_summary": "CNN depth, width and kernel size are compared for simulated SEOBNRv4 BBH injections in real LIGO noise. In the reported single-layer tests, batch normalization raises H1 classification accuracy from about 51% to 94% and L1 accuracy from 50% to 91%. A separate H1-trained/L1-tested example reports 89%, versus 94% in H1.",
-      "review_id": "P20B-B05",
-      "review_scope": "Targeted public quantitative claim and model-role/architecture review, not a fresh whole-paper review or numerical reproduction.",
-      "review_status": "manual_source_reviewed",
-      "reviewed_at": "2026-12-10T16:51:11.072641+00:00",
-      "schema_version": 1,
-      "source": {
-        "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
-        "pdf_pages": 12,
-        "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
-        "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185"
-      },
-      "summary_source_sha256": "9623cb54ac9cf548fefd6649deae114c46444e9d1f34d0ab71e0a3c0598b6d63",
-      "target_pages_read": [
-        4,
-        5,
-        6,
-        8,
-        9
-      ],
-      "title": "应用于引力波探测的深度学习网络结构复杂度研究"
-    },
-    "model_usage": [
-      {
-        "model_type": "cnn",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2023ma",
-            "source": {
-              "asset_id": "sha256:8d067e3dfc39163fa185ffaf0d63f8b7e090b0895a473d54b3a5f39d8809d439",
-              "pdf_pages": 12,
-              "source_url": "https://doi.org/10.3969/j.issn.1000-8349.2022.02.07",
-              "source_version_id": "sv:local-progress-in-astronomy-vol40-no2-june-2022-sha256-8d067e3dfc39163fa185"
-            },
-            "pdf_page": 6,
-            "quote": "本文使用的深度学习引力波探测模型包括输入模块、隐藏模块、输出模块。输入模块接\n收白化的应变数据，输出通过全连接和Softmax 激活函数获得二分类的值。隐藏模块通过\n基本单元的堆积构成，基本单元通过卷积、ReLU 激活、最大池化构建，如图2 所示。本文\n中讨论的模型的网络复杂度由基本单元中卷积核的大小、卷积核的数量和模型中基本单元\n的数量共3 个参数确定。隐藏层中基本单元的数量可以确定模型的深度，基本单元中卷积核\n的数量可以确定模型的宽度。另外，我们还对最后一层基本单元通过BN 优化进行了研究。",
-            "reviewed_at": "2026-12-10T16:51:11.072641+00:00"
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-13T01:45:17+00:00"
-    },
-    "bibtex": "@article{2023ma,\n  title = {应用于引力波探测的深度学习网络结构复杂度研究},\n  author = {马存良 and 詹超 and 嘉明珍 and 贺观圣 and 李伟军 and 易见兵},\n  year = {2022},\n  journal = {天文学进展}\n}"
   },
   {
     "entry_id": "arxiv:2112.12659",
@@ -504107,7 +504142,7 @@
     "institution": null,
     "publication": {
       "article_number": null,
-      "checked_at": "2026-12-18T23:53:32+00:00",
+      "checked_at": "2026-12-19T00:38:22+00:00",
       "date": "2017-02-25",
       "dates": {
         "published": "2017-02-25",
