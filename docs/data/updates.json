@@ -5,32 +5,31 @@
     "arxiv_overlap_days": 2,
     "arxiv_primary_source": "oai_pmh",
     "decisions": {
-      "excluded": 503,
-      "hold": 10,
-      "included": 4,
-      "duplicate": 2
+      "excluded": 507,
+      "duplicate": 5,
+      "included": 7
     },
     "feed_from": "2026-12-17",
     "feed_records": 519,
     "model": "claude-opus-5-5",
     "oai_response_date": "2026-12-19T06:34:42Z",
     "publication_as_of": "2026-12-19",
-    "publication_checked": 2244,
-    "publication_checked_at": "2026-12-19T01:28:46+00:00",
+    "publication_checked": 2250,
+    "publication_checked_at": "2026-12-19T12:59:28+00:00",
     "publication_request_errors": 0,
-    "publication_unresolved": 479,
+    "publication_unresolved": 485,
     "source_latest_submission": "2026-12-17T18:59:43Z"
   },
   "publication_audit": {
-    "checked_at": "2026-12-19T01:28:46+00:00",
+    "checked_at": "2026-12-19T12:59:28+00:00",
     "as_of": "2026-12-19",
-    "total_checked": 2244,
+    "total_checked": 2250,
     "verified_publications": 1766,
-    "metadata_updated": 17,
-    "unresolved": 479,
+    "metadata_updated": 0,
+    "unresolved": 485,
     "requests": {
       "matched": 1783,
-      "no_exact_match": 445,
+      "no_exact_match": 451,
       "not_found": 16
     },
     "duplicate_identity_groups": 50,
@@ -41,6 +40,26 @@
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.27770",
+      "title": "Eccentric Extreme-Mass-Ratio Inspirals around Kazakov--Solodukhin Black Holes: Waveform Dephasing and Parameter Degeneracies",
+      "first_publication": {
+        "date": "2026-12-17",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-17"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.27030",
+      "title": "A three-dimensional atlas of the binary black hole population after GWTC-5",
+      "first_publication": {
+        "date": "2026-12-16",
+        "precision": "day",
+        "source": "recorded_publication_date",
+        "sort_key": "2026-12-16"
+      }
+    },
     {
       "entry_id": "arxiv:2612.27124",
       "title": "Accelerating Inference of the Neutron Star Equation of State with Normalizing Flows",
@@ -59,6 +78,46 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-12-16"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.27401",
+      "title": "Reconstructing LIGO calibration errors and uncertainty over a broad frequency range using neural networks",
+      "first_publication": {
+        "date": "2026-12-16",
+        "precision": "day",
+        "source": "recorded_publication_date",
+        "sort_key": "2026-12-16"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.25627",
+      "title": "Adaptive gravitational-wave inference and decision-making at catalogue scale",
+      "first_publication": {
+        "date": "2026-12-15",
+        "precision": "day",
+        "source": "recorded_publication_date",
+        "sort_key": "2026-12-15"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.25303",
+      "title": "Augmenting Effective-One-Body Waveforms with Quadratic Quasinormal Modes",
+      "first_publication": {
+        "date": "2026-12-15",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-15"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.29074",
+      "title": "GWTC-6.0: Methods for Identifying and Characterizing Gravitational-wave Transients",
+      "first_publication": {
+        "date": "2026-12-15",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-15"
       }
     },
     {
@@ -179,66 +238,6 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-12-02"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.03439",
-      "title": "Joint Bayesian inference of massive black-hole binaries and instrumental noise with learned Galactic foreground subtraction",
-      "first_publication": {
-        "date": "2026-12-02",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-02"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.04523",
-      "title": "Mapping Systematic Biases in Gravitational-Wave Parameter Estimation",
-      "first_publication": {
-        "date": "2026-12-02",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-02"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.03307",
-      "title": "Normalized WDM Inference for Gravitational-Wave Data with Noise Power Jumps Across Gaps",
-      "first_publication": {
-        "date": "2026-12-02",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-02"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.03520",
-      "title": "Train Once, Refit Many: Free-Spectrum Normalizing Flows for Rapid Multi-Model Inference of Stochastic Gravitational-Wave Backgrounds with Pulsar Timing Arrays",
-      "first_publication": {
-        "date": "2026-12-02",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-02"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.10544",
-      "title": "Validating Autonomous Scientific Modeling: Agent Skills and Black-Hole Recoil Prediction",
-      "first_publication": {
-        "date": "2026-12-02",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-02"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.02627",
-      "title": "Dual-Band Detection: Leveraging LISA to Predict Galactic Gravitational-Wave Sources with Decihertz Detectors",
-      "first_publication": {
-        "date": "2026-12-01",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-01"
       }
     }
   ]
