@@ -1,35 +1,36 @@
 {
   "state": {
-    "arxiv_checked_at": "2026-12-17T00:26:03+00:00",
-    "arxiv_coverage_through": "2026-12-17",
+    "arxiv_checked_at": "2026-12-19T00:48:21+00:00",
+    "arxiv_coverage_through": "2026-12-19",
     "arxiv_overlap_days": 2,
     "arxiv_primary_source": "oai_pmh",
     "decisions": {
-      "excluded": 921,
-      "duplicate": 2,
-      "included": 2
+      "excluded": 1206,
+      "duplicate": 3,
+      "included": 5,
+      "hold": 10
     },
-    "feed_from": "2026-12-14",
-    "feed_records": 925,
+    "feed_from": "2026-12-15",
+    "feed_records": 1224,
     "model": "claude-opus-5-5",
-    "oai_response_date": "2026-12-17T00:26:03Z",
-    "publication_as_of": "2026-12-17",
-    "publication_checked": 2240,
-    "publication_checked_at": "2026-12-19T00:38:35+00:00",
+    "oai_response_date": "2026-12-19T00:48:20Z",
+    "publication_as_of": "2026-12-19",
+    "publication_checked": 2244,
+    "publication_checked_at": "2026-12-19T01:28:46+00:00",
     "publication_request_errors": 0,
-    "publication_unresolved": 477,
-    "source_latest_submission": "2026-12-15T18:59:58Z"
+    "publication_unresolved": 479,
+    "source_latest_submission": "2026-12-17T18:59:43Z"
   },
   "publication_audit": {
-    "checked_at": "2026-12-19T00:38:35+00:00",
-    "as_of": "2026-12-17",
-    "total_checked": 2240,
-    "verified_publications": 1764,
-    "metadata_updated": 0,
-    "unresolved": 477,
+    "checked_at": "2026-12-19T01:28:46+00:00",
+    "as_of": "2026-12-19",
+    "total_checked": 2244,
+    "verified_publications": 1766,
+    "metadata_updated": 17,
+    "unresolved": 479,
     "requests": {
-      "matched": 1780,
-      "no_exact_match": 444,
+      "matched": 1783,
+      "no_exact_match": 445,
       "not_found": 16
     },
     "duplicate_identity_groups": 50,
@@ -40,6 +41,26 @@
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.27124",
+      "title": "Accelerating Inference of the Neutron Star Equation of State with Normalizing Flows",
+      "first_publication": {
+        "date": "2026-12-16",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-16"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.25668",
+      "title": "LISA as a continuous early-warning instrument for massive black-hole binary mergers",
+      "first_publication": {
+        "date": "2026-12-16",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-16"
+      }
+    },
     {
       "entry_id": "arxiv:2612.24350",
       "title": "Robust evidence for orbital eccentricity in GW200129",
@@ -213,26 +234,6 @@
     {
       "entry_id": "arxiv:2612.02627",
       "title": "Dual-Band Detection: Leveraging LISA to Predict Galactic Gravitational-Wave Sources with Decihertz Detectors",
-      "first_publication": {
-        "date": "2026-12-01",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-01"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.02660",
-      "title": "Finite-temperature effects on the mass, radius, and love of neutron stars",
-      "first_publication": {
-        "date": "2026-12-01",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-01"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.01348",
-      "title": "gwmock: A composable Python ecosystem for gravitational-wave mock data challenges",
       "first_publication": {
         "date": "2026-12-01",
         "precision": "day",
