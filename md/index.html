@@ -7,7 +7,7 @@
     <title>Survey4GWML — Gravitational Wave Machine Learning Literature Database</title>
     <meta name="description" content="A curated database of research on gravitational-wave detection and analysis using machine learning, with methods, validation evidence and registered PDF sources.">
 
-    <meta name="reader-index" content="9b424f2cff0f60523cd7b1de4dc16e4f70c9fa1229a3e65c46a7f93f4849b8b7">
+    <meta name="reader-index" content="7aad23a904ecb248dafebaf511c93b9e35229e25133598a877bff661a5b229a7">
     <!-- Empty service settings enable email drafts. Topic alerts always stay in this browser. -->
     <meta name="feedback-api" content="https://survey4gwml-feedback.iphysresearch.workers.dev">
     <meta name="feedback-turnstile-key" content="0x4AAAAAAG0aRRxEpeQDHUm-">
@@ -336,6 +336,11 @@
         /* MathJax clips this duplicate MathML for assistive technologies.
            Keep its inline box inside the last word without altering visible glyphs. */
         #modalBody mjx-assistive-mml[display="inline"] { width: 1px !important; }
+        .edition-context { margin-top: 10px; font-size: 0.95rem; line-height: 1.6; overflow-wrap: anywhere; }
+        .edition-review { margin-top: 10px; overflow-wrap: anywhere; }
+        .edition-review summary { cursor: pointer; color: var(--site-accent); font-weight: 600; }
+        .edition-review__source { margin-top: 12px; padding-left: 12px; border-left: 2px solid var(--site-line); }
+        .edition-review__source small { display: block; color: var(--site-muted); line-height: 1.55; }
         .inclusion-rationale { scroll-margin-top: 20px; }
         .inclusion-rationale, .inclusion-rationale a { overflow-wrap: anywhere; }
         .inclusion-rationale__meta { color: var(--site-muted); font-size: .8rem !important; }
@@ -398,7 +403,7 @@
         <div class="wrap">
             <img class="hero-banner" src="assets/banners/survey4gwml-banner-v2.webp" width="2172" height="724" fetchpriority="high" decoding="async" alt="Concept illustration of a gravitational-wave chirp passing through a sparse layered neural network into learned features.">
             <h1>Gravitational Wave Machine Learning Literature Database</h1>
-            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>1659</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
+            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>1655</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
         </div>
     </section>
 
@@ -406,7 +411,7 @@
     <section id="statistics" class="section">
         <div class="wrap">
             <h2>Statistics & Trends</h2>
-            <p class="section__intro">Counts cover all <span data-paper-count>1659</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
+            <p class="section__intro">Counts cover all <span data-paper-count>1655</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
 
             <div class="chart-grid">
                 <div class="chart-box chart-box--wide">
@@ -488,7 +493,7 @@
     <section id="papers" class="section">
         <div class="wrap">
             <h2>Browse Papers</h2>
-            <p class="section__intro">Search and filter through <span data-paper-count>1659</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
+            <p class="section__intro">Search and filter through <span data-paper-count>1655</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
 
             <div class="search-box">
                 <input type="search" id="searchInput" aria-label="Search papers" placeholder="Search by title, author, arXiv ID or DOI...">
@@ -535,7 +540,7 @@
             <h2>About This Database</h2>
             <p class="section__intro">Survey4GWML is a systematically curated literature database for gravitational-wave machine learning research.</p>
             <div style="max-width: var(--site-reading); color: var(--site-muted); font-size: 0.95rem;">
-                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>1659</span> unique papers from <span data-year-range>2006–2026</span>, with structured research objectives, task types and machine learning methods.</p>
+                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>1655</span> unique papers from <span data-year-range>2006–2026</span>, with structured research objectives, task types and machine learning methods.</p>
                 <p id="updateCoverage" style="margin-bottom: 12px;"></p>
                 <p id="inclusionCoverage" style="margin-bottom: 12px;"></p>
                 <p style="margin-bottom: 12px;">Daily monitoring covers gr-qc and all astro-ph categories. The collection includes original methods, applications of established AI/ML models, and documents discussing AI/ML in gravitational-wave science. Source versions and page references support curation; publication metadata is checked against arXiv and Crossref.</p>
@@ -747,7 +752,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = 'df2fc16f2eafc002';
+        const DATA_VERSION = '0f04a7bc2252912f';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -1224,7 +1229,8 @@
             const search = String(query || '').trim().toLowerCase();
             if (!search) return true;
             const fields = [paper.title, JSON.stringify(paper.authors || ''), JSON.stringify(paper.author_names || []), paper.summary, JSON.stringify(paper.bibliographic_aliases || []),
-                paper.arxiv_id, paper.doi, paper.entry_id, ...(paper.aliases || [])];
+                paper.arxiv_id, paper.doi, paper.entry_id, ...(paper.aliases || []),
+                paper.reviewed_editions?.archive_title, ...(paper.reviewed_editions?.entries || []).map(item => item.title)];
             if (fields.some(value => String(value || '').toLowerCase().includes(search))) return true;
             const arxiv = value => {
                 const key = String(value || '').trim().toLowerCase()
@@ -1342,6 +1348,34 @@
                 </section>`;
         }
 
+        function renderReviewedEditions(paper) {
+            const review = paper.reviewed_editions;
+            if (!review) return '';
+            const sources = review.entries.map(item => {
+                const archive = item.edition === 'archive';
+                const label = archive ? 'arXiv ' + review.revision : 'Journal article · ' + paper.publication.date;
+                const href = archive ? 'https://arxiv.org/pdf/' + encodeURIComponent(review.revision)
+                    : 'https://doi.org/' + encodeURI(review.doi);
+                const title = archive ? review.archive_title : item.title;
+                const pages = new Set(item.model_usage.flatMap(row => row.evidence.map(e => e.pdf_page)));
+                for (const e of item.performance_review?.evidence || []) pages.add(e.pdf_page);
+                for (const e of item.inclusion_rationale.evidence) pages.add(e.pdf_page);
+                for (const e of review.context_pages) if (e.entry_id === item.entry_id) pages.add(e.pdf_page);
+                const location = [...pages].sort((a,b) => a - b).join(', ');
+                return `<div class="edition-review__source">
+                    <a href="${escapeHTML(href)}" target="_blank" rel="noopener">${escapeHTML(label)}</a>
+                    <div>${escapeHTML(title)}</div>
+                    <small>Evidence on PDF ${pages.size === 1 ? 'page' : 'pages'} ${escapeHTML(location)}</small>
+                </div>`;
+            }).join('');
+            return `<div class="edition-context">
+                <p>${escapeHTML(review.scope)}</p>
+                <details class="edition-review">
+                    <summary>Reviewed editions</summary>${sources}
+                </details>
+            </div>`;
+        }
+
         function showDetail(entryId, focusInclusion = false) {
             const paper = allPapers.find(p => p.entry_id === entryId || p.aliases?.includes(entryId));
             if (!paper) return;
@@ -1360,10 +1394,11 @@
                 </div>
 
                 ${renderInclusionRationale(paper)}
+                ${renderReviewedEditions(paper)}
 
                 ${paper.abstract ? `
                     <div class="modal__section">
-                        <h3>${paper.translations?.abstract ? 'Abstract (English translation)' : 'Abstract'}</h3>
+                        <h3>${paper.translations?.abstract ? 'Abstract (English translation)' : paper.reviewed_editions?.abstract_edition === 'archive' ? 'Preprint abstract' : 'Abstract'}</h3>
                         <p>${escapeHTML(paper.abstract)}</p>
                     </div>
                 ` : ''}
