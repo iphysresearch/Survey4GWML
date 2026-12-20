@@ -137871,26 +137871,45 @@
     "entry_id": "arxiv:2507.12374",
     "title": "All-sky search for short gravitational-wave bursts in the first part of the fourth LIGO-Virgo-KAGRA observing run",
     "authors": [
-      "L. S. Collaboration",
+      "LIGO Scientific Collaboration",
       "Virgo Collaboration",
-      "Kagra Collaboration"
+      "KAGRA Collaboration"
     ],
     "author_names": [
-      "L. S. Collaboration",
+      "LIGO Scientific Collaboration",
       "Virgo Collaboration",
-      "Kagra Collaboration"
+      "KAGRA Collaboration"
     ],
     "year": 2025,
     "date": "",
     "abstract": "We present a search for short-duration gravitational-wave transients in data from the first eight months of Advanced LIGO-Virgo-KAGRA's fourth observing run, denoted O4a. We use four analyses which are sensitive to a wide range of potential signals lasting up to a few seconds in the 16-4096 Hz band. Excluding binary black hole merger candidates that were already identified by low-latency analyses, we find no statistically significant evidence for other gravitational-wave transients. We measure the sensitivity of the search for representative signals, including sine-Gaussians, Gaussian pulses, and white-noise bursts with different frequencies and durations, adopting a false alarm rate of 1 per 100 years as detection threshold. Depending on signal type, we find improvements over previous searches by factors of 2 to 10 in terms of sensitivity to strain amplitude and of 90% confidence upper limit on the rate density of sources. We also evaluate a variety of core-collapse supernova models and find that, for some models, the search could have detected gravitational waves from stellar core-collapse throughout the Milky Way. Finally, we consider neutron star f-modes associated with pulsar glitches and find that, assuming a source similar to the Vela Pulsar, the search could have detected a gravitational-wave signal from a glitch with fractional frequency change as small as $\\sim 2$ to $6 \\times 10^{-5}$ depending on the neutron star mass.",
     "arxiv_id": "2507.12374",
-    "doi": null,
+    "doi": "10.1103/wjdz-jdby",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2507.12374v2",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "102005",
+      "checked_at": "2026-12-20T08:10:44.908532+00:00",
+      "date": "2025-11-19",
+      "dates": {
+        "published": "2025-11-19",
+        "published-online": "2025-11-19"
+      },
+      "doi": "10.1103/wjdz-jdby",
+      "identity_basis": "doi_title_author",
+      "issue": "10",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/wjdz-jdby",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "112",
+      "year": 2025
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -137962,9 +137981,22 @@
     "signal_type": [],
     "signal_type_provenance": [],
     "bibliographic_metadata": null,
+    "bibliographic_author_provenance": {
+      "original_imported_authors": [
+        "L. S. Collaboration",
+        "Virgo Collaboration",
+        "Kagra Collaboration"
+      ],
+      "source_review_entry_id": "arxiv:2507.12374",
+      "source_review_sha256": "664cee7b7ea451943ddb99e7952387ec6b995dd1440397c45d5bfbf10df8a593",
+      "correction_sha256": "aa55b33cb56152b5f9b1d128e8627e2d68d09169739cab6724c2ca197f6a9f2d",
+      "reviewed_at": "2026-12-20T08:08:12.501995+00:00",
+      "corporate_authors": true
+    },
     "arxiv_first_published": "2025-07-16",
     "arxiv_date_source": "https://arxiv.org/abs/2507.12374",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 112, 10, 102005",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -138088,12 +138120,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 42,
       "source": "OpenAlex",
-      "checked_at": "2026-12-15T13:43:58+00:00"
+      "source_url": "https://openalex.org/W4414985203",
+      "source_title": "All-sky search for short gravitational-wave bursts in the first part of the fourth LIGO-Virgo-KAGRA observing run",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-20T08:12:59.164820+00:00"
     },
-    "bibtex": "@article{arxiv:2507.12374,\n  title = {All-sky search for short gravitational-wave bursts in the first part of the fourth LIGO-Virgo-KAGRA observing run},\n  author = {L. S. Collaboration and Virgo Collaboration and Kagra Collaboration},\n  year = {2025},\n  eprint = {2507.12374},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2507.12374v2}\n}"
+    "bibtex": "@article{arxiv:2507.12374,\n  title = {All-sky search for short gravitational-wave bursts in the first part of the fourth LIGO-Virgo-KAGRA observing run},\n  author = {{LIGO Scientific Collaboration} and {Virgo Collaboration} and {KAGRA Collaboration}},\n  year = {2025},\n  eprint = {2507.12374},\n  archivePrefix = {arXiv},\n  doi = {10.1103/wjdz-jdby},\n  journal = {Physical Review D},\n  volume = {112},\n  number = {10},\n  eid = {102005},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2507.12374v2}\n}"
   },
   {
     "entry_id": "doi:10.3847/1538-4357/ae9c34",
