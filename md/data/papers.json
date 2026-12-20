@@ -425399,10 +425399,29 @@
     "abstract": "We present a novel approach to Bayesian inference and general Bayesian computation that is defined through a recursive partitioning of the sample space. It does not rely on gradients, nor require any problem-specific tuning, and is asymptotically exact for any density function with a bounded domain. The output is an approximation to the whole density function including the normalization constant, via partitions organized in efficient data structures. This allows for evidence estimation, as well as approximate posteriors that allow for fast sampling and fast evaluations of the density. It shows competitive performance to recent state-of-the-art methods on synthetic and real-world problem examples including parameter inference for gravitational-wave physics.",
     "arxiv_id": "2010.13632",
     "doi": "10.48550/arXiv.2010.13632",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "asset_id": "sha256:d84b282577150f971d8a72b5193d396fd55d3e3f9ebe2cb7fc1f9efa0bd456d4",
+        "authors": [
+          "Erik Bodin",
+          "Zhenwen Dai",
+          "Neill D. F. Campbell",
+          "Carl Henrik Ek"
+        ],
+        "entry_id": "s2:4cfa18b47d0894c327eff9f96723f7d6bb202edd",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_receipt": "data/curation/source-early-versions-20261220/H11221-work.json",
+        "identity_receipt_sha256": "ed8f4a439495c2f1051e7a39f6a9dec847783323358a3f2cb5afc7909255df6b",
+        "identity_verified": true,
+        "source": "https://ml4physicalsciences.github.io/2020/files/NeurIPS_ML4PS_2020_34.pdf",
+        "source_version_id": "neurips-ml4ps-2020-file34-sha256-d84b28257715",
+        "title": "Density function estimation using ergodic recursion",
+        "year": 2020
+      }
+    ],
     "url": "https://arxiv.org/abs/2010.13632",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "inproceedings",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -425473,7 +425492,28 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Proceedings of the 38th International Conference on Machine Learning",
+      "checked_at": "2026-12-20T14:27:25.439001+00:00",
+      "evidence": "The PMLR entry gives the title, four ordered authors, proceedings of ICML 2021, volume 139 and pages 1015 to 1025. The first of the eleven physical pages confirms the full byline including the middle initials of Campbell and the proceedings imprint. Its six-dimensional GW comparison and waveform on pages 8 and 9 agree with the registered arXiv manuscript.",
+      "pages": "1015--1025",
+      "publication_type": "conference_paper",
+      "publication_year": 2021,
+      "publisher": "PMLR",
+      "publisher_sha256": "2858f1d2e68614112cae9d44f10cb00836d4e8e6916a22caa51e4da620fa42de",
+      "review_path": "data/curation/source-early-versions-20261220/H11221-publisher-review.json",
+      "review_sha256": "669fc735ab1636318a894d97bfd3fe4160b6d9757815a81f946c95fdfc095109",
+      "review_status": "source_confirmed_nonjournal",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "series": "Proceedings of Machine Learning Research",
+      "source": "PMLR",
+      "source_url": "https://proceedings.mlr.press/v139/bodin21a.html",
+      "volume": "139"
+    },
+    "booktitle": "Proceedings of the 38th International Conference on Machine Learning",
+    "publisher": "PMLR",
+    "pages": "1015--1025",
+    "bibliographic_year": 2021,
     "arxiv_first_published": "2020-10-26",
     "arxiv_date_source": "https://arxiv.org/abs/2010.13632v2",
     "publication_status": "unverified",
@@ -425495,7 +425535,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2020,
     "first_publication": {
       "date": "2020-10-26",
       "precision": "day",
@@ -425615,7 +425654,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-19T01:29:04+00:00"
     },
-    "bibtex": "@article{arxiv:2010.13632,\n  title = {Black-box density function estimation using recursive partitioning},\n  author = {E. Bodin and Zhen-Wen Dai and Neill D. F. Campbell and C. Ek},\n  year = {2020},\n  eprint = {2010.13632},\n  archivePrefix = {arXiv},\n  doi = {10.48550/arXiv.2010.13632},\n  url = {https://arxiv.org/abs/2010.13632}\n}"
+    "bibtex": "@inproceedings{arxiv:2010.13632,\n  title = {Black-box density function estimation using recursive partitioning},\n  author = {E. Bodin and Zhen-Wen Dai and Neill D. F. Campbell and C. Ek},\n  year = {2021},\n  eprint = {2010.13632},\n  archivePrefix = {arXiv},\n  doi = {10.48550/arXiv.2010.13632},\n  booktitle = {Proceedings of the 38th International Conference on Machine Learning},\n  pages = {1015--1025},\n  publisher = {PMLR},\n  url = {https://arxiv.org/abs/2010.13632}\n}"
   },
   {
     "entry_id": "2020DelaunoyLightningfastGravitational",
