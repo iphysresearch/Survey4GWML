@@ -5,43 +5,91 @@
     "arxiv_overlap_days": 2,
     "arxiv_primary_source": "oai_pmh",
     "decisions": {
-      "excluded": 1153,
-      "included": 6,
-      "duplicate": 9,
-      "hold": 20
+      "excluded": 1164,
+      "included": 12,
+      "duplicate": 12
     },
     "feed_from": "2026-12-18",
     "feed_records": 1188,
     "model": "claude-opus-5-5",
     "oai_response_date": "2026-12-23T05:51:31Z",
     "publication_as_of": "2026-12-23",
-    "publication_checked": 2253,
-    "publication_checked_at": "2026-12-23T07:14:56+00:00",
+    "publication_checked": 2262,
+    "publication_checked_at": "2026-12-23T18:42:13+00:00",
     "publication_request_errors": 0,
-    "publication_unresolved": 479,
+    "publication_unresolved": 487,
     "source_latest_submission": "2026-12-22T18:59:55Z"
   },
   "publication_audit": {
-    "checked_at": "2026-12-23T07:14:56+00:00",
+    "checked_at": "2026-12-23T18:42:13+00:00",
     "as_of": "2026-12-23",
-    "total_checked": 2253,
-    "verified_publications": 1775,
-    "metadata_updated": 3,
-    "unresolved": 479,
+    "total_checked": 2262,
+    "verified_publications": 1776,
+    "metadata_updated": 0,
+    "unresolved": 487,
     "requests": {
-      "matched": 1792,
-      "no_exact_match": 444,
-      "not_found": 16,
-      "identity_unverified": 1
+      "matched": 1794,
+      "no_exact_match": 451,
+      "not_found": 17
     },
     "duplicate_identity_groups": 54,
     "existing_identifiers_preserved": true,
     "title_author_duplicate_candidates": 0,
     "source_reviewed_publisher_publications": 4,
-    "source_reviewed_publication_queries": 59,
+    "source_reviewed_publication_queries": 60,
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.37416",
+      "title": "Distributed sequential simulation-based inference for massive black hole binaries",
+      "first_publication": {
+        "date": "2026-12-22",
+        "precision": "day",
+        "source": "recorded_publication_date",
+        "sort_key": "2026-12-22"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.37467",
+      "title": "Fast Machine Learning for Science: A Roadmap",
+      "first_publication": {
+        "date": "2026-12-22",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-22"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.36740",
+      "title": "Learning Wave-Optics Gravitational Lensing from the Geometry of Axisymmetric Lenses",
+      "first_publication": {
+        "date": "2026-12-22",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-22"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.36365",
+      "title": "Numerical Initial Data for all Quasicircular spinless Binary Black Holes with Physics-Informed Proper Orthogonal Decomposition Deep Operator Networks",
+      "first_publication": {
+        "date": "2026-12-22",
+        "precision": "day",
+        "source": "recorded_publication_date",
+        "sort_key": "2026-12-22"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.29942",
+      "title": "How LISA can guide telescopes before massive black holes merge",
+      "first_publication": {
+        "date": "2026-12-18",
+        "precision": "day",
+        "source": "recorded_publication_date",
+        "sort_key": "2026-12-18"
+      }
+    },
     {
       "entry_id": "arxiv:2612.31042",
       "title": "Robust neural inference for gravitational waves through test-time adaptation",
@@ -49,6 +97,16 @@
         "date": "2026-12-18",
         "precision": "day",
         "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-18"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.30837",
+      "title": "SlotFlow-Max: Amortizing Source Discovery in the LISA Global Fit",
+      "first_publication": {
+        "date": "2026-12-18",
+        "precision": "day",
+        "source": "recorded_publication_date",
         "sort_key": "2026-12-18"
       }
     },
@@ -180,66 +238,6 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-12-05"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.06190",
-      "title": "Accelerating Bayesian inference of GWTC-4.0 with GPU-native samplers",
-      "first_publication": {
-        "date": "2026-12-03",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-03"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.04947",
-      "title": "Diagnosing dark energy in the post-DESI era: From effective dynamics to multi-probe consistency tests",
-      "first_publication": {
-        "date": "2026-12-03",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-03"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.05612",
-      "title": "Skyrmion-admixed neutron stars: Radial stability and observational constraints",
-      "first_publication": {
-        "date": "2026-12-03",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-03"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.05433",
-      "title": "Toward an Efficient Separation of Individual Signals and Stochastic Backgrounds in Future Pulsar Timing Arrays",
-      "first_publication": {
-        "date": "2026-12-03",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-03"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.03013",
-      "title": "A CNN-based Morphological Examination of Two Galaxy Mergers & their Observability Timescales in the High-Temporal-Resolution TNG50 Subboxes",
-      "first_publication": {
-        "date": "2026-12-02",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-02"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.03968",
-      "title": "Agentic program search for primordial black hole models in single-field inflation",
-      "first_publication": {
-        "date": "2026-12-02",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-02"
       }
     }
   ]

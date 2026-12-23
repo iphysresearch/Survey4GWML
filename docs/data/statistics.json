@@ -1,11 +1,11 @@
 {
   "detector_groups": {
-    "lvk": 459,
+    "lvk": 461,
     "pta": 38,
     "ce_et": 40,
-    "lisa": 108,
-    "taiji": 34,
-    "tianqin": 23
+    "lisa": 112,
+    "taiji": 35,
+    "tianqin": 24
   },
   "detector_groups_by_year": {
     "2006": {
@@ -169,12 +169,12 @@
       "tianqin": 7
     },
     "2026": {
-      "lvk": 80,
+      "lvk": 82,
       "pta": 6,
       "ce_et": 12,
-      "lisa": 30,
-      "taiji": 12,
-      "tianqin": 4
+      "lisa": 34,
+      "taiji": 13,
+      "tianqin": 5
     }
   },
   "detector_group_unknown_year": {
@@ -249,8 +249,8 @@
   ],
   "detector_group_counting_method": "One unique indexed work per group and first-publication year; groups overlap. CE/ET is the union, not the sum, of CE and ET. Unknown years are reported separately.",
   "inclusion_rationale_coverage": {
-    "total_works": 1658,
-    "scope_source_reviewed": 1658,
+    "total_works": 1667,
+    "scope_source_reviewed": 1667,
     "abstract_scope_reviewed": 0,
     "editorial_decision_only": 0,
     "editorial_inclusions": 51,
@@ -260,27 +260,27 @@
     "note": "Full-text scope, abstract-only review and editorial decision are separate evidence bases. Editorial authority can overlap full-text support; none certifies all results or experimental independence."
   },
   "document_roles": {
-    "primary_research": 1434,
+    "primary_research": 1442,
     "application": 93,
     "review": 86,
     "white_paper": 9,
-    "roadmap": 5,
+    "roadmap": 6,
     "proposal": 4,
     "perspective": 15,
     "data_resource": 12,
     "unknown": 0
   },
   "document_role_evidence_status_counts": {
-    "full_text": 1658
+    "full_text": 1667
   },
   "evidence_status_counts": {
-    "scope_source_reviewed": 1658
+    "scope_source_reviewed": 1667
   },
   "model_usage_counts": {
-    "actual_use": 1188,
-    "discussion": 380,
-    "baseline": 71,
-    "unreviewed": 7
+    "actual_use": 1198,
+    "discussion": 384,
+    "baseline": 73,
+    "unreviewed": 4
   },
   "model_usage_by_model": {
     "adaptive_density_partition": {
@@ -338,10 +338,10 @@
       "unreviewed": 0
     },
     "autoencoder": {
-      "actual_use": 42,
+      "actual_use": 43,
       "discussion": 11,
       "baseline": 4,
-      "unreviewed": 1
+      "unreviewed": 0
     },
     "bayesian_optimization": {
       "actual_use": 1,
@@ -368,7 +368,7 @@
       "unreviewed": 0
     },
     "cnn": {
-      "actual_use": 381,
+      "actual_use": 382,
       "discussion": 61,
       "baseline": 20,
       "unreviewed": 1
@@ -397,6 +397,12 @@
       "baseline": 0,
       "unreviewed": 0
     },
+    "continuous_normalizing_flow": {
+      "actual_use": 1,
+      "discussion": 0,
+      "baseline": 0,
+      "unreviewed": 0
+    },
     "coupling_layers": {
       "actual_use": 1,
       "discussion": 0,
@@ -411,7 +417,13 @@
     },
     "deep_learning": {
       "actual_use": 0,
-      "discussion": 2,
+      "discussion": 3,
+      "baseline": 0,
+      "unreviewed": 0
+    },
+    "deep_operator_network": {
+      "actual_use": 1,
+      "discussion": 0,
       "baseline": 0,
       "unreviewed": 0
     },
@@ -446,7 +458,7 @@
       "unreviewed": 0
     },
     "diffusion": {
-      "actual_use": 4,
+      "actual_use": 5,
       "discussion": 2,
       "baseline": 1,
       "unreviewed": 0
@@ -482,10 +494,10 @@
       "unreviewed": 0
     },
     "ensemble": {
-      "actual_use": 73,
+      "actual_use": 74,
       "discussion": 5,
       "baseline": 4,
-      "unreviewed": 1
+      "unreviewed": 0
     },
     "evolutionary_algorithm": {
       "actual_use": 17,
@@ -494,10 +506,10 @@
       "unreviewed": 0
     },
     "feedforward_neural_network": {
-      "actual_use": 1,
+      "actual_use": 3,
       "discussion": 0,
       "baseline": 0,
-      "unreviewed": 1
+      "unreviewed": 0
     },
     "flow_matching": {
       "actual_use": 3,
@@ -752,10 +764,10 @@
       "unreviewed": 0
     },
     "multilayer_perceptron": {
-      "actual_use": 0,
+      "actual_use": 3,
       "discussion": 0,
       "baseline": 0,
-      "unreviewed": 1
+      "unreviewed": 0
     },
     "naive_bayes": {
       "actual_use": 1,
@@ -765,12 +777,12 @@
     },
     "nearest_neighbors": {
       "actual_use": 10,
-      "discussion": 2,
+      "discussion": 3,
       "baseline": 1,
       "unreviewed": 0
     },
     "neural_network": {
-      "actual_use": 103,
+      "actual_use": 104,
       "discussion": 76,
       "baseline": 6,
       "unreviewed": 0
@@ -800,10 +812,10 @@
       "unreviewed": 0
     },
     "neural_spline_flow": {
-      "actual_use": 4,
+      "actual_use": 7,
       "discussion": 1,
       "baseline": 0,
-      "unreviewed": 1
+      "unreviewed": 0
     },
     "nflow": {
       "actual_use": 15,
@@ -818,10 +830,10 @@
       "unreviewed": 0
     },
     "normalizing_flow": {
-      "actual_use": 164,
-      "discussion": 35,
-      "baseline": 1,
-      "unreviewed": 2
+      "actual_use": 170,
+      "discussion": 37,
+      "baseline": 2,
+      "unreviewed": 0
     },
     "ordered_veto_list": {
       "actual_use": 4,
@@ -848,7 +860,7 @@
       "unreviewed": 0
     },
     "physics_informed_neural_network": {
-      "actual_use": 15,
+      "actual_use": 16,
       "discussion": 2,
       "baseline": 0,
       "unreviewed": 0
@@ -872,9 +884,9 @@
       "unreviewed": 0
     },
     "random_forest": {
-      "actual_use": 38,
-      "discussion": 10,
-      "baseline": 4,
+      "actual_use": 39,
+      "discussion": 11,
+      "baseline": 5,
       "unreviewed": 0
     },
     "rational_quadratic_splines": {
@@ -884,10 +896,10 @@
       "unreviewed": 0
     },
     "residual_network": {
-      "actual_use": 7,
+      "actual_use": 9,
       "discussion": 0,
       "baseline": 0,
-      "unreviewed": 1
+      "unreviewed": 0
     },
     "resnet": {
       "actual_use": 55,
@@ -949,6 +961,12 @@
       "baseline": 0,
       "unreviewed": 0
     },
+    "sinusoidal_network": {
+      "actual_use": 1,
+      "discussion": 0,
+      "baseline": 0,
+      "unreviewed": 0
+    },
     "skew_t_mixture": {
       "actual_use": 1,
       "discussion": 0,
@@ -993,7 +1011,7 @@
     },
     "state_space_models": {
       "actual_use": 1,
-      "discussion": 0,
+      "discussion": 1,
       "baseline": 0,
       "unreviewed": 0
     },
@@ -1034,10 +1052,10 @@
       "unreviewed": 0
     },
     "transformer": {
-      "actual_use": 52,
+      "actual_use": 54,
       "discussion": 7,
-      "baseline": 4,
-      "unreviewed": 1
+      "baseline": 5,
+      "unreviewed": 0
     },
     "transformer_autoencoder": {
       "actual_use": 1,
@@ -1112,16 +1130,16 @@
       "unreviewed": 0
     },
     "yolo": {
-      "actual_use": 2,
+      "actual_use": 3,
       "discussion": 0,
       "baseline": 0,
       "unreviewed": 0
     }
   },
   "model_usage_coverage": {
-    "model_paper_pairs": 2473,
-    "source_reviewed_pairs": 2460,
-    "unreviewed_pairs": 13,
+    "model_paper_pairs": 2498,
+    "source_reviewed_pairs": 2494,
+    "unreviewed_pairs": 4,
     "papers_without_models": 135
   },
   "role_usage_counting": {
@@ -1600,7 +1618,7 @@
     },
     {
       "author": "Deep Chatterjee",
-      "paper_count": 29,
+      "paper_count": 30,
       "paper_ids": [
         "2020ChatterjeeMachineLearningBased",
         "2023AgarwalApplicationsDeepLearning",
@@ -1617,6 +1635,7 @@
         "arxiv:2609.35049v1",
         "arxiv:2611.33434",
         "arxiv:2612.29074",
+        "arxiv:2612.37467",
         "chatterjee2024Rapid",
         "doi:10.1051/0004-6361/202141452",
         "doi:10.1103/gzrj-mwv3",
@@ -2079,6 +2098,43 @@
       ]
     },
     {
+      "author": "Zhoujian Cao",
+      "paper_count": 27,
+      "paper_ids": [
+        "2018CaoInitialstudyapplication",
+        "2020XiaImprovedDeepLearning",
+        "2022SchäferMLGWSC1firstMachine",
+        "2022WangSamplingPriorKnowledge",
+        "2022ZhaoSpacebasedgravitationalwave",
+        "2023ShiCompactBinarySystems",
+        "2023ZhaoDECODEDilatEdCOnvolutional",
+        "2023ZhaoDawningNewEra",
+        "2024ZhaoGWAIHarnessingArtificial",
+        "arxiv:2406.15813",
+        "arxiv:2411.14893",
+        "arxiv:2502.20138",
+        "arxiv:2505.16500",
+        "arxiv:2612.36365",
+        "doi:10.1051/0004-6361/202141452",
+        "doi:10.1088/1572-9494/ad1824",
+        "doi:10.1093/mnras/staa1176",
+        "doi:10.1103/hzsq-5v2n",
+        "doi:10.3847/1538-4357/ac540c",
+        "ma2022Ensemble",
+        "ma2023Artificial",
+        "ma2024Gravitational",
+        "ma2024Gravitationala",
+        "ma2024Using",
+        "wang2020gravitational",
+        "wang2024WaveFormer",
+        "zhao2024Compact"
+      ],
+      "name_variants": [
+        "Zhou-Jian Cao",
+        "Zhoujian Cao"
+      ]
+    },
+    {
       "author": "J. Betzwieser",
       "paper_count": 26,
       "paper_ids": [
@@ -2217,42 +2273,6 @@
       "name_variants": [
         "P. Cerd\\'a-Dur\\'an",
         "P. Cerdá-Durán"
-      ]
-    },
-    {
-      "author": "Zhoujian Cao",
-      "paper_count": 26,
-      "paper_ids": [
-        "2018CaoInitialstudyapplication",
-        "2020XiaImprovedDeepLearning",
-        "2022SchäferMLGWSC1firstMachine",
-        "2022WangSamplingPriorKnowledge",
-        "2022ZhaoSpacebasedgravitationalwave",
-        "2023ShiCompactBinarySystems",
-        "2023ZhaoDECODEDilatEdCOnvolutional",
-        "2023ZhaoDawningNewEra",
-        "2024ZhaoGWAIHarnessingArtificial",
-        "arxiv:2406.15813",
-        "arxiv:2411.14893",
-        "arxiv:2502.20138",
-        "arxiv:2505.16500",
-        "doi:10.1051/0004-6361/202141452",
-        "doi:10.1088/1572-9494/ad1824",
-        "doi:10.1093/mnras/staa1176",
-        "doi:10.1103/hzsq-5v2n",
-        "doi:10.3847/1538-4357/ac540c",
-        "ma2022Ensemble",
-        "ma2023Artificial",
-        "ma2024Gravitational",
-        "ma2024Gravitationala",
-        "ma2024Using",
-        "wang2020gravitational",
-        "wang2024WaveFormer",
-        "zhao2024Compact"
-      ],
-      "name_variants": [
-        "Zhou-Jian Cao",
-        "Zhoujian Cao"
       ]
     },
     {
@@ -3134,6 +3154,38 @@
       ]
     },
     {
+      "author": "Erik Katsavounidis",
+      "paper_count": 23,
+      "paper_ids": [
+        "10.1145/3526058.3535454",
+        "2013RuslanVauliniDQRealTime",
+        "2020EssickiDQStatisticalInference",
+        "2022HarrisPhysicsCommunityNeeds",
+        "2023AgarwalApplicationsDeepLearning",
+        "2023RaikmanGWAKGravitationalWaveAnomalous",
+        "2024Marxmachinelearningpipelinerealtime",
+        "arxiv:2505.21261v1",
+        "arxiv:2508.17399",
+        "arxiv:2509.22561v1",
+        "arxiv:2511.19682v1",
+        "arxiv:2607.01372v1",
+        "arxiv:2609.35049v1",
+        "arxiv:2611.33434",
+        "arxiv:2612.10394",
+        "arxiv:2612.37467",
+        "chatterjee2024Rapid",
+        "gunny2021hardwareaccelerated",
+        "huerta2019enabling",
+        "ormiston2020Noise",
+        "raikman2024Neural",
+        "reissel2025Coherence",
+        "saleem2023Demonstration"
+      ],
+      "name_variants": [
+        "Erik Katsavounidis"
+      ]
+    },
+    {
       "author": "F. Fidecaro",
       "paper_count": 23,
       "paper_ids": [
@@ -3449,37 +3501,6 @@
       ],
       "name_variants": [
         "E. Cuoco"
-      ]
-    },
-    {
-      "author": "Erik Katsavounidis",
-      "paper_count": 22,
-      "paper_ids": [
-        "10.1145/3526058.3535454",
-        "2013RuslanVauliniDQRealTime",
-        "2020EssickiDQStatisticalInference",
-        "2022HarrisPhysicsCommunityNeeds",
-        "2023AgarwalApplicationsDeepLearning",
-        "2023RaikmanGWAKGravitationalWaveAnomalous",
-        "2024Marxmachinelearningpipelinerealtime",
-        "arxiv:2505.21261v1",
-        "arxiv:2508.17399",
-        "arxiv:2509.22561v1",
-        "arxiv:2511.19682v1",
-        "arxiv:2607.01372v1",
-        "arxiv:2609.35049v1",
-        "arxiv:2611.33434",
-        "arxiv:2612.10394",
-        "chatterjee2024Rapid",
-        "gunny2021hardwareaccelerated",
-        "huerta2019enabling",
-        "ormiston2020Noise",
-        "raikman2024Neural",
-        "reissel2025Coherence",
-        "saleem2023Demonstration"
-      ],
-      "name_variants": [
-        "Erik Katsavounidis"
       ]
     },
     {
@@ -6942,6 +6963,34 @@
       ]
     },
     {
+      "author": "Philip Harris",
+      "paper_count": 19,
+      "paper_ids": [
+        "10.1145/3526058.3535454",
+        "2021DeianaApplicationsTechniquesFast",
+        "2022HarrisPhysicsCommunityNeeds",
+        "2022HuertaFAIRAIinterdisciplinary",
+        "2024Marxmachinelearningpipelinerealtime",
+        "arxiv:2409.05207v1",
+        "arxiv:2505.21261v1",
+        "arxiv:2506.20657v1",
+        "arxiv:2509.22561v1",
+        "arxiv:2511.19682v1",
+        "arxiv:2607.01372v1",
+        "arxiv:2612.10394",
+        "arxiv:2612.37467",
+        "campolongo2025Building",
+        "chatterjee2024Rapid",
+        "gunny2021hardwareaccelerated",
+        "raikman2024Neural",
+        "reissel2025Coherence",
+        "saleem2023Demonstration"
+      ],
+      "name_variants": [
+        "Philip Harris"
+      ]
+    },
+    {
       "author": "R. Flaminio",
       "paper_count": 19,
       "paper_ids": [
@@ -7353,30 +7402,30 @@
       ]
     },
     {
-      "author": "Philip Harris",
+      "author": "Peng Xu",
       "paper_count": 18,
       "paper_ids": [
-        "10.1145/3526058.3535454",
-        "2021DeianaApplicationsTechniquesFast",
-        "2022HarrisPhysicsCommunityNeeds",
-        "2022HuertaFAIRAIinterdisciplinary",
-        "2024Marxmachinelearningpipelinerealtime",
-        "arxiv:2409.05207v1",
-        "arxiv:2505.21261v1",
-        "arxiv:2506.20657v1",
-        "arxiv:2509.22561v1",
-        "arxiv:2511.19682v1",
-        "arxiv:2607.01372v1",
-        "arxiv:2612.10394",
-        "campolongo2025Building",
-        "chatterjee2024Rapid",
-        "gunny2021hardwareaccelerated",
-        "raikman2024Neural",
-        "reissel2025Coherence",
-        "saleem2023Demonstration"
+        "2023DuAdvancingspacebasedgravitationala",
+        "2023YangUnsupervisednoisereductions",
+        "arxiv:2505.16500",
+        "arxiv:2512.21370",
+        "arxiv:2607.05252",
+        "arxiv:2611.00980",
+        "arxiv:2611.31916",
+        "arxiv:2611.32800",
+        "arxiv:2612.36740",
+        "doi:10.3847/1538-4357/ae29ad",
+        "liang2024Accelerating",
+        "liang2024Rapid",
+        "liang2024Rapida",
+        "liang2025Unlocking",
+        "liang2026FluxMC",
+        "xu2024Gravitational",
+        "xu2024Gravitationala",
+        "zhao2024Compact"
       ],
       "name_variants": [
-        "Philip Harris"
+        "Peng Xu"
       ]
     },
     {
@@ -8035,32 +8084,6 @@
       ],
       "name_variants": [
         "P. Brady"
-      ]
-    },
-    {
-      "author": "Peng Xu",
-      "paper_count": 17,
-      "paper_ids": [
-        "2023DuAdvancingspacebasedgravitationala",
-        "2023YangUnsupervisednoisereductions",
-        "arxiv:2505.16500",
-        "arxiv:2512.21370",
-        "arxiv:2607.05252",
-        "arxiv:2611.00980",
-        "arxiv:2611.31916",
-        "arxiv:2611.32800",
-        "doi:10.3847/1538-4357/ae29ad",
-        "liang2024Accelerating",
-        "liang2024Rapid",
-        "liang2024Rapida",
-        "liang2025Unlocking",
-        "liang2026FluxMC",
-        "xu2024Gravitational",
-        "xu2024Gravitationala",
-        "zhao2024Compact"
-      ],
-      "name_variants": [
-        "Peng Xu"
       ]
     },
     {
@@ -9860,6 +9883,31 @@
       ]
     },
     {
+      "author": "Michael W. Coughlin",
+      "paper_count": 15,
+      "paper_ids": [
+        "2023BerbelBayesianrealtimeclassification",
+        "2023RaikmanGWAKGravitationalWaveAnomalous",
+        "2023SravanMachinedirectedgravitationalwavecounterpart",
+        "2024Marxmachinelearningpipelinerealtime",
+        "arxiv:2410.06220v5",
+        "arxiv:2508.14242v1",
+        "arxiv:2509.22561v1",
+        "arxiv:2607.01372v1",
+        "arxiv:2611.33434",
+        "arxiv:2612.25668",
+        "arxiv:2612.29942",
+        "chatterjee2024Rapid",
+        "coughlin2020lessons",
+        "raikman2024Neural",
+        "stachie2020using"
+      ],
+      "name_variants": [
+        "Michael W Coughlin",
+        "Michael W. Coughlin"
+      ]
+    },
+    {
       "author": "P. Altin",
       "paper_count": 15,
       "paper_ids": [
@@ -10193,6 +10241,31 @@
       ],
       "name_variants": [
         "T. Akutsu"
+      ]
+    },
+    {
+      "author": "Tianyu Zhao",
+      "paper_count": 15,
+      "paper_ids": [
+        "2022ZhaoSpacebasedgravitationalwave",
+        "2023ShiCompactBinarySystems",
+        "2023ZhaoDECODEDilatEdCOnvolutional",
+        "2023ZhaoDawningNewEra",
+        "2024ZhaoGWAIHarnessingArtificial",
+        "arxiv:2411.14893",
+        "arxiv:2505.16500",
+        "arxiv:2512.21370",
+        "arxiv:2612.36740",
+        "doi:10.1103/hzsq-5v2n",
+        "liang2024Accelerating",
+        "liang2024Rapid",
+        "liang2025Unlocking",
+        "liang2026FluxMC",
+        "zhao2024Compact"
+      ],
+      "name_variants": [
+        "Tian-Yu Zhao",
+        "Tianyu Zhao"
       ]
     },
     {
@@ -10613,30 +10686,6 @@
       ]
     },
     {
-      "author": "Michael W. Coughlin",
-      "paper_count": 14,
-      "paper_ids": [
-        "2023BerbelBayesianrealtimeclassification",
-        "2023RaikmanGWAKGravitationalWaveAnomalous",
-        "2023SravanMachinedirectedgravitationalwavecounterpart",
-        "2024Marxmachinelearningpipelinerealtime",
-        "arxiv:2410.06220v5",
-        "arxiv:2508.14242v1",
-        "arxiv:2509.22561v1",
-        "arxiv:2607.01372v1",
-        "arxiv:2611.33434",
-        "arxiv:2612.25668",
-        "chatterjee2024Rapid",
-        "coughlin2020lessons",
-        "raikman2024Neural",
-        "stachie2020using"
-      ],
-      "name_variants": [
-        "Michael W Coughlin",
-        "Michael W. Coughlin"
-      ]
-    },
-    {
       "author": "P. Baral",
       "paper_count": 14,
       "paper_ids": [
@@ -10866,30 +10915,6 @@
         "T. Andri\\'c",
         "T. Andric",
         "T. Andrić"
-      ]
-    },
-    {
-      "author": "Tianyu Zhao",
-      "paper_count": 14,
-      "paper_ids": [
-        "2022ZhaoSpacebasedgravitationalwave",
-        "2023ShiCompactBinarySystems",
-        "2023ZhaoDECODEDilatEdCOnvolutional",
-        "2023ZhaoDawningNewEra",
-        "2024ZhaoGWAIHarnessingArtificial",
-        "arxiv:2411.14893",
-        "arxiv:2505.16500",
-        "arxiv:2512.21370",
-        "doi:10.1103/hzsq-5v2n",
-        "liang2024Accelerating",
-        "liang2024Rapid",
-        "liang2025Unlocking",
-        "liang2026FluxMC",
-        "zhao2024Compact"
-      ],
-      "name_variants": [
-        "Tian-Yu Zhao",
-        "Tianyu Zhao"
       ]
     },
     {
@@ -11428,6 +11453,28 @@
       ]
     },
     {
+      "author": "Nikolaos Stergioulas",
+      "paper_count": 13,
+      "paper_ids": [
+        "2021NousiAutoencoderdrivenSpiral",
+        "2022FragkouliDeepResidualError",
+        "2022NousiDeepResidualNetworks",
+        "2022SchäferMLGWSC1firstMachine",
+        "2024StergioulasMachineLearningApplications",
+        "arxiv:2405.09513v2",
+        "arxiv:2509.05283v1",
+        "arxiv:2602.15073",
+        "arxiv:2611.05309v1",
+        "arxiv:2612.08908",
+        "arxiv:2612.25668",
+        "arxiv:2612.29942",
+        "vretinaris2025Robust"
+      ],
+      "name_variants": [
+        "Nikolaos Stergioulas"
+      ]
+    },
+    {
       "author": "P. Dupej",
       "paper_count": 13,
       "paper_ids": [
@@ -11668,6 +11715,29 @@
       ],
       "name_variants": [
         "T. Evstafyeva"
+      ]
+    },
+    {
+      "author": "Ziren Luo",
+      "paper_count": 13,
+      "paper_ids": [
+        "2023DuAdvancingspacebasedgravitationala",
+        "2023YangUnsupervisednoisereductions",
+        "arxiv:2505.16500",
+        "arxiv:2512.21370",
+        "arxiv:2607.05252",
+        "arxiv:2611.31916",
+        "arxiv:2611.32800",
+        "arxiv:2612.36740",
+        "liang2024Accelerating",
+        "liang2024Rapid",
+        "liang2024Rapida",
+        "liang2025Unlocking",
+        "liang2026FluxMC"
+      ],
+      "name_variants": [
+        "Zi-Ren Luo",
+        "Ziren Luo"
       ]
     },
     {
@@ -12325,27 +12395,6 @@
       ]
     },
     {
-      "author": "Nikolaos Stergioulas",
-      "paper_count": 12,
-      "paper_ids": [
-        "2021NousiAutoencoderdrivenSpiral",
-        "2022FragkouliDeepResidualError",
-        "2022NousiDeepResidualNetworks",
-        "2022SchäferMLGWSC1firstMachine",
-        "2024StergioulasMachineLearningApplications",
-        "arxiv:2405.09513v2",
-        "arxiv:2509.05283v1",
-        "arxiv:2602.15073",
-        "arxiv:2611.05309v1",
-        "arxiv:2612.08908",
-        "arxiv:2612.25668",
-        "vretinaris2025Robust"
-      ],
-      "name_variants": [
-        "Nikolaos Stergioulas"
-      ]
-    },
-    {
       "author": "P. Figura",
       "paper_count": 12,
       "paper_ids": [
@@ -12702,28 +12751,6 @@
       "name_variants": [
         "V Tiwari",
         "V. Tiwari"
-      ]
-    },
-    {
-      "author": "Zi-Ren Luo",
-      "paper_count": 12,
-      "paper_ids": [
-        "2023DuAdvancingspacebasedgravitationala",
-        "2023YangUnsupervisednoisereductions",
-        "arxiv:2505.16500",
-        "arxiv:2512.21370",
-        "arxiv:2607.05252",
-        "arxiv:2611.31916",
-        "arxiv:2611.32800",
-        "liang2024Accelerating",
-        "liang2024Rapid",
-        "liang2024Rapida",
-        "liang2025Unlocking",
-        "liang2026FluxMC"
-      ],
-      "name_variants": [
-        "Zi-Ren Luo",
-        "Ziren Luo"
       ]
     },
     {
@@ -13877,6 +13904,27 @@
       ]
     },
     {
+      "author": "Yi-Ming Hu",
+      "paper_count": 11,
+      "paper_ids": [
+        "2022ZhangDetectingGravitationalwavesExtreme",
+        "arxiv:2502.20138",
+        "arxiv:2604.20914",
+        "doi:10.1007/s11433-023-2308-x",
+        "doi:10.1088/1361-6382/adda8a",
+        "doi:10.1088/1361-6382/ade51a",
+        "doi:10.1103/physrevd.101.103027",
+        "doi:10.1103/physrevd.111.103008",
+        "doi:10.1103/tbgw-vnb7",
+        "doi:10.1360/sspma-2024-0357",
+        "zhang2024Searching"
+      ],
+      "name_variants": [
+        "Yi-Ming Hu",
+        "Yi-ming Hu"
+      ]
+    },
+    {
       "author": "Zhi-Xiang Ren",
       "paper_count": 11,
       "paper_ids": [
@@ -14989,6 +15037,25 @@
       ]
     },
     {
+      "author": "Michael L. Katz",
+      "paper_count": 10,
+      "paper_ids": [
+        "2021ChuaRapidGenerationFully",
+        "2021KatzFastEMRIWaveformsNewtools",
+        "arxiv:2608.12392",
+        "arxiv:2612.25668",
+        "arxiv:2612.29942",
+        "doi:10.1093/mnras/stad2939",
+        "doi:10.1103/physrevd.103.104014",
+        "doi:10.15488/22564",
+        "doi:10.3389/fams.2023.1266739",
+        "korsakova2024Neural"
+      ],
+      "name_variants": [
+        "Michael L. Katz"
+      ]
+    },
+    {
       "author": "N. Mukund",
       "paper_count": 10,
       "paper_ids": [
@@ -15311,26 +15378,6 @@
       ],
       "name_variants": [
         "V. Delfavero"
-      ]
-    },
-    {
-      "author": "Yi-Ming Hu",
-      "paper_count": 10,
-      "paper_ids": [
-        "2022ZhangDetectingGravitationalwavesExtreme",
-        "arxiv:2502.20138",
-        "doi:10.1007/s11433-023-2308-x",
-        "doi:10.1088/1361-6382/adda8a",
-        "doi:10.1088/1361-6382/ade51a",
-        "doi:10.1103/physrevd.101.103027",
-        "doi:10.1103/physrevd.111.103008",
-        "doi:10.1103/tbgw-vnb7",
-        "doi:10.1360/sspma-2024-0357",
-        "zhang2024Searching"
-      ],
-      "name_variants": [
-        "Yi-Ming Hu",
-        "Yi-ming Hu"
       ]
     },
     {
@@ -16237,6 +16284,24 @@
       ]
     },
     {
+      "author": "James Alvey",
+      "paper_count": 9,
+      "paper_ids": [
+        "2023AlveyAlbatrossscalablesimulationbased",
+        "2023AlveyWhatwhenthings",
+        "alvey2024Simulationbaseda",
+        "arxiv:2509.24949",
+        "arxiv:2607.28265",
+        "arxiv:2612.06190",
+        "arxiv:2612.25627",
+        "arxiv:2612.37416",
+        "bhardwaj2023Sequential"
+      ],
+      "name_variants": [
+        "James Alvey"
+      ]
+    },
+    {
       "author": "Justin Janquart",
       "paper_count": 9,
       "paper_ids": [
@@ -16594,24 +16659,6 @@
       ],
       "name_variants": [
         "Man Leong Chan"
-      ]
-    },
-    {
-      "author": "Michael L. Katz",
-      "paper_count": 9,
-      "paper_ids": [
-        "2021ChuaRapidGenerationFully",
-        "2021KatzFastEMRIWaveformsNewtools",
-        "arxiv:2608.12392",
-        "arxiv:2612.25668",
-        "doi:10.1093/mnras/stad2939",
-        "doi:10.1103/physrevd.103.104014",
-        "doi:10.15488/22564",
-        "doi:10.3389/fams.2023.1266739",
-        "korsakova2024Neural"
-      ],
-      "name_variants": [
-        "Michael L. Katz"
       ]
     },
     {
@@ -19569,6 +19616,22 @@
       ]
     },
     {
+      "author": "Christina Reissel",
+      "paper_count": 7,
+      "paper_ids": [
+        "arxiv:2511.19682v1",
+        "arxiv:2607.01372v1",
+        "arxiv:2612.10394",
+        "arxiv:2612.37467",
+        "campolongo2025Building",
+        "raikman2024Neural",
+        "reissel2025Coherence"
+      ],
+      "name_variants": [
+        "Christina Reissel"
+      ]
+    },
+    {
       "author": "D. Adhikari",
       "paper_count": 7,
       "paper_ids": [
@@ -20181,22 +20244,6 @@
       ]
     },
     {
-      "author": "James Alvey",
-      "paper_count": 7,
-      "paper_ids": [
-        "2023AlveyAlbatrossscalablesimulationbased",
-        "2023AlveyWhatwhenthings",
-        "alvey2024Simulationbaseda",
-        "arxiv:2509.24949",
-        "arxiv:2612.06190",
-        "arxiv:2612.25627",
-        "bhardwaj2023Sequential"
-      ],
-      "name_variants": [
-        "James Alvey"
-      ]
-    },
-    {
       "author": "K. Chakravarti",
       "paper_count": 7,
       "paper_ids": [
@@ -20434,6 +20481,23 @@
       ],
       "name_variants": [
         "L. Wen"
+      ]
+    },
+    {
+      "author": "Lijing Shao",
+      "paper_count": 7,
+      "paper_ids": [
+        "2020XiaImprovedDeepLearning",
+        "arxiv:2111.15596",
+        "arxiv:2604.20914",
+        "arxiv:2611.32800",
+        "doi:10.1088/1475-7516/2024/11/038",
+        "doi:10.1088/1475-7516/2026/05/086",
+        "doi:10.1360/tb-2020-1068"
+      ],
+      "name_variants": [
+        "Li-Jing Shao",
+        "Lijing Shao"
       ]
     },
     {
@@ -21286,6 +21350,22 @@
       ]
     },
     {
+      "author": "Shih-Chieh Hsu",
+      "paper_count": 7,
+      "paper_ids": [
+        "2022HarrisPhysicsCommunityNeeds",
+        "2023AgarwalApplicationsDeepLearning",
+        "arxiv:2409.05207v1",
+        "arxiv:2506.20657v1",
+        "arxiv:2611.41895",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Shih-Chieh Hsu"
+      ]
+    },
+    {
       "author": "Shun-Yin Cheung",
       "paper_count": 7,
       "paper_ids": [
@@ -22085,18 +22165,18 @@
       ]
     },
     {
-      "author": "Christina Reissel",
+      "author": "Christoph Weniger",
       "paper_count": 6,
       "paper_ids": [
-        "arxiv:2511.19682v1",
-        "arxiv:2607.01372v1",
-        "arxiv:2612.10394",
-        "campolongo2025Building",
-        "raikman2024Neural",
-        "reissel2025Coherence"
+        "2020DelaunoyLightningfastGravitational",
+        "2023AlveyAlbatrossscalablesimulationbased",
+        "2023AlveyWhatwhenthings",
+        "alvey2024Simulationbaseda",
+        "arxiv:2612.37416",
+        "bhardwaj2023Sequential"
       ],
       "name_variants": [
-        "Christina Reissel"
+        "Christoph Weniger"
       ]
     },
     {
@@ -23155,22 +23235,6 @@
       ]
     },
     {
-      "author": "Lijing Shao",
-      "paper_count": 6,
-      "paper_ids": [
-        "2020XiaImprovedDeepLearning",
-        "arxiv:2111.15596",
-        "arxiv:2611.32800",
-        "doi:10.1088/1475-7516/2024/11/038",
-        "doi:10.1088/1475-7516/2026/05/086",
-        "doi:10.1360/tb-2020-1068"
-      ],
-      "name_variants": [
-        "Li-Jing Shao",
-        "Lijing Shao"
-      ]
-    },
-    {
       "author": "M. Edwards",
       "paper_count": 6,
       "paper_ids": [
@@ -23289,6 +23353,21 @@
       "name_variants": [
         "Matthew C Edwards",
         "Matthew C. Edwards"
+      ]
+    },
+    {
+      "author": "Mia Liu",
+      "paper_count": 6,
+      "paper_ids": [
+        "2021DeianaApplicationsTechniquesFast",
+        "2022HarrisPhysicsCommunityNeeds",
+        "2023AgarwalApplicationsDeepLearning",
+        "arxiv:2506.20657v1",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Mia Liu"
       ]
     },
     {
@@ -23789,21 +23868,6 @@
       ],
       "name_variants": [
         "Seiya Sasaoka"
-      ]
-    },
-    {
-      "author": "Shih-Chieh Hsu",
-      "paper_count": 6,
-      "paper_ids": [
-        "2022HarrisPhysicsCommunityNeeds",
-        "2023AgarwalApplicationsDeepLearning",
-        "arxiv:2409.05207v1",
-        "arxiv:2506.20657v1",
-        "arxiv:2611.41895",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Shih-Chieh Hsu"
       ]
     },
     {
@@ -24631,20 +24695,6 @@
       ]
     },
     {
-      "author": "Christoph Weniger",
-      "paper_count": 5,
-      "paper_ids": [
-        "2020DelaunoyLightningfastGravitational",
-        "2023AlveyAlbatrossscalablesimulationbased",
-        "2023AlveyWhatwhenthings",
-        "alvey2024Simulationbaseda",
-        "bhardwaj2023Sequential"
-      ],
-      "name_variants": [
-        "Christoph Weniger"
-      ]
-    },
-    {
       "author": "Christopher Messenger",
       "paper_count": 5,
       "paper_ids": [
@@ -24982,6 +25032,20 @@
       "name_variants": [
         "E. Sanchez",
         "E. Sánchez"
+      ]
+    },
+    {
+      "author": "Eric Moreno",
+      "paper_count": 5,
+      "paper_ids": [
+        "2024Marxmachinelearningpipelinerealtime",
+        "arxiv:2612.37467",
+        "campolongo2025Building",
+        "chatterjee2024Rapid",
+        "saleem2023Demonstration"
+      ],
+      "name_variants": [
+        "Eric Moreno"
       ]
     },
     {
@@ -25787,6 +25851,20 @@
       ]
     },
     {
+      "author": "Javier Duarte",
+      "paper_count": 5,
+      "paper_ids": [
+        "2021DeianaApplicationsTechniquesFast",
+        "2022HarrisPhysicsCommunityNeeds",
+        "arxiv:2506.20657v1",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Javier Duarte"
+      ]
+    },
+    {
       "author": "Javier M. Antelis",
       "paper_count": 5,
       "paper_ids": [
@@ -26454,20 +26532,6 @@
       ]
     },
     {
-      "author": "Mia Liu",
-      "paper_count": 5,
-      "paper_ids": [
-        "2021DeianaApplicationsTechniquesFast",
-        "2022HarrisPhysicsCommunityNeeds",
-        "2023AgarwalApplicationsDeepLearning",
-        "arxiv:2506.20657v1",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Mia Liu"
-      ]
-    },
-    {
       "author": "Michael Zevin",
       "paper_count": 5,
       "paper_ids": [
@@ -26633,6 +26697,20 @@
       ],
       "name_variants": [
         "Naoki Koyama"
+      ]
+    },
+    {
+      "author": "Niklas Houba",
+      "paper_count": 5,
+      "paper_ids": [
+        "2024HoubaDetectionMitigationGlitches",
+        "2024HoubaDetectionPredictionFuture",
+        "arxiv:2605.02323",
+        "arxiv:2611.26057",
+        "arxiv:2612.30837"
+      ],
+      "name_variants": [
+        "Niklas Houba"
       ]
     },
     {
@@ -27773,6 +27851,21 @@
       ]
     },
     {
+      "author": "Zi-Ming Wang",
+      "paper_count": 5,
+      "paper_ids": [
+        "arxiv:2406.03498",
+        "arxiv:2604.20914",
+        "arxiv:2605.10584",
+        "doi:10.1088/1475-7516/2024/11/038",
+        "doi:10.1088/1475-7516/2026/05/086"
+      ],
+      "name_variants": [
+        "Zi-Ming Wang",
+        "Ziming Wang"
+      ]
+    },
+    {
       "author": "A. Adam",
       "paper_count": 4,
       "paper_ids": [
@@ -28421,6 +28514,19 @@
       ],
       "name_variants": [
         "Archisman Ghosh"
+      ]
+    },
+    {
+      "author": "Argyro Sasli",
+      "paper_count": 4,
+      "paper_ids": [
+        "arxiv:2509.22561v1",
+        "arxiv:2612.25668",
+        "arxiv:2612.29942",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Argyro Sasli"
       ]
     },
     {
@@ -29571,19 +29677,6 @@
       "name_variants": [
         "Eric A Moreno",
         "Eric A. Moreno"
-      ]
-    },
-    {
-      "author": "Eric Moreno",
-      "paper_count": 4,
-      "paper_ids": [
-        "2024Marxmachinelearningpipelinerealtime",
-        "campolongo2025Building",
-        "chatterjee2024Rapid",
-        "saleem2023Demonstration"
-      ],
-      "name_variants": [
-        "Eric Moreno"
       ]
     },
     {
@@ -30971,19 +31064,6 @@
       ]
     },
     {
-      "author": "Javier Duarte",
-      "paper_count": 4,
-      "paper_ids": [
-        "2021DeianaApplicationsTechniquesFast",
-        "2022HarrisPhysicsCommunityNeeds",
-        "arxiv:2506.20657v1",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Javier Duarte"
-      ]
-    },
-    {
       "author": "Ji-Yu Song",
       "paper_count": 4,
       "paper_ids": [
@@ -31112,6 +31192,19 @@
       ],
       "name_variants": [
         "K. E. Ramirez"
+      ]
+    },
+    {
+      "author": "K. E. Saavik Ford",
+      "paper_count": 4,
+      "paper_ids": [
+        "arxiv:2612.25668",
+        "arxiv:2612.29942",
+        "doi:10.3847/1538-4357/ac6180",
+        "doi:10.3847/1538-4357/aca480"
+      ],
+      "name_variants": [
+        "K. E. Saavik Ford"
       ]
     },
     {
@@ -32333,6 +32426,19 @@
       ]
     },
     {
+      "author": "Mark S. Neubauer",
+      "paper_count": 4,
+      "paper_ids": [
+        "2021DeianaApplicationsTechniquesFast",
+        "2022HuertaFAIRAIinterdisciplinary",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Mark S. Neubauer"
+      ]
+    },
+    {
       "author": "Marlin B. Sch\\\"afer",
       "paper_count": 4,
       "paper_ids": [
@@ -32578,19 +32684,6 @@
       "name_variants": [
         "Nicolo Colombo",
         "Nicolò Colombo"
-      ]
-    },
-    {
-      "author": "Niklas Houba",
-      "paper_count": 4,
-      "paper_ids": [
-        "2024HoubaDetectionMitigationGlitches",
-        "2024HoubaDetectionPredictionFuture",
-        "arxiv:2605.02323",
-        "arxiv:2611.26057"
-      ],
-      "name_variants": [
-        "Niklas Houba"
       ]
     },
     {
@@ -34393,6 +34486,19 @@
       ]
     },
     {
+      "author": "Thibeau Wouters",
+      "paper_count": 4,
+      "paper_ids": [
+        "arxiv:2607.28265",
+        "arxiv:2612.06190",
+        "polanska2024Accelerated",
+        "wouters2024Robust"
+      ],
+      "name_variants": [
+        "Thibeau Wouters"
+      ]
+    },
+    {
       "author": "Tiago Fernandes",
       "paper_count": 4,
       "paper_ids": [
@@ -35011,20 +35117,6 @@
       ]
     },
     {
-      "author": "Zi-Ming Wang",
-      "paper_count": 4,
-      "paper_ids": [
-        "arxiv:2406.03498",
-        "arxiv:2605.10584",
-        "doi:10.1088/1475-7516/2024/11/038",
-        "doi:10.1088/1475-7516/2026/05/086"
-      ],
-      "name_variants": [
-        "Zi-Ming Wang",
-        "Ziming Wang"
-      ]
-    },
-    {
       "author": "A. Abac",
       "paper_count": 3,
       "paper_ids": [
@@ -35618,18 +35710,6 @@
       ]
     },
     {
-      "author": "Argyro Sasli",
-      "paper_count": 3,
-      "paper_ids": [
-        "arxiv:2509.22561v1",
-        "arxiv:2612.25668",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Argyro Sasli"
-      ]
-    },
-    {
       "author": "B. B. Lane",
       "paper_count": 3,
       "paper_ids": [
@@ -35735,6 +35815,18 @@
       ],
       "name_variants": [
         "B. U. Gadre"
+      ]
+    },
+    {
+      "author": "Benedikt Riedel",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2506.20657v1",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Benedikt Riedel"
       ]
     },
     {
@@ -36240,6 +36332,18 @@
       ],
       "name_variants": [
         "Dana Jones"
+      ]
+    },
+    {
+      "author": "Daniel Diaz",
+      "paper_count": 3,
+      "paper_ids": [
+        "2022HuertaFAIRAIinterdisciplinary",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Daniel Diaz"
       ]
     },
     {
@@ -36861,6 +36965,31 @@
       ]
     },
     {
+      "author": "Hai-Tian Wang",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2604.20914",
+        "doi:10.1007/s11433-023-2308-x",
+        "doi:10.1088/1475-7516/2026/04/066"
+      ],
+      "name_variants": [
+        "Hai-Tian Wang",
+        "Haitian Wang"
+      ]
+    },
+    {
+      "author": "Han Wang",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2604.20914",
+        "doi:10.1103/tbgw-vnb7",
+        "doi:10.1360/sspma-2024-0357"
+      ],
+      "name_variants": [
+        "Han Wang"
+      ]
+    },
+    {
       "author": "Horng-Sheng Chia",
       "paper_count": 3,
       "paper_ids": [
@@ -37271,6 +37400,18 @@
       ]
     },
     {
+      "author": "Jennifer Ngadiuba",
+      "paper_count": 3,
+      "paper_ids": [
+        "2021DeianaApplicationsTechniquesFast",
+        "2022HarrisPhysicsCommunityNeeds",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jennifer Ngadiuba"
+      ]
+    },
+    {
       "author": "Jian Liu",
       "paper_count": 3,
       "paper_ids": [
@@ -37465,18 +37606,6 @@
       ]
     },
     {
-      "author": "K. E. Saavik Ford",
-      "paper_count": 3,
-      "paper_ids": [
-        "arxiv:2612.25668",
-        "doi:10.3847/1538-4357/ac6180",
-        "doi:10.3847/1538-4357/aca480"
-      ],
-      "name_variants": [
-        "K. E. Saavik Ford"
-      ]
-    },
-    {
       "author": "K. Holley-Bockelmann",
       "paper_count": 3,
       "paper_ids": [
@@ -37657,6 +37786,18 @@
       ]
     },
     {
+      "author": "Kevin Pedro",
+      "paper_count": 3,
+      "paper_ids": [
+        "2022HarrisPhysicsCommunityNeeds",
+        "2023AgarwalApplicationsDeepLearning",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Kevin Pedro"
+      ]
+    },
+    {
       "author": "Kevin Vinsen",
       "paper_count": 3,
       "paper_ids": [
@@ -37690,6 +37831,18 @@
       ],
       "name_variants": [
         "Kyle C. Nelli"
+      ]
+    },
+    {
+      "author": "Kyungseop Yoon",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2607.01372v1",
+        "arxiv:2612.10394",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Kyungseop Yoon"
       ]
     },
     {
@@ -38355,15 +38508,15 @@
       ]
     },
     {
-      "author": "Mark S. Neubauer",
+      "author": "Maurizio Pierini",
       "paper_count": 3,
       "paper_ids": [
         "2021DeianaApplicationsTechniquesFast",
-        "2022HuertaFAIRAIinterdisciplinary",
-        "campolongo2025Building"
+        "2021MorenoSourceagnosticGravitational",
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "Mark S. Neubauer"
+        "Maurizio Pierini"
       ]
     },
     {
@@ -38379,6 +38532,18 @@
       ]
     },
     {
+      "author": "Metha Prathaban",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2607.28265",
+        "arxiv:2612.06190",
+        "prathaban2024Accelerated"
+      ],
+      "name_variants": [
+        "Metha Prathaban"
+      ]
+    },
+    {
       "author": "Micha Bejger",
       "paper_count": 3,
       "paper_ids": [
@@ -38388,6 +38553,18 @@
       ],
       "name_variants": [
         "Micha Bejger"
+      ]
+    },
+    {
+      "author": "Miles Cochran-Branson",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2506.20657v1",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Miles Cochran-Branson"
       ]
     },
     {
@@ -38568,6 +38745,42 @@
       ],
       "name_variants": [
         "Neil J. Cornish"
+      ]
+    },
+    {
+      "author": "Nhan Tran",
+      "paper_count": 3,
+      "paper_ids": [
+        "2021DeianaApplicationsTechniquesFast",
+        "2022HarrisPhysicsCommunityNeeds",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Nhan Tran"
+      ]
+    },
+    {
+      "author": "Nikhil Sarin",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2605.13983",
+        "arxiv:2607.28265",
+        "arxiv:2612.25627"
+      ],
+      "name_variants": [
+        "Nikhil Sarin"
+      ]
+    },
+    {
+      "author": "Nikolaos Karnesis",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2612.25668",
+        "arxiv:2612.29942",
+        "korsakova2024Neural"
+      ],
+      "name_variants": [
+        "Nikolaos Karnesis"
       ]
     },
     {
@@ -39979,18 +40192,6 @@
       ]
     },
     {
-      "author": "Thibeau Wouters",
-      "paper_count": 3,
-      "paper_ids": [
-        "arxiv:2612.06190",
-        "polanska2024Accelerated",
-        "wouters2024Robust"
-      ],
-      "name_variants": [
-        "Thibeau Wouters"
-      ]
-    },
-    {
       "author": "Thomas Chi Kit Ng",
       "paper_count": 3,
       "paper_ids": [
@@ -40221,6 +40422,30 @@
       ]
     },
     {
+      "author": "Vladimir Loncar",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2409.05207v1",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Vladimir Loncar"
+      ]
+    },
+    {
+      "author": "Vuk Mandic",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2612.25668",
+        "arxiv:2612.29942",
+        "s2:003fec12d1737600a414385ab28e116e5d39134b"
+      ],
+      "name_variants": [
+        "Vuk Mandic"
+      ]
+    },
+    {
       "author": "W. Jia",
       "paper_count": 3,
       "paper_ids": [
@@ -40416,6 +40641,19 @@
       ]
     },
     {
+      "author": "Yi-Ming Dong",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2604.20914",
+        "arxiv:2605.10584",
+        "doi:10.1088/1475-7516/2026/05/086"
+      ],
+      "name_variants": [
+        "Yi-Ming Dong",
+        "Yiming Dong"
+      ]
+    },
+    {
       "author": "Yi-Qi Xie",
       "paper_count": 3,
       "paper_ids": [
@@ -40450,6 +40688,18 @@
       ],
       "name_variants": [
         "Ying Qin"
+      ]
+    },
+    {
+      "author": "Yongbin Feng",
+      "paper_count": 3,
+      "paper_ids": [
+        "2022HarrisPhysicsCommunityNeeds",
+        "2023AgarwalApplicationsDeepLearning",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Yongbin Feng"
       ]
     },
     {
@@ -40522,6 +40772,18 @@
       ],
       "name_variants": [
         "Yu-Tong Wang"
+      ]
+    },
+    {
+      "author": "Yuan-Tang Chou",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2506.20657v1",
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Yuan-Tang Chou"
       ]
     },
     {
@@ -42013,6 +42275,17 @@
       ]
     },
     {
+      "author": "Abhijith Gandrakota",
+      "paper_count": 2,
+      "paper_ids": [
+        "2022HarrisPhysicsCommunityNeeds",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Abhijith Gandrakota"
+      ]
+    },
+    {
       "author": "Abhishek Chattaraj",
       "paper_count": 2,
       "paper_ids": [
@@ -42287,6 +42560,17 @@
       ],
       "name_variants": [
         "Andrew Miller"
+      ]
+    },
+    {
+      "author": "Andrzej Novak",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Andrzej Novak"
       ]
     },
     {
@@ -42899,6 +43183,17 @@
       ]
     },
     {
+      "author": "Barry McKernan",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.25668",
+        "arxiv:2612.29942"
+      ],
+      "name_variants": [
+        "Barry McKernan"
+      ]
+    },
+    {
       "author": "Beka Modrekiladze",
       "paper_count": 2,
       "paper_ids": [
@@ -42943,17 +43238,6 @@
       ]
     },
     {
-      "author": "Benedikt Riedel",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2506.20657v1",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Benedikt Riedel"
-      ]
-    },
-    {
       "author": "Bernard F. Whiting",
       "paper_count": 2,
       "paper_ids": [
@@ -42962,6 +43246,17 @@
       ],
       "name_variants": [
         "Bernard F. Whiting"
+      ]
+    },
+    {
+      "author": "Bhavya Gupta",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2607.01372v1",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Bhavya Gupta"
       ]
     },
     {
@@ -42984,6 +43279,17 @@
       ],
       "name_variants": [
         "Bingxin Hu"
+      ]
+    },
+    {
+      "author": "Bo-Cheng Lai",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Bo-Cheng Lai"
       ]
     },
     {
@@ -44371,17 +44677,6 @@
       ]
     },
     {
-      "author": "Daniel Diaz",
-      "paper_count": 2,
-      "paper_ids": [
-        "2022HuertaFAIRAIinterdisciplinary",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Daniel Diaz"
-      ]
-    },
-    {
       "author": "Daniel Johnson",
       "paper_count": 2,
       "paper_ids": [
@@ -44459,6 +44754,39 @@
       ]
     },
     {
+      "author": "David Schultz",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2506.20657v1",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "David Schultz"
+      ]
+    },
+    {
+      "author": "David Shih",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "shih2024Fast"
+      ],
+      "name_variants": [
+        "David Shih"
+      ]
+    },
+    {
+      "author": "David Yallup",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2607.28265",
+        "arxiv:2612.06190"
+      ],
+      "name_variants": [
+        "David Yallup"
+      ]
+    },
+    {
       "author": "Dejiang Li",
       "paper_count": 2,
       "paper_ids": [
@@ -44525,6 +44853,17 @@
       ]
     },
     {
+      "author": "Dmitry Kondratyev",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2506.20657v1",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Dmitry Kondratyev"
+      ]
+    },
+    {
       "author": "Dong-Wei Fan",
       "paper_count": 2,
       "paper_ids": [
@@ -44545,6 +44884,17 @@
       ],
       "name_variants": [
         "Dovi Poznanski"
+      ]
+    },
+    {
+      "author": "Duc Hoang",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Duc Hoang"
       ]
     },
     {
@@ -46074,6 +46424,17 @@
       ]
     },
     {
+      "author": "Georgia Karagiorgi",
+      "paper_count": 2,
+      "paper_ids": [
+        "2022HarrisPhysicsCommunityNeeds",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Georgia Karagiorgi"
+      ]
+    },
+    {
       "author": "Georgios Vardakas",
       "paper_count": 2,
       "paper_ids": [
@@ -46115,6 +46476,17 @@
       ],
       "name_variants": [
         "Giovanni Andrea Prodi"
+      ]
+    },
+    {
+      "author": "Giuseppe Di Guglielmo",
+      "paper_count": 2,
+      "paper_ids": [
+        "2021DeianaApplicationsTechniquesFast",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Giuseppe Di Guglielmo"
       ]
     },
     {
@@ -46548,18 +46920,6 @@
       ]
     },
     {
-      "author": "Hai-Tian Wang",
-      "paper_count": 2,
-      "paper_ids": [
-        "doi:10.1007/s11433-023-2308-x",
-        "doi:10.1088/1475-7516/2026/04/066"
-      ],
-      "name_variants": [
-        "Hai-Tian Wang",
-        "Haitian Wang"
-      ]
-    },
-    {
       "author": "Haiguang Xu",
       "paper_count": 2,
       "paper_ids": [
@@ -46568,17 +46928,6 @@
       ],
       "name_variants": [
         "Haiguang Xu"
-      ]
-    },
-    {
-      "author": "Han Wang",
-      "paper_count": 2,
-      "paper_ids": [
-        "doi:10.1103/tbgw-vnb7",
-        "doi:10.1360/sspma-2024-0357"
-      ],
-      "name_variants": [
-        "Han Wang"
       ]
     },
     {
@@ -47775,6 +48124,17 @@
       ]
     },
     {
+      "author": "Jason Weitz",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Jason Weitz"
+      ]
+    },
+    {
       "author": "Javed Rana",
       "paper_count": 2,
       "paper_ids": [
@@ -47805,17 +48165,6 @@
       ],
       "name_variants": [
         "Jeffrey Krupa"
-      ]
-    },
-    {
-      "author": "Jennifer Ngadiuba",
-      "paper_count": 2,
-      "paper_ids": [
-        "2021DeianaApplicationsTechniquesFast",
-        "2022HarrisPhysicsCommunityNeeds"
-      ],
-      "name_variants": [
-        "Jennifer Ngadiuba"
       ]
     },
     {
@@ -48065,6 +48414,17 @@
       "name_variants": [
         "Juan Garc\\'ia-Bellido",
         "Juan García-Bellido"
+      ]
+    },
+    {
+      "author": "Julia Gonski",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Julia Gonski"
       ]
     },
     {
@@ -48864,17 +49224,6 @@
       ]
     },
     {
-      "author": "Kevin Pedro",
-      "paper_count": 2,
-      "paper_ids": [
-        "2022HarrisPhysicsCommunityNeeds",
-        "2023AgarwalApplicationsDeepLearning"
-      ],
-      "name_variants": [
-        "Kevin Pedro"
-      ]
-    },
-    {
       "author": "Kiranjyot Gill",
       "paper_count": 2,
       "paper_ids": [
@@ -48905,17 +49254,6 @@
       ],
       "name_variants": [
         "Kyle Chard"
-      ]
-    },
-    {
-      "author": "Kyungseop Yoon",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2607.01372v1",
-        "arxiv:2612.10394"
-      ],
-      "name_variants": [
-        "Kyungseop Yoon"
       ]
     },
     {
@@ -50907,6 +51245,17 @@
       ]
     },
     {
+      "author": "Maria Spiropulu",
+      "paper_count": 2,
+      "paper_ids": [
+        "2021MorenoSourceagnosticGravitational",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Maria Spiropulu"
+      ]
+    },
+    {
       "author": "Marienza Caldarola",
       "paper_count": 2,
       "paper_ids": [
@@ -50974,6 +51323,17 @@
       ]
     },
     {
+      "author": "Matteo Cremonesi",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Matteo Cremonesi"
+      ]
+    },
+    {
       "author": "Mattia Bulla",
       "paper_count": 2,
       "paper_ids": [
@@ -50985,14 +51345,14 @@
       ]
     },
     {
-      "author": "Maurizio Pierini",
+      "author": "Mauro Pieroni",
       "paper_count": 2,
       "paper_ids": [
-        "2021DeianaApplicationsTechniquesFast",
-        "2021MorenoSourceagnosticGravitational"
+        "alvey2024Simulationbaseda",
+        "arxiv:2612.37416"
       ],
       "name_variants": [
-        "Maurizio Pierini"
+        "Mauro Pieroni"
       ]
     },
     {
@@ -51029,17 +51389,6 @@
       ]
     },
     {
-      "author": "Metha Prathaban",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2612.06190",
-        "prathaban2024Accelerated"
-      ],
-      "name_variants": [
-        "Metha Prathaban"
-      ]
-    },
-    {
       "author": "Michele Zanolin",
       "paper_count": 2,
       "paper_ids": [
@@ -51048,17 +51397,6 @@
       ],
       "name_variants": [
         "Michele Zanolin"
-      ]
-    },
-    {
-      "author": "Miles Cochran-Branson",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2506.20657v1",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Miles Cochran-Branson"
       ]
     },
     {
@@ -51536,17 +51874,6 @@
       ]
     },
     {
-      "author": "Nhan Tran",
-      "paper_count": 2,
-      "paper_ids": [
-        "2021DeianaApplicationsTechniquesFast",
-        "2022HarrisPhysicsCommunityNeeds"
-      ],
-      "name_variants": [
-        "Nhan Tran"
-      ]
-    },
-    {
       "author": "Nicholas Vieira",
       "paper_count": 2,
       "paper_ids": [
@@ -51591,17 +51918,6 @@
       ]
     },
     {
-      "author": "Nikhil Sarin",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2605.13983",
-        "arxiv:2612.25627"
-      ],
-      "name_variants": [
-        "Nikhil Sarin"
-      ]
-    },
-    {
       "author": "Niki Kilbertus",
       "paper_count": 2,
       "paper_ids": [
@@ -51613,14 +51929,14 @@
       ]
     },
     {
-      "author": "Nikolaos Karnesis",
+      "author": "Noah Paladino",
       "paper_count": 2,
       "paper_ids": [
-        "arxiv:2612.25668",
-        "korsakova2024Neural"
+        "arxiv:2506.20657v1",
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "Nikolaos Karnesis"
+        "Noah Paladino"
       ]
     },
     {
@@ -52240,6 +52556,17 @@
       ]
     },
     {
+      "author": "Paraskevas Lampropoulos",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37416",
+        "koloniari2024New"
+      ],
+      "name_variants": [
+        "Paraskevas Lampropoulos"
+      ]
+    },
+    {
       "author": "Patrick Brady",
       "paper_count": 2,
       "paper_ids": [
@@ -52317,6 +52644,17 @@
       ]
     },
     {
+      "author": "Philippa S. Cole",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37416",
+        "doi:10.1103/physrevd.107.083006"
+      ],
+      "name_variants": [
+        "Philippa S. Cole"
+      ]
+    },
+    {
       "author": "Pietro Vischia",
       "paper_count": 2,
       "paper_ids": [
@@ -52380,6 +52718,18 @@
       ],
       "name_variants": [
         "Pu-Xun Wu"
+      ]
+    },
+    {
+      "author": "Qibin Liu",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2607.27501",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Qi-Bin Liu",
+        "Qibin Liu"
       ]
     },
     {
@@ -54930,6 +55280,17 @@
       ]
     },
     {
+      "author": "T. Konstantin Rusch",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.10394",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "T. Konstantin Rusch"
+      ]
+    },
+    {
       "author": "T. Kupfer",
       "paper_count": 2,
       "paper_ids": [
@@ -55217,6 +55578,17 @@
       ]
     },
     {
+      "author": "Thea Aarrestad",
+      "paper_count": 2,
+      "paper_ids": [
+        "2021DeianaApplicationsTechniquesFast",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Thea Aarrestad"
+      ]
+    },
+    {
       "author": "Thomas C. Abbott",
       "paper_count": 2,
       "paper_ids": [
@@ -55225,6 +55597,17 @@
       ],
       "name_variants": [
         "Thomas C. Abbott"
+      ]
+    },
+    {
+      "author": "Thomas C. K. Ng",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2607.28265",
+        "arxiv:2612.06190"
+      ],
+      "name_variants": [
+        "Thomas C. K. Ng"
       ]
     },
     {
@@ -55669,6 +56052,17 @@
       ]
     },
     {
+      "author": "Valerie Domcke",
+      "paper_count": 2,
+      "paper_ids": [
+        "alvey2024Simulationbaseda",
+        "arxiv:2612.37416"
+      ],
+      "name_variants": [
+        "Valerie Domcke"
+      ]
+    },
+    {
       "author": "Vasileios Skliris",
       "paper_count": 2,
       "paper_ids": [
@@ -55699,28 +56093,6 @@
       ],
       "name_variants": [
         "Vivien Raymond"
-      ]
-    },
-    {
-      "author": "Vladimir Loncar",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2409.05207v1",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Vladimir Loncar"
-      ]
-    },
-    {
-      "author": "Vuk Mandic",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2612.25668",
-        "s2:003fec12d1737600a414385ab28e116e5d39134b"
-      ],
-      "name_variants": [
-        "Vuk Mandic"
       ]
     },
     {
@@ -56001,6 +56373,17 @@
       ]
     },
     {
+      "author": "Will Handley",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2607.28265",
+        "prathaban2024Accelerated"
+      ],
+      "name_variants": [
+        "Will Handley"
+      ]
+    },
+    {
       "author": "William Gropp",
       "paper_count": 2,
       "paper_ids": [
@@ -56108,6 +56491,17 @@
       ],
       "name_variants": [
         "Xiang-Ru Li"
+      ]
+    },
+    {
+      "author": "Xiangyang Ju",
+      "paper_count": 2,
+      "paper_ids": [
+        "2023AgarwalApplicationsDeepLearning",
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Xiangyang Ju"
       ]
     },
     {
@@ -56532,17 +56926,6 @@
       ]
     },
     {
-      "author": "Yi-Ming Dong",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2605.10584",
-        "doi:10.1088/1475-7516/2026/05/086"
-      ],
-      "name_variants": [
-        "Yi-Ming Dong"
-      ]
-    },
-    {
       "author": "Yiting Cai",
       "paper_count": 2,
       "paper_ids": [
@@ -56573,17 +56956,6 @@
       ],
       "name_variants": [
         "Yong-Xin Zhang"
-      ]
-    },
-    {
-      "author": "Yongbin Feng",
-      "paper_count": 2,
-      "paper_ids": [
-        "2022HarrisPhysicsCommunityNeeds",
-        "2023AgarwalApplicationsDeepLearning"
-      ],
-      "name_variants": [
-        "Yongbin Feng"
       ]
     },
     {
@@ -56620,17 +56992,6 @@
       ]
     },
     {
-      "author": "Yuan-Tang Chou",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2506.20657v1",
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Yuan-Tang Chou"
-      ]
-    },
-    {
       "author": "Yue Shen",
       "paper_count": 2,
       "paper_ids": [
@@ -56639,6 +57000,17 @@
       ],
       "name_variants": [
         "Yue Shen"
+      ]
+    },
+    {
+      "author": "Yue Xu",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Yue Xu"
       ]
     },
     {
@@ -56816,6 +57188,17 @@
       ],
       "name_variants": [
         "Zhenwei Lyu"
+      ]
+    },
+    {
+      "author": "Zhiqiang Que",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.37467",
+        "campolongo2025Building"
+      ],
+      "name_variants": [
+        "Zhiqiang Que"
       ]
     },
     {
@@ -60101,6 +60484,16 @@
       ]
     },
     {
+      "author": "Aadeesh Sharma",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Aadeesh Sharma"
+      ]
+    },
+    {
       "author": "Aaron D. Johnson",
       "paper_count": 1,
       "paper_ids": [
@@ -60108,6 +60501,36 @@
       ],
       "name_variants": [
         "Aaron D. Johnson"
+      ]
+    },
+    {
+      "author": "Aaron R. Young",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Aaron R. Young"
+      ]
+    },
+    {
+      "author": "Aaron Wang",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Aaron Wang"
+      ]
+    },
+    {
+      "author": "Aarush Gupta",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Aarush Gupta"
       ]
     },
     {
@@ -60141,13 +60564,23 @@
       ]
     },
     {
-      "author": "Abhijith Gandrakota",
+      "author": "Abdulrahman Mahmoud",
       "paper_count": 1,
       "paper_ids": [
-        "2022HarrisPhysicsCommunityNeeds"
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "Abhijith Gandrakota"
+        "Abdulrahman Mahmoud"
+      ]
+    },
+    {
+      "author": "Abhilasha Dave",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Abhilasha Dave"
       ]
     },
     {
@@ -60191,6 +60624,16 @@
       ]
     },
     {
+      "author": "Abraham Thomas Holtermann",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Abraham Thomas Holtermann"
+      ]
+    },
+    {
       "author": "Abu Mohammed Fuad Ahasan",
       "paper_count": 1,
       "paper_ids": [
@@ -60208,6 +60651,26 @@
       ],
       "name_variants": [
         "Adam Coogan"
+      ]
+    },
+    {
+      "author": "Adam Quinn",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Adam Quinn"
+      ]
+    },
+    {
+      "author": "Adam Thompson",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Adam Thompson"
       ]
     },
     {
@@ -60351,6 +60814,16 @@
       ]
     },
     {
+      "author": "Aidan Nicholas",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Aidan Nicholas"
+      ]
+    },
+    {
       "author": "Aidan Smith",
       "paper_count": 1,
       "paper_ids": [
@@ -60371,6 +60844,16 @@
       ]
     },
     {
+      "author": "Aiken Xie",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Aiken Xie"
+      ]
+    },
+    {
       "author": "Aimee L. Schechter",
       "paper_count": 1,
       "paper_ids": [
@@ -60381,6 +60864,16 @@
       ]
     },
     {
+      "author": "Aishwarya Natarajan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Aishwarya Natarajan"
+      ]
+    },
+    {
       "author": "Akash K Mishra",
       "paper_count": 1,
       "paper_ids": [
@@ -60388,6 +60881,16 @@
       ],
       "name_variants": [
         "Akash K Mishra"
+      ]
+    },
+    {
+      "author": "Akbota Assan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Akbota Assan"
       ]
     },
     {
@@ -60428,6 +60931,16 @@
       ],
       "name_variants": [
         "Alan S Cornell"
+      ]
+    },
+    {
+      "author": "Alan Xia",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Alan Xia"
       ]
     },
     {
@@ -60771,6 +61284,16 @@
       ]
     },
     {
+      "author": "Alexander Tapper",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Alexander Tapper"
+      ]
+    },
+    {
       "author": "Alexander Yue",
       "paper_count": 1,
       "paper_ids": [
@@ -60871,6 +61394,16 @@
       ]
     },
     {
+      "author": "Alisa Nikiforova",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Alisa Nikiforova"
+      ]
+    },
+    {
       "author": "Allison Eto",
       "paper_count": 1,
       "paper_ids": [
@@ -60938,6 +61471,16 @@
       ],
       "name_variants": [
         "Alyssa Garcia"
+      ]
+    },
+    {
+      "author": "Aman Arora",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Aman Arora"
       ]
     },
     {
@@ -61021,6 +61564,16 @@
       ]
     },
     {
+      "author": "Amit Majumdar",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Amit Majumdar"
+      ]
+    },
+    {
       "author": "Amit Mishra",
       "paper_count": 1,
       "paper_ids": [
@@ -61028,6 +61581,26 @@
       ],
       "name_variants": [
         "Amit Mishra"
+      ]
+    },
+    {
+      "author": "Amit Ranjan Trivedi",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Amit Ranjan Trivedi"
+      ]
+    },
+    {
+      "author": "Amitav Mitra",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Amitav Mitra"
       ]
     },
     {
@@ -61111,6 +61684,16 @@
       ]
     },
     {
+      "author": "Ana Sof\\'{i}a Calle Mu\\~{n}oz",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ana Sof\\'{i}a Calle Mu\\~{n}oz"
+      ]
+    },
+    {
       "author": "Anamaria Effler",
       "paper_count": 1,
       "paper_ids": [
@@ -61138,6 +61721,16 @@
       ],
       "name_variants": [
         "Ananya Agrawal"
+      ]
+    },
+    {
+      "author": "Andi Gu",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Andi Gu"
       ]
     },
     {
@@ -61178,6 +61771,16 @@
       ],
       "name_variants": [
         "Andr\\'es F. Vargas"
+      ]
+    },
+    {
+      "author": "Andr\\'{e} David",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Andr\\'{e} David"
       ]
     },
     {
@@ -61291,6 +61894,16 @@
       ]
     },
     {
+      "author": "Andres Meza",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Andres Meza"
+      ]
+    },
+    {
       "author": "Andrew D. Gow",
       "paper_count": 1,
       "paper_ids": [
@@ -61361,6 +61974,16 @@
       ]
     },
     {
+      "author": "Andrew Whitbeck",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Andrew Whitbeck"
+      ]
+    },
+    {
       "author": "Andrew Wildridge",
       "paper_count": 1,
       "paper_ids": [
@@ -61408,16 +62031,6 @@
       ],
       "name_variants": [
         "Andrzej Niedzielski"
-      ]
-    },
-    {
-      "author": "Andrzej Novak",
-      "paper_count": 1,
-      "paper_ids": [
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Andrzej Novak"
       ]
     },
     {
@@ -61508,6 +62121,16 @@
       ],
       "name_variants": [
         "Angelo Ricciardone"
+      ]
+    },
+    {
+      "author": "Angelos Ioannou",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Angelos Ioannou"
       ]
     },
     {
@@ -61801,6 +62424,36 @@
       ]
     },
     {
+      "author": "Arghya Ranjan Das",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Arghya Ranjan Das"
+      ]
+    },
+    {
+      "author": "Arianna Cox",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Arianna Cox"
+      ]
+    },
+    {
+      "author": "Arianna Renzini",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.30837"
+      ],
+      "name_variants": [
+        "Arianna Renzini"
+      ]
+    },
+    {
       "author": "Ariel J. Amsellem",
       "paper_count": 1,
       "paper_ids": [
@@ -61838,6 +62491,16 @@
       ],
       "name_variants": [
         "Armen Sedrakian"
+      ]
+    },
+    {
+      "author": "Arnav Chandra Singh",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Arnav Chandra Singh"
       ]
     },
     {
@@ -63021,6 +63684,16 @@
       ]
     },
     {
+      "author": "Bakhtiar Zadeh",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Bakhtiar Zadeh"
+      ]
+    },
+    {
       "author": "Bangyao Yu",
       "paper_count": 1,
       "paper_ids": [
@@ -63091,16 +63764,6 @@
       ]
     },
     {
-      "author": "Barry McKernan",
-      "paper_count": 1,
-      "paper_ids": [
-        "arxiv:2612.25668"
-      ],
-      "name_variants": [
-        "Barry McKernan"
-      ]
-    },
-    {
       "author": "Barry Wardell",
       "paper_count": 1,
       "paper_ids": [
@@ -63161,6 +63824,16 @@
       ]
     },
     {
+      "author": "Ben Carlson",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ben Carlson"
+      ]
+    },
+    {
       "author": "Ben G. Patterson",
       "paper_count": 1,
       "paper_ids": [
@@ -63191,6 +63864,26 @@
       ]
     },
     {
+      "author": "Benedict Armstrong",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Benedict Armstrong"
+      ]
+    },
+    {
+      "author": "Benedikt Maier",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Benedikt Maier"
+      ]
+    },
+    {
       "author": "Benito Gimeno",
       "paper_count": 1,
       "paper_ids": [
@@ -63208,6 +63901,16 @@
       ],
       "name_variants": [
         "Benjamin D. Wandelt"
+      ]
+    },
+    {
+      "author": "Benjamin Hawks",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Benjamin Hawks"
       ]
     },
     {
@@ -63241,6 +63944,26 @@
       ]
     },
     {
+      "author": "Benjamin Parpillon",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Benjamin Parpillon"
+      ]
+    },
+    {
+      "author": "Benjamin Ramhorst",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Benjamin Ramhorst"
+      ]
+    },
+    {
       "author": "Benjamin Rodrigues de Miranda",
       "paper_count": 1,
       "paper_ids": [
@@ -63251,6 +63974,26 @@
       ]
     },
     {
+      "author": "Benjamin Rosser",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Benjamin Rosser"
+      ]
+    },
+    {
+      "author": "Benjamin Ryan Roberts",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Benjamin Ryan Roberts"
+      ]
+    },
+    {
       "author": "Benjamin Wandelt",
       "paper_count": 1,
       "paper_ids": [
@@ -63258,6 +64001,16 @@
       ],
       "name_variants": [
         "Benjamin Wandelt"
+      ]
+    },
+    {
+      "author": "Benjamin Weiss",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Benjamin Weiss"
       ]
     },
     {
@@ -63441,16 +64194,6 @@
       ]
     },
     {
-      "author": "Bhavya Gupta",
-      "paper_count": 1,
-      "paper_ids": [
-        "arxiv:2607.01372v1"
-      ],
-      "name_variants": [
-        "Bhavya Gupta"
-      ]
-    },
-    {
       "author": "Bhawana Sedhai",
       "paper_count": 1,
       "paper_ids": [
@@ -63551,16 +64294,6 @@
       ]
     },
     {
-      "author": "Bo-Cheng Lai",
-      "paper_count": 1,
-      "paper_ids": [
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Bo-Cheng Lai"
-      ]
-    },
-    {
       "author": "Bo-Jun Yan",
       "paper_count": 1,
       "paper_ids": [
@@ -63608,6 +64341,16 @@
       ],
       "name_variants": [
         "Boston University, Boston MA, USA) Steven Ahlen (Department of Physics"
+      ]
+    },
+    {
+      "author": "Bowen Xiao",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Bowen Xiao"
       ]
     },
     {
@@ -63771,6 +64514,16 @@
       ]
     },
     {
+      "author": "Brock Sorenson",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Brock Sorenson"
+      ]
+    },
+    {
       "author": "Brook Burbridge",
       "paper_count": 1,
       "paper_ids": [
@@ -63798,6 +64551,16 @@
       ],
       "name_variants": [
         "Bu-Tian Zhang"
+      ]
+    },
+    {
+      "author": "Bu\\u{g}ra Ceylan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Bu\\u{g}ra Ceylan"
       ]
     },
     {
@@ -65641,6 +66404,16 @@
       ]
     },
     {
+      "author": "Chang Sun",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Chang Sun"
+      ]
+    },
+    {
       "author": "Chang-Lei Guo",
       "paper_count": 1,
       "paper_ids": [
@@ -65911,6 +66684,16 @@
       ]
     },
     {
+      "author": "Chenyang Jin",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Chenyang Jin"
+      ]
+    },
+    {
       "author": "Chenyang Ma",
       "paper_count": 1,
       "paper_ids": [
@@ -65951,6 +66734,26 @@
       ]
     },
     {
+      "author": "Chia-En Chang",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Chia-En Chang"
+      ]
+    },
+    {
+      "author": "Chiara Amendola",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Chiara Amendola"
+      ]
+    },
+    {
       "author": "Chiara Anselmo",
       "paper_count": 1,
       "paper_ids": [
@@ -65971,6 +66774,16 @@
       ]
     },
     {
+      "author": "Chih-Chun Kuo",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Chih-Chun Kuo"
+      ]
+    },
+    {
       "author": "Chijioke Onyia",
       "paper_count": 1,
       "paper_ids": [
@@ -65978,6 +66791,16 @@
       ],
       "name_variants": [
         "Chijioke Onyia"
+      ]
+    },
+    {
+      "author": "Chinar Syal",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Chinar Syal"
       ]
     },
     {
@@ -66161,6 +66984,16 @@
       ]
     },
     {
+      "author": "Christopher Edward Brown",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Christopher Edward Brown"
+      ]
+    },
+    {
       "author": "Christopher J. Fluke",
       "paper_count": 1,
       "paper_ids": [
@@ -66268,6 +67101,16 @@
       ],
       "name_variants": [
         "Chunliang Ma"
+      ]
+    },
+    {
+      "author": "Ciaran Hasnip",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ciaran Hasnip"
       ]
     },
     {
@@ -66421,6 +67264,16 @@
       ]
     },
     {
+      "author": "Cong Hao",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Cong Hao"
+      ]
+    },
+    {
       "author": "Cong Zhou",
       "paper_count": 1,
       "paper_ids": [
@@ -66501,6 +67354,16 @@
       ]
     },
     {
+      "author": "Corrinne Mills",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Corrinne Mills"
+      ]
+    },
+    {
       "author": "Cosmin Stachie",
       "paper_count": 1,
       "paper_ids": [
@@ -66538,6 +67401,16 @@
       ],
       "name_variants": [
         "Csaba Balazs"
+      ]
+    },
+    {
+      "author": "Curt Bansil",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Curt Bansil"
       ]
     },
     {
@@ -68421,6 +69294,36 @@
       ]
     },
     {
+      "author": "Dania Mosuli",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Dania Mosuli"
+      ]
+    },
+    {
+      "author": "Danial Zuberi",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Danial Zuberi"
+      ]
+    },
+    {
+      "author": "Daniel Abadjiev",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Daniel Abadjiev"
+      ]
+    },
+    {
       "author": "Daniel Andrés Rojas Ordoñez",
       "paper_count": 1,
       "paper_ids": [
@@ -68431,6 +69334,16 @@
       ]
     },
     {
+      "author": "Daniel Baxter",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Daniel Baxter"
+      ]
+    },
+    {
       "author": "Daniel Beltran-Martinez",
       "paper_count": 1,
       "paper_ids": [
@@ -68438,6 +69351,16 @@
       ],
       "name_variants": [
         "Daniel Beltran-Martinez"
+      ]
+    },
+    {
+      "author": "Daniel Bowring",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Daniel Bowring"
       ]
     },
     {
@@ -68468,6 +69391,16 @@
       ],
       "name_variants": [
         "Daniel Foreman-Mackey"
+      ]
+    },
+    {
+      "author": "Daniel Gaytan-Villarreal",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Daniel Gaytan-Villarreal"
       ]
     },
     {
@@ -68611,6 +69544,16 @@
       ]
     },
     {
+      "author": "Daniele Spiga",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Daniele Spiga"
+      ]
+    },
+    {
       "author": "Dante A. B. Iozzo",
       "paper_count": 1,
       "paper_ids": [
@@ -68618,6 +69561,16 @@
       ],
       "name_variants": [
         "Dante A. B. Iozzo"
+      ]
+    },
+    {
+      "author": "Danush Shekar",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Danush Shekar"
       ]
     },
     {
@@ -68648,6 +69601,16 @@
       ],
       "name_variants": [
         "Darío Graña"
+      ]
+    },
+    {
+      "author": "David Burnette",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "David Burnette"
       ]
     },
     {
@@ -68688,6 +69651,16 @@
       ],
       "name_variants": [
         "David Hyde"
+      ]
+    },
+    {
+      "author": "David Jiang",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "David Jiang"
       ]
     },
     {
@@ -68741,26 +69714,6 @@
       ]
     },
     {
-      "author": "David Schultz",
-      "paper_count": 1,
-      "paper_ids": [
-        "arxiv:2506.20657v1"
-      ],
-      "name_variants": [
-        "David Schultz"
-      ]
-    },
-    {
-      "author": "David Shih",
-      "paper_count": 1,
-      "paper_ids": [
-        "shih2024Fast"
-      ],
-      "name_variants": [
-        "David Shih"
-      ]
-    },
-    {
       "author": "David Sánchez",
       "paper_count": 1,
       "paper_ids": [
@@ -68771,13 +69724,23 @@
       ]
     },
     {
-      "author": "David Yallup",
+      "author": "David W. Miller",
       "paper_count": 1,
       "paper_ids": [
-        "arxiv:2612.06190"
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "David Yallup"
+        "David W. Miller"
+      ]
+    },
+    {
+      "author": "Davide Braga",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Davide Braga"
       ]
     },
     {
@@ -68908,6 +69871,16 @@
       ],
       "name_variants": [
         "Denis Werth"
+      ]
+    },
+    {
+      "author": "Deniz Yilmaz",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Deniz Yilmaz"
       ]
     },
     {
@@ -69061,6 +70034,16 @@
       ]
     },
     {
+      "author": "Diego Ciangottini",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Diego Ciangottini"
+      ]
+    },
+    {
       "author": "Dillon Z. Dong",
       "paper_count": 1,
       "paper_ids": [
@@ -69078,6 +70061,16 @@
       ],
       "name_variants": [
         "Dimitra Tseneklidou"
+      ]
+    },
+    {
+      "author": "Dimitrios Danopoulos",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Dimitrios Danopoulos"
       ]
     },
     {
@@ -69131,6 +70124,16 @@
       ]
     },
     {
+      "author": "Divij Agarwal",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Divij Agarwal"
+      ]
+    },
+    {
       "author": "Divya Tahelyani",
       "paper_count": 1,
       "paper_ids": [
@@ -69161,6 +70164,16 @@
       ]
     },
     {
+      "author": "Dmitri Peter Demler",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Dmitri Peter Demler"
+      ]
+    },
+    {
       "author": "Dmitri Strukov",
       "paper_count": 1,
       "paper_ids": [
@@ -69178,16 +70191,6 @@
       ],
       "name_variants": [
         "Dmitry Budker"
-      ]
-    },
-    {
-      "author": "Dmitry Kondratyev",
-      "paper_count": 1,
-      "paper_ids": [
-        "arxiv:2506.20657v1"
-      ],
-      "name_variants": [
-        "Dmitry Kondratyev"
       ]
     },
     {
@@ -69221,6 +70224,16 @@
       ]
     },
     {
+      "author": "Dolores Garcia",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Dolores Garcia"
+      ]
+    },
+    {
       "author": "Donald Petravick",
       "paper_count": 1,
       "paper_ids": [
@@ -69228,6 +70241,16 @@
       ],
       "name_variants": [
         "Donald Petravick"
+      ]
+    },
+    {
+      "author": "Donatella Genovese",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Donatella Genovese"
       ]
     },
     {
@@ -69311,6 +70334,26 @@
       ]
     },
     {
+      "author": "Doru Thom Popovici",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Doru Thom Popovici"
+      ]
+    },
+    {
+      "author": "Doug Berry",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Doug Berry"
+      ]
+    },
+    {
       "author": "Dripta Bhattacharjee",
       "paper_count": 1,
       "paper_ids": [
@@ -69328,16 +70371,6 @@
       ],
       "name_variants": [
         "DU. MingHui"
-      ]
-    },
-    {
-      "author": "Duc Hoang",
-      "paper_count": 1,
-      "paper_ids": [
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Duc Hoang"
       ]
     },
     {
@@ -69368,6 +70401,16 @@
       ],
       "name_variants": [
         "Dylan S. Rankin"
+      ]
+    },
+    {
+      "author": "Dylan Sheldon Rankin",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Dylan Sheldon Rankin"
       ]
     },
     {
@@ -70711,6 +71754,16 @@
       ]
     },
     {
+      "author": "Eilam Gross",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Eilam Gross"
+      ]
+    },
+    {
       "author": "Elahe Khalouei",
       "paper_count": 1,
       "paper_ids": [
@@ -70751,6 +71804,16 @@
       ]
     },
     {
+      "author": "Elias Leutgeb",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Elias Leutgeb"
+      ]
+    },
+    {
       "author": "Elinore Roebber",
       "paper_count": 1,
       "paper_ids": [
@@ -70771,6 +71834,16 @@
       ]
     },
     {
+      "author": "Eliza Howard",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Eliza Howard"
+      ]
+    },
+    {
       "author": "Elizabeth G. Campolongo",
       "paper_count": 1,
       "paper_ids": [
@@ -70778,6 +71851,16 @@
       ],
       "name_variants": [
         "Elizabeth G. Campolongo"
+      ]
+    },
+    {
+      "author": "Ellison Scheuller",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ellison Scheuller"
       ]
     },
     {
@@ -71048,6 +72131,16 @@
       ],
       "name_variants": [
         "Evdokia Chrysovalantou Koloniari"
+      ]
+    },
+    {
+      "author": "Evgeny Epelbaum",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2608.17457"
+      ],
+      "name_variants": [
+        "Evgeny Epelbaum"
       ]
     },
     {
@@ -71951,6 +73044,16 @@
       ]
     },
     {
+      "author": "Fabian Helmberger",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Fabian Helmberger"
+      ]
+    },
+    {
       "author": "Fabian Schmidt",
       "paper_count": 1,
       "paper_ids": [
@@ -71958,6 +73061,16 @@
       ],
       "name_variants": [
         "Fabian Schmidt"
+      ]
+    },
+    {
+      "author": "Fabien Chaix",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Fabien Chaix"
       ]
     },
     {
@@ -71988,6 +73101,16 @@
       ],
       "name_variants": [
         "Fangzheng Lyu"
+      ]
+    },
+    {
+      "author": "Farah Fahim",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Farah Fahim"
       ]
     },
     {
@@ -72078,6 +73201,16 @@
       ],
       "name_variants": [
         "Felipe Olivares Estay"
+      ]
+    },
+    {
+      "author": "Felix M. Heinze",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.36365"
+      ],
+      "name_variants": [
+        "Felix M. Heinze"
       ]
     },
     {
@@ -72261,6 +73394,16 @@
       ]
     },
     {
+      "author": "Francesco Restuccia",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Francesco Restuccia"
+      ]
+    },
+    {
       "author": "Francesco Safai Tehrani",
       "paper_count": 1,
       "paper_ids": [
@@ -72381,6 +73524,16 @@
       ]
     },
     {
+      "author": "Frederic T. Chong",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Frederic T. Chong"
+      ]
+    },
+    {
       "author": "Friedrich K. Roepke",
       "paper_count": 1,
       "paper_ids": [
@@ -72408,6 +73561,16 @@
       ],
       "name_variants": [
         "Fusheng Yu"
+      ]
+    },
+    {
+      "author": "G Abarajithan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "G Abarajithan"
       ]
     },
     {
@@ -73451,13 +74614,13 @@
       ]
     },
     {
-      "author": "Georgia Karagiorgi",
+      "author": "Georgios Flengas",
       "paper_count": 1,
       "paper_ids": [
-        "2022HarrisPhysicsCommunityNeeds"
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "Georgia Karagiorgi"
+        "Georgios Flengas"
       ]
     },
     {
@@ -73541,6 +74704,16 @@
       ]
     },
     {
+      "author": "Gert Cauwenberghs",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Gert Cauwenberghs"
+      ]
+    },
+    {
       "author": "Giambattista Parascandolo",
       "paper_count": 1,
       "paper_ids": [
@@ -73548,6 +74721,16 @@
       ],
       "name_variants": [
         "Giambattista Parascandolo"
+      ]
+    },
+    {
+      "author": "Gian Michele Innocenti",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Gian Michele Innocenti"
       ]
     },
     {
@@ -73771,13 +74954,13 @@
       ]
     },
     {
-      "author": "Giuseppe Di Guglielmo",
+      "author": "Giulio Bianchini",
       "paper_count": 1,
       "paper_ids": [
-        "2021DeianaApplicationsTechniquesFast"
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "Giuseppe Di Guglielmo"
+        "Giulio Bianchini"
       ]
     },
     {
@@ -73868,6 +75051,26 @@
       ],
       "name_variants": [
         "Gourab Banerjee"
+      ]
+    },
+    {
+      "author": "Grace Bratrud",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Grace Bratrud"
+      ]
+    },
+    {
+      "author": "Grace Wagner",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Grace Wagner"
       ]
     },
     {
@@ -75051,6 +76254,16 @@
       ]
     },
     {
+      "author": "Hao Ma",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.36365"
+      ],
+      "name_variants": [
+        "Hao Ma"
+      ]
+    },
+    {
       "author": "Hao Yan",
       "paper_count": 1,
       "paper_ids": [
@@ -75181,6 +76394,16 @@
       ]
     },
     {
+      "author": "Harish Jamakhandi",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Harish Jamakhandi"
+      ]
+    },
+    {
       "author": "Harry Bevins",
       "paper_count": 1,
       "paper_ids": [
@@ -75188,6 +76411,16 @@
       ],
       "name_variants": [
         "Harry Bevins"
+      ]
+    },
+    {
+      "author": "Harshul Gupta",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Harshul Gupta"
       ]
     },
     {
@@ -75341,6 +76574,26 @@
       ]
     },
     {
+      "author": "Hershel Weiner",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Hershel Weiner"
+      ]
+    },
+    {
+      "author": "Herzallah Alharazin",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2608.17457"
+      ],
+      "name_variants": [
+        "Herzallah Alharazin"
+      ]
+    },
+    {
       "author": "Hilmar Lapp",
       "paper_count": 1,
       "paper_ids": [
@@ -75428,6 +76681,16 @@
       ],
       "name_variants": [
         "Hla Myo Tun"
+      ]
+    },
+    {
+      "author": "Ho Fung Tsoi",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ho Fung Tsoi"
       ]
     },
     {
@@ -75638,6 +76901,16 @@
       ],
       "name_variants": [
         "Hui-Yu Zhu"
+      ]
+    },
+    {
+      "author": "Huifang Lyu",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37416"
+      ],
+      "name_variants": [
+        "Huifang Lyu"
       ]
     },
     {
@@ -76361,6 +77634,16 @@
       ]
     },
     {
+      "author": "Ioannis Xiotidis",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ioannis Xiotidis"
+      ]
+    },
+    {
       "author": "Ippocratis D. Saltas",
       "paper_count": 1,
       "paper_ids": [
@@ -76431,6 +77714,16 @@
       ]
     },
     {
+      "author": "Isaiah Conway",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Isaiah Conway"
+      ]
+    },
+    {
       "author": "Isak Stomberg",
       "paper_count": 1,
       "paper_ids": [
@@ -76498,6 +77791,16 @@
       ],
       "name_variants": [
         "Iv\\'an Mart\\'in V\\'ilchez"
+      ]
+    },
+    {
+      "author": "Ivan Amos Cali",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ivan Amos Cali"
       ]
     },
     {
@@ -79301,6 +80604,16 @@
       ]
     },
     {
+      "author": "Jack Patrick Rodgers",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jack Patrick Rodgers"
+      ]
+    },
+    {
       "author": "Jacob Smith",
       "paper_count": 1,
       "paper_ids": [
@@ -79411,6 +80724,26 @@
       ]
     },
     {
+      "author": "James Hirschauer",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "James Hirschauer"
+      ]
+    },
+    {
+      "author": "James Ignowski",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "James Ignowski"
+      ]
+    },
+    {
       "author": "James N. Fry",
       "paper_count": 1,
       "paper_ids": [
@@ -79458,6 +80791,26 @@
       ],
       "name_variants": [
         "Jan Boelts"
+      ]
+    },
+    {
+      "author": "Jan Kieseler",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jan Kieseler"
+      ]
+    },
+    {
+      "author": "Jan-Frederik Schulte",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jan-Frederik Schulte"
       ]
     },
     {
@@ -79541,6 +80894,16 @@
       ]
     },
     {
+      "author": "Jannicke Pearkes",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jannicke Pearkes"
+      ]
+    },
+    {
       "author": "Jared Robbins",
       "paper_count": 1,
       "paper_ids": [
@@ -79571,13 +80934,23 @@
       ]
     },
     {
-      "author": "Jason Weitz",
+      "author": "Jason Mohoney",
       "paper_count": 1,
       "paper_ids": [
-        "campolongo2025Building"
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "Jason Weitz"
+        "Jason Mohoney"
+      ]
+    },
+    {
+      "author": "Javier Hernandez Nicolau",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Javier Hernandez Nicolau"
       ]
     },
     {
@@ -79631,6 +81004,16 @@
       ]
     },
     {
+      "author": "Jean-Baptiste Sauvan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jean-Baptiste Sauvan"
+      ]
+    },
+    {
       "author": "Jean-Roch Vlimant",
       "paper_count": 1,
       "paper_ids": [
@@ -79671,6 +81054,16 @@
       ]
     },
     {
+      "author": "Jeff Schneider",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jeff Schneider"
+      ]
+    },
+    {
       "author": "Jeffrey van der Gucht",
       "paper_count": 1,
       "paper_ids": [
@@ -79678,6 +81071,36 @@
       ],
       "name_variants": [
         "Jeffrey van der Gucht"
+      ]
+    },
+    {
+      "author": "Jelena Lalic",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jelena Lalic"
+      ]
+    },
+    {
+      "author": "Jen Switzer",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jen Switzer"
+      ]
+    },
+    {
+      "author": "Jennet Dickinson",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jennet Dickinson"
       ]
     },
     {
@@ -79708,6 +81131,16 @@
       ],
       "name_variants": [
         "JeongCho Kim"
+      ]
+    },
+    {
+      "author": "Jeremy Lau",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jeremy Lau"
       ]
     },
     {
@@ -80321,6 +81754,16 @@
       ]
     },
     {
+      "author": "Joey McClenaghan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Joey McClenaghan"
+      ]
+    },
+    {
       "author": "Johannes Brandstetter",
       "paper_count": 1,
       "paper_ids": [
@@ -80341,6 +81784,16 @@
       ]
     },
     {
+      "author": "John Moon",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "John Moon"
+      ]
+    },
+    {
       "author": "John Ruan",
       "paper_count": 1,
       "paper_ids": [
@@ -80348,6 +81801,16 @@
       ],
       "name_variants": [
         "John Ruan"
+      ]
+    },
+    {
+      "author": "John Shalf",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "John Shalf"
       ]
     },
     {
@@ -80451,6 +81914,16 @@
       ]
     },
     {
+      "author": "Joosep Pata",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Joosep Pata"
+      ]
+    },
+    {
       "author": "Jordan Gu\\'e",
       "paper_count": 1,
       "paper_ids": [
@@ -80528,6 +82001,16 @@
       ],
       "name_variants": [
         "Joseph Charles Bayley"
+      ]
+    },
+    {
+      "author": "Joseph D. Osborn",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Joseph D. Osborn"
       ]
     },
     {
@@ -80671,6 +82154,16 @@
       ]
     },
     {
+      "author": "Jovan Mitrevski",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Jovan Mitrevski"
+      ]
+    },
+    {
       "author": "Jr-Hua Lien",
       "paper_count": 1,
       "paper_ids": [
@@ -80731,16 +82224,6 @@
       ]
     },
     {
-      "author": "Julia Gonski",
-      "paper_count": 1,
-      "paper_ids": [
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Julia Gonski"
-      ]
-    },
-    {
       "author": "Julia M. Comerford",
       "paper_count": 1,
       "paper_ids": [
@@ -80748,6 +82231,16 @@
       ],
       "name_variants": [
         "Julia M. Comerford"
+      ]
+    },
+    {
+      "author": "Julia Yu. Panteleeva",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2608.17457"
+      ],
+      "name_variants": [
+        "Julia Yu. Panteleeva"
       ]
     },
     {
@@ -82301,6 +83794,16 @@
       ]
     },
     {
+      "author": "Ka Hei Martin Kwok",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ka Hei Martin Kwok"
+      ]
+    },
+    {
       "author": "Ka-Wah Wong",
       "paper_count": 1,
       "paper_ids": [
@@ -82391,6 +83894,16 @@
       ]
     },
     {
+      "author": "Kam Wai Lai",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Kam Wai Lai"
+      ]
+    },
+    {
       "author": "Kamiel Janssens",
       "paper_count": 1,
       "paper_ids": [
@@ -82418,6 +83931,26 @@
       ],
       "name_variants": [
         "Kari Alison Hodge"
+      ]
+    },
+    {
+      "author": "Karma Luitel",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Karma Luitel"
+      ]
+    },
+    {
+      "author": "Karri Folan Di Petrillo",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Karri Folan Di Petrillo"
       ]
     },
     {
@@ -82531,6 +84064,16 @@
       ]
     },
     {
+      "author": "Kazuhiro Terao",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Kazuhiro Terao"
+      ]
+    },
+    {
       "author": "Kazuya Furusawa",
       "paper_count": 1,
       "paper_ids": [
@@ -82591,6 +84134,16 @@
       ]
     },
     {
+      "author": "Keerthivasan Vijayakumar",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Keerthivasan Vijayakumar"
+      ]
+    },
+    {
       "author": "Keiichi Maeda",
       "paper_count": 1,
       "paper_ids": [
@@ -82618,6 +84171,16 @@
       ],
       "name_variants": [
         "Keith Bechtol"
+      ]
+    },
+    {
+      "author": "Keith Ulmer",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Keith Ulmer"
       ]
     },
     {
@@ -82661,6 +84224,16 @@
       ]
     },
     {
+      "author": "Kevin H. Alvarez",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Kevin H. Alvarez"
+      ]
+    },
+    {
       "author": "Kevin Park",
       "paper_count": 1,
       "paper_ids": [
@@ -82698,6 +84271,16 @@
       ],
       "name_variants": [
         "Kezhen Rong"
+      ]
+    },
+    {
+      "author": "Kibeck Trevin Lee",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Kibeck Trevin Lee"
       ]
     },
     {
@@ -83048,6 +84631,16 @@
       ],
       "name_variants": [
         "Kyle Kremer"
+      ]
+    },
+    {
+      "author": "Kyle Woodworth",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Kyle Woodworth"
       ]
     },
     {
@@ -84441,6 +86034,16 @@
       ]
     },
     {
+      "author": "Lauri Laatu",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Lauri Laatu"
+      ]
+    },
+    {
       "author": "Lavika Goel",
       "paper_count": 1,
       "paper_ids": [
@@ -84548,6 +86151,16 @@
       ],
       "name_variants": [
         "Len Brandes"
+      ]
+    },
+    {
+      "author": "Leo Rozanov",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Leo Rozanov"
       ]
     },
     {
@@ -84891,6 +86504,16 @@
       ]
     },
     {
+      "author": "Lindsey Gray",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Lindsey Gray"
+      ]
+    },
+    {
       "author": "Lindy Blackburn, Reed Essick Ruslan Vaulin",
       "paper_count": 1,
       "paper_ids": [
@@ -84941,6 +86564,16 @@
       ]
     },
     {
+      "author": "Lino Oscar Gerlach",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Lino Oscar Gerlach"
+      ]
+    },
+    {
       "author": "Linying Mi",
       "paper_count": 1,
       "paper_ids": [
@@ -84948,6 +86581,16 @@
       ],
       "name_variants": [
         "Linying Mi"
+      ]
+    },
+    {
+      "author": "Liv Helen V{\\aa}ge",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Liv Helen V{\\aa}ge"
       ]
     },
     {
@@ -85038,6 +86681,16 @@
       ],
       "name_variants": [
         "Luana M. Modafferi"
+      ]
+    },
+    {
+      "author": "Luca Buonanno",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Luca Buonanno"
       ]
     },
     {
@@ -88561,6 +90214,16 @@
       ]
     },
     {
+      "author": "Maciej Mikolaj Glowacki",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Maciej Mikolaj Glowacki"
+      ]
+    },
+    {
       "author": "Madeline Wade",
       "paper_count": 1,
       "paper_ids": [
@@ -88568,6 +90231,16 @@
       ],
       "name_variants": [
         "Madeline Wade"
+      ]
+    },
+    {
+      "author": "Madhusudan Gujral",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Madhusudan Gujral"
       ]
     },
     {
@@ -88628,6 +90301,26 @@
       ],
       "name_variants": [
         "Maha Shadaydeh"
+      ]
+    },
+    {
+      "author": "Mahidhar Tatineni",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Mahidhar Tatineni"
+      ]
+    },
+    {
+      "author": "Maira Khan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Maira Khan"
       ]
     },
     {
@@ -88751,6 +90444,16 @@
       ]
     },
     {
+      "author": "Manuel Giffels",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Manuel Giffels"
+      ]
+    },
+    {
       "author": "Manuel Gloeckler",
       "paper_count": 1,
       "paper_ids": [
@@ -88798,6 +90501,16 @@
       ],
       "name_variants": [
         "Marc Andr\\'es-Carcasona"
+      ]
+    },
+    {
+      "author": "Marc D. Nichitiu",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Marc D. Nichitiu"
       ]
     },
     {
@@ -88921,16 +90634,6 @@
       ]
     },
     {
-      "author": "Maria Spiropulu",
-      "paper_count": 1,
-      "paper_ids": [
-        "2021MorenoSourceagnosticGravitational"
-      ],
-      "name_variants": [
-        "Maria Spiropulu"
-      ]
-    },
-    {
       "author": "Maria-Catalina Isfan",
       "paper_count": 1,
       "paper_ids": [
@@ -89001,6 +90704,16 @@
       ]
     },
     {
+      "author": "Mario Vega",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Mario Vega"
+      ]
+    },
+    {
       "author": "Marisa Ponti",
       "paper_count": 1,
       "paper_ids": [
@@ -89008,6 +90721,16 @@
       ],
       "name_variants": [
         "Marisa Ponti"
+      ]
+    },
+    {
+      "author": "Marius Snella K\\\"{o}ppel",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Marius Snella K\\\"{o}ppel"
       ]
     },
     {
@@ -89211,16 +90934,6 @@
       ]
     },
     {
-      "author": "Matteo Cremonesi",
-      "paper_count": 1,
-      "paper_ids": [
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Matteo Cremonesi"
-      ]
-    },
-    {
       "author": "Matteo Di Giovanni",
       "paper_count": 1,
       "paper_ids": [
@@ -89301,6 +91014,16 @@
       ]
     },
     {
+      "author": "Matthew R. Walter",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Matthew R. Walter"
+      ]
+    },
+    {
       "author": "Matthew VanDyke",
       "paper_count": 1,
       "paper_ids": [
@@ -89318,6 +91041,16 @@
       ],
       "name_variants": [
         "Matthias Lochbrunner"
+      ]
+    },
+    {
+      "author": "Matthias Schnepf",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Matthias Schnepf"
       ]
     },
     {
@@ -89341,13 +91074,13 @@
       ]
     },
     {
-      "author": "Mauro Pieroni",
+      "author": "Max Michael Cohen",
       "paper_count": 1,
       "paper_ids": [
-        "alvey2024Simulationbaseda"
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "Mauro Pieroni"
+        "Max Michael Cohen"
       ]
     },
     {
@@ -89448,6 +91181,16 @@
       ],
       "name_variants": [
         "Meghna Bhattacharya"
+      ]
+    },
+    {
+      "author": "Mehmet \\\"{O}zg\\\"{u}r Sahin",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Mehmet \\\"{O}zg\\\"{u}r Sahin"
       ]
     },
     {
@@ -89941,6 +91684,16 @@
       ]
     },
     {
+      "author": "Mira Littmann",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Mira Littmann"
+      ]
+    },
+    {
       "author": "Mira Yun",
       "paper_count": 1,
       "paper_ids": [
@@ -89998,6 +91751,16 @@
       ],
       "name_variants": [
         "Mohammad A. T. Chowdhury"
+      ]
+    },
+    {
+      "author": "Mohammad Abrar Wadud",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Mohammad Abrar Wadud"
       ]
     },
     {
@@ -90098,6 +91861,16 @@
       ],
       "name_variants": [
         "Moritz Poguntke"
+      ]
+    },
+    {
+      "author": "Morris Swartz",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Morris Swartz"
       ]
     },
     {
@@ -91401,6 +93174,16 @@
       ]
     },
     {
+      "author": "Nicholas Manganelli",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Nicholas Manganelli"
+      ]
+    },
+    {
       "author": "Nick Fritzsche",
       "paper_count": 1,
       "paper_ids": [
@@ -91521,6 +93304,16 @@
       ]
     },
     {
+      "author": "Nikos Konstantinidis",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Nikos Konstantinidis"
+      ]
+    },
+    {
       "author": "Nikshay Chugh",
       "paper_count": 1,
       "paper_ids": [
@@ -91538,6 +93331,16 @@
       ],
       "name_variants": [
         "Nilaksha Barman"
+      ]
+    },
+    {
+      "author": "Nilotpal Kakati",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Nilotpal Kakati"
       ]
     },
     {
@@ -91581,6 +93384,16 @@
       ]
     },
     {
+      "author": "Noah Clarke Hall",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Noah Clarke Hall"
+      ]
+    },
+    {
       "author": "Noah E. Wolfe",
       "paper_count": 1,
       "paper_ids": [
@@ -91591,16 +93404,6 @@
       ]
     },
     {
-      "author": "Noah Paladino",
-      "paper_count": 1,
-      "paper_ids": [
-        "arxiv:2506.20657v1"
-      ],
-      "name_variants": [
-        "Noah Paladino"
-      ]
-    },
-    {
       "author": "Noah Woldemariam",
       "paper_count": 1,
       "paper_ids": [
@@ -91608,6 +93411,16 @@
       ],
       "name_variants": [
         "Noah Woldemariam"
+      ]
+    },
+    {
+      "author": "Noam Tal Hod",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Noam Tal Hod"
       ]
     },
     {
@@ -92061,6 +93874,16 @@
       ]
     },
     {
+      "author": "Oleksandr Borysov",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Oleksandr Borysov"
+      ]
+    },
+    {
       "author": "Oli Patane",
       "paper_count": 1,
       "paper_ids": [
@@ -92098,6 +93921,16 @@
       ],
       "name_variants": [
         "Oliver R\\\"ubel"
+      ]
+    },
+    {
+      "author": "Olivia Weng",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Olivia Weng"
       ]
     },
     {
@@ -93541,6 +95374,16 @@
       ]
     },
     {
+      "author": "Pan Li",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Pan Li"
+      ]
+    },
+    {
       "author": "Panagiotis N. Sakellariou",
       "paper_count": 1,
       "paper_ids": [
@@ -93578,16 +95421,6 @@
       ],
       "name_variants": [
         "Papia Rizwan"
-      ]
-    },
-    {
-      "author": "Paraskevas Lampropoulos",
-      "paper_count": 1,
-      "paper_ids": [
-        "koloniari2024New"
-      ],
-      "name_variants": [
-        "Paraskevas Lampropoulos"
       ]
     },
     {
@@ -93671,6 +95504,16 @@
       ]
     },
     {
+      "author": "Paul Devouge",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Paul Devouge"
+      ]
+    },
+    {
       "author": "Paul Easter",
       "paper_count": 1,
       "paper_ids": [
@@ -93708,6 +95551,16 @@
       ],
       "name_variants": [
         "Paul T. Baker"
+      ]
+    },
+    {
+      "author": "Paula Martinez Suarez",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Paula Martinez Suarez"
       ]
     },
     {
@@ -93758,6 +95611,16 @@
       ],
       "name_variants": [
         "Pedro L. C. Rodrigues"
+      ]
+    },
+    {
+      "author": "Pedro Vicente Leitao",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Pedro Vicente Leitao"
       ]
     },
     {
@@ -93841,6 +95704,16 @@
       ]
     },
     {
+      "author": "Petar Maksimovic",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Petar Maksimovic"
+      ]
+    },
+    {
       "author": "Peter Chin",
       "paper_count": 1,
       "paper_ids": [
@@ -93858,6 +95731,16 @@
       ],
       "name_variants": [
         "Peter Darch"
+      ]
+    },
+    {
+      "author": "Peter Eduard Meiring",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Peter Eduard Meiring"
       ]
     },
     {
@@ -93961,13 +95844,13 @@
       ]
     },
     {
-      "author": "Philippa S. Cole",
+      "author": "Philip Ploner",
       "paper_count": 1,
       "paper_ids": [
-        "doi:10.1103/physrevd.107.083006"
+        "arxiv:2612.37467"
       ],
       "name_variants": [
-        "Philippa S. Cole"
+        "Philip Ploner"
       ]
     },
     {
@@ -94081,6 +95964,16 @@
       ]
     },
     {
+      "author": "Prajita Bhattarai",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Prajita Bhattarai"
+      ]
+    },
+    {
       "author": "Prakash Paudel",
       "paper_count": 1,
       "paper_ids": [
@@ -94188,6 +96081,16 @@
       ],
       "name_variants": [
         "Prerna Rana"
+      ]
+    },
+    {
+      "author": "Pritam Singh",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Pritam Singh"
       ]
     },
     {
@@ -94328,16 +96231,6 @@
       ],
       "name_variants": [
         "Qi Sun"
-      ]
-    },
-    {
-      "author": "Qi-Bin Liu",
-      "paper_count": 1,
-      "paper_ids": [
-        "arxiv:2607.27501"
-      ],
-      "name_variants": [
-        "Qi-Bin Liu"
       ]
     },
     {
@@ -96231,6 +98124,16 @@
       ]
     },
     {
+      "author": "Rachel Kovach-Fuentes",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Rachel Kovach-Fuentes"
+      ]
+    },
+    {
       "author": "Rafael C. Nunes",
       "paper_count": 1,
       "paper_ids": [
@@ -96311,6 +98214,16 @@
       ]
     },
     {
+      "author": "Rajat Gupta",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Rajat Gupta"
+      ]
+    },
+    {
       "author": "Ram Chand",
       "paper_count": 1,
       "paper_ids": [
@@ -96318,6 +98231,16 @@
       ],
       "name_variants": [
         "Ram Chand"
+      ]
+    },
+    {
+      "author": "Ramya Gurunathan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ramya Gurunathan"
       ]
     },
     {
@@ -96391,6 +98314,26 @@
       ]
     },
     {
+      "author": "Rayan Saab",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Rayan Saab"
+      ]
+    },
+    {
+      "author": "Raymond Duenas",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Raymond Duenas"
+      ]
+    },
+    {
       "author": "Raymond K. W. Wong",
       "paper_count": 1,
       "paper_ids": [
@@ -96461,6 +98404,16 @@
       ]
     },
     {
+      "author": "Reng Zheng",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Reng Zheng"
+      ]
+    },
+    {
       "author": "Renzhi Hao",
       "paper_count": 1,
       "paper_ids": [
@@ -96511,6 +98464,16 @@
       ]
     },
     {
+      "author": "Ricardo Silvestre",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ricardo Silvestre"
+      ]
+    },
+    {
       "author": "Ricardo Vilalta",
       "paper_count": 1,
       "paper_ids": [
@@ -96538,6 +98501,16 @@
       ],
       "name_variants": [
         "Riccardo Sturani"
+      ]
+    },
+    {
+      "author": "Richard Cavanaugh",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Richard Cavanaugh"
       ]
     },
     {
@@ -96751,6 +98724,16 @@
       ]
     },
     {
+      "author": "Rohit Sonker",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Rohit Sonker"
+      ]
+    },
+    {
       "author": "Roland Hafner",
       "paper_count": 1,
       "paper_ids": [
@@ -96781,6 +98764,16 @@
       ]
     },
     {
+      "author": "Romina Soledad Molina",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Romina Soledad Molina"
+      ]
+    },
+    {
       "author": "Romit Maulik",
       "paper_count": 1,
       "paper_ids": [
@@ -96798,6 +98791,16 @@
       ],
       "name_variants": [
         "Ron Hachmon"
+      ]
+    },
+    {
+      "author": "Ron Lipton",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ron Lipton"
       ]
     },
     {
@@ -96838,6 +98841,36 @@
       ],
       "name_variants": [
         "Roo Weerasinghe"
+      ]
+    },
+    {
+      "author": "Rose Powers",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Rose Powers"
+      ]
+    },
+    {
+      "author": "Rose Yu",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Rose Yu"
+      ]
+    },
+    {
+      "author": "Rotem Dover",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Rotem Dover"
       ]
     },
     {
@@ -97038,6 +99071,26 @@
       ],
       "name_variants": [
         "Ryan A. Rivera"
+      ]
+    },
+    {
+      "author": "Ryan Kastner",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ryan Kastner"
+      ]
+    },
+    {
+      "author": "Ryan Michaud",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Ryan Michaud"
       ]
     },
     {
@@ -99901,6 +101954,16 @@
       ]
     },
     {
+      "author": "Sabrina Giorgetti",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Sabrina Giorgetti"
+      ]
+    },
+    {
       "author": "Saeed Ansarifard",
       "paper_count": 1,
       "paper_ids": [
@@ -99908,6 +101971,16 @@
       ],
       "name_variants": [
         "Saeed Ansarifard"
+      ]
+    },
+    {
+      "author": "Sagar Addepalli",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Sagar Addepalli"
       ]
     },
     {
@@ -100051,6 +102124,16 @@
       ]
     },
     {
+      "author": "Samer Ali",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Samer Ali"
+      ]
+    },
+    {
       "author": "Samira Rezaei",
       "paper_count": 1,
       "paper_ids": [
@@ -100098,6 +102181,16 @@
       ],
       "name_variants": [
         "Samuel Heinrich"
+      ]
+    },
+    {
+      "author": "Samuel Kai Bright-Thonney",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Samuel Kai Bright-Thonney"
       ]
     },
     {
@@ -100321,6 +102414,16 @@
       ]
     },
     {
+      "author": "Sebastian Dittmeier",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Sebastian Dittmeier"
+      ]
+    },
+    {
       "author": "Sebastian Ellis",
       "paper_count": 1,
       "paper_ids": [
@@ -100431,6 +102534,16 @@
       ]
     },
     {
+      "author": "Seokju Chung",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Seokju Chung"
+      ]
+    },
+    {
       "author": "Seppe J. Staelens",
       "paper_count": 1,
       "paper_ids": [
@@ -100438,6 +102551,16 @@
       ],
       "name_variants": [
         "Seppe J. Staelens"
+      ]
+    },
+    {
+      "author": "Sergey Alexander Scoville",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Sergey Alexander Scoville"
       ]
     },
     {
@@ -100781,6 +102904,16 @@
       ]
     },
     {
+      "author": "Shiqi Kuang",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Shiqi Kuang"
+      ]
+    },
+    {
       "author": "Shirui Wei",
       "paper_count": 1,
       "paper_ids": [
@@ -100788,6 +102921,16 @@
       ],
       "name_variants": [
         "Shirui Wei"
+      ]
+    },
+    {
+      "author": "Shitij Govil",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Shitij Govil"
       ]
     },
     {
@@ -101211,6 +103354,26 @@
       ]
     },
     {
+      "author": "Sioni Paris Summers",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Sioni Paris Summers"
+      ]
+    },
+    {
+      "author": "Siqi Miao",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Siqi Miao"
+      ]
+    },
+    {
       "author": "Sisi Yang",
       "paper_count": 1,
       "paper_ids": [
@@ -101541,6 +103704,26 @@
       ]
     },
     {
+      "author": "Stephen Neuendorffer",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Stephen Neuendorffer"
+      ]
+    },
+    {
+      "author": "Stephen Roche",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Stephen Roche"
+      ]
+    },
+    {
       "author": "Stephen Roland Green",
       "paper_count": 1,
       "paper_ids": [
@@ -101568,6 +103751,16 @@
       ],
       "name_variants": [
         "Stephon Alexander"
+      ]
+    },
+    {
+      "author": "Sterre Hoogendoorn",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Sterre Hoogendoorn"
       ]
     },
     {
@@ -101601,6 +103794,16 @@
       ]
     },
     {
+      "author": "Steven Krave",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Steven Krave"
+      ]
+    },
+    {
       "author": "Steven Timm",
       "paper_count": 1,
       "paper_ids": [
@@ -101608,6 +103811,16 @@
       ],
       "name_variants": [
         "Steven Timm"
+      ]
+    },
+    {
+      "author": "Stoyan Stoynev",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Stoyan Stoynev"
       ]
     },
     {
@@ -101648,6 +103861,16 @@
       ],
       "name_variants": [
         "Subhrangshu Adhikary"
+      ]
+    },
+    {
+      "author": "Suleyman Demirsoy",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Suleyman Demirsoy"
       ]
     },
     {
@@ -101768,6 +103991,16 @@
       ],
       "name_variants": [
         "Susana Gomez"
+      ]
+    },
+    {
+      "author": "Susanne F. Yelin",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Susanne F. Yelin"
       ]
     },
     {
@@ -102471,16 +104704,6 @@
       ]
     },
     {
-      "author": "T. Konstantin Rusch",
-      "paper_count": 1,
-      "paper_ids": [
-        "arxiv:2612.10394"
-      ],
-      "name_variants": [
-        "T. Konstantin Rusch"
-      ]
-    },
-    {
       "author": "T. Kontrimas",
       "paper_count": 1,
       "paper_ids": [
@@ -103151,6 +105374,16 @@
       ]
     },
     {
+      "author": "Tae Min Hong",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Tae Min Hong"
+      ]
+    },
+    {
       "author": "Tai-Fu Feng",
       "paper_count": 1,
       "paper_ids": [
@@ -103158,6 +105391,16 @@
       ],
       "name_variants": [
         "Tai-Fu Feng"
+      ]
+    },
+    {
+      "author": "Tailin Wu",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.36365"
+      ],
+      "name_variants": [
+        "Tailin Wu"
       ]
     },
     {
@@ -103211,6 +105454,16 @@
       ]
     },
     {
+      "author": "Tan Nguyen",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Tan Nguyen"
+      ]
+    },
+    {
       "author": "Tanja Hinderer",
       "paper_count": 1,
       "paper_ids": [
@@ -103228,6 +105481,16 @@
       ],
       "name_variants": [
         "Tanya Berger-Wolf"
+      ]
+    },
+    {
+      "author": "Tara Tahseen",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Tara Tahseen"
       ]
     },
     {
@@ -103381,16 +105644,6 @@
       ]
     },
     {
-      "author": "Thea Aarrestad",
-      "paper_count": 1,
-      "paper_ids": [
-        "2021DeianaApplicationsTechniquesFast"
-      ],
-      "name_variants": [
-        "Thea Aarrestad"
-      ]
-    },
-    {
       "author": "Theo Heimel",
       "paper_count": 1,
       "paper_ids": [
@@ -103471,16 +105724,6 @@
       ]
     },
     {
-      "author": "Thomas C. K. Ng",
-      "paper_count": 1,
-      "paper_ids": [
-        "arxiv:2612.06190"
-      ],
-      "name_variants": [
-        "Thomas C. K. Ng"
-      ]
-    },
-    {
       "author": "Thomas Callister",
       "paper_count": 1,
       "paper_ids": [
@@ -103528,6 +105771,16 @@
       ],
       "name_variants": [
         "Thomas Moreau"
+      ]
+    },
+    {
+      "author": "Thomas Owen James",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Thomas Owen James"
       ]
     },
     {
@@ -103721,6 +105974,16 @@
       ]
     },
     {
+      "author": "Timothy Sherwood",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Timothy Sherwood"
+      ]
+    },
+    {
       "author": "Timur Namazbayev",
       "paper_count": 1,
       "paper_ids": [
@@ -103898,6 +106161,26 @@
       ],
       "name_variants": [
         "Trushti Selarka"
+      ]
+    },
+    {
+      "author": "Tsz Ngong You",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Tsz Ngong You"
+      ]
+    },
+    {
+      "author": "Tu Pham",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Tu Pham"
       ]
     },
     {
@@ -104941,6 +107224,16 @@
       ]
     },
     {
+      "author": "Vaibhav Lohia",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Vaibhav Lohia"
+      ]
+    },
+    {
       "author": "Vaibhav Thakkar",
       "paper_count": 1,
       "paper_ids": [
@@ -104968,16 +107261,6 @@
       ],
       "name_variants": [
         "Valentin Pratz"
-      ]
-    },
-    {
-      "author": "Valerie Domcke",
-      "paper_count": 1,
-      "paper_ids": [
-        "alvey2024Simulationbaseda"
-      ],
-      "name_variants": [
-        "Valerie Domcke"
       ]
     },
     {
@@ -105018,6 +107301,16 @@
       ],
       "name_variants": [
         "Vandana Janeja"
+      ]
+    },
+    {
+      "author": "Vasilije Perovic",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Vasilije Perovic"
       ]
     },
     {
@@ -105088,6 +107381,16 @@
       ],
       "name_variants": [
         "Vidit Singh"
+      ]
+    },
+    {
+      "author": "Vila Andela Petrovic",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Vila Andela Petrovic"
       ]
     },
     {
@@ -105178,6 +107481,16 @@
       ],
       "name_variants": [
         "Vishnu Chavva"
+      ]
+    },
+    {
+      "author": "Vittorio Marinozzi",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Vittorio Marinozzi"
       ]
     },
     {
@@ -105681,6 +107994,16 @@
       ]
     },
     {
+      "author": "Wayne Luk",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Wayne Luk"
+      ]
+    },
+    {
       "author": "Wei Bian",
       "paper_count": 1,
       "paper_ids": [
@@ -105888,16 +108211,6 @@
       ],
       "name_variants": [
         "Will Benoit"
-      ]
-    },
-    {
-      "author": "Will Handley",
-      "paper_count": 1,
-      "paper_ids": [
-        "prathaban2024Accelerated"
-      ],
-      "name_variants": [
-        "Will Handley"
       ]
     },
     {
@@ -106191,16 +108504,6 @@
       ]
     },
     {
-      "author": "Xiangyang Ju",
-      "paper_count": 1,
-      "paper_ids": [
-        "2023AgarwalApplicationsDeepLearning"
-      ],
-      "name_variants": [
-        "Xiangyang Ju"
-      ]
-    },
-    {
       "author": "Xiao Guo",
       "paper_count": 1,
       "paper_ids": [
@@ -106288,6 +108591,16 @@
       ],
       "name_variants": [
         "Xiaoge Wang"
+      ]
+    },
+    {
+      "author": "Xiaokun Yang",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Xiaokun Yang"
       ]
     },
     {
@@ -106991,6 +109304,16 @@
       ]
     },
     {
+      "author": "Yan Liu",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.36740"
+      ],
+      "name_variants": [
+        "Yan Liu"
+      ]
+    },
+    {
       "author": "Yan-Chong Liu",
       "paper_count": 1,
       "paper_ids": [
@@ -107441,6 +109764,16 @@
       ]
     },
     {
+      "author": "Yiyang Zhao",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Yiyang Zhao"
+      ]
+    },
+    {
       "author": "Yogesh Wadadekar",
       "paper_count": 1,
       "paper_ids": [
@@ -107611,6 +109944,16 @@
       ]
     },
     {
+      "author": "Yu-Chen Zhou",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.36365"
+      ],
+      "name_variants": [
+        "Yu-Chen Zhou"
+      ]
+    },
+    {
       "author": "Yu-Fan Xie",
       "paper_count": 1,
       "paper_ids": [
@@ -107628,6 +109971,16 @@
       ],
       "name_variants": [
         "Yu-Han Yao"
+      ]
+    },
+    {
+      "author": "Yu-Hao Hu",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Yu-Hao Hu"
       ]
     },
     {
@@ -107761,6 +110114,16 @@
       ]
     },
     {
+      "author": "Yue Ma",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Yue Ma"
+      ]
+    },
+    {
       "author": "Yue Shao",
       "paper_count": 1,
       "paper_ids": [
@@ -107768,16 +110131,6 @@
       ],
       "name_variants": [
         "Yue Shao"
-      ]
-    },
-    {
-      "author": "Yue Xu",
-      "paper_count": 1,
-      "paper_ids": [
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Yue Xu"
       ]
     },
     {
@@ -107798,6 +110151,16 @@
       ],
       "name_variants": [
         "Yuewei Zhang"
+      ]
+    },
+    {
+      "author": "Yuheon Joh",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Yuheon Joh"
       ]
     },
     {
@@ -107891,6 +110254,16 @@
       ]
     },
     {
+      "author": "Yuvaraj Elangovan",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Yuvaraj Elangovan"
+      ]
+    },
+    {
       "author": "Yuvaraj Natarajan",
       "paper_count": 1,
       "paper_ids": [
@@ -107898,6 +110271,16 @@
       ],
       "name_variants": [
         "Yuvaraj Natarajan"
+      ]
+    },
+    {
+      "author": "Yuxin Yang",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2604.20914"
+      ],
+      "name_variants": [
+        "Yuxin Yang"
       ]
     },
     {
@@ -108201,6 +110584,16 @@
       ]
     },
     {
+      "author": "Zepeng Li",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Zepeng Li"
+      ]
+    },
+    {
       "author": "Zhaoman Zhong",
       "paper_count": 1,
       "paper_ids": [
@@ -108311,6 +110704,16 @@
       ]
     },
     {
+      "author": "Zhenghua Ma",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Zhenghua Ma"
+      ]
+    },
+    {
       "author": "Zhi-Hao Zheng",
       "paper_count": 1,
       "paper_ids": [
@@ -108388,16 +110791,6 @@
       ],
       "name_variants": [
         "Zhilan Yang"
-      ]
-    },
-    {
-      "author": "Zhiqiang Que",
-      "paper_count": 1,
-      "paper_ids": [
-        "campolongo2025Building"
-      ],
-      "name_variants": [
-        "Zhiqiang Que"
       ]
     },
     {
@@ -108568,6 +110961,16 @@
       ],
       "name_variants": [
         "Zih-Chen Ciou"
+      ]
+    },
+    {
+      "author": "Zihan Zhao",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.37467"
+      ],
+      "name_variants": [
+        "Zihan Zhao"
       ]
     },
     {
@@ -112057,6 +114460,18 @@
       "checked_at": "2026-12-19T01:29:04+00:00"
     },
     {
+      "entry_id": "2023MacasRevisitingGW200129machine",
+      "title": "Revisiting GW200129 with Machine Learning Noise Mitigation: It Is (Still) Precessing",
+      "year": 2023,
+      "status": "matched",
+      "citation_count": 62,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W4392915880",
+      "source_title": "Revisiting the evidence for precession in GW200129 with machine learning noise mitigation",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T18:09:03+00:00"
+    },
+    {
       "entry_id": "doi:10.1093/mnras/stz2558",
       "title": "stroopwafel: simulating rare outcomes from astrophysical populations, with application to gravitational-wave sources★",
       "year": 2019,
@@ -112475,18 +114890,6 @@
       "source_title": "Quantifying the effect of power spectral density uncertainty on gravitational-wave parameter estimation for compact binary sources",
       "match_basis": "exact_doi",
       "checked_at": "2026-12-23T07:15:38+00:00"
-    },
-    {
-      "entry_id": "2023MacasRevisitingGW200129machine",
-      "title": "Revisiting GW200129 with Machine Learning Noise Mitigation: It Is (Still) Precessing",
-      "year": 2023,
-      "status": "matched",
-      "citation_count": 55,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4392915880",
-      "source_title": "Revisiting the evidence for precession in GW200129 with machine learning noise mitigation",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-16T14:14:01+00:00"
     },
     {
       "entry_id": "arxiv:2201.10104",
@@ -115990,7 +118393,7 @@
       "source_url": "https://openalex.org/W4403714865",
       "source_title": "New approach to template banks of gravitational waves with higher harmonics: Reducing matched-filtering cost by over an order of magnitude",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-16T14:14:01+00:00"
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "doi:10.1098/rsos.150030",
@@ -120706,7 +123109,7 @@
       "source_url": "https://openalex.org/W4391885109",
       "source_title": "Unifying supervised learning and VAEs: coverage, systematics and goodness-of-fit in normalizing-flow based neural network models for astro-particle reconstructions",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-16T14:14:01+00:00"
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "doi:10.1103/rkgr-psrt",
@@ -120755,6 +123158,18 @@
       "source_title": "A new method to distinguish gravitational-wave signals from detector noise transients with Gravity Spy",
       "match_basis": "exact_doi",
       "checked_at": "2026-12-19T01:29:04+00:00"
+    },
+    {
+      "entry_id": "arxiv:2607.28265",
+      "title": "Ab Initio Real-Time Gravitational-Wave Parameter Estimation",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 8,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7172039113",
+      "source_title": "Ab initio real-time gravitational-wave parameter estimation",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "doi:10.1016/j.newast.2025.102459",
@@ -121606,7 +124021,7 @@
       "source_url": "https://openalex.org/W4404635839",
       "source_title": "Generative adversarial network for stellar core-collapse gravitational waves",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-16T14:14:01+00:00"
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "arxiv:2611.31377",
@@ -123670,7 +126085,7 @@
       "source_url": "https://openalex.org/W4403480267",
       "source_title": "GWAI: Artificial intelligence platform for enhanced gravitational wave data analysis",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-16T14:14:01+00:00"
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "arxiv:2412.09888",
@@ -124417,6 +126832,18 @@
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
     {
+      "entry_id": "arxiv:2608.17457",
+      "title": "Generative artificial intelligence for reconstructing neutron-star matter",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 2,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7203739442",
+      "source_title": "Generative artificial intelligence for reconstructing neutron-star matter",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T18:09:03+00:00"
+    },
+    {
       "entry_id": "arxiv:2512.16051v2",
       "title": "Graph Neural Networks for Interferometer Simulations",
       "year": 2025,
@@ -125099,6 +127526,18 @@
       "source_title": "Comparison of training methods for Convolutional Neural Network model for Gravitational-Wave detection from Neutron Star$-$Black Hole Binaries",
       "match_basis": "exact_doi",
       "checked_at": "2026-12-19T06:35:08+00:00"
+    },
+    {
+      "entry_id": "arxiv:2604.20914",
+      "title": "Cracking Gravitational Wave Multiple Ringdown Modes in Space",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 1,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7155499206",
+      "source_title": "Cracking Gravitational Wave Multiple Ringdown Modes in Space",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "arxiv:2609.03025",
@@ -125917,6 +128356,18 @@
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
     {
+      "entry_id": "arxiv:2612.24350",
+      "title": "Robust evidence for orbital eccentricity in GW200129",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 1,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7252539403",
+      "source_title": "Robust evidence for orbital eccentricity in GW200129",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T18:09:03+00:00"
+    },
+    {
       "entry_id": "arxiv:2610.39785",
       "title": "Robust statistical significance for Gravitational Wave inference",
       "year": 2026,
@@ -126286,7 +128737,7 @@
       "source_url": "https://openalex.org/W7168374769",
       "source_title": "A new model for the continuum spectra of AM CVn binaries and multi-messenger inference with normalizing flows",
       "match_basis": "exact_doi",
-      "checked_at": "2026-12-16T07:39:14+00:00"
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "arxiv:2611.27442",
@@ -126575,6 +129026,18 @@
       "source_title": "Capability of multimodal large language models to describe gravitational wave images",
       "match_basis": "exact_doi",
       "checked_at": "2026-12-20T06:45:54+00:00"
+    },
+    {
+      "entry_id": "arxiv:2606.17214v1",
+      "title": "CASPER: Interpretable ResNet based Classifier with FastShap Explainer for Gravitational Wave Detection",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7213632110",
+      "source_title": "CASPER: Interpretable gravitational-wave signal classification with a lightweight ResNet and FastSHAP explanations",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "arxiv:2611.05461v1",
@@ -127177,6 +129640,18 @@
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
     {
+      "entry_id": "arxiv:2612.29942",
+      "title": "How LISA can guide telescopes before massive black holes merge",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7253787726",
+      "source_title": "How LISA can guide telescopes before massive black holes merge",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T18:09:03+00:00"
+    },
+    {
       "entry_id": "doi:10.1109/access.2025.3562595",
       "title": "Implementation for Lightweight Deep Learning for Anomaly Detection and Denoising on Gravitational Waves",
       "year": 2025,
@@ -127487,6 +129962,18 @@
       "source_title": "Nuclear Precision and Multimessenger Constraints on Neutron-Star Structure",
       "match_basis": "exact_doi",
       "checked_at": "2026-12-23T07:15:38+00:00"
+    },
+    {
+      "entry_id": "arxiv:2612.36365",
+      "title": "Numerical Initial Data for all Quasicircular spinless Binary Black Holes with Physics-Informed Proper Orthogonal Decomposition Deep Operator Networks",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7254016084",
+      "source_title": "Numerical Initial Data for all Quasicircular spinless Binary Black Holes with Physics-Informed Proper Orthogonal Decomposition Deep Operator Networks",
+      "match_basis": "exact_title_and_author",
+      "checked_at": "2026-12-23T18:09:03+00:00"
     },
     {
       "entry_id": "arxiv:2606.06517",
@@ -127813,6 +130300,18 @@
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
     {
+      "entry_id": "arxiv:2612.30837",
+      "title": "SlotFlow-Max: Amortizing Source Discovery in the LISA Global Fit",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7253828293",
+      "source_title": "SlotFlow-Max: Amortizing Source Discovery in the LISA Global Fit",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T18:09:03+00:00"
+    },
+    {
       "entry_id": "2021DodiaSpecgravDetectionGravitational",
       "title": "SpecGrav -- Detection of Gravitational Waves Using Deep Learning",
       "year": 2021,
@@ -128115,18 +130614,18 @@
   ],
   "citation_coverage": {
     "source": "OpenAlex",
-    "indexed_papers": 1658,
-    "matched_papers": 1610,
-    "unknown_papers": 48,
-    "oldest_checked_at": "2026-12-16T07:39:14+00:00",
-    "latest_checked_at": "2026-12-23T07:15:38+00:00",
+    "indexed_papers": 1667,
+    "matched_papers": 1618,
+    "unknown_papers": 49,
+    "oldest_checked_at": "2026-12-17T13:44:30.561413+00:00",
+    "latest_checked_at": "2026-12-23T18:09:03+00:00",
     "counting_rule": "Citations from all OpenAlex works. Maximum matched count across linked versions, not a sum. Unknown is not zero."
   },
   "author_counting_rule": "Each unique indexed paper counts once per credited name. Reversed names and punctuation are normalized; initials and ambiguous names are not automatically merged. Collaboration and incomplete author lists limit coverage.",
-  "generated_at": "2026-12-23T07:15:42.802121+00:00",
+  "generated_at": "2026-12-23T18:42:18.794659+00:00",
   "scope": "all_unique_indexed_papers",
-  "papers_sha256": "b90518bf4c1c39261ca73fbd6e63d08c3663200040a069684a56a693d18adaaf",
-  "source_records": 1692,
+  "papers_sha256": "d7d092f858533b878029fd9eab562147278175cc2ec1f0e659b0a3743fa0ae1f",
+  "source_records": 1701,
   "duplicate_records_merged": 34,
   "counting_method": "One paper per normalized label; labels are non-exclusive. Charts cover the complete index, independent of browsing filters.",
   "year_basis": "Earliest recorded publication date/year or arXiv identifier month. Unknown days are not inferred; bibliographic year is retained for citations.",
@@ -128137,8 +130636,8 @@
     "detector": "Source-bound full-text scope reviews override registered detectors and explicit title targets, retaining per-work provenance. Pending reviews preserve existing labels; names, affiliations and bibliography alone do not add a mission. They include simulations and discussion. Annual groups overlap; CE/ET counts each work once if it covers either CE or ET. Explicit human per-work counting decisions are a separate, non-generalizing override with authority and decision provenance.",
     "signal_type": "CBC can coexist with BBH, BNS or NSBH. Parent and subtype labels are not added together as distinct papers."
   },
-  "total_papers": 1658,
-  "relevant_papers": 1658,
+  "total_papers": 1667,
+  "relevant_papers": 1667,
   "relevance_rate": 1.0,
   "years": {
     "2006": 2,
@@ -128161,62 +130660,65 @@
     "2023": 192,
     "2024": 231,
     "2025": 238,
-    "2026": 316
+    "2026": 325
   },
   "research_objects": {
+    "mbhb": 4,
+    "binary_neutron_star": 16,
+    "gravitational_lensing": 7,
+    "binary_black_hole": 33,
+    "numerical_relativity": 1,
+    "massive_black_hole_binary": 4,
+    "multimessenger": 54,
+    "galactic_binary": 5,
+    "binary_black_hole_merger": 1,
     "simulated_gravitational_wave": 1,
     "neutron_star_black_hole_merger": 1,
-    "binary_black_hole_merger": 1,
     "emri": 22,
     "binary_black_holes": 29,
+    "tidal_deformability": 2,
     "neutron_star_equation_of_state": 3,
     "mass_radius_relation": 1,
-    "binary_neutron_star": 14,
-    "tidal_deformability": 1,
-    "massive_black_hole_binary": 2,
-    "galactic_binary": 3,
     "detector_data": 399,
-    "bbh": 253,
     "gw_signals": 731,
+    "bbh": 253,
     "qnm": 13,
     "instrumental_glitch": 1,
-    "binary_black_hole": 31,
     "gravitational_wave_signal": 4,
-    "astrophysical_sources": 391,
     "lisa_data": 1,
+    "astrophysical_sources": 391,
     "gravitational_waveforms": 1,
     "compact_binary_coalescence": 74,
-    "gravitational_wave_strain_data": 1,
     "binary_neutron_star_mergers": 1,
     "detector_noise_characterization": 1,
+    "gravitational_wave_strain_data": 1,
     "neutron_star_black_hole": 6,
-    "compact_binary_coalescences": 9,
     "gravitational_wave_events": 1,
+    "compact_binary_coalescences": 9,
     "cbc": 79,
-    "multimessenger": 53,
     "bns": 98,
-    "pta": 9,
-    "cw": 29,
     "sgwb": 26,
-    "galaxy_merger": 1,
+    "cw": 29,
+    "pta": 9,
     "smbh": 1,
+    "galaxy_merger": 1,
     "pbh": 10,
     "detector_noise": 66,
-    "phenomenological_waveforms": 1,
-    "effective_one_body_waveforms": 1,
-    "numerical_relativity_surrogates": 1,
     "binary_black_hole_waveforms": 2,
+    "phenomenological_waveforms": 1,
+    "numerical_relativity_surrogates": 1,
+    "effective_one_body_waveforms": 1,
     "black_hole_remnant": 1,
     "population": 108,
-    "glitch": 37,
     "general": 49,
+    "glitch": 37,
     "compact_binary": 15,
     "black_holes": 4,
     "kilonova": 3,
     "gw_counterpart": 1,
     "glitch_transients": 1,
-    "neutron_stars": 19,
     "cosmology": 45,
+    "neutron_stars": 19,
     "compact_binary_waveforms": 1,
     "imbh": 9,
     "binary_neutron_stars": 10,
@@ -128224,28 +130726,27 @@
     "lensed": 11,
     "detector_characterization": 191,
     "continuous_gravitational_waves": 2,
+    "neutron_star": 9,
     "accreting_binary": 1,
-    "neutron_star": 8,
     "mbhbs": 8,
     "nsbh": 35,
-    "equation_of_state": 5,
     "proto_neutron_star": 1,
     "core_collapse_supernova_gravitational_waves": 1,
+    "equation_of_state": 6,
     "time_series": 1,
     "continuous_waves": 2,
     "gw_detectors": 4,
-    "white_dwarf_binary": 1,
     "ultra_compact_binary": 1,
+    "white_dwarf_binary": 1,
     "am_cvn_binary": 1,
     "gw_populations": 1,
     "tests_of_gravity": 1,
+    "strain_data": 1,
     "glitches": 7,
     "transient_noise": 1,
-    "strain_data": 1,
     "compact_binary_populations": 2,
-    "gravitational_lensing": 6,
-    "mbhb": 2,
     "lower_mass_gap": 1,
+    "ringdown": 1,
     "core_collapse_supernova": 2,
     "detector_glitches": 1,
     "gravitational_wave_detectors": 8,
@@ -128274,8 +130775,8 @@
     "third_generation_gravitational_wave_detectors": 1,
     "intermediate_mass_ratio_inspirals": 1,
     "dark_matter": 2,
-    "space_based_gravitational_waves": 1,
     "stellar_mass_binary_black_holes": 1,
+    "space_based_gravitational_waves": 1,
     "extreme_mass_ratio_inspiral": 3,
     "quark_stars": 1,
     "thin_film": 1,
@@ -128311,13 +130812,20 @@
     "eos": 1
   },
   "task_types": {
+    "multi_source_inference": 1,
+    "parameter_estimation": 780,
+    "denoising": 106,
+    "waveform_modeling": 52,
+    "simulation": 79,
+    "initial_data_generation": 1,
+    "foreground_subtraction": 3,
+    "detection": 640,
+    "sky_localization": 10,
+    "counterpart_identification": 3,
     "bayesian_inference": 2,
-    "parameter_estimation": 773,
+    "source_separation": 3,
     "population_inference": 62,
     "model_selection": 9,
-    "detection": 638,
-    "sky_localization": 9,
-    "foreground_subtraction": 2,
     "detector_characterization": 19,
     "modeling": 142,
     "noise_mitigation": 7,
@@ -128325,23 +130833,19 @@
     "signal_detection": 33,
     "early_warning": 3,
     "review": 31,
-    "waveform_modeling": 51,
-    "denoising": 105,
     "noise_characterization": 40,
-    "bias_quantification": 1,
     "waveform_validation": 2,
+    "bias_quantification": 1,
     "data_analysis": 189,
     "surrogate_modeling": 3,
-    "simulation": 78,
     "data_augmentation": 5,
-    "gravitational_lensing": 1,
     "theoretical_modeling": 1,
+    "gravitational_lensing": 1,
     "mathematical_reasoning": 1,
-    "counterpart_identification": 2,
     "signal_reconstruction": 7,
     "computational_acceleration": 1,
-    "population_modeling": 4,
     "density_estimation": 30,
+    "population_modeling": 4,
     "equation_of_state_inference": 3,
     "anomaly_detection": 128,
     "data_quality": 137,
@@ -128349,6 +130853,7 @@
     "detector_control": 4,
     "parameter_inference": 1,
     "glitch_classification": 10,
+    "reconstruction": 2,
     "noise_subtraction": 2,
     "multi_messenger_inference": 1,
     "candidate_ranking": 2,
@@ -128356,8 +130861,8 @@
     "environmental_effects": 1,
     "tests_of_general_relativity": 5,
     "tidal_resonance_classification": 1,
-    "model_validation": 3,
     "feature_extraction": 1,
+    "model_validation": 3,
     "population": 2,
     "characterization": 3,
     "source_property_estimation": 1,
@@ -128370,8 +130875,8 @@
     "source_localization": 9,
     "eccentricity_measurement": 1,
     "dimensionality_reduction": 4,
-    "template_placement": 1,
     "waveform_representation": 1,
+    "template_placement": 1,
     "remnant_classification": 1,
     "tests_of_gravity": 4,
     "binary_evolution": 1,
@@ -128389,7 +130894,6 @@
     "astrophysical_interpretation": 1,
     "evidence_estimation": 1,
     "computational_cost_assessment": 1,
-    "source_separation": 2,
     "population_forecasting": 1,
     "detectability_estimation": 1,
     "selection_effects": 2,
@@ -128408,8 +130912,8 @@
     "localization": 1,
     "posterior_estimation": 1,
     "detector_design": 1,
-    "candidate_classification": 3,
     "glitch_identification": 1,
+    "candidate_classification": 3,
     "likelihood_acceleration": 1,
     "deglitching": 4,
     "noise_reduction": 1,
@@ -128418,7 +130922,6 @@
     "noise_simulation": 1,
     "glitch_detection": 1,
     "sensitivity_forecasting": 1,
-    "reconstruction": 1,
     "noise_classification": 8,
     "model_calibration": 1,
     "turbulence_modeling": 1,
@@ -128431,8 +130934,8 @@
     "noise_modeling": 2,
     "candidate_validation": 1,
     "data_selection": 1,
-    "frequency_tracking": 3,
     "education": 1,
+    "frequency_tracking": 3,
     "sensitivity_estimation": 1,
     "data_labeling": 1,
     "function_reconstruction": 1,
@@ -128440,54 +130943,59 @@
     "regression": 1,
     "counterpart_search": 2,
     "gravity_tests": 1,
-    "equation_of_state": 1,
     "hypothesis_testing": 1,
+    "equation_of_state": 1,
     "pattern_recognition": 1,
-    "wave_equation_solution": 1,
     "mode_spectrum_estimation": 1,
+    "wave_equation_solution": 1,
     "source_formation": 1
   },
   "model_types": {
-    "residual_network": 8,
-    "neural_spline_flow": 5,
-    "normalizing_flow": 199,
-    "transformer": 63,
+    "transformer": 64,
+    "multilayer_perceptron": 3,
+    "normalizing_flow": 204,
+    "continuous_normalizing_flow": 1,
+    "state_space_models": 2,
+    "deep_learning": 3,
+    "sinusoidal_network": 1,
+    "feedforward_neural_network": 3,
+    "physics_informed_neural_network": 17,
+    "deep_operator_network": 1,
+    "yolo": 3,
+    "neural_spline_flow": 7,
+    "cnn": 451,
+    "residual_network": 9,
+    "neural_network": 185,
     "adaptive_kde": 5,
     "masked_autoregressive_flow": 2,
     "gmm": 34,
-    "yolo": 2,
-    "cnn": 450,
     "kde": 9,
     "mlp": 99,
     "agent": 9,
     "llm": 16,
     "greedy_regression": 2,
-    "knn": 10,
     "xgboost": 19,
-    "neural_network": 184,
+    "knn": 10,
     "neural_posterior_estimator": 1,
-    "coupling_layers": 1,
     "rational_quadratic_splines": 1,
+    "coupling_layers": 1,
     "mixture_of_experts": 5,
-    "state_space_models": 1,
-    "feedforward_neural_network": 2,
     "nflow": 18,
-    "diffusion": 7,
     "ann": 19,
+    "diffusion": 8,
     "ea": 22,
-    "symbolic_regression": 13,
     "genetic_programming": 7,
+    "symbolic_regression": 13,
     "lstm": 6,
     "gaussian_mixture": 58,
     "other": 167,
     "gan": 22,
     "svd": 9,
     "dilated_cnn": 15,
-    "random_forest": 51,
+    "random_forest": 52,
     "gaussian_process": 62,
     "machine_learning": 118,
     "classical_ml": 38,
-    "physics_informed_neural_network": 16,
     "autoencoder": 57,
     "ensemble": 83,
     "foundation": 2,
@@ -128499,8 +131007,8 @@
     "graph_neural_network": 5,
     "resnet": 60,
     "hidden_markov_model": 35,
-    "quantum_neural_network": 1,
     "rnn_lstm": 57,
+    "quantum_neural_network": 1,
     "svm": 27,
     "gradient_boosting": 9,
     "bidirectional_gru": 1,
@@ -128526,7 +131034,6 @@
     "tsne": 5,
     "dictionary_learning": 11,
     "nearest_neighbors": 13,
-    "multilayer_perceptron": 1,
     "naive_bayes": 4,
     "attention_unet": 1,
     "delaunay_density": 1,
@@ -128562,7 +131069,6 @@
     "kan": 2,
     "gru": 4,
     "vgg": 2,
-    "deep_learning": 2,
     "xception": 2,
     "linear_regression": 2,
     "gaussian_mixture_model": 3,
@@ -128586,33 +131092,37 @@
     "hierarchical_clustering": 1
   },
   "inference_methods": {
-    "importance_sampling": 16,
-    "sbi": 64,
+    "sbi": 66,
+    "nested_sampling": 60,
+    "neural_importance_sampling": 1,
+    "flow_matching": 6,
+    "gibbs_sampling": 2,
+    "regression": 3,
+    "physics_informed_training": 1,
+    "matched_filtering": 11,
+    "bayesian_inference": 385,
+    "mcmc": 39,
+    "fisher_matrix": 4,
+    "importance_sampling": 18,
     "neural_posterior_estimation": 39,
-    "nested_sampling": 58,
-    "mcmc": 38,
+    "maximum_likelihood": 6,
     "bayesian_hierarchical_inference": 4,
-    "bayesian_inference": 383,
     "hierarchical_inference": 24,
     "supervised": 5,
-    "maximum_likelihood": 5,
-    "reversible_jump_mcmc": 2,
     "metropolis_hastings": 1,
+    "reversible_jump_mcmc": 2,
     "fine_tuning": 1,
     "zero_shot_learning": 1,
-    "gpu_accelerated_sampling": 1,
     "sequential_monte_carlo": 6,
+    "gpu_accelerated_sampling": 1,
     "parallel_sampling": 1,
     "amortized_inference": 4,
     "binary_classification": 1,
     "likelihood_interpolation": 2,
-    "flow_matching": 5,
     "fisher_information": 5,
     "denoising_score_matching": 2,
-    "matched_filtering": 9,
     "viterbi_algorithm": 2,
     "neural_model_comparison": 1,
-    "fisher_matrix": 3,
     "prior_adaptation": 1,
     "density_estimation": 21,
     "adaptive_signal_processing": 1,
@@ -128641,8 +131151,8 @@
     "signal_decomposition": 1,
     "unsupervised": 11,
     "federated_bayesian_inference": 1,
-    "kalman_smoothing": 1,
     "kalman_filtering": 1,
+    "kalman_smoothing": 1,
     "hmc": 1,
     "intrinsic_conditional_autoregressive_population_inference": 1,
     "bayesian_model_averaging": 2,
@@ -128658,9 +131168,9 @@
     "citizen_science_annotation": 1,
     "adaptive_scattering_characterization": 1,
     "model_selection": 1,
-    "reduced_order_quadrature": 1,
-    "relative_binning": 1,
     "multibanding": 1,
+    "relative_binning": 1,
+    "reduced_order_quadrature": 1,
     "adaptive_noise_cancellation": 1,
     "detector_frame_population_inference": 1,
     "polynomial_surrogate_regression": 1,
@@ -128684,21 +131194,19 @@
     "nonparametric_density_estimation": 1,
     "basis_pursuit": 1,
     "lasso": 1,
-    "numerical_relativity": 3,
     "gravitational_self_force": 1,
+    "numerical_relativity": 3,
     "transdimensional_mcmc": 1,
     "linear_subtraction": 1,
     "prior_modeling": 1,
-    "regression": 2,
     "regularized_regression": 1,
     "numerical_simulation": 1,
     "bayesian_localization": 1,
     "nonparametric_inference": 1,
     "gaussian_process_regression": 2,
-    "glitch_classification": 1,
     "learned_noise_prediction": 1,
+    "glitch_classification": 1,
     "quantum_amplitude_amplification": 1,
-    "gibbs_sampling": 1,
     "viterbi_decoding": 1,
     "likelihood_emulation": 1,
     "state_space_identification": 1,
@@ -128713,43 +131221,44 @@
     "semiparametric_psd_estimation": 1
   },
   "detectors": {
+    "lisa": 112,
+    "taiji": 35,
     "ligo_livingston": 11,
     "ligo_hanford": 11,
-    "virgo": 234,
-    "lisa": 108,
+    "virgo": 235,
+    "ligo": 441,
     "kagra": 99,
-    "ligo": 439,
     "cosmic_explorer": 14,
     "einstein_telescope": 38,
     "pta": 38,
-    "taiji": 34,
     "nanograv": 1,
     "lvk": 4,
-    "tianqin": 23,
+    "tianqin": 24,
     "generic": 261,
     "ligo_india": 1,
     "simulated_pta": 1,
-    "axis": 1,
     "castor": 1,
+    "axis": 1,
     "decigo": 1,
     "taiji_1": 1
   },
   "signal_types": {
+    "mbhb": 46,
+    "simulated": 6,
+    "bns": 116,
+    "lensed": 12,
+    "bbh": 405,
+    "galactic_binary": 15,
     "cbc": 312,
     "emri": 31,
-    "bbh": 403,
     "binary_neutron_star_coalescence": 1,
-    "bns": 113,
-    "mbhb": 41,
-    "simulated": 1,
-    "galactic_binary": 13,
-    "glitch": 115,
     "burst": 57,
-    "ringdown": 18,
+    "glitch": 115,
+    "ringdown": 19,
     "gravitational_wave_strain": 1,
     "simulated_signal": 1,
-    "simulated_injection": 5,
     "observational_data": 1,
+    "simulated_injection": 5,
     "simulated_gw_injections": 1,
     "real_detector_noise": 1,
     "nsbh": 21,
@@ -128763,7 +131272,6 @@
     "stochastic_gw_background": 1,
     "quasi_monochromatic": 1,
     "real_candidate": 1,
-    "lensed": 11,
     "o4a_candidates": 1
   },
   "year_range": [
@@ -128773,23 +131281,23 @@
   "unknown_year": 0,
   "label_coverage": {
     "research_objects": {
-      "labeled": 1631,
+      "labeled": 1640,
       "unlabeled": 27
     },
     "task_types": {
-      "labeled": 1634,
+      "labeled": 1643,
       "unlabeled": 24
     },
     "model_types": {
-      "labeled": 1519,
+      "labeled": 1528,
       "unlabeled": 139
     },
     "detector": {
-      "labeled": 868,
-      "unlabeled": 790
+      "labeled": 875,
+      "unlabeled": 792
     },
     "signal_type": {
-      "labeled": 946,
+      "labeled": 955,
       "unlabeled": 712
     }
   },
@@ -129172,54 +131680,58 @@
       "computational_acceleration": 1,
       "continuous_wave_search": 1,
       "cosmological_inference": 1,
-      "counterpart_identification": 1,
+      "counterpart_identification": 2,
       "data_analysis": 29,
       "data_augmentation": 2,
       "data_quality": 10,
       "data_quality_assessment": 1,
-      "denoising": 11,
+      "denoising": 12,
       "density_estimation": 3,
-      "detection": 88,
+      "detection": 90,
       "detector_characterization": 5,
       "detector_control": 2,
       "early_warning": 2,
       "environmental_effects": 1,
       "equation_of_state_inference": 1,
       "feature_extraction": 1,
-      "foreground_subtraction": 2,
+      "foreground_subtraction": 3,
       "generation": 10,
       "glitch_classification": 1,
       "glitch_rejection": 1,
       "gravitational_lensing": 1,
+      "initial_data_generation": 1,
       "mathematical_reasoning": 1,
       "model_selection": 4,
       "model_validation": 1,
       "modeling": 37,
       "multi_messenger_inference": 1,
+      "multi_source_inference": 1,
       "noise_characterization": 7,
       "noise_mitigation": 2,
       "noise_subtraction": 1,
       "numerical_relativity": 1,
-      "parameter_estimation": 164,
+      "parameter_estimation": 171,
       "parameter_inference": 1,
       "population": 1,
       "population_analysis": 1,
       "population_inference": 18,
       "population_modeling": 1,
+      "reconstruction": 1,
       "review": 5,
       "signal_detection": 3,
       "signal_reconstruction": 1,
-      "simulation": 20,
-      "sky_localization": 4,
+      "simulation": 21,
+      "sky_localization": 5,
       "source_count_inference": 1,
       "source_localization": 1,
       "source_property_estimation": 1,
+      "source_separation": 1,
       "surrogate_modeling": 1,
       "tests_of_general_relativity": 2,
       "theoretical_modeling": 1,
       "tidal_resonance_classification": 1,
       "uncertainty_quantification": 2,
-      "waveform_modeling": 16,
+      "waveform_modeling": 17,
       "waveform_validation": 1
     }
   },
@@ -129651,12 +132163,12 @@
       "am_cvn_binary": 1,
       "astrophysical_sources": 36,
       "bbh": 49,
-      "binary_black_hole": 6,
+      "binary_black_hole": 8,
       "binary_black_hole_merger": 1,
       "binary_black_hole_mergers": 1,
       "binary_black_hole_waveforms": 1,
       "binary_black_holes": 10,
-      "binary_neutron_star": 6,
+      "binary_neutron_star": 8,
       "binary_neutron_star_mergers": 1,
       "binary_neutron_stars": 4,
       "black_hole": 1,
@@ -129683,14 +132195,14 @@
       "detector_noise_characterization": 1,
       "effective_one_body_waveforms": 1,
       "emri": 7,
-      "equation_of_state": 2,
-      "galactic_binary": 1,
+      "equation_of_state": 3,
+      "galactic_binary": 3,
       "galaxy_merger": 1,
       "general": 16,
       "glitch": 9,
       "glitch_transients": 1,
       "glitches": 1,
-      "gravitational_lensing": 2,
+      "gravitational_lensing": 3,
       "gravitational_wave_catalogs": 1,
       "gravitational_wave_detectors": 1,
       "gravitational_wave_events": 1,
@@ -129709,17 +132221,18 @@
       "lisa_data": 1,
       "lower_mass_gap": 1,
       "mass_radius_relation": 1,
-      "massive_black_hole_binary": 1,
-      "mbhb": 1,
+      "massive_black_hole_binary": 3,
+      "mbhb": 3,
       "mbhbs": 3,
-      "multimessenger": 13,
-      "neutron_star": 2,
+      "multimessenger": 14,
+      "neutron_star": 3,
       "neutron_star_black_hole": 4,
       "neutron_star_black_hole_merger": 1,
       "neutron_star_equation_of_state": 1,
       "neutron_stars": 5,
       "ns": 1,
       "nsbh": 4,
+      "numerical_relativity": 1,
       "numerical_relativity_surrogates": 1,
       "pbh": 3,
       "phenomenological_waveforms": 1,
@@ -129727,12 +132240,13 @@
       "proto_neutron_star": 1,
       "pta": 2,
       "qnm": 5,
+      "ringdown": 1,
       "sgwb": 8,
       "simulated_gravitational_wave": 1,
       "smbh": 1,
       "strain_data": 1,
       "tests_of_gravity": 1,
-      "tidal_deformability": 1,
+      "tidal_deformability": 2,
       "time_series": 1,
       "transient_noise": 1,
       "ultra_compact_binary": 1,
@@ -130204,6 +132718,7 @@
       "nearest_neighbors": 3,
       "neural_network": 24,
       "neural_posterior_and_likelihood": 1,
+      "neural_spline_flow": 1,
       "nflow": 3,
       "nonparametric_density": 1,
       "normalizing_flow": 37,
@@ -130211,7 +132726,7 @@
       "particle_swarm_optimization": 1,
       "pca": 2,
       "physics_informed_neural_network": 3,
-      "random_forest": 8,
+      "random_forest": 9,
       "resnet": 8,
       "rnn_lstm": 5,
       "siamese_network": 1,
@@ -130241,19 +132756,22 @@
       "autoencoder": 9,
       "bidirectional_gru": 1,
       "classical_ml": 10,
-      "cnn": 63,
+      "cnn": 64,
       "cnn_transformer": 1,
       "complex_valued_cnn": 1,
+      "continuous_normalizing_flow": 1,
       "coupling_layers": 1,
       "cvae": 2,
+      "deep_learning": 1,
+      "deep_operator_network": 1,
       "dendritic_neural_network": 1,
       "differential_evolution": 1,
-      "diffusion": 5,
+      "diffusion": 6,
       "diffusion_transformer": 1,
       "dilated_cnn": 2,
       "ea": 5,
       "ensemble": 10,
-      "feedforward_neural_network": 2,
+      "feedforward_neural_network": 3,
       "flow_matching": 1,
       "foundation": 2,
       "gan": 4,
@@ -130275,42 +132793,44 @@
       "masked_autoregressive_flow": 2,
       "mixture_of_experts": 3,
       "mlp": 16,
-      "neural_network": 36,
+      "multilayer_perceptron": 2,
+      "neural_network": 37,
       "neural_posterior_estimator": 1,
-      "neural_spline_flow": 5,
+      "neural_spline_flow": 6,
       "nflow": 11,
       "nonparametric_density": 1,
-      "normalizing_flow": 65,
+      "normalizing_flow": 70,
       "other": 29,
       "particle_swarm_optimization": 2,
       "pca": 1,
-      "physics_informed_neural_network": 6,
+      "physics_informed_neural_network": 7,
       "quantum_neural_network": 1,
       "random_forest": 7,
       "rational_quadratic_splines": 1,
-      "residual_network": 5,
+      "residual_network": 6,
       "resnet": 7,
       "rf": 1,
       "rnn_lstm": 4,
       "rom": 2,
+      "sinusoidal_network": 1,
       "skew_t_mixture": 1,
       "spectral_pinn": 1,
       "spline_density": 1,
-      "state_space_models": 1,
+      "state_space_models": 2,
       "svd": 3,
       "svm": 1,
       "symbolic_regression": 4,
       "transfer_learning": 1,
-      "transformer": 26,
+      "transformer": 27,
       "unet": 3,
       "vae": 5,
       "wavenet": 1,
       "xgboost": 4,
-      "yolo": 1
+      "yolo": 2
     }
   },
   "date_precision": {
-    "day": 1482,
+    "day": 1491,
     "year": 174,
     "month": 2
   },
@@ -130320,29 +132840,28 @@
     "arxiv_overlap_days": 2,
     "arxiv_primary_source": "oai_pmh",
     "decisions": {
-      "excluded": 1153,
-      "included": 6,
-      "duplicate": 9,
-      "hold": 20
+      "excluded": 1164,
+      "included": 12,
+      "duplicate": 12
     },
     "feed_from": "2026-12-18",
     "feed_records": 1188,
     "model": "claude-opus-5-5",
     "oai_response_date": "2026-12-23T05:51:31Z",
     "publication_as_of": "2026-12-23",
-    "publication_checked": 2253,
-    "publication_checked_at": "2026-12-23T07:14:56+00:00",
+    "publication_checked": 2262,
+    "publication_checked_at": "2026-12-23T18:42:13+00:00",
     "publication_request_errors": 0,
-    "publication_unresolved": 479,
+    "publication_unresolved": 487,
     "source_latest_submission": "2026-12-22T18:59:55Z"
   },
   "processing_coverage": {
     "schema": 1,
-    "checked_at": "2026-12-23T07:15:44+00:00",
-    "library_records": 2253,
-    "indexed_unique_papers": 1658,
+    "checked_at": "2026-12-23T18:42:20+00:00",
+    "library_records": 2262,
+    "indexed_unique_papers": 1667,
     "counts": {
-      "indexed": 1658,
+      "indexed": 1667,
       "excluded_with_analysis": 561,
       "indexed_alias": 34
     },
