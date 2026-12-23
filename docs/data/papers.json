@@ -105403,6 +105403,910 @@
     "bibtex": "@article{arxiv:2601.17882v1,\n  title = {SiGMa-Net II: Distinguishing Binary Black Holes from Glitches},\n  author = {Soorya Narayan and Anupreeta More and Sunil Choudhary and Sudhagar Suyamprakasam and Sukanta Bose},\n  year = {2026},\n  eprint = {2601.17882v1},\n  archivePrefix = {arXiv}\n}"
   },
   {
+    "entry_id": "arxiv:2601.13857",
+    "title": "Residual neural likelihood estimation and its application to gravitational-wave astronomy",
+    "authors": [
+      "Mattia Emma",
+      "Gregory Ashton"
+    ],
+    "author_names": [
+      "Mattia Emma",
+      "Gregory Ashton"
+    ],
+    "year": 2026,
+    "date": "2026-01-20",
+    "abstract": "Simulation-based inference provides a powerful framework for Bayesian inference when the likelihood is analytically intractable or computationally prohibitive. By leveraging machine-learning techniques and neural density estimators, it enables flexible likelihood or posterior modeling directly from simulations. We introduce residual neural likelihood estimation (RNLE), a modification of neural likelihood estimation (NLE) that learns the likelihood of non-Gaussian noise in gravitational-wave detector data. Exploiting the additive structure of the signal and noise generation processes, RNLE directly models the noise distribution, substantially reducing the number of simulations required for accurate parameter estimation and improving robustness to realistic noise artifacts. The performance of RNLE is demonstrated using a toy model, simulated gravitational-wave signals, and real detector noise from ground based interferometers. In the presence of loud non-Gaussian transients, we find that RNLE can improve robustness of parameter recovery when trained on appropriately constructed datasets. We further assess the stability of the method by quantifying the variability introduced by retraining the conditional density estimator on statistically identical datasets with different optimization seeds, referred to as training noise, and investigate evidence-weighted combinations of independently trained RNLE realizations as a diagnostic of this variability. An implementation of RNLE is publicly available in the SBILBY package, enabling its deployment within gravitational-wave astronomy and a broad range of scientific applications requiring flexible, simulation-based likelihood estimation.",
+    "arxiv_id": "2601.13857",
+    "doi": "10.1103/f5df-cxyg",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2601.13857",
+        "doi": "10.1103/f5df-cxyg",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2601.13857",
+        "title": "RNLE: Residual neural likelihood estimation and its application to gravitational-wave astronomy"
+      }
+    ],
+    "url": "https://arxiv.org/abs/2601.13857",
+    "journal": "Physical Review D",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": "124064",
+      "checked_at": "2026-12-23T19:23:05+00:00",
+      "date": "2026-06-22",
+      "dates": {
+        "published": "2026-06-22",
+        "published-online": "2026-06-22"
+      },
+      "doi": "10.1103/f5df-cxyg",
+      "identity_basis": "doi_title_author",
+      "issue": "12",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/f5df-cxyg",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "113",
+      "year": 2026
+    },
+    "is_relevant": true,
+    "relevance_confidence": 0.99,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Emma and Ashton train a masked autoregressive flow on detector noise and use its density on waveform residuals to infer binary black hole parameters. They test this method on simulated signals in Gaussian noise and recorded LIGO strain.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A masked autoregressive flow estimates the density of noise conditioned on an auxiliary scale. At each nested sampling step the trained network scores the residual obtained by subtracting a modeled waveform.",
+      "gw_connection": "Recover parameters of simulated binary black hole signals and examine chirp mass recovery near transient artifacts in recorded LIGO noise.",
+      "limitations": [
+        "The measured noise studies vary only chirp mass among the signal parameters. The signals are injections. Real event performance and independence remain unverified.",
+        "The deposited full parameter example differs from the printed spin angles, declination, chirp mass prior and training budget. The archived reference strain supports an aligned injection.",
+        "The released sampling comparison uses natural logarithms on an axis labeled in bits. Injection metadata also differ between comparison groups.",
+        "The scripts and posterior files support the method identification. Reproduction of the neural training environment and the full reported analysis remains unverified."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-23T19:16:32+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+        "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+        "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+        "pdf_pages": 29
+      },
+      "evidence": [
+        {
+          "purpose": "Physical target of the density estimator.",
+          "pdf_page": 1,
+          "quote": "introduce residual neural likelihood estimation (RNLE), a modification of neural likelihood estimation\n(NLE) that learns the likelihood of non-Gaussian noise in gravitational-wave detector data."
+        },
+        {
+          "purpose": "Noise training and waveform subtraction are the central method.",
+          "pdf_page": 3,
+          "quote": "The likelihood is obtained by training the conditional density\nestimator exclusively on noise realizations. For each like-\nlihood evaluation, a waveform approximant realization is\nsubtracted from the observed data, and the neural likelihood\nis evaluated on the resulting residuals."
+        },
+        {
+          "purpose": "The paper identifies the implementation and package.",
+          "pdf_page": 5,
+          "quote": "We employ the SBI package’s implementation of NLE to\nconstruct the RNLE algorithm, which we implement within\nthe newly developed SBILBY framework [116]."
+        },
+        {
+          "purpose": "Explicit MAF choice.",
+          "pdf_page": 5,
+          "quote": "Therefore, throughout this work, we employ the\nmasked autoregressive flow (MAF) as the conditional\ndensity estimator [122]."
+        },
+        {
+          "purpose": "Structure of the autoregressive transforms.",
+          "pdf_page": 5,
+          "quote": "a stack of five autore-\ngressive flow transforms, each parametrized by a masked\nautoencoder for distribution estimation network [125] with\ntwo hidden layers of 50 units and rectified linear unit\nactivation functions [126]."
+        },
+        {
+          "purpose": "The likelihood is evaluated inside nested sampling.",
+          "pdf_page": 5,
+          "quote": "For sampling, we employ DYNESTY. At each like-\nlihood evaluation, we subtract a realization of the model\nmðϑÞ, with ϑ drawn from the prior, from the analyzed data,\nand evaluate the likelihood on the resulting residuals"
+        },
+        {
+          "purpose": "Training defaults and validation stopping condition.",
+          "pdf_page": 5,
+          "quote": "including a training batch size of 50 and a\nvalidation fraction of 0.1. The number of epochs is not\nfixed in advance, and training is terminated automatically\nby the package’s early-stopping criterion when the vali-\ndation loss fails to improve for 20 epochs."
+        },
+        {
+          "purpose": "Scoring the whitened candidate residual.",
+          "pdf_page": 8,
+          "quote": "subsequently subtracted from the whitened time-domain\nobservation. The resulting residual time series is then\npassed to the likelihood for evaluation."
+        },
+        {
+          "purpose": "Figure 8 includes three BBH injections.",
+          "pdf_page": 12,
+          "quote": "Comparison of violin plots for the 10-,11-, and 15-dimensional posterior distributions obtained with the RNLE and Whittle\nlikelihood, in orange and blue, respectively. These were obtained from a precessing BBH merger with a resticted sampling parameter\nspace, an aligned-spin BBH merger signal, and a precessing BBH signal sampling in the full parameter space, respectively. In all cases\nthe GW signal was injected into colored Gaussian noise."
+        },
+        {
+          "purpose": "H1 and L1 in the two-detector simulation.",
+          "pdf_page": 13,
+          "quote": "11D\naligned-spin BBH system using simulated data from the\nHanford and Livingston detectors. In this configuration,\nseparate conditional density estimators are trained for each\ndetector using disjoint simulation sets"
+        },
+        {
+          "purpose": "Figure 9 instrument and date.",
+          "pdf_page": 14,
+          "quote": "from the Hanford detector around 2∶00 a.m. UTC on 10 August 2019"
+        },
+        {
+          "purpose": "BBH injected in measured noise.",
+          "pdf_page": 14,
+          "quote": "For the test observation, we inject the same aligned-spin\nBBH merger used in Sec. V into a segment excluded from\nthe training set."
+        },
+        {
+          "purpose": "Vary chirp mass only.",
+          "pdf_page": 14,
+          "quote": "The left panel of Fig. 10 presents the two\nlikelihoods as a function of the chirp mass, holding all other\nparameters fixed."
+        },
+        {
+          "purpose": "Hanford segment selection.",
+          "pdf_page": 15,
+          "quote": "we\nanalyze data from the LIGO Hanford observatory (LHO)\nduring the second half of the third observing run (O3b)"
+        },
+        {
+          "purpose": "Class and site for the selected artifacts.",
+          "pdf_page": 17,
+          "quote": "Koi fish glitches, which correspond to the glitches analyzed in this study. Bottom panels: Time-\nfrequency plot of 1 second of data from the Hanford detector"
+        },
+        {
+          "purpose": "H1 blip during O2.",
+          "pdf_page": 18,
+          "quote": "a blip glitch observed in the\nLHO detector during the second observing run (O2)\nobserving run at GPS time 1165578732.45"
+        },
+        {
+          "purpose": "Bayesian evidence weighting can favor a biased result.",
+          "pdf_page": 22,
+          "quote": "the selected realization is not always the most accurate: in\nrows C and D, clearly biased posteriors receive the highest\nweight."
+        },
+        {
+          "purpose": "Lack of a ready recipe for real events.",
+          "pdf_page": 23,
+          "quote": "analyses do not allow for a deployment-ready prescription\nfor real-event inference in non-Gaussian data."
+        },
+        {
+          "purpose": "Release use in this journal edition.",
+          "pdf_page": 24,
+          "quote": "The data that support the findings of this article are\nopenly available [138]."
+        },
+        {
+          "purpose": "Named software version.",
+          "pdf_page": 28,
+          "quote": "[116] M. Emma and G. Ashton, SBILBY: Residual neural like-\nlihood evaluation for gravitational-wave inference (2026),\nPython package. Installable via pip: pip install\nsbilby==0.0.1 https://pypi.org/project/sbilby/."
+        },
+        {
+          "purpose": "Journal-linked deposit.",
+          "pdf_page": 29,
+          "quote": "[138] M. Emma and G. Ashton, Scripts for: “RNLE: Residual\nneural\nlikelihood\nestimation\nand\nits\napplication\nto\ngravitational-wave astronomy” (2026) 10.5281/zenodo\n.19353018."
+        },
+        {
+          "purpose": "Collaboration background.",
+          "pdf_page": 1,
+          "quote": "LIGO-Virgo-KAGRA (LVK)\nCollaboration [2–4] has reported the observation of hun-\ndreds of additional compact binary coalescence events [5]."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "binary_black_hole",
+        "glitch"
+      ],
+      "task_types": [
+        "parameter_estimation"
+      ],
+      "model_types": [
+        "normalizing_flow"
+      ],
+      "inference_methods": [
+        "simulation_based_inference",
+        "neural_likelihood_estimation",
+        "nested_sampling"
+      ]
+    },
+    "registered_models": {},
+    "summary": "A masked autoregressive flow learns the distribution of detector noise and scores the residual left after subtracting a candidate gravitational waveform. The authors use this likelihood to infer binary black hole parameters. Tests in recorded LIGO noise show that the training data and the timing of glitches can change the recovered chirp mass.",
+    "detector": [
+      "ligo"
+    ],
+    "signal_type": [
+      "bbh",
+      "glitch",
+      "simulated_injection"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "bbh",
+        "source": "registered_signal_type",
+        "value": "binary_black_hole"
+      },
+      {
+        "signal": "simulated_injection",
+        "source": "registered_signal_type",
+        "value": "simulated_injection"
+      },
+      {
+        "signal": "bbh",
+        "source": "registered_research_object",
+        "value": "binary_black_hole"
+      },
+      {
+        "signal": "glitch",
+        "source": "registered_research_object",
+        "value": "glitch"
+      }
+    ],
+    "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-01-20",
+    "arxiv_date_source": "https://arxiv.org/abs/2601.13857v1",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 113, 12, 124064",
+    "validation_type": "simulated_injection",
+    "experiment_type": [
+      "other",
+      "simulated_injection"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "waveform_family": "unverified",
+      "tuning_data": "unverified"
+    },
+    "validation_source": {
+      "version": "doi:10.1103/f5df-cxyg:version-of-record",
+      "url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "other",
+        "name": "Sine Gaussian control",
+        "evaluation_data": "A synthetic pulse in white Gaussian noise. The residual estimator learns noise and the ordinary estimator learns the data distribution.",
+        "metrics": "The paper compares marginal posterior divergences against an analytic Gaussian likelihood and reports evaluation times.",
+        "denominator": "The restricted and full toy problems have two and four sampled quantities including the noise scale. This test uses no detector data.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Chirp mass in colored noise",
+        "evaluation_data": "An IMRPhenomPv2 injection in simulated colored Gaussian noise.",
+        "metrics": "The paper reports agreement with the reference posterior under its divergence criterion. The nuisance scale is separate from the mass.",
+        "denominator": "Only chirp mass varies among the signal parameters. Figure 4 uses 3000 noise simulations and a Whittle reference.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Gaussian training size and computational cost",
+        "evaluation_data": "The simulated chirp mass example at varying training budgets.",
+        "metrics": "Figure 5 compares marginal divergence and training time. The paper reports a higher total cost than Whittle sampling.",
+        "denominator": "The figure uses five repeats of training and sampling at each setting. Per-call cost excludes the number of calls.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          7,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Gaussian retraining variation",
+        "evaluation_data": "Repeated fits on simulated Gaussian noise from the same power spectrum.",
+        "metrics": "Compare chirp mass posteriors and mean log Bayes factors against the Whittle reference.",
+        "denominator": "Three training sets at each budget. Both simulated noise and optimization seed vary.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          9,
+          10
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Time window study",
+        "evaluation_data": "The simulated chirp mass example with changes to the time interval around coalescence.",
+        "metrics": "The authors report a dependence on retained premerger time. The two similar panels are insufficient to verify separate empirical curves here.",
+        "denominator": "The study compares each crop with the Whittle posterior for this injection. The window choice can depend on chirp mass.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          7,
+          9,
+          11
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Multidimensional black hole injections",
+        "evaluation_data": "The paper presents precessing sources in the restricted and full parameter spaces and an aligned source simulated for Hanford and Livingston.",
+        "metrics": "Figure 8 compares posterior marginals with Whittle sampling. The archived full parameter run differs from the stated injection and training setup.",
+        "denominator": "One comparison in each of the 10D, 11D and 15D settings. Table III gives individual parameters. Results do not establish population calibration.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          12,
+          13,
+          24,
+          25
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Sampling variability in the largest simulation",
+        "evaluation_data": "Appendix B compares marginal divergences of Whittle and residual likelihood posteriors with those between Whittle runs.",
+        "metrics": "The archive computes the plotted medians with natural logarithms. The axes say bits. Stored injection settings differ between the orange and blue comparisons.",
+        "denominator": "Fifteen coordinates, one method pair and four reference pairs with reused seeds in the deposited notebook. Comparability of the two groups is unverified.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          6,
+          13,
+          24,
+          25,
+          29
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Chirp mass in quiet measured noise",
+        "evaluation_data": "The authors inject an aligned black hole binary waveform into a selected Hanford segment and train on nearby detector noise.",
+        "metrics": "They compare likelihood shapes and report a slightly broader residual likelihood posterior. The authors note a PSD window difference.",
+        "denominator": "One injection with other signal parameters fixed. The central segment is excluded by design. Independent segment identities have not been established.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          13,
+          14,
+          15,
+          26
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Coverage in measured noise",
+        "evaluation_data": "The injected chirp mass and the Hanford data segment change with the trained estimator held fixed.",
+        "metrics": "The published probability plot gives a p value of 0.113 with a mild departure from the diagonal. This test does not establish coverage for glitches.",
+        "denominator": "The published panel uses 100 injections and training on 3000 noise realizations. The second panel found in the preprint is not included here.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Coincident loud artifacts",
+        "evaluation_data": "Simulated signals overlap each of two Hanford O3b transients classified as Koi fish.",
+        "metrics": "The authors report that the injected chirp mass is inside the residual likelihood interval for A and outside it for B.",
+        "denominator": "Two selected glitches, distinct local fits and a Whittle reference for each. Figure 14 shows the 90 percent intervals.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          13,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "experiment_type": "simulated_injection",
+        "name": "Timing of a blip relative to an injection",
+        "evaluation_data": "A simulated binary is placed at different times around a Hanford O2 blip. Only the chirp mass varies among signal parameters.",
+        "metrics": "Chirp mass recovery depends on training data and timing. Matching the offset at training can require prior knowledge of the transient.",
+        "denominator": "Seven offsets around one selected glitch with the injected signal strength fixed. Figure 16 contrasts four training choices with Whittle sampling.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          13,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Sensitivity to optimization in transient noise",
+        "evaluation_data": "Repeated residual likelihood training on identical datasets while changing optimization seed and ordering.",
+        "metrics": "The authors find substantial variation between runs. Evidence weighting sometimes favors a biased posterior.",
+        "denominator": "Figure 17 shows three fits in each of four dataset groups. The experiments reuse the blip and timing study.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "waveform_family": "unverified",
+          "tuning_data": "unverified"
+        },
+        "pdf_pages": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2601.13857",
+      "reviewed_at": "2026-12-23T19:16:32+00:00",
+      "source": {
+        "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+        "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+        "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+        "pdf_pages": 29
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [
+        {
+          "entry_id": "arxiv:2601.13857",
+          "field": "analysis.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2601.13857",
+          "field": "raw.metadata.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2601.13857",
+          "field": "document_role",
+          "value": "primary_research"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-01-20",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-01-20"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "full_text_scope_review",
+        "entry_id": "arxiv:2601.13857",
+        "usage": "analysis",
+        "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+        "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+        "pdf_pages": [
+          13,
+          14,
+          14,
+          15,
+          17,
+          18
+        ]
+      }
+    ],
+    "detector_scope_review": {
+      "decisions": {
+        "kagra": {
+          "decision": "exclude",
+          "evidence": [
+            {
+              "native_end_offset": 2535,
+              "native_page_text_sha256": "43bae11e8851284435f97f7386e08aaf94823d57667a130f2413183bcda5f36a",
+              "native_start_offset": 2397,
+              "pdf_page": 1,
+              "purpose": "Collaboration background.",
+              "quote": "LIGO-Virgo-KAGRA (LVK)\nCollaboration [2–4] has reported the observation of hun-\ndreds of additional compact binary coalescence events [5].",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 2703,
+              "native_page_text_sha256": "983edb3ca663ed3b1e4f99c7555d6db51cfaae0dcb034a5ca56a5e0126de41a7",
+              "native_start_offset": 2488,
+              "pdf_page": 13,
+              "purpose": "H1 and L1 in the two-detector simulation.",
+              "quote": "11D\naligned-spin BBH system using simulated data from the\nHanford and Livingston detectors. In this configuration,\nseparate conditional density estimators are trained for each\ndetector using disjoint simulation sets",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 4231,
+              "native_page_text_sha256": "abdf9ab47bfeb0b66715f7e58f80489813cffe03f67369989e1494587ca52586",
+              "native_start_offset": 4120,
+              "pdf_page": 15,
+              "purpose": "Hanford segment selection.",
+              "quote": "we\nanalyze data from the LIGO Hanford observatory (LHO)\nduring the second half of the third observing run (O3b)",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            }
+          ],
+          "reason_en": "The collaboration and earlier catalogues provide context. The experiments identify Hanford and Livingston for the two-site simulation and Hanford for the measured noise.",
+          "usage": "background"
+        },
+        "ligo": {
+          "decision": "include",
+          "evidence": [
+            {
+              "native_end_offset": 2703,
+              "native_page_text_sha256": "983edb3ca663ed3b1e4f99c7555d6db51cfaae0dcb034a5ca56a5e0126de41a7",
+              "native_start_offset": 2488,
+              "pdf_page": 13,
+              "purpose": "H1 and L1 in the two-detector simulation.",
+              "quote": "11D\naligned-spin BBH system using simulated data from the\nHanford and Livingston detectors. In this configuration,\nseparate conditional density estimators are trained for each\ndetector using disjoint simulation sets",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 2103,
+              "native_page_text_sha256": "c0fe9b3855fa062ec589e48641593546e7036c828aa2908dcd95d7cabae7797a",
+              "native_start_offset": 2039,
+              "pdf_page": 14,
+              "purpose": "Figure 9 instrument and date.",
+              "quote": "from the Hanford detector around 2∶00 a.m. UTC on 10 August 2019",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 1027,
+              "native_page_text_sha256": "c0fe9b3855fa062ec589e48641593546e7036c828aa2908dcd95d7cabae7797a",
+              "native_start_offset": 897,
+              "pdf_page": 14,
+              "purpose": "BBH injected in measured noise.",
+              "quote": "For the test observation, we inject the same aligned-spin\nBBH merger used in Sec. V into a segment excluded from\nthe training set.",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 4231,
+              "native_page_text_sha256": "abdf9ab47bfeb0b66715f7e58f80489813cffe03f67369989e1494587ca52586",
+              "native_start_offset": 4120,
+              "pdf_page": 15,
+              "purpose": "Hanford segment selection.",
+              "quote": "we\nanalyze data from the LIGO Hanford observatory (LHO)\nduring the second half of the third observing run (O3b)",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 857,
+              "native_page_text_sha256": "21e56240bea032140a5f890b4b5f3a23bdcd1e818fdf3d94e25e3fa129ace984",
+              "native_start_offset": 700,
+              "pdf_page": 17,
+              "purpose": "Class and site for the selected artifacts.",
+              "quote": "Koi fish glitches, which correspond to the glitches analyzed in this study. Bottom panels: Time-\nfrequency plot of 1 second of data from the Hanford detector",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 1400,
+              "native_page_text_sha256": "8afaf0a8d897b329eb7b47f8a4f34644f9f10bc75be3990dc5969c6c2d34e716",
+              "native_start_offset": 1281,
+              "pdf_page": 18,
+              "purpose": "H1 blip during O2.",
+              "quote": "a blip glitch observed in the\nLHO detector during the second observing run (O2)\nobserving run at GPS time 1165578732.45",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            }
+          ],
+          "reason_en": "Simulated Hanford and Livingston data support a joint analysis. The authors also inject signals into recorded Hanford strain.",
+          "usage": "analysis"
+        },
+        "virgo": {
+          "decision": "exclude",
+          "evidence": [
+            {
+              "native_end_offset": 2535,
+              "native_page_text_sha256": "43bae11e8851284435f97f7386e08aaf94823d57667a130f2413183bcda5f36a",
+              "native_start_offset": 2397,
+              "pdf_page": 1,
+              "purpose": "Collaboration background.",
+              "quote": "LIGO-Virgo-KAGRA (LVK)\nCollaboration [2–4] has reported the observation of hun-\ndreds of additional compact binary coalescence events [5].",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 2703,
+              "native_page_text_sha256": "983edb3ca663ed3b1e4f99c7555d6db51cfaae0dcb034a5ca56a5e0126de41a7",
+              "native_start_offset": 2488,
+              "pdf_page": 13,
+              "purpose": "H1 and L1 in the two-detector simulation.",
+              "quote": "11D\naligned-spin BBH system using simulated data from the\nHanford and Livingston detectors. In this configuration,\nseparate conditional density estimators are trained for each\ndetector using disjoint simulation sets",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            },
+            {
+              "native_end_offset": 4231,
+              "native_page_text_sha256": "abdf9ab47bfeb0b66715f7e58f80489813cffe03f67369989e1494587ca52586",
+              "native_start_offset": 4120,
+              "pdf_page": 15,
+              "purpose": "Hanford segment selection.",
+              "quote": "we\nanalyze data from the LIGO Hanford observatory (LHO)\nduring the second half of the third observing run (O3b)",
+              "source": {
+                "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+                "pdf_pages": 29,
+                "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+                "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+              }
+            }
+          ],
+          "reason_en": "The collaboration and earlier catalogues provide context. The experiments identify Hanford and Livingston for the two-site simulation and Hanford for the measured noise.",
+          "usage": "background"
+        }
+      },
+      "entry_id": "arxiv:2601.13857",
+      "review_method": "Read the synthetic network settings and the measured noise injection sections separately from prior-event and catalogue references.",
+      "reviewed_at": "2026-12-23",
+      "schema_version": 1,
+      "source": {
+        "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+        "pdf_pages": 29,
+        "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+        "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record"
+      },
+      "title": "Residual neural likelihood estimation and its application to gravitational-wave astronomy"
+    },
+    "inference_methods": [
+      "nested_sampling",
+      "neural_likelihood_estimation",
+      "sbi"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "normalizing_flow",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "normalizing_flow",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 3,
+            "quote": "The likelihood is obtained by training the conditional density\nestimator exclusively on noise realizations. For each like-\nlihood evaluation, a waveform approximant realization is\nsubtracted from the observed data, and the neural likelihood\nis evaluated on the resulting residuals.",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 5,
+            "quote": "Therefore, throughout this work, we employ the\nmasked autoregressive flow (MAF) as the conditional\ndensity estimator [122].",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 5,
+            "quote": "a stack of five autore-\ngressive flow transforms, each parametrized by a masked\nautoencoder for distribution estimation network [125] with\ntwo hidden layers of 50 units and rectified linear unit\nactivation functions [126].",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 5,
+            "quote": "For sampling, we employ DYNESTY. At each like-\nlihood evaluation, we subtract a realization of the model\nmðϑÞ, with ϑ drawn from the prior, from the analyzed data,\nand evaluate the likelihood on the resulting residuals",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 5,
+            "quote": "including a training batch size of 50 and a\nvalidation fraction of 0.1. The number of epochs is not\nfixed in advance, and training is terminated automatically\nby the package’s early-stopping criterion when the vali-\ndation loss fails to improve for 20 epochs.",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 8,
+            "quote": "subsequently subtracted from the whitened time-domain\nobservation. The resulting residual time series is then\npassed to the likelihood for evaluation.",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 12,
+            "quote": "Comparison of violin plots for the 10-,11-, and 15-dimensional posterior distributions obtained with the RNLE and Whittle\nlikelihood, in orange and blue, respectively. These were obtained from a precessing BBH merger with a resticted sampling parameter\nspace, an aligned-spin BBH merger signal, and a precessing BBH signal sampling in the full parameter space, respectively. In all cases\nthe GW signal was injected into colored Gaussian noise.",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 14,
+            "quote": "For the test observation, we inject the same aligned-spin\nBBH merger used in Sec. V into a segment excluded from\nthe training set.",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2601.13857",
+            "source": {
+              "asset_id": "sha256:8101a966915300491ea37d45c366015fd34db899579c8a9c6c1389cd24a84050",
+              "source_version_id": "doi:10.1103/f5df-cxyg:version-of-record",
+              "source_url": "https://harvest.aps.org/v2/journals/articles/10.1103/f5df-cxyg/fulltext",
+              "pdf_pages": 29
+            },
+            "pdf_page": 14,
+            "quote": "The left panel of Fig. 10 presents the two\nlikelihoods as a function of the chirp mass, holding all other\nparameters fixed.",
+            "reviewed_at": "2026-12-23T19:16:32+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "citation": {
+      "status": "matched",
+      "citation_count": 5,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7161833234",
+      "source_title": "Residual neural likelihood estimation and its application to gravitational-wave astronomy",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-23T19:28:08+00:00"
+    },
+    "bibtex": "@article{arxiv:2601.13857,\n  title = {Residual neural likelihood estimation and its application to gravitational-wave astronomy},\n  author = {Mattia Emma and Gregory Ashton},\n  year = {2026},\n  eprint = {2601.13857},\n  archivePrefix = {arXiv},\n  doi = {10.1103/f5df-cxyg},\n  journal = {Physical Review D},\n  volume = {113},\n  number = {12},\n  eid = {124064},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/abs/2601.13857}\n}"
+  },
+  {
     "entry_id": "arxiv:2601.14326v2",
     "title": "Sample-efficient non-Gaussian noise reduction in gravitational wave data via learnable wavelets",
     "authors": "Arush Pimpalkar, Digvijay Wadekar, Mark Ho-Yeuk Cheung, Emanuele Berti",
