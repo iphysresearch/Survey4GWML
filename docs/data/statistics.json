@@ -1,10 +1,10 @@
 {
   "detector_groups": {
-    "lvk": 462,
+    "lvk": 463,
     "pta": 38,
     "ce_et": 40,
-    "lisa": 112,
-    "taiji": 35,
+    "lisa": 115,
+    "taiji": 36,
     "tianqin": 24
   },
   "detector_groups_by_year": {
@@ -161,10 +161,10 @@
       "tianqin": 4
     },
     "2025": {
-      "lvk": 59,
+      "lvk": 60,
       "pta": 10,
       "ce_et": 5,
-      "lisa": 18,
+      "lisa": 21,
       "taiji": 9,
       "tianqin": 7
     },
@@ -173,7 +173,7 @@
       "pta": 6,
       "ce_et": 12,
       "lisa": 34,
-      "taiji": 13,
+      "taiji": 14,
       "tianqin": 5
     }
   },
@@ -249,8 +249,8 @@
   ],
   "detector_group_counting_method": "One unique indexed work per group and first-publication year; groups overlap. CE/ET is the union, not the sum, of CE and ET. Unknown years are reported separately.",
   "inclusion_rationale_coverage": {
-    "total_works": 1668,
-    "scope_source_reviewed": 1668,
+    "total_works": 1672,
+    "scope_source_reviewed": 1672,
     "abstract_scope_reviewed": 0,
     "editorial_decision_only": 0,
     "editorial_inclusions": 51,
@@ -260,7 +260,7 @@
     "note": "Full-text scope, abstract-only review and editorial decision are separate evidence bases. Editorial authority can overlap full-text support; none certifies all results or experimental independence."
   },
   "document_roles": {
-    "primary_research": 1443,
+    "primary_research": 1447,
     "application": 93,
     "review": 86,
     "white_paper": 9,
@@ -271,15 +271,15 @@
     "unknown": 0
   },
   "document_role_evidence_status_counts": {
-    "full_text": 1668
+    "full_text": 1672
   },
   "evidence_status_counts": {
-    "scope_source_reviewed": 1668
+    "scope_source_reviewed": 1672
   },
   "model_usage_counts": {
-    "actual_use": 1199,
+    "actual_use": 1203,
     "discussion": 384,
-    "baseline": 73,
+    "baseline": 75,
     "unreviewed": 4
   },
   "model_usage_by_model": {
@@ -368,9 +368,9 @@
       "unreviewed": 0
     },
     "cnn": {
-      "actual_use": 382,
+      "actual_use": 384,
       "discussion": 61,
-      "baseline": 20,
+      "baseline": 21,
       "unreviewed": 1
     },
     "cnn_transformer": {
@@ -398,7 +398,7 @@
       "unreviewed": 0
     },
     "continuous_normalizing_flow": {
-      "actual_use": 1,
+      "actual_use": 3,
       "discussion": 0,
       "baseline": 0,
       "unreviewed": 0
@@ -452,9 +452,9 @@
       "unreviewed": 0
     },
     "differential_evolution": {
-      "actual_use": 1,
+      "actual_use": 2,
       "discussion": 0,
-      "baseline": 0,
+      "baseline": 1,
       "unreviewed": 0
     },
     "diffusion": {
@@ -764,7 +764,7 @@
       "unreviewed": 0
     },
     "multilayer_perceptron": {
-      "actual_use": 3,
+      "actual_use": 5,
       "discussion": 0,
       "baseline": 0,
       "unreviewed": 0
@@ -812,7 +812,7 @@
       "unreviewed": 0
     },
     "neural_spline_flow": {
-      "actual_use": 7,
+      "actual_use": 8,
       "discussion": 1,
       "baseline": 0,
       "unreviewed": 0
@@ -830,7 +830,7 @@
       "unreviewed": 0
     },
     "normalizing_flow": {
-      "actual_use": 171,
+      "actual_use": 174,
       "discussion": 37,
       "baseline": 2,
       "unreviewed": 0
@@ -902,7 +902,7 @@
       "unreviewed": 0
     },
     "resnet": {
-      "actual_use": 55,
+      "actual_use": 56,
       "discussion": 3,
       "baseline": 4,
       "unreviewed": 0
@@ -1052,7 +1052,7 @@
       "unreviewed": 0
     },
     "transformer": {
-      "actual_use": 54,
+      "actual_use": 55,
       "discussion": 7,
       "baseline": 5,
       "unreviewed": 0
@@ -1076,7 +1076,7 @@
       "unreviewed": 0
     },
     "unet": {
-      "actual_use": 11,
+      "actual_use": 12,
       "discussion": 0,
       "baseline": 1,
       "unreviewed": 0
@@ -1137,8 +1137,8 @@
     }
   },
   "model_usage_coverage": {
-    "model_paper_pairs": 2499,
-    "source_reviewed_pairs": 2495,
+    "model_paper_pairs": 2514,
+    "source_reviewed_pairs": 2510,
     "unreviewed_pairs": 4,
     "papers_without_models": 135
   },
@@ -5874,6 +5874,36 @@
       ]
     },
     {
+      "author": "Minghui Du",
+      "paper_count": 20,
+      "paper_ids": [
+        "2023DuAdvancingspacebasedgravitationala",
+        "2023YunDetectingextrememassratioinspirals",
+        "arxiv:2505.16500",
+        "arxiv:2512.21370",
+        "arxiv:2604.13867",
+        "arxiv:2607.05252",
+        "arxiv:2611.00980",
+        "arxiv:2611.31916",
+        "arxiv:2611.32800",
+        "arxiv:2612.03439",
+        "arxiv:2612.38481",
+        "doi:10.3847/1538-4357/ae29ad",
+        "liang2024Accelerating",
+        "liang2024Rapid",
+        "liang2024Rapida",
+        "liang2025Unlocking",
+        "liang2026FluxMC",
+        "qianyunyun2024detection",
+        "xu2024Gravitational",
+        "xu2024Gravitationala"
+      ],
+      "name_variants": [
+        "Ming-Hui Du",
+        "Minghui Du"
+      ]
+    },
+    {
       "author": "O. Birnholtz",
       "paper_count": 20,
       "paper_ids": [
@@ -6906,35 +6936,6 @@
       ]
     },
     {
-      "author": "Minghui Du",
-      "paper_count": 19,
-      "paper_ids": [
-        "2023DuAdvancingspacebasedgravitationala",
-        "2023YunDetectingextrememassratioinspirals",
-        "arxiv:2505.16500",
-        "arxiv:2512.21370",
-        "arxiv:2604.13867",
-        "arxiv:2607.05252",
-        "arxiv:2611.00980",
-        "arxiv:2611.31916",
-        "arxiv:2611.32800",
-        "arxiv:2612.03439",
-        "doi:10.3847/1538-4357/ae29ad",
-        "liang2024Accelerating",
-        "liang2024Rapid",
-        "liang2024Rapida",
-        "liang2025Unlocking",
-        "liang2026FluxMC",
-        "qianyunyun2024detection",
-        "xu2024Gravitational",
-        "xu2024Gravitationala"
-      ],
-      "name_variants": [
-        "Ming-Hui Du",
-        "Minghui Du"
-      ]
-    },
-    {
       "author": "N. Aritomi",
       "paper_count": 19,
       "paper_ids": [
@@ -6960,6 +6961,34 @@
       ],
       "name_variants": [
         "N. Aritomi"
+      ]
+    },
+    {
+      "author": "Peng Xu",
+      "paper_count": 19,
+      "paper_ids": [
+        "2023DuAdvancingspacebasedgravitationala",
+        "2023YangUnsupervisednoisereductions",
+        "arxiv:2505.16500",
+        "arxiv:2512.21370",
+        "arxiv:2607.05252",
+        "arxiv:2611.00980",
+        "arxiv:2611.31916",
+        "arxiv:2611.32800",
+        "arxiv:2612.36740",
+        "arxiv:2612.38481",
+        "doi:10.3847/1538-4357/ae29ad",
+        "liang2024Accelerating",
+        "liang2024Rapid",
+        "liang2024Rapida",
+        "liang2025Unlocking",
+        "liang2026FluxMC",
+        "xu2024Gravitational",
+        "xu2024Gravitationala",
+        "zhao2024Compact"
+      ],
+      "name_variants": [
+        "Peng Xu"
       ]
     },
     {
@@ -7399,33 +7428,6 @@
       ],
       "name_variants": [
         "P. Fulda"
-      ]
-    },
-    {
-      "author": "Peng Xu",
-      "paper_count": 18,
-      "paper_ids": [
-        "2023DuAdvancingspacebasedgravitationala",
-        "2023YangUnsupervisednoisereductions",
-        "arxiv:2505.16500",
-        "arxiv:2512.21370",
-        "arxiv:2607.05252",
-        "arxiv:2611.00980",
-        "arxiv:2611.31916",
-        "arxiv:2611.32800",
-        "arxiv:2612.36740",
-        "doi:10.3847/1538-4357/ae29ad",
-        "liang2024Accelerating",
-        "liang2024Rapid",
-        "liang2024Rapida",
-        "liang2025Unlocking",
-        "liang2026FluxMC",
-        "xu2024Gravitational",
-        "xu2024Gravitationala",
-        "zhao2024Compact"
-      ],
-      "name_variants": [
-        "Peng Xu"
       ]
     },
     {
@@ -9522,6 +9524,30 @@
       ]
     },
     {
+      "author": "Bo Liang",
+      "paper_count": 15,
+      "paper_ids": [
+        "2023DuAdvancingspacebasedgravitationala",
+        "arxiv:2505.16500",
+        "arxiv:2604.13867",
+        "arxiv:2607.05252",
+        "arxiv:2611.31916",
+        "arxiv:2611.32800",
+        "arxiv:2612.38481",
+        "liang2024Accelerating",
+        "liang2024Rapid",
+        "liang2024Rapida",
+        "liang2025Unlocking",
+        "liang2026FluxMC",
+        "wanghe",
+        "xu2024Gravitational",
+        "xu2024Gravitationala"
+      ],
+      "name_variants": [
+        "Bo Liang"
+      ]
+    },
+    {
       "author": "C. Compton",
       "paper_count": 15,
       "paper_ids": [
@@ -10293,29 +10319,6 @@
       ]
     },
     {
-      "author": "Bo Liang",
-      "paper_count": 14,
-      "paper_ids": [
-        "2023DuAdvancingspacebasedgravitationala",
-        "arxiv:2505.16500",
-        "arxiv:2604.13867",
-        "arxiv:2607.05252",
-        "arxiv:2611.31916",
-        "arxiv:2611.32800",
-        "liang2024Accelerating",
-        "liang2024Rapid",
-        "liang2024Rapida",
-        "liang2025Unlocking",
-        "liang2026FluxMC",
-        "wanghe",
-        "xu2024Gravitational",
-        "xu2024Gravitationala"
-      ],
-      "name_variants": [
-        "Bo Liang"
-      ]
-    },
-    {
       "author": "C. Berry",
       "paper_count": 14,
       "paper_ids": [
@@ -10961,6 +10964,30 @@
       ],
       "name_variants": [
         "X. Chen"
+      ]
+    },
+    {
+      "author": "Ziren Luo",
+      "paper_count": 14,
+      "paper_ids": [
+        "2023DuAdvancingspacebasedgravitationala",
+        "2023YangUnsupervisednoisereductions",
+        "arxiv:2505.16500",
+        "arxiv:2512.21370",
+        "arxiv:2607.05252",
+        "arxiv:2611.31916",
+        "arxiv:2611.32800",
+        "arxiv:2612.36740",
+        "arxiv:2612.38481",
+        "liang2024Accelerating",
+        "liang2024Rapid",
+        "liang2024Rapida",
+        "liang2025Unlocking",
+        "liang2026FluxMC"
+      ],
+      "name_variants": [
+        "Zi-Ren Luo",
+        "Ziren Luo"
       ]
     },
     {
@@ -11715,29 +11742,6 @@
       ],
       "name_variants": [
         "T. Evstafyeva"
-      ]
-    },
-    {
-      "author": "Ziren Luo",
-      "paper_count": 13,
-      "paper_ids": [
-        "2023DuAdvancingspacebasedgravitationala",
-        "2023YangUnsupervisednoisereductions",
-        "arxiv:2505.16500",
-        "arxiv:2512.21370",
-        "arxiv:2607.05252",
-        "arxiv:2611.31916",
-        "arxiv:2611.32800",
-        "arxiv:2612.36740",
-        "liang2024Accelerating",
-        "liang2024Rapid",
-        "liang2024Rapida",
-        "liang2025Unlocking",
-        "liang2026FluxMC"
-      ],
-      "name_variants": [
-        "Zi-Ren Luo",
-        "Ziren Luo"
       ]
     },
     {
@@ -14672,6 +14676,25 @@
       ]
     },
     {
+      "author": "James Alvey",
+      "paper_count": 10,
+      "paper_ids": [
+        "2023AlveyAlbatrossscalablesimulationbased",
+        "2023AlveyWhatwhenthings",
+        "alvey2024Simulationbaseda",
+        "arxiv:2505.16795",
+        "arxiv:2509.24949",
+        "arxiv:2607.28265",
+        "arxiv:2612.06190",
+        "arxiv:2612.25627",
+        "arxiv:2612.37416",
+        "bhardwaj2023Sequential"
+      ],
+      "name_variants": [
+        "James Alvey"
+      ]
+    },
+    {
       "author": "Jess McIver",
       "paper_count": 10,
       "paper_ids": [
@@ -16281,24 +16304,6 @@
       ],
       "name_variants": [
         "Jade Powell"
-      ]
-    },
-    {
-      "author": "James Alvey",
-      "paper_count": 9,
-      "paper_ids": [
-        "2023AlveyAlbatrossscalablesimulationbased",
-        "2023AlveyWhatwhenthings",
-        "alvey2024Simulationbaseda",
-        "arxiv:2509.24949",
-        "arxiv:2607.28265",
-        "arxiv:2612.06190",
-        "arxiv:2612.25627",
-        "arxiv:2612.37416",
-        "bhardwaj2023Sequential"
-      ],
-      "name_variants": [
-        "James Alvey"
       ]
     },
     {
@@ -19632,6 +19637,22 @@
       ]
     },
     {
+      "author": "Christoph Weniger",
+      "paper_count": 7,
+      "paper_ids": [
+        "2020DelaunoyLightningfastGravitational",
+        "2023AlveyAlbatrossscalablesimulationbased",
+        "2023AlveyWhatwhenthings",
+        "alvey2024Simulationbaseda",
+        "arxiv:2505.16795",
+        "arxiv:2612.37416",
+        "bhardwaj2023Sequential"
+      ],
+      "name_variants": [
+        "Christoph Weniger"
+      ]
+    },
+    {
       "author": "D. Adhikari",
       "paper_count": 7,
       "paper_ids": [
@@ -19725,6 +19746,22 @@
       ],
       "name_variants": [
         "Daniel George"
+      ]
+    },
+    {
+      "author": "Davide Gerosa",
+      "paper_count": 7,
+      "paper_ids": [
+        "2020GerosaGravitationalwaveSelection",
+        "2022MouldDeeplearningBayesian",
+        "2023MouldCalibratingsignaltonoiseratio",
+        "2024SantoliquidoClassifyingbinaryblack",
+        "arxiv:2409.07519v3",
+        "arxiv:2505.16795",
+        "arxiv:2510.20891"
+      ],
+      "name_variants": [
+        "Davide Gerosa"
       ]
     },
     {
@@ -20691,6 +20728,23 @@
       ],
       "name_variants": [
         "M. Zaldarriaga"
+      ]
+    },
+    {
+      "author": "Matthew C. Edwards",
+      "paper_count": 7,
+      "paper_ids": [
+        "2021EdwardsClassifyingEquationState",
+        "2023Maousecalibrationtechniques",
+        "abylkairov2024Evaluating",
+        "arxiv:2510.15102v2",
+        "arxiv:2512.18290",
+        "eccleston2024generative",
+        "mao2024novel"
+      ],
+      "name_variants": [
+        "Matthew C Edwards",
+        "Matthew C. Edwards"
       ]
     },
     {
@@ -22165,21 +22219,6 @@
       ]
     },
     {
-      "author": "Christoph Weniger",
-      "paper_count": 6,
-      "paper_ids": [
-        "2020DelaunoyLightningfastGravitational",
-        "2023AlveyAlbatrossscalablesimulationbased",
-        "2023AlveyWhatwhenthings",
-        "alvey2024Simulationbaseda",
-        "arxiv:2612.37416",
-        "bhardwaj2023Sequential"
-      ],
-      "name_variants": [
-        "Christoph Weniger"
-      ]
-    },
-    {
       "author": "Christopher P. L. Berry",
       "paper_count": 6,
       "paper_ids": [
@@ -23352,22 +23391,6 @@
       ],
       "name_variants": [
         "Matias Zaldarriaga"
-      ]
-    },
-    {
-      "author": "Matthew C. Edwards",
-      "paper_count": 6,
-      "paper_ids": [
-        "2021EdwardsClassifyingEquationState",
-        "2023Maousecalibrationtechniques",
-        "abylkairov2024Evaluating",
-        "arxiv:2510.15102v2",
-        "eccleston2024generative",
-        "mao2024novel"
-      ],
-      "name_variants": [
-        "Matthew C Edwards",
-        "Matthew C. Edwards"
       ]
     },
     {
@@ -24934,20 +24957,6 @@
       ],
       "name_variants": [
         "Daniel Williams"
-      ]
-    },
-    {
-      "author": "Davide Gerosa",
-      "paper_count": 5,
-      "paper_ids": [
-        "2020GerosaGravitationalwaveSelection",
-        "2022MouldDeeplearningBayesian",
-        "2023MouldCalibratingsignaltonoiseratio",
-        "2024SantoliquidoClassifyingbinaryblack",
-        "arxiv:2409.07519v3"
-      ],
-      "name_variants": [
-        "Davide Gerosa"
       ]
     },
     {
@@ -33549,6 +33558,19 @@
       ]
     },
     {
+      "author": "Rodrigo Tenorio",
+      "paper_count": 4,
+      "paper_ids": [
+        "2023ModafferiConvolutionalneuralnetwork",
+        "arxiv:2509.06445",
+        "arxiv:2509.19466",
+        "arxiv:2510.20891"
+      ],
+      "name_variants": [
+        "Rodrigo Tenorio"
+      ]
+    },
+    {
       "author": "Ryan Magee",
       "paper_count": 4,
       "paper_ids": [
@@ -34536,6 +34558,19 @@
       ],
       "name_variants": [
         "U. Mali"
+      ]
+    },
+    {
+      "author": "Uddipta Bhardwaj",
+      "paper_count": 4,
+      "paper_ids": [
+        "2023AlveyWhatwhenthings",
+        "alvey2024Simulationbaseda",
+        "arxiv:2505.16795",
+        "bhardwaj2023Sequential"
+      ],
+      "name_variants": [
+        "Uddipta Bhardwaj"
       ]
     },
     {
@@ -37413,6 +37448,18 @@
       ]
     },
     {
+      "author": "Jeong Eun Lee",
+      "paper_count": 3,
+      "paper_ids": [
+        "2023Maousecalibrationtechniques",
+        "arxiv:2512.18290",
+        "mao2024novel"
+      ],
+      "name_variants": [
+        "Jeong Eun Lee"
+      ]
+    },
+    {
       "author": "Jian Liu",
       "paper_count": 3,
       "paper_ids": [
@@ -38061,6 +38108,18 @@
       ],
       "name_variants": [
         "Lorenzo Pompili"
+      ]
+    },
+    {
+      "author": "Lorenzo Speri",
+      "paper_count": 3,
+      "paper_ids": [
+        "2021KatzFastEMRIWaveformsNewtools",
+        "arxiv:2505.16795",
+        "arxiv:2510.20891"
+      ],
+      "name_variants": [
+        "Lorenzo Speri"
       ]
     },
     {
@@ -39026,6 +39085,18 @@
       ]
     },
     {
+      "author": "Philippa S. Cole",
+      "paper_count": 3,
+      "paper_ids": [
+        "arxiv:2505.16795",
+        "arxiv:2612.37416",
+        "doi:10.1103/physrevd.107.083006"
+      ],
+      "name_variants": [
+        "Philippa S. Cole"
+      ]
+    },
+    {
       "author": "Pia Astone",
       "paper_count": 3,
       "paper_ids": [
@@ -39410,18 +39481,6 @@
       ]
     },
     {
-      "author": "Rodrigo Tenorio",
-      "paper_count": 3,
-      "paper_ids": [
-        "2023ModafferiConvolutionalneuralnetwork",
-        "arxiv:2509.06445",
-        "arxiv:2509.19466"
-      ],
-      "name_variants": [
-        "Rodrigo Tenorio"
-      ]
-    },
-    {
       "author": "Rory Smith",
       "paper_count": 3,
       "paper_ids": [
@@ -39431,6 +39490,18 @@
       ],
       "name_variants": [
         "Rory Smith"
+      ]
+    },
+    {
+      "author": "Ruiting Mao",
+      "paper_count": 3,
+      "paper_ids": [
+        "2023Maousecalibrationtechniques",
+        "arxiv:2512.18290",
+        "mao2024novel"
+      ],
+      "name_variants": [
+        "Ruiting Mao"
       ]
     },
     {
@@ -40252,18 +40323,6 @@
       "name_variants": [
         "Tong-Hua Liu",
         "Tonghua Liu"
-      ]
-    },
-    {
-      "author": "Uddipta Bhardwaj",
-      "paper_count": 3,
-      "paper_ids": [
-        "2023AlveyWhatwhenthings",
-        "alvey2024Simulationbaseda",
-        "bhardwaj2023Sequential"
-      ],
-      "name_variants": [
-        "Uddipta Bhardwaj"
       ]
     },
     {
@@ -48169,17 +48228,6 @@
       ]
     },
     {
-      "author": "Jeong Eun Lee",
-      "paper_count": 2,
-      "paper_ids": [
-        "2023Maousecalibrationtechniques",
-        "mao2024novel"
-      ],
-      "name_variants": [
-        "Jeong Eun Lee"
-      ]
-    },
-    {
       "author": "Jericho Cain",
       "paper_count": 2,
       "paper_ids": [
@@ -52645,17 +52693,6 @@
       ]
     },
     {
-      "author": "Philippa S. Cole",
-      "paper_count": 2,
-      "paper_ids": [
-        "arxiv:2612.37416",
-        "doi:10.1103/physrevd.107.083006"
-      ],
-      "name_variants": [
-        "Philippa S. Cole"
-      ]
-    },
-    {
       "author": "Pietro Vischia",
       "paper_count": 2,
       "paper_ids": [
@@ -53359,17 +53396,6 @@
       ],
       "name_variants": [
         "Roy Lau"
-      ]
-    },
-    {
-      "author": "Ruiting Mao",
-      "paper_count": 2,
-      "paper_ids": [
-        "2023Maousecalibrationtechniques",
-        "mao2024novel"
-      ],
-      "name_variants": [
-        "Ruiting Mao"
       ]
     },
     {
@@ -56327,6 +56353,17 @@
       ],
       "name_variants": [
         "Wathela Alhassan"
+      ]
+    },
+    {
+      "author": "Wei Bian",
+      "paper_count": 2,
+      "paper_ids": [
+        "arxiv:2612.38481",
+        "doi:10.3390/electronics15040838"
+      ],
+      "name_variants": [
+        "Wei Bian"
       ]
     },
     {
@@ -66895,6 +66932,16 @@
       ]
     },
     {
+      "author": "Christian Chapman-Bird",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2510.20891"
+      ],
+      "name_variants": [
+        "Christian Chapman-Bird"
+      ]
+    },
+    {
       "author": "Christian E A Chapman-Bird",
       "paper_count": 1,
       "paper_ids": [
@@ -74742,6 +74789,16 @@
       ],
       "name_variants": [
         "Gianantonio Pezzullo"
+      ]
+    },
+    {
+      "author": "Gianfranco Bertone",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2505.16795"
+      ],
+      "name_variants": [
+        "Gianfranco Bertone"
       ]
     },
     {
@@ -83825,6 +83882,16 @@
       ]
     },
     {
+      "author": "Kai Kuang",
+      "paper_count": 1,
+      "paper_ids": [
+        "arxiv:2612.38481"
+      ],
+      "name_variants": [
+        "Kai Kuang"
+      ]
+    },
+    {
       "author": "Kai Li",
       "paper_count": 1,
       "paper_ids": [
@@ -86652,16 +86719,6 @@
       ],
       "name_variants": [
         "Lorenzo Pierini"
-      ]
-    },
-    {
-      "author": "Lorenzo Speri",
-      "paper_count": 1,
-      "paper_ids": [
-        "2021KatzFastEMRIWaveformsNewtools"
-      ],
-      "name_variants": [
-        "Lorenzo Speri"
       ]
     },
     {
@@ -108015,16 +108072,6 @@
       ]
     },
     {
-      "author": "Wei Bian",
-      "paper_count": 1,
-      "paper_ids": [
-        "doi:10.3390/electronics15040838"
-      ],
-      "name_variants": [
-        "Wei Bian"
-      ]
-    },
-    {
       "author": "Wei Chen",
       "paper_count": 1,
       "paper_ids": [
@@ -118743,6 +118790,18 @@
       "checked_at": "2026-12-19T01:29:04+00:00"
     },
     {
+      "entry_id": "arxiv:2505.16795",
+      "title": "Sequential simulation-based inference for extreme mass ratio inspirals",
+      "year": 2025,
+      "status": "matched",
+      "citation_count": 24,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7120180027",
+      "source_title": "Sequential simulation-based inference for extreme mass ratio inspirals",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-24T08:31:28+00:00"
+    },
+    {
       "entry_id": "arxiv:2412.15100",
       "title": "Tests for model misspecification in simulation-based inference: from local distortions to global model checks",
       "year": 2024,
@@ -119041,6 +119100,18 @@
       "source_title": "A DESGW Search for the Electromagnetic Counterpart to the LIGO/Virgo Gravitational-wave Binary Neutron Star Merger Candidate S190510g",
       "match_basis": "exact_doi",
       "checked_at": "2026-12-23T07:15:38+00:00"
+    },
+    {
+      "entry_id": "arxiv:2510.20891",
+      "title": "Ab uno disce omnes: Single-harmonic search for extreme mass-ratio inspirals",
+      "year": 2025,
+      "status": "matched",
+      "citation_count": 22,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W4417322794",
+      "source_title": "Single-harmonic search for extreme mass-ratio inspirals",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-24T08:31:28+00:00"
     },
     {
       "entry_id": "doi:10.1088/1361-6382/ab745f",
@@ -123577,6 +123648,18 @@
       "source_title": "Hierarchical diagnosis of waveform systematics in Hubble-Lemaître constant measurements",
       "match_basis": "exact_doi",
       "checked_at": "2026-12-17T14:50:35.588596+00:00"
+    },
+    {
+      "entry_id": "arxiv:2512.18290",
+      "title": "Wavelet-domain flow-matching posterior estimation for LISA signals with data gaps",
+      "year": 2025,
+      "status": "matched",
+      "citation_count": 8,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7117123732",
+      "source_title": "Wavelet-domain flow-matching posterior estimation for LISA signals with data gaps",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-24T08:31:28+00:00"
     },
     {
       "entry_id": "2023ShahWavesForestRandom",
@@ -129555,6 +129638,18 @@
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
     {
+      "entry_id": "arxiv:2612.38481",
+      "title": "GFMPFE: inferring supermassive black hole binary parameters from simulated space-based detector data with gaps",
+      "year": 2026,
+      "status": "matched",
+      "citation_count": 0,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W7254218954",
+      "source_title": "GFMPFE: inferring supermassive black hole binary parameters from simulated space-based detector data with gaps",
+      "match_basis": "exact_title_and_author",
+      "checked_at": "2026-12-24T08:34:17+00:00"
+    },
+    {
       "entry_id": "doi:10.3847/1538-4357/ae4342",
       "title": "Graph-based Summary Statistics for Revealing the Stochastic Gravitational-wave Background in Pulsar Timing Arrays",
       "year": 2025,
@@ -130637,18 +130732,18 @@
   ],
   "citation_coverage": {
     "source": "OpenAlex",
-    "indexed_papers": 1668,
-    "matched_papers": 1619,
+    "indexed_papers": 1672,
+    "matched_papers": 1623,
     "unknown_papers": 49,
     "oldest_checked_at": "2026-12-17T13:44:30.561413+00:00",
-    "latest_checked_at": "2026-12-23T19:28:08+00:00",
+    "latest_checked_at": "2026-12-24T08:34:17+00:00",
     "counting_rule": "Citations from all OpenAlex works. Maximum matched count across linked versions, not a sum. Unknown is not zero."
   },
   "author_counting_rule": "Each unique indexed paper counts once per credited name. Reversed names and punctuation are normalized; initials and ambiguous names are not automatically merged. Collaboration and incomplete author lists limit coverage.",
-  "generated_at": "2026-12-24T09:11:37.742764+00:00",
+  "generated_at": "2026-12-24T09:36:01.299358+00:00",
   "scope": "all_unique_indexed_papers",
-  "papers_sha256": "144a9eec1431f3da30dcdf41c94141f9bca310cde0a457ea290e08fac212ad83",
-  "source_records": 1702,
+  "papers_sha256": "dc96c2c56ba15c28576bf305d49e91b2ade0596ad2b26aecdfc65018fa145259",
+  "source_records": 1706,
   "duplicate_records_merged": 34,
   "counting_method": "One paper per normalized label; labels are non-exclusive. Charts cover the complete index, independent of browsing filters.",
   "year_basis": "Earliest recorded publication date/year or arXiv identifier month. Unknown days are not inferred; bibliographic year is retained for citations.",
@@ -130659,8 +130754,8 @@
     "detector": "Source-bound full-text scope reviews override registered detectors and explicit title targets, retaining per-work provenance. Pending reviews preserve existing labels; names, affiliations and bibliography alone do not add a mission. They include simulations and discussion. Annual groups overlap; CE/ET counts each work once if it covers either CE or ET. Explicit human per-work counting decisions are a separate, non-generalizing override with authority and decision provenance.",
     "signal_type": "CBC can coexist with BBH, BNS or NSBH. Parent and subtype labels are not added together as distinct papers."
   },
-  "total_papers": 1668,
-  "relevant_papers": 1668,
+  "total_papers": 1672,
+  "relevant_papers": 1672,
   "relevance_rate": 1.0,
   "years": {
     "2006": 2,
@@ -130682,91 +130777,91 @@
     "2022": 158,
     "2023": 192,
     "2024": 231,
-    "2025": 238,
-    "2026": 326
+    "2025": 241,
+    "2026": 327
   },
   "research_objects": {
-    "mbhb": 4,
+    "mbhb": 5,
     "binary_neutron_star": 16,
     "gravitational_lensing": 7,
     "binary_black_hole": 34,
     "numerical_relativity": 1,
-    "massive_black_hole_binary": 4,
-    "multimessenger": 54,
     "galactic_binary": 5,
+    "multimessenger": 54,
+    "massive_black_hole_binary": 4,
+    "binary_black_hole_merger": 1,
     "simulated_gravitational_wave": 1,
     "neutron_star_black_hole_merger": 1,
-    "binary_black_hole_merger": 1,
-    "emri": 22,
+    "emri": 24,
     "binary_black_holes": 29,
     "tidal_deformability": 2,
-    "neutron_star_equation_of_state": 3,
     "mass_radius_relation": 1,
+    "neutron_star_equation_of_state": 3,
     "detector_data": 399,
-    "gw_signals": 731,
     "bbh": 253,
+    "gw_signals": 732,
     "qnm": 13,
     "gravitational_wave_signal": 4,
     "instrumental_glitch": 1,
-    "gravitational_waveforms": 1,
     "astrophysical_sources": 391,
-    "lisa_data": 1,
+    "gravitational_waveforms": 1,
+    "lisa_data": 2,
     "compact_binary_coalescence": 74,
-    "binary_neutron_star_mergers": 1,
     "detector_noise_characterization": 1,
     "gravitational_wave_strain_data": 1,
+    "binary_neutron_star_mergers": 1,
     "neutron_star_black_hole": 6,
-    "gravitational_wave_events": 1,
     "compact_binary_coalescences": 9,
+    "gravitational_wave_events": 1,
     "cbc": 79,
     "bns": 98,
-    "cw": 29,
     "sgwb": 26,
     "pta": 9,
+    "cw": 29,
     "galaxy_merger": 1,
     "smbh": 1,
     "pbh": 10,
     "detector_noise": 66,
-    "phenomenological_waveforms": 1,
-    "binary_black_hole_waveforms": 2,
     "numerical_relativity_surrogates": 1,
+    "binary_black_hole_waveforms": 2,
     "effective_one_body_waveforms": 1,
+    "phenomenological_waveforms": 1,
     "black_hole_remnant": 1,
     "population": 108,
     "glitch": 38,
     "general": 49,
     "compact_binary": 15,
     "black_holes": 4,
-    "kilonova": 3,
     "gw_counterpart": 1,
+    "kilonova": 3,
     "glitch_transients": 1,
-    "cosmology": 45,
     "neutron_stars": 19,
+    "cosmology": 45,
     "compact_binary_waveforms": 1,
     "imbh": 9,
     "binary_neutron_stars": 10,
     "instrumental_noise": 2,
     "lensed": 11,
     "detector_characterization": 191,
-    "continuous_gravitational_waves": 2,
     "neutron_star": 9,
+    "continuous_gravitational_waves": 2,
     "accreting_binary": 1,
     "mbhbs": 8,
     "nsbh": 35,
-    "equation_of_state": 6,
     "proto_neutron_star": 1,
+    "equation_of_state": 6,
     "core_collapse_supernova_gravitational_waves": 1,
     "time_series": 1,
     "continuous_waves": 2,
     "gw_detectors": 4,
+    "ultra_compact_binary": 1,
     "am_cvn_binary": 1,
     "white_dwarf_binary": 1,
-    "ultra_compact_binary": 1,
     "gw_populations": 1,
     "tests_of_gravity": 1,
-    "glitches": 7,
     "strain_data": 1,
     "transient_noise": 1,
+    "glitches": 7,
     "compact_binary_populations": 2,
     "lower_mass_gap": 1,
     "ringdown": 1,
@@ -130780,9 +130875,9 @@
     "ns": 1,
     "gravitational_wave_echo": 1,
     "burst": 5,
+    "template_banks": 1,
     "binary_neutron_star_waveforms": 1,
     "gravitational_wave_phase_coefficients": 1,
-    "template_banks": 1,
     "compact_objects": 5,
     "ccsne": 11,
     "pulsar_timing_array": 1,
@@ -130796,8 +130891,8 @@
     "primordial_curvature_perturbations": 1,
     "gravitational_wave_source": 1,
     "third_generation_gravitational_wave_detectors": 1,
-    "intermediate_mass_ratio_inspirals": 1,
     "dark_matter": 2,
+    "intermediate_mass_ratio_inspirals": 1,
     "stellar_mass_binary_black_holes": 1,
     "space_based_gravitational_waves": 1,
     "extreme_mass_ratio_inspiral": 3,
@@ -130816,8 +130911,8 @@
     "magnetohydrodynamic_turbulence": 1,
     "massive_black_hole_binaries": 1,
     "multimessenger_sources": 1,
-    "modified_gravity_cosmology": 1,
     "lensed_gravitational_wave": 1,
+    "modified_gravity_cosmology": 1,
     "detector_glitch": 3,
     "continuous_gravitational_wave": 6,
     "ground_based_detectors": 1,
@@ -130835,16 +130930,16 @@
     "eos": 1
   },
   "task_types": {
-    "parameter_estimation": 781,
+    "parameter_estimation": 785,
     "multi_source_inference": 1,
     "denoising": 106,
     "waveform_modeling": 52,
-    "initial_data_generation": 1,
     "simulation": 79,
+    "initial_data_generation": 1,
     "counterpart_identification": 3,
     "sky_localization": 10,
     "foreground_subtraction": 3,
-    "detection": 640,
+    "detection": 641,
     "bayesian_inference": 2,
     "source_separation": 3,
     "population_inference": 62,
@@ -130867,11 +130962,11 @@
     "theoretical_modeling": 1,
     "signal_reconstruction": 7,
     "computational_acceleration": 1,
-    "population_modeling": 4,
     "density_estimation": 30,
+    "population_modeling": 4,
     "equation_of_state_inference": 3,
-    "anomaly_detection": 128,
     "data_quality": 137,
+    "anomaly_detection": 128,
     "generation": 59,
     "detector_control": 4,
     "parameter_inference": 1,
@@ -130879,8 +130974,8 @@
     "reconstruction": 2,
     "noise_subtraction": 2,
     "multi_messenger_inference": 1,
-    "uncertainty_quantification": 3,
     "candidate_ranking": 2,
+    "uncertainty_quantification": 3,
     "environmental_effects": 1,
     "tests_of_general_relativity": 5,
     "tidal_resonance_classification": 1,
@@ -130897,8 +130992,8 @@
     "glitch_rejection": 1,
     "source_localization": 9,
     "eccentricity_measurement": 1,
-    "template_placement": 1,
     "waveform_representation": 1,
+    "template_placement": 1,
     "dimensionality_reduction": 4,
     "remnant_classification": 1,
     "tests_of_gravity": 4,
@@ -130935,14 +131030,14 @@
     "localization": 1,
     "posterior_estimation": 1,
     "detector_design": 1,
-    "glitch_identification": 1,
     "candidate_classification": 3,
+    "glitch_identification": 1,
     "likelihood_acceleration": 1,
     "deglitching": 4,
     "noise_reduction": 1,
     "sensitivity_analysis": 1,
-    "glitch_modeling": 2,
     "noise_simulation": 1,
+    "glitch_modeling": 2,
     "glitch_detection": 1,
     "sensitivity_forecasting": 1,
     "noise_classification": 8,
@@ -130957,8 +131052,8 @@
     "noise_modeling": 2,
     "candidate_validation": 1,
     "data_selection": 1,
-    "education": 1,
     "frequency_tracking": 3,
+    "education": 1,
     "sensitivity_estimation": 1,
     "data_labeling": 1,
     "function_reconstruction": 1,
@@ -130966,26 +131061,26 @@
     "regression": 1,
     "counterpart_search": 2,
     "gravity_tests": 1,
-    "hypothesis_testing": 1,
     "equation_of_state": 1,
+    "hypothesis_testing": 1,
     "pattern_recognition": 1,
-    "wave_equation_solution": 1,
     "mode_spectrum_estimation": 1,
+    "wave_equation_solution": 1,
     "source_formation": 1
   },
   "model_types": {
-    "transformer": 64,
-    "continuous_normalizing_flow": 1,
-    "normalizing_flow": 205,
-    "multilayer_perceptron": 3,
+    "normalizing_flow": 208,
+    "continuous_normalizing_flow": 3,
+    "multilayer_perceptron": 5,
+    "transformer": 65,
     "deep_learning": 3,
     "state_space_models": 2,
-    "feedforward_neural_network": 3,
     "sinusoidal_network": 1,
-    "physics_informed_neural_network": 17,
+    "feedforward_neural_network": 3,
     "deep_operator_network": 1,
-    "neural_spline_flow": 7,
-    "cnn": 451,
+    "physics_informed_neural_network": 17,
+    "cnn": 453,
+    "neural_spline_flow": 8,
     "yolo": 3,
     "residual_network": 9,
     "neural_network": 185,
@@ -130997,8 +131092,8 @@
     "agent": 9,
     "llm": 16,
     "greedy_regression": 2,
-    "knn": 10,
     "xgboost": 19,
+    "knn": 10,
     "neural_posterior_estimator": 1,
     "rational_quadratic_splines": 1,
     "coupling_layers": 1,
@@ -131022,16 +131117,16 @@
     "ensemble": 83,
     "autoencoder": 57,
     "foundation": 2,
-    "diffusion_transformer": 1,
     "flow_matching": 3,
-    "unet": 12,
+    "diffusion_transformer": 1,
+    "unet": 13,
     "nonparametric_density": 2,
-    "differential_evolution": 1,
+    "differential_evolution": 2,
     "graph_neural_network": 5,
-    "resnet": 60,
+    "resnet": 61,
     "hidden_markov_model": 35,
-    "svm": 27,
     "quantum_neural_network": 1,
+    "svm": 27,
     "rnn_lstm": 57,
     "gradient_boosting": 9,
     "bidirectional_gru": 1,
@@ -131115,30 +131210,30 @@
     "hierarchical_clustering": 1
   },
   "inference_methods": {
-    "neural_importance_sampling": 1,
-    "sbi": 67,
-    "gibbs_sampling": 2,
+    "mcmc": 43,
+    "sbi": 71,
+    "flow_matching": 8,
     "nested_sampling": 61,
-    "flow_matching": 6,
+    "gibbs_sampling": 2,
+    "neural_importance_sampling": 1,
     "regression": 3,
     "physics_informed_training": 1,
-    "mcmc": 39,
-    "fisher_matrix": 4,
     "bayesian_inference": 385,
     "matched_filtering": 11,
-    "importance_sampling": 18,
-    "neural_posterior_estimation": 39,
+    "fisher_matrix": 4,
+    "neural_posterior_estimation": 40,
+    "importance_sampling": 19,
     "maximum_likelihood": 6,
     "bayesian_hierarchical_inference": 4,
     "hierarchical_inference": 24,
     "supervised": 5,
     "metropolis_hastings": 1,
     "reversible_jump_mcmc": 2,
-    "zero_shot_learning": 1,
     "fine_tuning": 1,
-    "sequential_monte_carlo": 6,
+    "zero_shot_learning": 1,
     "parallel_sampling": 1,
     "gpu_accelerated_sampling": 1,
+    "sequential_monte_carlo": 6,
     "amortized_inference": 4,
     "binary_classification": 1,
     "likelihood_interpolation": 2,
@@ -131150,7 +131245,7 @@
     "density_estimation": 21,
     "adaptive_signal_processing": 1,
     "viterbi": 14,
-    "neural_ratio_estimation": 9,
+    "neural_ratio_estimation": 10,
     "representation_learning": 3,
     "symbolic_model_selection": 1,
     "posterior_estimation": 6,
@@ -131166,16 +131261,16 @@
     "adaptive_importance_sampling": 3,
     "marginalization": 1,
     "hierarchical_bayesian_inference": 12,
-    "variational_inference": 8,
     "sequential_bayesian_updating": 1,
+    "variational_inference": 8,
     "neural_likelihood_estimation": 6,
     "time_frequency_reconstruction": 1,
     "multimodal_inference": 1,
     "signal_decomposition": 1,
     "unsupervised": 11,
     "federated_bayesian_inference": 1,
-    "kalman_smoothing": 1,
     "kalman_filtering": 1,
+    "kalman_smoothing": 1,
     "hmc": 1,
     "intrinsic_conditional_autoregressive_population_inference": 1,
     "bayesian_model_averaging": 2,
@@ -131191,9 +131286,9 @@
     "citizen_science_annotation": 1,
     "adaptive_scattering_characterization": 1,
     "model_selection": 1,
-    "relative_binning": 1,
-    "reduced_order_quadrature": 1,
     "multibanding": 1,
+    "reduced_order_quadrature": 1,
+    "relative_binning": 1,
     "adaptive_noise_cancellation": 1,
     "detector_frame_population_inference": 1,
     "polynomial_surrogate_regression": 1,
@@ -131217,10 +131312,10 @@
     "nonparametric_density_estimation": 1,
     "lasso": 1,
     "basis_pursuit": 1,
-    "gravitational_self_force": 1,
     "numerical_relativity": 3,
-    "transdimensional_mcmc": 1,
+    "gravitational_self_force": 1,
     "linear_subtraction": 1,
+    "transdimensional_mcmc": 1,
     "prior_modeling": 1,
     "regularized_regression": 1,
     "numerical_simulation": 1,
@@ -131244,18 +131339,18 @@
     "semiparametric_psd_estimation": 1
   },
   "detectors": {
-    "lisa": 112,
-    "taiji": 35,
+    "taiji": 36,
+    "lisa": 115,
     "virgo": 235,
-    "ligo_livingston": 11,
     "ligo_hanford": 11,
-    "kagra": 99,
+    "ligo_livingston": 11,
     "ligo": 442,
+    "kagra": 99,
     "cosmic_explorer": 14,
     "einstein_telescope": 38,
     "pta": 38,
     "nanograv": 1,
-    "lvk": 4,
+    "lvk": 5,
     "tianqin": 24,
     "generic": 261,
     "ligo_india": 1,
@@ -131266,24 +131361,24 @@
     "taiji_1": 1
   },
   "signal_types": {
-    "simulated": 6,
-    "mbhb": 46,
+    "mbhb": 47,
+    "simulated": 7,
     "bns": 116,
     "bbh": 406,
     "lensed": 12,
     "galactic_binary": 15,
     "cbc": 312,
-    "emri": 31,
+    "emri": 33,
     "binary_neutron_star_coalescence": 1,
-    "burst": 57,
     "glitch": 116,
+    "burst": 57,
     "ringdown": 19,
     "gravitational_wave_strain": 1,
     "simulated_signal": 1,
-    "simulated_injection": 6,
+    "simulated_injection": 9,
     "observational_data": 1,
-    "real_detector_noise": 1,
     "simulated_gw_injections": 1,
+    "real_detector_noise": 1,
     "nsbh": 21,
     "real_detector_data": 1,
     "inspiral_merger_ringdown": 1,
@@ -131304,23 +131399,23 @@
   "unknown_year": 0,
   "label_coverage": {
     "research_objects": {
-      "labeled": 1641,
+      "labeled": 1645,
       "unlabeled": 27
     },
     "task_types": {
-      "labeled": 1644,
+      "labeled": 1648,
       "unlabeled": 24
     },
     "model_types": {
-      "labeled": 1529,
+      "labeled": 1533,
       "unlabeled": 139
     },
     "detector": {
-      "labeled": 876,
+      "labeled": 880,
       "unlabeled": 792
     },
     "signal_type": {
-      "labeled": 956,
+      "labeled": 960,
       "unlabeled": 712
     }
   },
@@ -131659,7 +131754,7 @@
       "data_quality": 16,
       "denoising": 15,
       "density_estimation": 5,
-      "detection": 69,
+      "detection": 70,
       "detector_characterization": 5,
       "dimensionality_reduction": 2,
       "eccentricity_measurement": 1,
@@ -131671,7 +131766,7 @@
       "modeling": 20,
       "multimessenger_analysis": 1,
       "noise_characterization": 6,
-      "parameter_estimation": 113,
+      "parameter_estimation": 116,
       "population_analysis": 1,
       "population_inference": 13,
       "population_modeling": 1,
@@ -131733,7 +131828,7 @@
       "noise_mitigation": 2,
       "noise_subtraction": 1,
       "numerical_relativity": 1,
-      "parameter_estimation": 172,
+      "parameter_estimation": 173,
       "parameter_inference": 1,
       "population": 1,
       "population_analysis": 1,
@@ -132150,7 +132245,7 @@
       "detector_characterization": 24,
       "detector_data": 40,
       "detector_noise": 12,
-      "emri": 3,
+      "emri": 5,
       "equation_of_state": 1,
       "extreme_mass_ratio_inspirals": 1,
       "general": 8,
@@ -132160,10 +132255,11 @@
       "gravitational_wave_echo": 1,
       "gravitational_wave_phase_coefficients": 1,
       "gw_bursts": 2,
-      "gw_signals": 102,
+      "gw_signals": 103,
       "imbh": 1,
       "kilonovae": 1,
       "lensed": 3,
+      "lisa_data": 1,
       "massive_black_hole_binary": 1,
       "mbhbs": 2,
       "mirror_coatings": 1,
@@ -132245,7 +132341,7 @@
       "lower_mass_gap": 1,
       "mass_radius_relation": 1,
       "massive_black_hole_binary": 3,
-      "mbhb": 3,
+      "mbhb": 4,
       "mbhbs": 3,
       "multimessenger": 14,
       "neutron_star": 3,
@@ -132708,10 +132804,12 @@
       "attention_unet": 1,
       "autoencoder": 11,
       "classical_ml": 6,
-      "cnn": 53,
+      "cnn": 55,
       "conformer": 1,
+      "continuous_normalizing_flow": 1,
       "delaunay_density": 1,
       "dictionary_learning": 2,
+      "differential_evolution": 1,
       "dilated_cnn": 2,
       "dirichlet_process": 1,
       "ea": 2,
@@ -132736,21 +132834,21 @@
       "lstm": 1,
       "machine_learning": 20,
       "mlp": 8,
-      "multilayer_perceptron": 1,
+      "multilayer_perceptron": 2,
       "naive_bayes": 1,
       "nearest_neighbors": 3,
       "neural_network": 24,
       "neural_posterior_and_likelihood": 1,
-      "neural_spline_flow": 1,
+      "neural_spline_flow": 2,
       "nflow": 3,
       "nonparametric_density": 1,
-      "normalizing_flow": 37,
+      "normalizing_flow": 39,
       "other": 19,
       "particle_swarm_optimization": 1,
       "pca": 2,
       "physics_informed_neural_network": 3,
       "random_forest": 9,
-      "resnet": 8,
+      "resnet": 9,
       "rnn_lstm": 5,
       "siamese_network": 1,
       "spectral_clustering": 1,
@@ -132760,10 +132858,10 @@
       "svd": 1,
       "svm": 4,
       "symbolic_regression": 2,
-      "transformer": 18,
+      "transformer": 19,
       "transformer_autoencoder": 1,
       "tsne": 1,
-      "unet": 2,
+      "unet": 3,
       "vae": 8,
       "variational_quantum_model": 1,
       "vision_transformer": 1,
@@ -132782,7 +132880,7 @@
       "cnn": 64,
       "cnn_transformer": 1,
       "complex_valued_cnn": 1,
-      "continuous_normalizing_flow": 1,
+      "continuous_normalizing_flow": 2,
       "coupling_layers": 1,
       "cvae": 2,
       "deep_learning": 1,
@@ -132816,13 +132914,13 @@
       "masked_autoregressive_flow": 2,
       "mixture_of_experts": 3,
       "mlp": 16,
-      "multilayer_perceptron": 2,
+      "multilayer_perceptron": 3,
       "neural_network": 37,
       "neural_posterior_estimator": 1,
       "neural_spline_flow": 6,
       "nflow": 11,
       "nonparametric_density": 1,
-      "normalizing_flow": 71,
+      "normalizing_flow": 72,
       "other": 29,
       "particle_swarm_optimization": 2,
       "pca": 1,
@@ -132853,7 +132951,7 @@
     }
   },
   "date_precision": {
-    "day": 1492,
+    "day": 1496,
     "year": 174,
     "month": 2
   },
@@ -132864,28 +132962,27 @@
     "arxiv_primary_source": "oai_pmh",
     "decisions": {
       "excluded": 922,
-      "duplicate": 8,
-      "included": 6,
-      "hold": 1
+      "duplicate": 9,
+      "included": 6
     },
     "feed_from": "2026-12-22",
     "feed_records": 937,
     "model": "claude-opus-5-5",
     "oai_response_date": "2026-12-24T09:10:54Z",
     "publication_as_of": "2026-12-24",
-    "publication_checked": 2263,
-    "publication_checked_at": "2026-12-24T06:13:31+00:00",
+    "publication_checked": 2267,
+    "publication_checked_at": "2026-12-24T09:35:55+00:00",
     "publication_request_errors": 0,
-    "publication_unresolved": 487,
+    "publication_unresolved": 489,
     "source_latest_submission": "2026-12-23T18:59:16Z"
   },
   "processing_coverage": {
     "schema": 1,
-    "checked_at": "2026-12-24T09:11:39+00:00",
-    "library_records": 2263,
-    "indexed_unique_papers": 1668,
+    "checked_at": "2026-12-24T09:36:02+00:00",
+    "library_records": 2267,
+    "indexed_unique_papers": 1672,
     "counts": {
-      "indexed": 1668,
+      "indexed": 1672,
       "excluded_with_analysis": 561,
       "indexed_alias": 34
     },

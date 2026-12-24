@@ -6,31 +6,30 @@
     "arxiv_primary_source": "oai_pmh",
     "decisions": {
       "excluded": 922,
-      "duplicate": 8,
-      "included": 6,
-      "hold": 1
+      "duplicate": 9,
+      "included": 6
     },
     "feed_from": "2026-12-22",
     "feed_records": 937,
     "model": "claude-opus-5-5",
     "oai_response_date": "2026-12-24T09:10:54Z",
     "publication_as_of": "2026-12-24",
-    "publication_checked": 2263,
-    "publication_checked_at": "2026-12-24T06:13:31+00:00",
+    "publication_checked": 2267,
+    "publication_checked_at": "2026-12-24T09:35:55+00:00",
     "publication_request_errors": 0,
-    "publication_unresolved": 487,
+    "publication_unresolved": 489,
     "source_latest_submission": "2026-12-23T18:59:16Z"
   },
   "publication_audit": {
-    "checked_at": "2026-12-24T06:13:31+00:00",
+    "checked_at": "2026-12-24T09:35:55+00:00",
     "as_of": "2026-12-24",
-    "total_checked": 2263,
-    "verified_publications": 1777,
-    "metadata_updated": 2,
-    "unresolved": 487,
+    "total_checked": 2267,
+    "verified_publications": 1779,
+    "metadata_updated": 0,
+    "unresolved": 489,
     "requests": {
-      "matched": 1795,
-      "no_exact_match": 451,
+      "matched": 1797,
+      "no_exact_match": 453,
       "not_found": 17
     },
     "duplicate_identity_groups": 54,
@@ -41,6 +40,16 @@
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.38481",
+      "title": "GFMPFE: inferring supermassive black hole binary parameters from simulated space-based detector data with gaps",
+      "first_publication": {
+        "date": "2026-12-23",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-23"
+      }
+    },
     {
       "entry_id": "arxiv:2612.37416",
       "title": "Distributed sequential simulation-based inference for massive black hole binaries",
@@ -229,16 +238,6 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-12-07"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.08908",
-      "title": "An Enhanced Feature-Driven Framework for Early Detection and Time-to-Merger Estimation of BNS and NSBH Inspirals in Next-Generation GW Detector Networks",
-      "first_publication": {
-        "date": "2026-12-05",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-05"
       }
     }
   ]
