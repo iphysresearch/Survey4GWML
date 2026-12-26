@@ -5,43 +5,51 @@
     "arxiv_overlap_days": 2,
     "arxiv_primary_source": "oai_pmh",
     "decisions": {
-      "excluded": 697,
+      "excluded": 698,
       "included": 4,
-      "duplicate": 6,
-      "hold": 3
+      "duplicate": 8
     },
     "feed_from": "2026-12-23",
     "feed_records": 710,
     "model": "claude-opus-5-5",
     "oai_response_date": "2026-12-26T08:59:35Z",
     "publication_as_of": "2026-12-26",
-    "publication_checked": 2270,
-    "publication_checked_at": "2026-12-26T10:01:30+00:00",
+    "publication_checked": 2274,
+    "publication_checked_at": "2026-12-26T11:04:42+00:00",
     "publication_request_errors": 0,
-    "publication_unresolved": 496,
+    "publication_unresolved": 498,
     "source_latest_submission": "2026-12-24T18:59:52Z"
   },
   "publication_audit": {
-    "checked_at": "2026-12-26T10:01:30+00:00",
+    "checked_at": "2026-12-26T11:04:42+00:00",
     "as_of": "2026-12-26",
-    "total_checked": 2270,
-    "verified_publications": 1776,
-    "metadata_updated": 1,
-    "unresolved": 496,
+    "total_checked": 2274,
+    "verified_publications": 1777,
+    "metadata_updated": 0,
+    "unresolved": 498,
     "requests": {
-      "matched": 1799,
-      "no_exact_match": 453,
-      "not_found": 17,
-      "identity_unverified": 1
+      "matched": 1801,
+      "no_exact_match": 456,
+      "not_found": 17
     },
     "duplicate_identity_groups": 54,
     "existing_identifiers_preserved": true,
     "title_author_duplicate_candidates": 0,
     "source_reviewed_publisher_publications": 5,
-    "source_reviewed_publication_queries": 60,
+    "source_reviewed_publication_queries": 62,
     "fetch_complete": true
   },
   "recent_papers": [
+    {
+      "entry_id": "arxiv:2612.39814",
+      "title": "Identifying Subpopulations and Outliers in the GWTC-5.0 Binary Black Hole Merger Population With UMAP",
+      "first_publication": {
+        "date": "2026-12-24",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-24"
+      }
+    },
     {
       "entry_id": "arxiv:2612.40862",
       "title": "MLP Classification of cWB Triggers for Core-Collapse Supernovae Searches with a Single LIGO Detector",
@@ -50,6 +58,16 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-12-24"
+      }
+    },
+    {
+      "entry_id": "arxiv:2612.40905",
+      "title": "Fractional Bayes Factor in Gravitational-Wave Model Comparisons",
+      "first_publication": {
+        "date": "2026-12-23",
+        "precision": "day",
+        "source": "cached_arxiv_original_submission",
+        "sort_key": "2026-12-23"
       }
     },
     {
@@ -220,26 +238,6 @@
         "precision": "day",
         "source": "cached_arxiv_original_submission",
         "sort_key": "2026-12-15"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.17535",
-      "title": "Edelweiss: reversible-jump sampling of LISA Galactic binaries with learned residual-conditioned proposals",
-      "first_publication": {
-        "date": "2026-12-10",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-10"
-      }
-    },
-    {
-      "entry_id": "arxiv:2612.16172",
-      "title": "Extending Pretrained Gravitational-Wave Inference to Higher-Dimensional Parameter Spaces",
-      "first_publication": {
-        "date": "2026-12-10",
-        "precision": "day",
-        "source": "cached_arxiv_original_submission",
-        "sort_key": "2026-12-10"
       }
     }
   ]
