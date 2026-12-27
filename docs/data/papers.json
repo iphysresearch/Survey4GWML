@@ -251568,13 +251568,32 @@
     "date": "2024-04-23",
     "abstract": "The advancement of The Laser Interferometer Gravitational-Wave Observatory (LIGO) has significantly enhanced the feasibility and reliability of gravitational wave detection. However, LIGO's high sensitivity makes it susceptible to transient noises known as glitches, which necessitate effective differentiation from real gravitational wave signals. Traditional approaches predominantly employ fully supervised or semi-supervised algorithms for the task of glitch classification and clustering. In the future task of identifying and classifying glitches across main and auxiliary channels, it is impractical to build a dataset with manually labeled ground-truth. In addition, the patterns of glitches can vary with time, generating new glitches without manual labels. In response to this challenge, we introduce the Cross-Temporal Spectrogram Autoencoder (CTSAE), a pioneering unsupervised method for the dimensionality reduction and clustering of gravitational wave glitches. CTSAE integrates a novel four-branch autoencoder with a hybrid of Convolutional Neural Networks (CNN) and Vision Transformers (ViT). To further extract features across multi-branches, we introduce a novel multi-branch fusion method using the CLS (Class) token. Our model, trained and evaluated on the GravitySpy O3 dataset on the main channel, demonstrates superior performance in clustering tasks when compared to state-of-the-art semi-supervised learning methods. To the best of our knowledge, CTSAE represents the first unsupervised approach tailored specifically for clustering LIGO data, marking a significant step forward in the field of gravitational wave research. The code of this paper is available at https://github.com/Zod-L/CTSAE",
     "arxiv_id": "2404.15552v1",
-    "doi": null,
+    "doi": "10.1109/cvprw63382.2024.00677",
     "bibliographic_aliases": [],
     "url": null,
-    "journal": null,
+    "journal": "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-27T15:31:42.900440+00:00",
+      "date": "2024-06-17",
+      "dates": {
+        "published": "2024-06-17",
+        "published-print": "2024-06-17"
+      },
+      "doi": "10.1109/cvprw63382.2024.00677",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+      "pages": "6837-6846",
+      "publisher": "IEEE",
+      "source_url": "https://api.crossref.org/works/10.1109/cvprw63382.2024.00677",
+      "stage": "online_first",
+      "status": "proceedings",
+      "volume": null,
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -251653,7 +251672,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2024-04-23",
     "arxiv_date_source": "https://arxiv.org/abs/2404.15552v1",
-    "publication_status": "unverified",
+    "publication_status": "proceedings",
+    "publication_venue": "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), 6837-6846",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -252200,13 +252220,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-27T09:47:58+00:00"
-    },
-    "bibtex": "@article{arxiv:2404.15552v1,\n  title = {Cross-Temporal Spectrogram Autoencoder (CTSAE): Unsupervised Dimensionality Reduction for Clustering Gravitational Wave Glitches},\n  author = {Yi Li and Yunan Wu and Aggelos K. Katsaggelos},\n  year = {2024},\n  eprint = {2404.15552v1},\n  archivePrefix = {arXiv}\n}"
+    "bibtex": "@inproceedings{arxiv:2404.15552v1,\n  title = {Cross-Temporal Spectrogram Autoencoder (CTSAE): Unsupervised Dimensionality Reduction for Clustering Gravitational Wave Glitches},\n  author = {Yi Li and Yunan Wu and Aggelos K. Katsaggelos},\n  year = {2024},\n  eprint = {2404.15552v1},\n  archivePrefix = {arXiv},\n  doi = {10.1109/cvprw63382.2024.00677},\n  booktitle = {2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},\n  pages = {6837-6846},\n  publisher = {IEEE}\n}"
   },
   {
     "entry_id": "gupte2024Evidence",
