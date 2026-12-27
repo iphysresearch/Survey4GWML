@@ -53641,6 +53641,417 @@
     "bibtex": "@article{arxiv:2610.02377,\n  title = {Flow Matching for Fast Posterior Sampling in Bayesian Inverse Problems},\n  author = {Jan Blechschmidt and O. Ernst and Moritz Poguntke and Björn Sprungk},\n  year = {2026},\n  eprint = {2610.02377},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2610.02377v2}\n}"
   },
   {
+    "entry_id": "arxiv:2610.02301",
+    "title": "Optimizing spectral-matching component separation for measuring CMB B-mode polarization with a satellite mission",
+    "authors": [
+      "Hoang Viet Tran",
+      "Guillaume Patanchon",
+      "Michele Citran",
+      "Benjamin Beringue"
+    ],
+    "author_names": [
+      "Hoang Viet Tran",
+      "Guillaume Patanchon",
+      "Michele Citran",
+      "Benjamin Beringue"
+    ],
+    "year": 2026,
+    "date": "2026-10-01",
+    "abstract": "The measurement of primordial CMB B-mode polarization is fundamentally limited by our ability to separate this faint signal from bright and complex Galactic foregrounds. Spectral Matching Independent Component Analysis (SMICA) offers a flexible, semi-blind approach to this foreground-cleaning problem. However, its standard implementation relies on a physically unrealistic assumption of non-spatially varying foreground emission, reducing the efficiency of the method. In this work, we develop two complementary strategies to address this limitation at the component-separation level. First, we augment SMICA with effective foreground components beyond the physical dust and synchrotron degrees of freedom. Second, we extend SMICA to operate independently on subsets of the sky, better capturing local variations in the foreground emission. Beyond component separation, we further explore a likelihood-level marginalization procedure using internally reconstructed foreground templates. We demonstrate the performance of the pipeline on simulated LiteBIRD-like observations, using foreground models of increasing complexity based on $\\texttt{d1s1}$ and $\\texttt{d10s5}$. Combining our component-separation improvements with template marginalization brings the recovered tensor-to-scalar ratio $r$ to effectively unbiased levels, with statistical uncertainties on the order of $10^{-3}$ or below.",
+    "arxiv_id": "2610.02301",
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/pdf/2610.02301v2",
+    "journal": null,
+    "entry_type": null,
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Tran and colleagues use semi-blind independent component analysis to separate Galactic foregrounds in simulated CMB polarization. They compare freely estimated foreground spectra with fixed physical templates and test the effect of residual contamination on the primordial tensor-to-scalar ratio.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "Spectral Matching Independent Component Analysis (SMICA) estimates foreground mixing laws and angular spectra from multifrequency covariances. The authors use the fitted weights to reconstruct simulated CMB polarization maps.",
+      "gw_connection": "The authors propagate residual foregrounds in simulated CMB B modes to the inferred primordial tensor-to-scalar ratio. This tests bias in an indirect probe of primordial gravitational waves.",
+      "limitations": [
+        "The main CMB skies contain lensing B modes and zero input primordial tensor power. The nonzero example in Figure 20 concerns a separate rank diagnostic.",
+        "The simulations use idealized white noise and specific foreground maps. The likelihood is approximate and patch selection can leave correlated modes. Independent evaluation remains unverified.",
+        "This is a test of foreground separation and residual bias in simulations. It establishes neither a detection nor a constraint from observed sky or strain data.",
+        "The cited implementation supports free mixing coefficients and spectral fitting. The exact run configuration, masks, seeds and end-to-end reproduction remain unverified."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-27T04:29:19+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+        "source_version_id": "arxiv:2610.02301v2",
+        "source_url": "https://arxiv.org/pdf/2610.02301v2",
+        "pdf_pages": 44
+      },
+      "evidence": [
+        {
+          "purpose": "Named semi-blind source-separation method",
+          "pdf_page": 1,
+          "quote": "Spectral Matching Independent Component Analysis (SMICA) offers a flexible, semi-blind\napproach to this foreground-cleaning problem."
+        },
+        {
+          "purpose": "Primordial tensor target",
+          "pdf_page": 2,
+          "quote": "ratio r, defined as the ratio of the primordial tensor and scalar perturbation amplitudes,"
+        },
+        {
+          "purpose": "Unknown laws and powers identified via spectral diversity",
+          "pdf_page": 5,
+          "quote": "SMICA jointly esti-\nmates the frequency emission laws and the angular power spectra of statistically independent\nsky components by exploiting their spectral diversity (non-proportionality of power spectra)\nacross the available frequency channels."
+        },
+        {
+          "purpose": "Empirical covariance matching objective",
+          "pdf_page": 7,
+          "quote": "Therefore, upon minimizing this likelihood, the model parameters are adjusted to reproduce\nthe empirical covariance matrices across all multipole bins.\nUnder the assumption of independent sources Eq. (3.6), the separation of the components\nin SMICA relies on their spectral diversity."
+        },
+        {
+          "purpose": "GLS uses the fitted parameters",
+          "pdf_page": 7,
+          "quote": "we will divide the sky into small regions, we adopt the latter approach and use the estimated\nmixing matrix together with the noise covariance to construct the Generalized Least-Squares\n(GLS) estimator [11, 26], which provides an estimate of the component maps:"
+        },
+        {
+          "purpose": "Propagation to the tensor-to-scalar likelihood",
+          "pdf_page": 13,
+          "quote": "To assess the effectiveness of our component separation method on the measurement of the\ntensor-to-scalar ratio r, we propagate the residuals after component separation through the\nuse of an Inverted Wishart likelihood corrected by the sky fraction"
+        },
+        {
+          "purpose": "Spectrum of primordial B modes",
+          "pdf_page": 14,
+          "quote": "is the template for the target primordial B-mode spectrum, scaled by the tensor-to-\nscalar ratio r."
+        },
+        {
+          "purpose": "Simulated observations and frequency coverage",
+          "pdf_page": 17,
+          "quote": "To gauge the performance of our component separation method, we utilize simulated datasets\nunder the conditions of a LiteBIRD-like experiment [8], observing the sky over a large range\nof frequencies from 40 to 402 GHz. The simulations were made by coadding CMB and noise\nrealizations with simulated foreground maps (specified in Section 2) at each frequency."
+        },
+        {
+          "purpose": "Zero input tensor amplitude",
+          "pdf_page": 17,
+          "quote": "CMB realizations in use are generated by the synfast function in healpy directly from the\nPlanck 2018 best-fit power spectra. Here, the tensor-to-scalar ratio r is taken to be zero;\nhence, the B-modes in our simulation contain only the lensing signal."
+        },
+        {
+          "purpose": "Number of realizations and map resolution",
+          "pdf_page": 17,
+          "quote": "To derive statistical constraints, we use\n200 realizations of these two components. All of the maps in use follow the HEALPix[38]\npixelization scheme and are simulated at nside 256."
+        },
+        {
+          "purpose": "Fitted foreground columns and remaining freedom in Eq. 3.35",
+          "pdf_page": 16,
+          "quote": "The Ay\nνx indicates free elements to be fitted by SMICA. These constraints only fix the fore-\nground basis and do not affect the CMB component. This structure imposes that the first\nforeground component will contain dust primarily, the second mostly synchrotron, while the\nthird and beyond are left free to capture remaining contamination."
+        },
+        {
+          "purpose": "Model comparison with fixed moment spectra",
+          "pdf_page": 38,
+          "quote": "However, neither fixed component performs as\nwell as the freely fitted third component. This is expected, since SMICA does not impose\na physical parameterization of the foreground variability, but instead identifies the spectral\nsubspace that best describes the observed covariance."
+        },
+        {
+          "purpose": "Definitions and comparison populations in Table 2",
+          "pdf_page": 31,
+          "quote": "Table 2. Final constraints on the tensor-to-scalar ratio r for the d1s1 and d10s5 foreground models.\nWe consider five marginalization configurations: no marginalization, the ideal template, and templates\nconstructed from each of the three reconstructed foreground components. These are evaluated for two\ncomponent-separation pipelines: the full-sky configuration with Nd = 3 and the modified-HEALPix\nconfiguration with Nside = 2. We report the recovered bias rbias, the width of the central 68% interval\n∆r68 = rupper −rlower, and the 68% upper limit on r from rtrue = 0."
+        }
+      ]
+    },
+    "classification": {
+      "inference_methods": [],
+      "model_types": [
+        "ica"
+      ],
+      "research_objects": [
+        "primordial_gravitational_waves"
+      ],
+      "task_types": [
+        "parameter_estimation",
+        "signal_reconstruction"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Tran and colleagues use spectral matching independent component analysis to remove Galactic foregrounds from simulated CMB polarization maps. They test how fitting different sky regions and foreground components affects bias in the primordial tensor-to-scalar ratio. The main simulations contain no primordial tensor signal.",
+    "detector": [],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": null,
+    "arxiv_first_published": "2026-10-01",
+    "arxiv_date_source": "https://arxiv.org/abs/2610.02301v2",
+    "publication_status": "unverified",
+    "validation_type": "other",
+    "experiment_type": [
+      "other"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "tuning_data": "unverified",
+      "waveform_family": "unverified"
+    },
+    "validation_source": {
+      "version": "arxiv:2610.02301v2",
+      "url": "https://arxiv.org/pdf/2610.02301v2"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "other",
+        "name": "Foreground dimensionality",
+        "evaluation_data": "Simulated LiteBIRD-like CMB polarization maps with d1s1 and d10s5 foregrounds and white noise. The main CMB input contains only lensing B modes.",
+        "metrics": "Systematic and statistical residual spectra and bias in the recovered tensor-to-scalar ratio.",
+        "denominator": "Two through five foreground components on the full sky. The authors use 200 CMB and noise realizations for their statistical constraints.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "tuning_data": "unverified",
+          "waveform_family": "unverified"
+        },
+        "pdf_pages": [
+          17
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Spatial weighting",
+        "evaluation_data": "Simulated LiteBIRD-like CMB polarization maps with d1s1 and d10s5 foregrounds and white noise. The main CMB input contains only lensing B modes.",
+        "metrics": "Recovered ratio and bias from computing separation weights on the same modes used for reconstruction.",
+        "denominator": "Full-sky fits compared with regional fits and modified fits which exclude the reconstruction patch when estimating the weights. Large-scale correlations can persist.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "tuning_data": "unverified",
+          "waveform_family": "unverified"
+        },
+        "pdf_pages": [
+          11,
+          12,
+          17,
+          22,
+          24,
+          25
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Residual-template marginalization",
+        "evaluation_data": "Simulated LiteBIRD-like CMB polarization maps with d1s1 and d10s5 foregrounds and white noise. The main CMB input contains only lensing B modes.",
+        "metrics": "Bias, central interval width and one-sided upper limit on the tensor-to-scalar ratio from an approximate likelihood.",
+        "denominator": "Table 2 compares full-sky and modified HEALPix fits at Nside 2 for each foreground model. It lists no marginalization and templates from components 1 and 3. The realization count does not establish independent trials.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "tuning_data": "unverified",
+          "waveform_family": "unverified"
+        },
+        "pdf_pages": [
+          13,
+          14,
+          15,
+          17,
+          28,
+          31
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Free versus fixed spectra",
+        "evaluation_data": "Simulated LiteBIRD-like CMB polarization maps with d1s1 and d10s5 foregrounds and white noise. The main CMB input contains only lensing B modes.",
+        "metrics": "Systematic residual power spectrum in Figure 19.",
+        "denominator": "Four configurations with three components, plus the free and fixed five-component configurations. Separate replication counts are unspecified.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "tuning_data": "unverified",
+          "waveform_family": "unverified"
+        },
+        "pdf_pages": [
+          17,
+          38
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2610.02301",
+      "reviewed_at": "2026-12-27T04:29:19+00:00",
+      "source": {
+        "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+        "source_version_id": "arxiv:2610.02301v2",
+        "source_url": "https://arxiv.org/pdf/2610.02301v2",
+        "pdf_pages": 44
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [
+        {
+          "entry_id": "arxiv:2610.02301",
+          "field": "analysis.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2610.02301",
+          "field": "raw.metadata.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "arxiv:2610.02301",
+          "field": "document_role",
+          "value": "primary_research"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2026,
+    "first_publication": {
+      "date": "2026-10-01",
+      "precision": "day",
+      "source": "cached_arxiv_original_submission",
+      "sort_key": "2026-10-01"
+    },
+    "detector_provenance": [],
+    "original_labels": {
+      "task_types": [
+        "signal_reconstruction",
+        "parameter_estimation"
+      ]
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "ica",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "ica",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.02301",
+            "source": {
+              "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+              "pdf_pages": 44,
+              "source_url": "https://arxiv.org/pdf/2610.02301v2",
+              "source_version_id": "arxiv:2610.02301v2"
+            },
+            "pdf_page": 1,
+            "quote": "Spectral Matching Independent Component Analysis (SMICA) offers a flexible, semi-blind\napproach to this foreground-cleaning problem.",
+            "reviewed_at": "2026-12-27T04:27:34.744431+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.02301",
+            "source": {
+              "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+              "pdf_pages": 44,
+              "source_url": "https://arxiv.org/pdf/2610.02301v2",
+              "source_version_id": "arxiv:2610.02301v2"
+            },
+            "pdf_page": 5,
+            "quote": "SMICA jointly esti-\nmates the frequency emission laws and the angular power spectra of statistically independent\nsky components by exploiting their spectral diversity (non-proportionality of power spectra)\nacross the available frequency channels.",
+            "reviewed_at": "2026-12-27T04:27:34.744431+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.02301",
+            "source": {
+              "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+              "pdf_pages": 44,
+              "source_url": "https://arxiv.org/pdf/2610.02301v2",
+              "source_version_id": "arxiv:2610.02301v2"
+            },
+            "pdf_page": 7,
+            "quote": "Therefore, upon minimizing this likelihood, the model parameters are adjusted to reproduce\nthe empirical covariance matrices across all multipole bins.\nUnder the assumption of independent sources Eq. (3.6), the separation of the components\nin SMICA relies on their spectral diversity.",
+            "reviewed_at": "2026-12-27T04:27:34.744431+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.02301",
+            "source": {
+              "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+              "pdf_pages": 44,
+              "source_url": "https://arxiv.org/pdf/2610.02301v2",
+              "source_version_id": "arxiv:2610.02301v2"
+            },
+            "pdf_page": 7,
+            "quote": "we will divide the sky into small regions, we adopt the latter approach and use the estimated\nmixing matrix together with the noise covariance to construct the Generalized Least-Squares\n(GLS) estimator [11, 26], which provides an estimate of the component maps:",
+            "reviewed_at": "2026-12-27T04:27:34.744431+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.02301",
+            "source": {
+              "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+              "pdf_pages": 44,
+              "source_url": "https://arxiv.org/pdf/2610.02301v2",
+              "source_version_id": "arxiv:2610.02301v2"
+            },
+            "pdf_page": 16,
+            "quote": "The Ay\nνx indicates free elements to be fitted by SMICA. These constraints only fix the fore-\nground basis and do not affect the CMB component. This structure imposes that the first\nforeground component will contain dust primarily, the second mostly synchrotron, while the\nthird and beyond are left free to capture remaining contamination.",
+            "reviewed_at": "2026-12-27T04:27:34.744431+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.02301",
+            "source": {
+              "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+              "pdf_pages": 44,
+              "source_url": "https://arxiv.org/pdf/2610.02301v2",
+              "source_version_id": "arxiv:2610.02301v2"
+            },
+            "pdf_page": 38,
+            "quote": "However, neither fixed component performs as\nwell as the freely fitted third component. This is expected, since SMICA does not impose\na physical parameterization of the foreground variability, but instead identifies the spectral\nsubspace that best describes the observed covariance.",
+            "reviewed_at": "2026-12-27T04:27:34.744431+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.02301",
+            "source": {
+              "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+              "pdf_pages": 44,
+              "source_url": "https://arxiv.org/pdf/2610.02301v2",
+              "source_version_id": "arxiv:2610.02301v2"
+            },
+            "pdf_page": 13,
+            "quote": "To assess the effectiveness of our component separation method on the measurement of the\ntensor-to-scalar ratio r, we propagate the residuals after component separation through the\nuse of an Inverted Wishart likelihood corrected by the sky fraction",
+            "reviewed_at": "2026-12-27T04:27:34.744431+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2610.02301",
+            "source": {
+              "asset_id": "sha256:0a35328a0b0f0eef713ddcceb471e1216012c1a829cdebb1a1367c6087938fb1",
+              "pdf_pages": 44,
+              "source_url": "https://arxiv.org/pdf/2610.02301v2",
+              "source_version_id": "arxiv:2610.02301v2"
+            },
+            "pdf_page": 17,
+            "quote": "CMB realizations in use are generated by the synfast function in healpy directly from the\nPlanck 2018 best-fit power spectra. Here, the tensor-to-scalar ratio r is taken to be zero;\nhence, the B-modes in our simulation contain only the lensing signal.",
+            "reviewed_at": "2026-12-27T04:27:34.744431+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@article{arxiv:2610.02301,\n  title = {Optimizing spectral-matching component separation for measuring CMB B-mode polarization with a satellite mission},\n  author = {Hoang Viet Tran and Guillaume Patanchon and Michele Citran and Benjamin Beringue},\n  year = {2026},\n  eprint = {2610.02301},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2610.02301v2}\n}"
+  },
+  {
     "entry_id": "arxiv:2609.39583v3",
     "title": "MADGRAV: a multilevel anomaly-detection pipeline for gravitational-wave searches applied to LIGO data",
     "authors": "Gianluca Inguglia, Huw Haigh, Ulyana Dupletsa, Alessandro Longo",
@@ -323860,6 +324271,506 @@
       "checked_at": "2026-12-20T07:03:48.971719+00:00"
     },
     "bibtex": "@article{PhysRevD.108.084027,\n  title = {Characterizing the Temporal Evolution of the High-Frequency Gravitational Wave Emission for a Core Collapse Supernova with Laser Interferometric Data: A Neural Network Approach},\n  author = {Alejandro Casallas-Lagos and Javier M. Antelis and Claudia Moreno and Michele Zanolin and Anthony Mezzacappa and Marek J. Szczepańczyk},\n  year = {2023},\n  eprint = {2304.11498},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.108.084027},\n  journal = {Physical Review D},\n  volume = {108},\n  number = {8},\n  eid = {084027},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.108.084027}\n}"
+  },
+  {
+    "entry_id": "doi:10.3390/s23084148",
+    "title": "Sparse Time-Frequency Distribution Reconstruction Using the Adaptive Compressed Sensed Area Optimized with the Multi-Objective Approach",
+    "authors": [
+      "Vedran Jurdana",
+      "Nikola Lopac",
+      "Miroslav Vrankic"
+    ],
+    "author_names": [
+      "Vedran Jurdana",
+      "Nikola Lopac",
+      "Miroslav Vrankic"
+    ],
+    "year": 2023,
+    "date": "2023-04-20",
+    "abstract": "Compressive sensing (CS) of the signal ambiguity function (AF) and enforcing the sparsity constraint on the resulting signal time-frequency distribution (TFD) has been shown to be an efficient method for time-frequency signal processing. This paper proposes a method for adaptive CS-AF area selection, which extracts the magnitude-significant AF samples through a clustering approach using the density-based spatial clustering algorithm. Moreover, an appropriate criterion for the performance of the method is formalized, i.e., component concentration and preservation, as well as interference suppression, are measured utilizing the information obtained from the short-term and the narrow-band Rényi entropies, while component connectivity is evaluated using the number of regions with continuously-connected samples. The CS-AF area selection and reconstruction algorithm parameters are optimized using an automatic multi-objective meta-heuristic optimization method, minimizing the here-proposed combination of measures as objective functions. Consistent improvement in CS-AF area selection and TFD reconstruction performance has been achieved without requiring a priori knowledge of the input signal for multiple reconstruction algorithms. This was demonstrated for both noisy synthetic and real-life signals.",
+    "arxiv_id": null,
+    "doi": "10.3390/s23084148",
+    "bibliographic_aliases": [],
+    "url": "https://doi.org/10.3390/s23084148",
+    "journal": "Sensors",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-27T06:11:23+00:00",
+      "date": "2023-04-20",
+      "dates": {
+        "published": "2023-04-20",
+        "published-online": "2023-04-20"
+      },
+      "doi": "10.3390/s23084148",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Sensors",
+      "pages": "4148",
+      "publisher": "MDPI AG",
+      "source_url": "https://api.crossref.org/works/10.3390/s23084148",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "23",
+      "year": 2023
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Jurdana and colleagues use density-based clustering to choose ambiguity-function samples for sparse time-frequency reconstruction. They test the resulting selection against a rectangular window on a gravitational-wave signal and examine how well each reconstruction preserves its components.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "DBSCAN groups selected samples of the ambiguity function in lag and Doppler coordinates. The cluster around the origin supplies an adaptive region for sparse time-frequency reconstruction. Multi-objective particle swarm optimization tunes the magnitude cutoffs and reconstruction settings for each signal.",
+      "gw_connection": "The authors test reconstruction of the evolving time-frequency structure of a gravitational-wave signal. The study compares errors in local component counts and assesses connectivity.",
+      "limitations": [
+        "The authors describe one gravitational-wave input as real and credit the LIGO Open Science Center. The event, detector, strain file, conditioning and injection status remain unverified.",
+        "The algorithm tunes parameters for each example. Runtime repetitions and changes to simulated noise provide no independent gravitational-wave test sample.",
+        "The reported local count errors decrease for the gravitational-wave example. The RTwIST reconstruction has more connected regions, which the authors treat as a loss of consistency.",
+        "For TwIST, Table 3 and Figure 7 give different thresholds. For the synthetic signal, Table 1 and Figure 5 differ on a mixing weight. Both discrepancies remain open."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-27T04:32:14+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+        "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256",
+        "source_url": "https://doi.org/10.3390/s23084148",
+        "pdf_pages": 23
+      },
+      "evidence": [
+        {
+          "purpose": "DBSCAN separates signal terms from interference before reconstruction.",
+          "pdf_page": 2,
+          "quote": "density-based spatial clustering of applications with\nnoise (DBSCAN) algorithm"
+        },
+        {
+          "purpose": "The authors retain the cluster through the origin using a fixed neighborhood and occupancy rule.",
+          "pdf_page": 7,
+          "quote": "the parameter values have been set to minPts = 4 and\nε = 3"
+        },
+        {
+          "purpose": "A third objective favors connectivity. Multi-objective particle swarm optimization searches the parameter space.",
+          "pdf_page": 9,
+          "quote": "the multi-objective optimization method based on particle swarm op-\ntimization (MOPSO) [47–49] has been used."
+        },
+        {
+          "purpose": "Density clustering selects one origin-centered component without fixing the cluster count",
+          "pdf_page": 7,
+          "quote": "The next and ﬁnal step involves extracting a single cluster from Ωcentered at the\nAF origin, denoted as CΩin Equation (13), satisfying the previously outlined auto-term\nproperties. In order to do that, the obtained Ωserves as the input for a data clustering\nproblem. Given that it requires the extraction of only a single cluster with the known\nposition in the AF (deﬁned by the auto-term properties), the DBSCAN has been used\nsince it does not require a predeﬁned cluster number."
+        },
+        {
+          "purpose": "The two input signals and the LIGO Open Science Center credit",
+          "pdf_page": 10,
+          "quote": "The here-proposed algorithm performance has been tested on a synthetic signal zSS,\nwith Nt = 256 samples, composed of two parabolic FM components embedded in additive\nwhite Gaussian noise (AWGN) with SNR = 5 dB, as well as on the real-life gravitational-\nwave signal (This research has made use of data, software, and/or web tools obtained\nfrom the LIGO Open Science Center (https://losc.ligo.org (accessed on 1 February 2023)),\na service of LIGO Laboratory and the LIGO Scientiﬁc Collaboration. LIGO is funded by the\nU.S. National Science Foundation.) zRS [51,52], with Nt = 216 samples."
+        },
+        {
+          "purpose": "Optimization applied to the four solvers and swarm configuration",
+          "pdf_page": 10,
+          "quote": "Note that the input parameters of all evaluated\nreconstruction algorithms (RTwIST, TwIST, SpaRSA, SALSA) have been optimized using\nthe same procedure described in Section 2.6.\nFor the MOPSO, the numbers of iterations and swarm size have been set to 100 and\nthe maximum number of particles in the Pareto front has been set to 50 as in [24]"
+        },
+        {
+          "purpose": "Time and frequency component-count errors relative to the starting distribution",
+          "pdf_page": 8,
+          "quote": "the objective functions are formalized as two mean squared\nerrors (MSEs) between the local number of components in the starting, ρ(t, f), and recon-\nstructed TFD, ϑℓ0\nz (t, f ), obtained from the STRE (notation t) and NBRE (notation f), as:"
+        },
+        {
+          "purpose": "Direction of the connectivity objective",
+          "pdf_page": 9,
+          "quote": "this objective evaluates the component consistency, where a lower Nr value\nindicates that the components, i.e., the auto-terms, have higher consistency."
+        },
+        {
+          "purpose": "Application to the gravitational-wave example and a connectivity exception",
+          "pdf_page": 17,
+          "quote": "Next, the same simulations have been performed on the real-life gravitational-wave\nsignal zRS [56,57]. The optimal solution for the RTwIST algorithm obtained by the FSM\ngives: α+ = 0.946, β+ = 0.92, p+ = 1, δ+\nt\n= 0.91, δ+\nf = 0.56, Γ+ = 0.142, Υ+ = 0.189.\nThe numerical results of the comparison are provided in Table 3. All reconstruction\nalgorithms with the proposed CS-AF area achieved reductions in MSEt and MSEf values by\nup to 90.41% and 73.95% for the RTwIST algorithm, respectively, with little or no reduction\nin Nr (except for the RTwIST algorithm, which achieved higher Nr)."
+        },
+        {
+          "purpose": "Cluster extraction on both inputs",
+          "pdf_page": 19,
+          "quote": "For both signals considered, the DBSCAN algorithm successfully extracted a single cluster\nthat satisﬁed the key properties of the auto-terms in the AF, and the obtained CS-AF areas\nshowed to be capable of tracking the trajectories of the auto-terms, allowing an arbitrary\nshape of the area."
+        },
+        {
+          "purpose": "Selection of outlying signal samples beyond the initial rectangle",
+          "pdf_page": 19,
+          "quote": "For the real-life signal zRS, the reconstruction improvement was achieved by including\nauto-term-related AF samples outside the N′\nτ × N′\nν area, which turned out to be essential\nfor highly non-LFM components."
+        },
+        {
+          "purpose": "Signal-specific tuning limits interpretation",
+          "pdf_page": 7,
+          "quote": "these parameters will be optimized together\nwith the reconstruction parameters for each signal example"
+        },
+        {
+          "purpose": "Local count errors and connectivity in all eight columns",
+          "pdf_page": 17,
+          "quote": "card(CΩ)\n525\n441\n525\n505\n525\n505\n525\n456\nMSEt\n0.0386\n0.0037\n0.0404\n0.0268\n0.0356\n0.0286\n0.0155\n0.0150\nMSEf\n0.0357\n0.0093\n0.028\n0.0200\n0.0245\n0.0197\n0.0209\n0.0144\nNr\n9\n10\n4\n2\n4\n4\n7\n7"
+        }
+      ]
+    },
+    "classification": {
+      "inference_methods": [],
+      "model_types": [
+        "clustering",
+        "particle_swarm_optimization"
+      ],
+      "research_objects": [
+        "gw_signals"
+      ],
+      "task_types": [
+        "signal_reconstruction"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Jurdana and colleagues use DBSCAN to select samples for sparse time-frequency reconstruction. They compare the resulting region with a rectangular window on a synthetic signal and a signal the authors describe as a real gravitational wave. Particle swarm optimization tunes the settings for each example.",
+    "detector": [],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": null,
+    "publication_status": "published",
+    "publication_venue": "Sensors, 23, 8, 4148",
+    "validation_type": "other",
+    "experiment_type": [
+      "other"
+    ],
+    "independence": {
+      "event": "unverified",
+      "noise_period": "unverified",
+      "tuning_data": "unverified",
+      "waveform_family": "unverified"
+    },
+    "validation_source": {
+      "version": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256",
+      "url": "https://doi.org/10.3390/s23084148"
+    },
+    "validation_experiments": [
+      {
+        "experiment_type": "other",
+        "name": "Gravitational-wave reconstruction",
+        "evaluation_data": "One author-described real gravitational-wave signal, zRS, with 216 samples. The event identity and instrument are unverified.",
+        "metrics": "Time and frequency errors in local component counts, number of connected regions and samples retained. The count comparison uses the starting distribution.",
+        "denominator": "One signal with per-example tuning. Table 3 compares the initial rectangle with the selected region for RTwIST, TwIST, SpaRSA and SALSA. The 1000 repetitions described there concern execution time.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "tuning_data": "unverified",
+          "waveform_family": "unverified"
+        },
+        "pdf_pages": [
+          7,
+          8,
+          9,
+          10,
+          17,
+          18,
+          19
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Synthetic reconstruction",
+        "evaluation_data": "A synthetic 256-sample signal with two parabolic frequency-modulated components and additive white Gaussian noise at 5 dB.",
+        "metrics": "Time and frequency errors in local component counts, number of connected regions and samples retained. The count comparison uses the starting distribution.",
+        "denominator": "One synthetic example, the same four solvers and a rectangular baseline. The caption and table disagree about the mixing parameter.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "tuning_data": "unverified",
+          "waveform_family": "unverified"
+        },
+        "pdf_pages": [
+          8,
+          9,
+          10,
+          14,
+          15,
+          16,
+          19
+        ]
+      },
+      {
+        "experiment_type": "other",
+        "name": "Noise sensitivity of the synthetic example",
+        "evaluation_data": "The same synthetic signal under additive Gaussian noise at 2, 6 and 10 dB.",
+        "metrics": "Local component-count errors, connected regions and area size across noise levels.",
+        "denominator": "Table 4 compares rectangular and adaptive regions for RTwIST. It reports averages over 1000 runs with different noise realizations.",
+        "independence": {
+          "event": "unverified",
+          "noise_period": "unverified",
+          "tuning_data": "unverified",
+          "waveform_family": "unverified"
+        },
+        "pdf_pages": [
+          8,
+          10,
+          19
+        ]
+      }
+    ],
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.3390/s23084148",
+      "reviewed_at": "2026-12-27T04:32:14+00:00",
+      "source": {
+        "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+        "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256",
+        "source_url": "https://doi.org/10.3390/s23084148",
+        "pdf_pages": 23
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [
+        {
+          "entry_id": "doi:10.3390/s23084148",
+          "field": "analysis.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "doi:10.3390/s23084148",
+          "field": "raw.metadata.document_role",
+          "value": "primary_research"
+        },
+        {
+          "entry_id": "doi:10.3390/s23084148",
+          "field": "document_role",
+          "value": "primary_research"
+        }
+      ],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2023,
+    "first_publication": {
+      "date": "2023-04-20",
+      "precision": "day",
+      "source": "recorded_publication_date",
+      "sort_key": "2023-04-20"
+    },
+    "detector_provenance": [],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "clustering",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      },
+      {
+        "model_type": "particle_swarm_optimization",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "clustering",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 2,
+            "quote": "density-based spatial clustering of applications with\nnoise (DBSCAN) algorithm",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 6,
+            "quote": "which will serve as an input of the\nDBSCAN algorithm",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 7,
+            "quote": "the parameter values have been set to minPts = 4 and\nε = 3",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 7,
+            "quote": "The next and ﬁnal step involves extracting a single cluster from Ωcentered at the\nAF origin, denoted as CΩin Equation (13), satisfying the previously outlined auto-term\nproperties. In order to do that, the obtained Ωserves as the input for a data clustering\nproblem. Given that it requires the extraction of only a single cluster with the known\nposition in the AF (deﬁned by the auto-term properties), the DBSCAN has been used\nsince it does not require a predeﬁned cluster number.",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 11,
+            "quote": "the DBSCAN is\nable to successfully form CΩarea with the additional AF samples outside the N′\nτ × N′\nν area,\nemphasizing the non-LFM behavior of the signal zRS, as shown in Figure 2b.",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 17,
+            "quote": "Next, the same simulations have been performed on the real-life gravitational-wave\nsignal zRS [56,57]. The optimal solution for the RTwIST algorithm obtained by the FSM\ngives: α+ = 0.946, β+ = 0.92, p+ = 1, δ+\nt\n= 0.91, δ+\nf = 0.56, Γ+ = 0.142, Υ+ = 0.189.\nThe numerical results of the comparison are provided in Table 3. All reconstruction\nalgorithms with the proposed CS-AF area achieved reductions in MSEt and MSEf values by\nup to 90.41% and 73.95% for the RTwIST algorithm, respectively, with little or no reduction\nin Nr (except for the RTwIST algorithm, which achieved higher Nr).",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 19,
+            "quote": "For both signals considered, the DBSCAN algorithm successfully extracted a single cluster\nthat satisﬁed the key properties of the auto-terms in the AF, and the obtained CS-AF areas\nshowed to be capable of tracking the trajectories of the auto-terms, allowing an arbitrary\nshape of the area.",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 19,
+            "quote": "For the real-life signal zRS, the reconstruction improvement was achieved by including\nauto-term-related AF samples outside the N′\nτ × N′\nν area, which turned out to be essential\nfor highly non-LFM components.",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          }
+        ]
+      },
+      {
+        "model_type": "particle_swarm_optimization",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 9,
+            "quote": "the multi-objective optimization method based on particle swarm op-\ntimization (MOPSO) [47–49] has been used.",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 7,
+            "quote": "these parameters will be optimized together\nwith the reconstruction parameters for each signal example",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 10,
+            "quote": "Note that the input parameters of all evaluated\nreconstruction algorithms (RTwIST, TwIST, SpaRSA, SALSA) have been optimized using\nthe same procedure described in Section 2.6.\nFor the MOPSO, the numbers of iterations and swarm size have been set to 100 and\nthe maximum number of particles in the Pareto front has been set to 50 as in [24]",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 8,
+            "quote": "the objective functions are formalized as two mean squared\nerrors (MSEs) between the local number of components in the starting, ρ(t, f), and recon-\nstructed TFD, ϑℓ0\nz (t, f ), obtained from the STRE (notation t) and NBRE (notation f), as:",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 9,
+            "quote": "this objective evaluates the component consistency, where a lower Nr value\nindicates that the components, i.e., the auto-terms, have higher consistency.",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.3390/s23084148",
+            "source": {
+              "asset_id": "sha256:eb8114e3e256a9203a18abc3854d07f564546fd10ccbd587afb3a4cc1fc94655",
+              "pdf_pages": 23,
+              "source_url": "https://doi.org/10.3390/s23084148",
+              "source_version_id": "doi:10.3390/s23084148:local-snapshot-sha256-eb8114e3e256"
+            },
+            "pdf_page": 17,
+            "quote": "Next, the same simulations have been performed on the real-life gravitational-wave\nsignal zRS [56,57]. The optimal solution for the RTwIST algorithm obtained by the FSM\ngives: α+ = 0.946, β+ = 0.92, p+ = 1, δ+\nt\n= 0.91, δ+\nf = 0.56, Γ+ = 0.142, Υ+ = 0.189.\nThe numerical results of the comparison are provided in Table 3. All reconstruction\nalgorithms with the proposed CS-AF area achieved reductions in MSEt and MSEf values by\nup to 90.41% and 73.95% for the RTwIST algorithm, respectively, with little or no reduction\nin Nr (except for the RTwIST algorithm, which achieved higher Nr).",
+            "reviewed_at": "2026-12-27T04:31:46.162027+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@article{doi:10.3390/s23084148,\n  title = {Sparse Time-Frequency Distribution Reconstruction Using the Adaptive Compressed Sensed Area Optimized with the Multi-Objective Approach},\n  author = {Vedran Jurdana and Nikola Lopac and Miroslav Vrankic},\n  year = {2023},\n  doi = {10.3390/s23084148},\n  journal = {Sensors},\n  volume = {23},\n  number = {8},\n  pages = {4148},\n  publisher = {MDPI AG},\n  url = {https://doi.org/10.3390/s23084148}\n}"
   },
   {
     "entry_id": "2023Alvarez-LopezGSpyNetTreesignalvsglitchclassifier",
