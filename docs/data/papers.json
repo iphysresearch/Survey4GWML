@@ -507009,24 +507009,47 @@
     "entry_id": "2019BrestenDetectionGravitationalWaves",
     "title": "Detection of Gravitational Waves Using Topological Data Analysis and Convolutional Neural Network: An Improved Approach",
     "authors": [
-      "Bresten, Christopher",
-      "Jung, Jae-Hun"
+      "Christopher Bresten",
+      "Jae-Hun Jung"
     ],
     "author_names": [
       "Christopher Bresten",
       "Jae-Hun Jung"
     ],
     "year": 2019,
-    "date": "",
+    "date": "2024-12-25",
     "abstract": "The gravitational wave detection problem is challenging because the noise is typically overwhelming. Convolutional neural networks (CNNs) have been successfully applied, but require a large training set and the accuracy suffers significantly in the case of low SNR. We propose an improved method that employs a feature extraction step using persistent homology. The resulting method is more resilient to noise, more capable of detecting signals with varied signatures and requires less training. This is a powerful improvement as the detection problem can be computationally intense and is concerned with a relatively large class of wave signatures.",
     "arxiv_id": "1910.08245",
-    "doi": null,
+    "doi": "10.12941/jksiam.2024.28.243",
     "bibliographic_aliases": [],
-    "url": "https://arxiv.org/abs/1910.08245",
-    "journal": "ArXiv",
+    "url": "https://koreascience.or.kr/article/JAKO202405954720673.page",
+    "journal": "Journal of the Korean Society for Industrial and Applied Mathematics",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "doi": "10.12941/jksiam.2024.28.243",
+      "journal": "Journal of the Korean Society for Industrial and Applied Mathematics",
+      "publisher": "Korean Society for Industrial and Applied Mathematics",
+      "volume": "28",
+      "issue": "4",
+      "pages": "243-255",
+      "article_number": null,
+      "date": "2024-12-25",
+      "year": 2024,
+      "date_precision": "day",
+      "published_title": "DETECTION OF GRAVITATIONAL WAVES USING TOPOLOGICAL DATA ANALYSIS AND CONVOLUTIONAL NEURAL NETWORK",
+      "status": "published",
+      "stage": "issue_assigned",
+      "dates": {
+        "published-online": "2024-12-25"
+      },
+      "source_url": "https://koreascience.or.kr/article/JAKO202405954720673.page",
+      "checked_at": "2026-12-28T01:43:56.385989+00:00",
+      "identity_basis": "registered_two_pdf_same_work_and_publisher",
+      "source_kind": "reviewed_publisher",
+      "source_review_entry_id": "2019BrestenDetectionGravitationalWaves",
+      "source_review_sha256": "5dc9098a4a4ff885a85e6a65d76b96328b6d45d4e5fdf83a7ae100bcff850273"
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -507107,9 +507130,19 @@
       }
     ],
     "bibliographic_metadata": null,
+    "bibliographic_author_provenance": {
+      "original_imported_authors": [
+        "Bresten, Christopher",
+        "Jung, Jae-Hun"
+      ],
+      "source_review_entry_id": "2019BrestenDetectionGravitationalWaves",
+      "source_review_sha256": "5dc9098a4a4ff885a85e6a65d76b96328b6d45d4e5fdf83a7ae100bcff850273"
+    },
+    "bibliographic_year": 2024,
     "arxiv_first_published": "2019-10-18",
     "arxiv_date_source": "https://arxiv.org/abs/1910.08245v1",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Journal of the Korean Society for Industrial and Applied Mathematics, 28, 4, 243-255",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -507128,7 +507161,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2019,
     "first_publication": {
       "date": "2019-10-18",
       "precision": "day",
@@ -507224,16 +507256,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 16,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W2980857258",
-      "source_title": "Detection of gravitational waves using topological data analysis and convolutional neural network: An improved approach",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-26T10:02:09+00:00"
-    },
-    "bibtex": "@article{2019BrestenDetectionGravitationalWaves,\n  title = {Detection of Gravitational Waves Using Topological Data Analysis and Convolutional Neural Network: An Improved Approach},\n  author = {Christopher Bresten and Jae-Hun Jung},\n  year = {2019},\n  eprint = {1910.08245},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {https://arxiv.org/abs/1910.08245}\n}"
+    "bibtex": "@article{2019BrestenDetectionGravitationalWaves,\n  title = {DETECTION OF GRAVITATIONAL WAVES USING TOPOLOGICAL DATA ANALYSIS AND CONVOLUTIONAL NEURAL NETWORK},\n  author = {Christopher Bresten and Jae-Hun Jung},\n  year = {2024},\n  eprint = {1910.08245},\n  archivePrefix = {arXiv},\n  doi = {10.12941/jksiam.2024.28.243},\n  journal = {Journal of the Korean Society for Industrial and Applied Mathematics},\n  volume = {28},\n  number = {4},\n  pages = {243-255},\n  publisher = {Korean Society for Industrial and Applied Mathematics},\n  url = {https://koreascience.or.kr/article/JAKO202405954720673.page}\n}"
   },
   {
     "entry_id": "2019WangIdentifyingExtraHigh",
