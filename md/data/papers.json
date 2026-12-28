@@ -290545,6 +290545,243 @@
     "bibtex": "@article{doi:10.1103/physrevd.109.042009,\n  title = {Search for hyperbolic encounters of compact objects in the third LIGO-Virgo-KAGRA observing run},\n  author = {S. Bini and S. Tiwari and Yu-Meng Xu and L. Smith and M. Ebersold and G. Principe and M. Haney and P. Jetzer and G. Prodi},\n  year = {2024},\n  eprint = {2311.06630},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.109.042009},\n  journal = {Physical Review D},\n  volume = {109},\n  number = {4},\n  eid = {042009},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2311.06630v2}\n}"
   },
   {
+    "entry_id": "2023ZelenkaApplicationsmachinelearning",
+    "title": "Applications of Machine Learning to Gravitational Waves",
+    "authors": [
+      "Zelenka, Ondřej"
+    ],
+    "author_names": [
+      "Ondřej Zelenka"
+    ],
+    "year": 2023,
+    "date": "2023-11-02",
+    "abstract": "Gravitational waves, predicted by Albert Einstein in 1916 and first directly observed in 2015, are a powerful window into the universe, and its past. Currently, multiple detectors around the globe are in operation. While the technology has matured to a point where detections are common, there are still unsolved problems. Traditional search algorithms are only optimal under assumptions which do not hold in contemporary detectors. In addition, high data rates and latency requirements can be challenging. In this thesis, we use new methods based on recent advancements in machine learning to tackle these issues. We develop search algorithms competitive with conventional methods in a realistic setting. In doing so, we cover a mock data challenge which we have organized, and which served as a framework to obtain some of these results. Finally, we demonstrate the power of our search algorithms by applying them to data from the second half of LIGO&\\#39;s third observing run. We find that the events targeted by our searches are identified reliably.",
+    "arxiv_id": null,
+    "doi": "",
+    "bibliographic_aliases": [],
+    "url": "",
+    "journal": "",
+    "entry_type": "phdthesis",
+    "institution": "Friedrich-Schiller-Universität Jena, Physikalisch-Astronomische Fakultät",
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": 1.0,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "This doctoral dissertation trains convolutional networks for binary-black-hole GW searches, including a mock-data challenge and an application to LIGO O3b observations.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "The author implements and trains one-dimensional convolutional classifiers, modifies their architecture and ranking output, and studies network selection for detector searches.",
+      "gw_connection": "The methods use simulated BBH waveforms with Gaussian or measured detector noise and apply trained searches to O3b detector data.",
+      "limitations": [
+        "The source pins the observed dissertation copy; its final institutional edition remains unverified.",
+        "Only the cited scope, methods and experiment context are newly reviewed; no new numerical-performance or independence certification is made."
+      ],
+      "authority": "user",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2026-12-12T03:46:31+00:00",
+      "direct_gw_experiment": true,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
+        "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
+        "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058",
+        "pdf_pages": 167
+      },
+      "evidence": [
+        {
+          "purpose": "Own modified convolutional construction",
+          "pdf_page": 63,
+          "quote": "The CNN architecture used for this project is based on [163] with several modifi-\ncations. Primarily due to the input size reduction from 8192 to 2048, the MaxPool1D\nsizes have been reduced and the input size of the first dense layer after flattening has\nbeen changed accordingly. Furthermore, due to initial issues with training, we have\ndecided to add a batch normalization layer [361] in the beginning of the network,\nknown to accelerate training. The final architecture used for training is summarized\nin Tab. 4.1."
+        },
+        {
+          "purpose": "Actually generated BBH training inputs",
+          "pdf_page": 60,
+          "quote": "Following [163], the training data consists of 1 second samples of Gaussian noise\nand non-spinning BBH injections."
+        },
+        {
+          "purpose": "Actual application to O3b detector data",
+          "pdf_page": 98,
+          "quote": "In this section, we apply\nthe searches developed in Sec. 5.5 to real data recorded by LIGO through the O3b\nphase and cross-reference the output with the transients recorded in the GWTC-3\ncatalog [72]."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "detector_data",
+        "gw_signals"
+      ],
+      "task_types": [
+        "detection"
+      ],
+      "model_types": [
+        "cnn"
+      ],
+      "confidence": 0.75
+    },
+    "registered_models": {
+      "baselines": [],
+      "primary": "deep_learning.cnn",
+      "secondary": []
+    },
+    "summary": "This dissertation develops machine learning-based gravitational wave search algorithms that compete with traditional methods and successfully identifies events in LIGO's third observing run data.",
+    "detector": [
+      "ligo"
+    ],
+    "signal_type": [
+      "mixed"
+    ],
+    "signal_type_provenance": [
+      {
+        "signal": "mixed",
+        "source": "registered_signal_type",
+        "value": "mixed"
+      }
+    ],
+    "bibliographic_metadata": {
+      "book_title": null,
+      "dates": {
+        "accepted": "2023-11-02",
+        "issued": "2023",
+        "published": "2023"
+      },
+      "institution": "Friedrich-Schiller-Universität Jena, Physikalisch-Astronomische Fakultät",
+      "pages": "167",
+      "publication_type": "doctoral_thesis",
+      "publisher": null,
+      "repository_urn": "urn:nbn:de:gbv:27-dbt-20231107-154234-005",
+      "review_receipt": "data/curation/publication-zelenka-2023/identity-readback.json",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-28T08:19:51.067581+00:00",
+      "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058",
+      "title": "Applications of Machine Learning to Gravitational Waves"
+    },
+    "pages": "167",
+    "bibliographic_year": 2023,
+    "publication_status": "unverified",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "2023ZelenkaApplicationsmachinelearning",
+      "reviewed_at": "2026-12-12T03:46:31+00:00",
+      "source": {
+        "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
+        "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
+        "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058",
+        "pdf_pages": 167
+      },
+      "evidence_status": "full_text",
+      "authority": "user",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "first_publication": {
+      "date": "2023-11-02",
+      "precision": "day",
+      "source": "recorded_publication_date",
+      "sort_key": "2023-11-02"
+    },
+    "detector_provenance": [
+      {
+        "label": "ligo",
+        "basis": "registered_detector",
+        "entry_id": "2023ZelenkaApplicationsmachinelearning",
+        "registered_value": "ligo"
+      }
+    ],
+    "original_labels": {
+      "research_objects": [
+        "gw_signals",
+        "detector_data"
+      ],
+      "model_types": []
+    },
+    "model_review": {
+      "normalizing_flow": false,
+      "reason": "The dissertation actually implements and trains the modified one-dimensional CNN and applies the resulting detector search to O3b data.",
+      "basis": "registered_pdf",
+      "scope": "model_labels_only"
+    },
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The CNN architecture used for this project is based on [163] with several modifi-\ncations. Primarily due to the input size reduction from 8192 to 2048, the MaxPool1D\nsizes have been reduced and the input size of the first dense layer after flattening has\nbeen changed accordingly. Furthermore, due to initial issues with training, we have\ndecided to add a batch normalization layer [361] in the beginning of the network,\nknown to accelerate training. The final architecture used for training is summarized\nin Tab. 4.1.\nThe network was implemented twice and trained using both implementations. One\nhas been performed using the Python framework PyTorch [124] by myself, while the\nother uses the package TensorFlow [125, 126] and has been done by Marlin Schäfer.\nWe have thus verified that different frameworks provide equivalent results.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T03:48:21.075795+00:00",
+        "pdf_page": 63,
+        "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
+        "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
+        "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058"
+      },
+      {
+        "model_type": "cnn",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "In this section, we apply\nthe searches developed in Sec. 5.5 to real data recorded by LIGO through the O3b\nphase and cross-reference the output with the transients recorded in the GWTC-3\ncatalog [72].",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-12T03:48:21.075795+00:00",
+        "pdf_page": 98,
+        "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
+        "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
+        "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023ZelenkaApplicationsmachinelearning",
+            "source": {
+              "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
+              "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
+              "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058"
+            },
+            "pdf_page": 63,
+            "quote": "The CNN architecture used for this project is based on [163] with several modifi-\ncations. Primarily due to the input size reduction from 8192 to 2048, the MaxPool1D\nsizes have been reduced and the input size of the first dense layer after flattening has\nbeen changed accordingly. Furthermore, due to initial issues with training, we have\ndecided to add a batch normalization layer [361] in the beginning of the network,\nknown to accelerate training. The final architecture used for training is summarized\nin Tab. 4.1.\nThe network was implemented twice and trained using both implementations. One\nhas been performed using the Python framework PyTorch [124] by myself, while the\nother uses the package TensorFlow [125, 126] and has been done by Marlin Schäfer.\nWe have thus verified that different frameworks provide equivalent results.",
+            "reviewed_at": "2026-12-12T03:48:21.075795+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2023ZelenkaApplicationsmachinelearning",
+            "source": {
+              "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
+              "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
+              "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058"
+            },
+            "pdf_page": 98,
+            "quote": "In this section, we apply\nthe searches developed in Sec. 5.5 to real data recorded by LIGO through the O3b\nphase and cross-reference the output with the transients recorded in the GWTC-3\ncatalog [72].",
+            "reviewed_at": "2026-12-12T03:48:21.075795+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "citation": {
+      "status": "not_matched",
+      "citation_count": null,
+      "source": "OpenAlex",
+      "checked_at": "2026-12-27T09:47:58+00:00"
+    },
+    "bibtex": "@phdthesis{2023ZelenkaApplicationsmachinelearning,\n  title = {Applications of Machine Learning to Gravitational Waves},\n  author = {Ondřej Zelenka},\n  year = {2023},\n  school = {Friedrich-Schiller-Universität Jena, Physikalisch-Astronomische Fakultät},\n  pages = {167}\n}"
+  },
+  {
     "entry_id": "2023ApostolEfficientMachineLearning",
     "title": "Efficient Machine Learning Ensemble Methods for Detecting Gravitational Wave Glitches in LIGO Time Series",
     "authors": [
@@ -338526,225 +338763,6 @@
       "checked_at": "2026-12-26T10:02:09+00:00"
     },
     "bibtex": "@article{doi:10.1016/j.procs.2023.08.205,\n  title = {An investigation of two-step cascaded CNN for the detection of gravitational wave signal from two different astronomical sources},\n  author = {L. Kumar and Sanjay K. Sahay and Hrishikesh Govindrao Kusneniwar},\n  year = {2023},\n  doi = {10.1016/j.procs.2023.08.205},\n  journal = {Procedia Computer Science},\n  volume = {222},\n  pages = {676-684},\n  publisher = {Elsevier BV},\n  url = {https://doi.org/10.1016/j.procs.2023.08.205}\n}"
-  },
-  {
-    "entry_id": "2023ZelenkaApplicationsmachinelearning",
-    "title": "Applications of Machine Learning to Gravitational Waves",
-    "authors": [
-      "Zelenka, Ondřej"
-    ],
-    "author_names": [
-      "Ondřej Zelenka"
-    ],
-    "year": 2023,
-    "date": "",
-    "abstract": "Gravitational waves, predicted by Albert Einstein in 1916 and first directly observed in 2015, are a powerful window into the universe, and its past. Currently, multiple detectors around the globe are in operation. While the technology has matured to a point where detections are common, there are still unsolved problems. Traditional search algorithms are only optimal under assumptions which do not hold in contemporary detectors. In addition, high data rates and latency requirements can be challenging. In this thesis, we use new methods based on recent advancements in machine learning to tackle these issues. We develop search algorithms competitive with conventional methods in a realistic setting. In doing so, we cover a mock data challenge which we have organized, and which served as a framework to obtain some of these results. Finally, we demonstrate the power of our search algorithms by applying them to data from the second half of LIGO&\\#39;s third observing run. We find that the events targeted by our searches are identified reliably.",
-    "arxiv_id": null,
-    "doi": "",
-    "bibliographic_aliases": [],
-    "url": "",
-    "journal": "",
-    "entry_type": null,
-    "institution": null,
-    "publication": null,
-    "is_relevant": true,
-    "relevance_confidence": 1.0,
-    "document_role": "primary_research",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "This doctoral dissertation trains convolutional networks for binary-black-hole GW searches, including a mock-data challenge and an application to LIGO O3b observations.",
-      "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "The author implements and trains one-dimensional convolutional classifiers, modifies their architecture and ranking output, and studies network selection for detector searches.",
-      "gw_connection": "The methods use simulated BBH waveforms with Gaussian or measured detector noise and apply trained searches to O3b detector data.",
-      "limitations": [
-        "The source pins the observed dissertation copy; its final institutional edition remains unverified.",
-        "Only the cited scope, methods and experiment context are newly reviewed; no new numerical-performance or independence certification is made."
-      ],
-      "authority": "user",
-      "policy_version": "2026-12-08-gw-ml-focused-collection",
-      "reviewed_at": "2026-12-12T03:46:31+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
-        "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
-        "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058",
-        "pdf_pages": 167
-      },
-      "evidence": [
-        {
-          "purpose": "Own modified convolutional construction",
-          "pdf_page": 63,
-          "quote": "The CNN architecture used for this project is based on [163] with several modifi-\ncations. Primarily due to the input size reduction from 8192 to 2048, the MaxPool1D\nsizes have been reduced and the input size of the first dense layer after flattening has\nbeen changed accordingly. Furthermore, due to initial issues with training, we have\ndecided to add a batch normalization layer [361] in the beginning of the network,\nknown to accelerate training. The final architecture used for training is summarized\nin Tab. 4.1."
-        },
-        {
-          "purpose": "Actually generated BBH training inputs",
-          "pdf_page": 60,
-          "quote": "Following [163], the training data consists of 1 second samples of Gaussian noise\nand non-spinning BBH injections."
-        },
-        {
-          "purpose": "Actual application to O3b detector data",
-          "pdf_page": 98,
-          "quote": "In this section, we apply\nthe searches developed in Sec. 5.5 to real data recorded by LIGO through the O3b\nphase and cross-reference the output with the transients recorded in the GWTC-3\ncatalog [72]."
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "detection"
-      ],
-      "model_types": [
-        "cnn"
-      ],
-      "confidence": 0.75
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.cnn",
-      "secondary": []
-    },
-    "summary": "This dissertation develops machine learning-based gravitational wave search algorithms that compete with traditional methods and successfully identifies events in LIGO's third observing run data.",
-    "detector": [
-      "ligo"
-    ],
-    "signal_type": [
-      "mixed"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "mixed",
-        "source": "registered_signal_type",
-        "value": "mixed"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "unverified",
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "2023ZelenkaApplicationsmachinelearning",
-      "reviewed_at": "2026-12-12T03:46:31+00:00",
-      "source": {
-        "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
-        "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
-        "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058",
-        "pdf_pages": 167
-      },
-      "evidence_status": "full_text",
-      "authority": "user",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-08-gw-ml-focused-collection",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2023,
-    "first_publication": {
-      "date": "2023",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2023-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "ligo",
-        "basis": "registered_detector",
-        "entry_id": "2023ZelenkaApplicationsmachinelearning",
-        "registered_value": "ligo"
-      }
-    ],
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data"
-      ],
-      "model_types": []
-    },
-    "model_review": {
-      "normalizing_flow": false,
-      "reason": "The dissertation actually implements and trains the modified one-dimensional CNN and applies the resulting detector search to O3b data.",
-      "basis": "registered_pdf",
-      "scope": "model_labels_only"
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "cnn",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "The CNN architecture used for this project is based on [163] with several modifi-\ncations. Primarily due to the input size reduction from 8192 to 2048, the MaxPool1D\nsizes have been reduced and the input size of the first dense layer after flattening has\nbeen changed accordingly. Furthermore, due to initial issues with training, we have\ndecided to add a batch normalization layer [361] in the beginning of the network,\nknown to accelerate training. The final architecture used for training is summarized\nin Tab. 4.1.\nThe network was implemented twice and trained using both implementations. One\nhas been performed using the Python framework PyTorch [124] by myself, while the\nother uses the package TensorFlow [125, 126] and has been done by Marlin Schäfer.\nWe have thus verified that different frameworks provide equivalent results.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T03:48:21.075795+00:00",
-        "pdf_page": 63,
-        "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
-        "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
-        "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058"
-      },
-      {
-        "model_type": "cnn",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "In this section, we apply\nthe searches developed in Sec. 5.5 to real data recorded by LIGO through the O3b\nphase and cross-reference the output with the transients recorded in the GWTC-3\ncatalog [72].",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T03:48:21.075795+00:00",
-        "pdf_page": 98,
-        "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
-        "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
-        "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "cnn",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2023ZelenkaApplicationsmachinelearning",
-            "source": {
-              "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
-              "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
-              "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058"
-            },
-            "pdf_page": 63,
-            "quote": "The CNN architecture used for this project is based on [163] with several modifi-\ncations. Primarily due to the input size reduction from 8192 to 2048, the MaxPool1D\nsizes have been reduced and the input size of the first dense layer after flattening has\nbeen changed accordingly. Furthermore, due to initial issues with training, we have\ndecided to add a batch normalization layer [361] in the beginning of the network,\nknown to accelerate training. The final architecture used for training is summarized\nin Tab. 4.1.\nThe network was implemented twice and trained using both implementations. One\nhas been performed using the Python framework PyTorch [124] by myself, while the\nother uses the package TensorFlow [125, 126] and has been done by Marlin Schäfer.\nWe have thus verified that different frameworks provide equivalent results.",
-            "reviewed_at": "2026-12-12T03:48:21.075795+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2023ZelenkaApplicationsmachinelearning",
-            "source": {
-              "asset_id": "sha256:a31884aff93c6ae6d6daef31c53b78aa9f82715269dbbaa2395409b0b028c970",
-              "source_version_id": "sv:parent-observed-local-thesis-sha256-a31884aff93c6ae6d6da",
-              "source_url": "https://www.db-thueringen.de/receive/dbt_mods_00059058"
-            },
-            "pdf_page": 98,
-            "quote": "In this section, we apply\nthe searches developed in Sec. 5.5 to real data recorded by LIGO through the O3b\nphase and cross-reference the output with the transients recorded in the GWTC-3\ncatalog [72].",
-            "reviewed_at": "2026-12-12T03:48:21.075795+00:00"
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-27T09:47:58+00:00"
-    },
-    "bibtex": "@article{2023ZelenkaApplicationsmachinelearning,\n  title = {Applications of Machine Learning to Gravitational Waves},\n  author = {Ondřej Zelenka},\n  year = {2023}\n}"
   },
   {
     "entry_id": "ma2023Artificial",
