@@ -269960,13 +269960,38 @@
     "date": "",
     "abstract": "Machine learning, particularly neural networks, has rapidly permeated most activities and work where data has a story to tell. Recently, deep learning has started to be used for solving differential equations with input from physics, also known as Physics Informed Neural Networks (PINNs). We present a study showing the efficacy of PINNs for solving the Zerilli and the Regge-Wheeler equations in the time domain to calculate the quasi-normal oscillation modes of a Schwarzschild black hole. We compare the extracted modes with those obtained with finite difference methods. Although the PINN results are competitive, with a few percent differences in the quasi-normal modes estimates relative to those computed with finite difference methods, the real power of PINNs will emerge when applied to large dimensionality problems.",
     "arxiv_id": "2401.01440",
-    "doi": null,
+    "doi": "10.1007/s10714-024-03322-9",
     "bibliographic_aliases": [],
-    "url": "http://arxiv.org/abs/2401.01440",
-    "journal": "ArXiv",
+    "url": "https://doi.org/10.1007/s10714-024-03322-9",
+    "journal": "General Relativity and Gravitation",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": null,
+      "checked_at": "2026-12-28T13:20:00+00:00",
+      "date": "2024-11-10",
+      "date_precision": "day",
+      "dates": {
+        "published": "2024-11-10",
+        "published-online": "2024-11-10",
+        "published-print": "2024-11"
+      },
+      "doi": "10.1007/s10714-024-03322-9",
+      "identity_basis": "openalex_same_work_crossref_title_change",
+      "issue": "11",
+      "journal": "General Relativity and Gravitation",
+      "pages": null,
+      "publisher": "Springer Nature",
+      "source_audit_sha256": "121770e4135bcd0b07eda4306ff4a80e9dbaf98986fee96fc4253655ac8d835f",
+      "source_kind": "registrar_crossref_openalex_same_work",
+      "source_readback_sha256": "f9f8f5d0ca3daa2fb5a0d7a88385598087ef3e2947b2d59e5932e8734325e047f",
+      "source_review_entry_id": "2024PatelCalculatingQuasiNormalModes",
+      "source_url": "https://api.crossref.org/works/10.1007/s10714-024-03322-9",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "56",
+      "year": 2024
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -270045,7 +270070,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2024-01-02",
     "arxiv_date_source": "https://arxiv.org/abs/2401.01440v1",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "General Relativity and Gravitation, 56, 11",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -270189,13 +270215,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-27T09:47:58+00:00"
-    },
-    "bibtex": "@article{2024PatelCalculatingQuasiNormalModes,\n  title = {Calculating Quasi-Normal Modes of Schwarzschild Black Holes with Physics Informed Neural Networks},\n  author = {Nirmal Patel and Aycin Aykutalp and Pablo Laguna},\n  year = {2024},\n  eprint = {2401.01440},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2401.01440}\n}"
+    "bibtex": "@article{2024PatelCalculatingQuasiNormalModes,\n  title = {Calculating Quasi-Normal Modes of Schwarzschild Black Holes with Physics Informed Neural Networks},\n  author = {Nirmal Patel and Aycin Aykutalp and Pablo Laguna},\n  year = {2024},\n  eprint = {2401.01440},\n  archivePrefix = {arXiv},\n  doi = {10.1007/s10714-024-03322-9},\n  journal = {General Relativity and Gravitation},\n  volume = {56},\n  number = {11},\n  publisher = {Springer Nature},\n  url = {https://doi.org/10.1007/s10714-024-03322-9}\n}"
   },
   {
     "entry_id": "2024HoubaDetectionMitigationGlitches",
@@ -362659,13 +362679,37 @@
     "date": "",
     "abstract": "Hierarchical mergers in a dense environment are one of the primary formation channels of intermediate-mass black hole (IMBH) binary system. We expect that the resulting massive binary system will exhibit mass asymmetry. The emitted gravitational-wave (GW) carry significant contribution from higher-order modes and hence complex waveform morphology due to superposition of different modes. Further, IMBH binaries exhibit lower merger frequency and shorter signal duration in the LIGO detector which increases the risk of them being misclassified as short-duration noisy glitches. Deep learning algorithms can be trained to discriminate noisy glitches from short GW transients. We present the $mathttTHAMES$ -- a deep-learning-based end-to-end signal detection algorithm for GW signals from quasi-circular nearly edge-on, mass asymmetric IMBH binaries in advanced GW detectors. Our study shows that it outperforms matched-filter based $mathttPyCBC$ searches for higher mass asymmetric, nearly edge-on IMBH binaries. The maximum gain in the sensitive volume-time product for mass ratio $q in (5, 10)$ is by a factor of 5.24 (2.92) against $mathttPyCBC-IMBH$ ($mathttPyCBC-HM$) search at a false alarm rate of 1 in 100 years. Compared to the broad $mathttPyCBC$ search this factor is $sim100$ for the $q in (10,18)$. One of the reasons for this leap in volumetric sensitivity is its ability to discriminate between signals with complex waveform morphology and noisy transients, clearly demonstrating the potential of deep learning algorithms in probing into complex signal morphology in the field of gravitational wave astronomy. With the current training set, $mathttTHAMES$ slightly underperforms with respect to $mathttPyCBC$-based searches targeting intermediate-mass black hole binaries with mass ratio $q in (5, 10)$ and detector frame total mass $M_T(1+z) in (100,200)M_odot$.",
     "arxiv_id": "2208.02545",
-    "doi": null,
+    "doi": "10.1103/PhysRevD.108.124061",
     "bibliographic_aliases": [],
-    "url": "http://arxiv.org/abs/2208.02545",
-    "journal": "ArXiv",
+    "url": "https://doi.org/10.1103/PhysRevD.108.124061",
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "124061",
+      "checked_at": "2026-12-28T13:08:00+00:00",
+      "date": "2023-12-22",
+      "date_precision": "day",
+      "dates": {
+        "published": "2023-12-22",
+        "published-online": "2023-12-22"
+      },
+      "doi": "10.1103/PhysRevD.108.124061",
+      "identity_basis": "openalex_same_work_crossref_title_change",
+      "issue": "12",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_audit_sha256": "356066e922efa531e8e92ff406a4cc037c2de7957516a89cc7ae35b7d123e940",
+      "source_kind": "registrar_crossref_openalex_same_work",
+      "source_readback_sha256": "3af9013727b8e9062574e649c611d5d0804ec9f7633d0f5b6cd6384f9119e861",
+      "source_review_entry_id": "2022SharmaFishingmassiveblack",
+      "source_url": "https://api.crossref.org/works/10.1103/PhysRevD.108.124061",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "108",
+      "year": 2023
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
     "document_role": "primary_research",
@@ -362764,7 +362808,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2022-08-04",
     "arxiv_date_source": "https://arxiv.org/abs/2208.02545v1",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 108, 12, 124061",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -362783,7 +362828,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2022,
+    "bibliographic_year": 2023,
     "first_publication": {
       "date": "2022-08-04",
       "precision": "day",
@@ -362943,13 +362988,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-27T09:47:58+00:00"
-    },
-    "bibtex": "@article{2022SharmaFishingmassiveblack,\n  title = {Fishing Massive Black Hole Binaries with THAMES},\n  author = {Kritti Sharma and Koustav Chandra and Archana Pai},\n  year = {2022},\n  eprint = {2208.02545},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2208.02545}\n}"
+    "bibtex": "@article{2022SharmaFishingmassiveblack,\n  title = {Fishing Massive Black Hole Binaries with THAMES},\n  author = {Kritti Sharma and Koustav Chandra and Archana Pai},\n  year = {2023},\n  eprint = {2208.02545},\n  archivePrefix = {arXiv},\n  doi = {10.1103/PhysRevD.108.124061},\n  journal = {Physical Review D},\n  volume = {108},\n  number = {12},\n  eid = {124061},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.108.124061}\n}"
   },
   {
     "entry_id": "2022ChatterjeeRapidlocalizationgravitational",
