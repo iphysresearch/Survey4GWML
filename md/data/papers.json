@@ -98236,13 +98236,46 @@
     "date": "",
     "abstract": "We present Q-Transform Amplitude Modulation (QTAM), a novel, fully invertible implementation of the Constant-Q Transform algorithm, designed to enable robust signal denoising and the disentanglement of overlapping transient events in current and next generation gravitational wave (GW) observatories. Time-frequency (TF) analysis faces a fundamental dichotomy: critically sampled transforms are computationally efficient but lack time-shift invariance, limiting their efficacy for robust pattern recognition and Deep Learning applications. While alternative approaches such as the Dual-Tree Complex Wavelet Transform provide efficient approximate shift-invariance, their wavelet constructions remain tied to dyadic scale frequency tilings that are poorly matched to the simultaneous representation of GW chirps and instrumental glitches. Conversely, overcomplete transforms provide the necessary shift-invariance and tunable frequency resolution, but their implementations generate highly redundant data volumes that are prohibitive for low-latency (LL) processing. Furthermore, standard attempts to compress these dense representations rely on lossy interpolation, destroying the phase coherence required to reconstruct the signal. QTAM bridges this gap by employing a methodology inspired by Amplitude Modulation radio broadcasting. By modeling the Q-transform output as a slowly varying complex envelope carried by a deterministic high-frequency term, we achieve lossless data decimation via spectral shifting to baseband. We demonstrate that QTAM is linear and fully invertible, allowing exact reconstruction of the original signal with machine precision while retaining the shift-invariance of dense spectrograms. Leveraging native GPU acceleration, QTAM enables TF pipelines to operate within LL O(1s) bounds. We validate the method's potential for denoising and disentanglement on GW data and signal injections.",
     "arxiv_id": "2603.29785",
-    "doi": null,
-    "bibliographic_aliases": [],
+    "doi": "10.1103/j9rb-tj52",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2603.29785v1",
+        "asset_id": "sha256:11a11d9bdf3f7a05c07b7f2b770e8d4ff053ad3b3ea22b3390177104704e8ef6",
+        "doi": "10.1103/j9rb-tj52",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_receipt": "data/curation/publication-qtam-20261229/qtam-reading.json",
+        "identity_receipt_sha256": "f6395ea36eeccbe77df1228e2b7999b76781975070fcbbcd96b7412115efcf79",
+        "identity_source_url": "https://openalex.org/W7213393335",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2603.29785v1",
+        "source_version_id": "arxiv:2603.29785v1",
+        "title": "Q-transform amplitude modulation"
+      }
+    ],
     "url": "https://arxiv.org/pdf/2603.29785v1",
-    "journal": null,
+    "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "083013",
+      "checked_at": "2026-12-29T10:33:23+00:00",
+      "date": "2026-10-06",
+      "dates": {
+        "published": "2026-10-06",
+        "published-online": "2026-10-06"
+      },
+      "doi": "10.1103/j9rb-tj52",
+      "identity_basis": "doi_title_author",
+      "issue": "8",
+      "journal": "Physical Review D",
+      "pages": null,
+      "publisher": "American Physical Society (APS)",
+      "source_url": "https://api.crossref.org/works/10.1103/j9rb-tj52",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "114",
+      "year": 2026
+    },
     "is_relevant": true,
     "relevance_confidence": null,
     "document_role": "primary_research",
@@ -98306,7 +98339,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2026-03-31",
     "arxiv_date_source": "https://arxiv.org/abs/2603.29785",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Physical Review D, 114, 8, 083013",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -98375,13 +98409,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-23T07:15:38+00:00"
-    },
-    "bibtex": "@article{arxiv:2603.29785,\n  title = {QTAM: QTransform Amplitude Modulation},\n  author = {L. Asprea and F. Sarandrea and Alessio Romano and J. Lange and F. Legger and S. Vallero},\n  year = {2026},\n  eprint = {2603.29785},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2603.29785v1}\n}"
+    "bibtex": "@article{arxiv:2603.29785,\n  title = {QTAM: QTransform Amplitude Modulation},\n  author = {L. Asprea and F. Sarandrea and Alessio Romano and J. Lange and F. Legger and S. Vallero},\n  year = {2026},\n  eprint = {2603.29785},\n  archivePrefix = {arXiv},\n  doi = {10.1103/j9rb-tj52},\n  journal = {Physical Review D},\n  volume = {114},\n  number = {8},\n  eid = {083013},\n  publisher = {American Physical Society (APS)},\n  url = {https://arxiv.org/pdf/2603.29785v1}\n}"
   },
   {
     "entry_id": "doi:10.1103/zv2n-76n3",
@@ -195750,7 +195778,7 @@
     "institution": null,
     "publication": {
       "article_number": "28",
-      "checked_at": "2026-12-29T08:28:48+00:00",
+      "checked_at": "2026-12-29T10:33:23+00:00",
       "date": "2025-05-17",
       "dates": {
         "published": "2025-05-17",
@@ -270019,7 +270047,7 @@
     "institution": null,
     "publication": {
       "article_number": "137",
-      "checked_at": "2026-12-29T08:28:48+00:00",
+      "checked_at": "2026-12-29T10:33:22+00:00",
       "date": "2024-11-10",
       "date_precision": "day",
       "dates": {
@@ -362761,7 +362789,7 @@
     "institution": null,
     "publication": {
       "article_number": "124061",
-      "checked_at": "2026-12-29T08:28:48+00:00",
+      "checked_at": "2026-12-29T10:33:22+00:00",
       "date": "2023-12-22",
       "date_precision": "day",
       "dates": {
