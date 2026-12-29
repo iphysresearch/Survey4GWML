@@ -98258,7 +98258,7 @@
     "institution": null,
     "publication": {
       "article_number": "083013",
-      "checked_at": "2026-12-29T11:03:22+00:00",
+      "checked_at": "2026-12-29T11:35:29+00:00",
       "date": "2026-10-06",
       "dates": {
         "published": "2026-10-06",
@@ -195778,7 +195778,7 @@
     "institution": null,
     "publication": {
       "article_number": "28",
-      "checked_at": "2026-12-29T11:03:22+00:00",
+      "checked_at": "2026-12-29T11:35:28+00:00",
       "date": "2025-05-17",
       "dates": {
         "published": "2025-05-17",
@@ -218652,11 +218652,11 @@
     "date": "",
     "abstract": "Ground-based gravitational-wave detectors like the Advanced LIGO, Advanced Virgo, and KAGRA experiments now regularly witness gravitational waves from compact binary mergers: the relativistic collisions of neutron stars and/or stellar-mass black holes. With hundreds of such events observed to date, gravitational-wave observations are enabling increasingly precise surveys of the demographics of merging compact binaries, including the distributions of their masses, rotation rates, and positions throughout the Universe. This article will provide an overview of our observational knowledge of the compact binary population, as it stands today. I will discuss, in turn, observations of binary black holes, binary neutron stars, and neutron star-black hole mergers, describing what is currently known (or not yet known) about these different gravitational-wave sources. I will highlight emerging classes of binaries that do not fall cleanly into any of these existing categories. And I will conclude by reviewing the methodology by which population analyses of gravitational-wave sources are performed.",
     "arxiv_id": "2410.19145",
-    "doi": null,
+    "doi": "10.1016/b978-0-443-21439-4.00092-4",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2410.19145v1",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -218731,7 +218731,34 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Encyclopedia of Astrophysics",
+      "book_volume": "3",
+      "dates": {
+        "issued": "2026",
+        "published": "2026",
+        "published-print": "2026"
+      },
+      "doi": "10.1016/b978-0-443-21439-4.00092-4",
+      "isbn": "9780443214400",
+      "pages": "546--569",
+      "publication_type": "book_chapter",
+      "publication_year": 2026,
+      "publisher": "Elsevier",
+      "registry_fingerprint": "30f722f16a76b3f1b03c248c9d1ad533aeed4b80ab8225cd006fe558dcfe12a7",
+      "review_receipt": "data/curation/publication-chapters-20261229/callister/reading.json",
+      "review_sha256": "258fa8318118c631ae818a4a578ca664d618a2a6aa5c1ba1ba53eaae390738bc",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-29T11:01:33.872644+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "source_url": "https://www.sciencedirect.com/science/chapter/referencework/pii/B9780443214394000924",
+      "title": "Observed gravitational-wave populations"
+    },
+    "booktitle": "Encyclopedia of Astrophysics",
+    "publisher": "Elsevier",
+    "pages": "546--569",
+    "isbn": "9780443214400",
+    "bibliographic_year": 2026,
     "arxiv_first_published": "2024-10-24",
     "arxiv_date_source": "https://arxiv.org/abs/2410.19145",
     "publication_status": "unverified",
@@ -218753,7 +218780,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2024-10-24",
       "precision": "day",
@@ -218925,12 +218951,15 @@
     ],
     "model_usage_corrections": [],
     "citation": {
-      "status": "not_matched",
-      "citation_count": null,
+      "status": "matched",
+      "citation_count": 49,
       "source": "OpenAlex",
-      "checked_at": "2026-12-23T07:15:38+00:00"
+      "source_url": "https://openalex.org/W4411588522",
+      "source_title": "Observed gravitational-wave populations",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-29T11:00:11.305894+00:00"
     },
-    "bibtex": "@article{arxiv:2410.19145,\n  title = {Observed Gravitational-Wave Populations},\n  author = {T. Callister},\n  year = {2024},\n  eprint = {2410.19145},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2410.19145v1}\n}"
+    "bibtex": "@incollection{arxiv:2410.19145,\n  title = {Observed Gravitational-Wave Populations},\n  author = {T. Callister},\n  year = {2026},\n  eprint = {2410.19145},\n  archivePrefix = {arXiv},\n  doi = {10.1016/b978-0-443-21439-4.00092-4},\n  booktitle = {Encyclopedia of Astrophysics},\n  volume = {3},\n  pages = {546--569},\n  publisher = {Elsevier},\n  isbn = {9780443214400},\n  url = {https://arxiv.org/pdf/2410.19145v1}\n}"
   },
   {
     "entry_id": "doi:10.1088/1475-7516/2025/01/084",
@@ -269080,14 +269109,14 @@
       "Nikolaos Stergioulas"
     ],
     "year": 2024,
-    "date": "",
+    "date": "2024-07-17",
     "abstract": "Gravitational wave astronomy has emerged as a new branch of observational astronomy, since the first detection of gravitational waves in 2015. The current number of $O(100)$ detections is expected to grow by several orders of magnitude over the next two decades. As a result, current computationally expensive detection algorithms will become impractical. A solution to this problem, which has been explored in the last years, is the application of machine-learning techniques to accelerate the detection and parameter estimation of gravitational wave sources. In this chapter, several different applications are summarized, including the application of artificial neural networks and autoenconders in accelerating the computation of surrogate models, deep residual networks in achieving rapid detections with high sensitivity, as well as artificial neural networks for accelerating the construction of neutron star models in an alternative theory of gravity.",
     "arxiv_id": "2401.07406",
-    "doi": null,
+    "doi": "10.1007/978-3-031-55098-0_12",
     "bibliographic_aliases": [],
     "url": "http://arxiv.org/abs/2401.07406",
     "journal": "ArXiv",
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -269186,7 +269215,34 @@
         "value": "mixed"
       }
     ],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Compact Objects in the Universe",
+      "dates": {
+        "issued": "2024",
+        "published": "2024",
+        "published-online": "2024-07-17",
+        "published-print": "2024"
+      },
+      "doi": "10.1007/978-3-031-55098-0_12",
+      "isbn": "9783031550980",
+      "pages": "329--356",
+      "publication_type": "book_chapter",
+      "publication_year": 2024,
+      "publisher": "Springer Nature Switzerland",
+      "registry_fingerprint": "41d36354575feb51f19b4bfaa1b6906b28786700ecb787cb1f13a6978975ac1f",
+      "review_receipt": "data/curation/publication-chapters-20261229/stergioulas/reading.json",
+      "review_sha256": "0e6530c94c81eccaea86c8fbac65d58866fd1a667e5ea457963f1392ad7a41ab",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-29T10:55:37.742434+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "source_url": "https://api.crossref.org/works/10.1007/978-3-031-55098-0_12",
+      "title": "Machine Learning Applications in Gravitational Wave Astronomy"
+    },
+    "booktitle": "Compact Objects in the Universe",
+    "publisher": "Springer Nature Switzerland",
+    "pages": "329--356",
+    "isbn": "9783031550980",
+    "bibliographic_year": 2024,
     "arxiv_first_published": "2024-01-15",
     "arxiv_date_source": "https://arxiv.org/abs/2401.07406v1",
     "publication_status": "unverified",
@@ -269208,7 +269264,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2024,
     "first_publication": {
       "date": "2024-01-15",
       "precision": "day",
@@ -269423,10 +269478,10 @@
       "source": "OpenAlex",
       "source_url": "https://openalex.org/W4400689200",
       "source_title": "Machine Learning Applications in Gravitational Wave Astronomy",
-      "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-26T10:02:09+00:00"
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-29T11:00:10.306300+00:00"
     },
-    "bibtex": "@article{2024StergioulasMachineLearningApplications,\n  title = {Machine Learning Applications in Gravitational Wave Astronomy},\n  author = {Nikolaos Stergioulas},\n  year = {2024},\n  eprint = {2401.07406},\n  archivePrefix = {arXiv},\n  journal = {ArXiv},\n  url = {http://arxiv.org/abs/2401.07406}\n}"
+    "bibtex": "@incollection{2024StergioulasMachineLearningApplications,\n  title = {Machine Learning Applications in Gravitational Wave Astronomy},\n  author = {Nikolaos Stergioulas},\n  year = {2024},\n  eprint = {2401.07406},\n  archivePrefix = {arXiv},\n  doi = {10.1007/978-3-031-55098-0_12},\n  booktitle = {Compact Objects in the Universe},\n  pages = {329--356},\n  publisher = {Springer Nature Switzerland},\n  isbn = {9783031550980},\n  url = {http://arxiv.org/abs/2401.07406}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevd.109.104036",
@@ -270047,7 +270102,7 @@
     "institution": null,
     "publication": {
       "article_number": "137",
-      "checked_at": "2026-12-29T11:03:21+00:00",
+      "checked_at": "2026-12-29T11:35:27+00:00",
       "date": "2024-11-10",
       "date_precision": "day",
       "dates": {
@@ -317294,7 +317349,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-24T18:00:15+00:00"
     },
-    "bibtex": "@incollection{arxiv:2306.03797,\n  title = {A Survey of Gravitational Waves},\n  author = {Frans Pretorius},\n  year = {2023},\n  eprint = {2306.03797},\n  archivePrefix = {arXiv},\n  doi = {10.4171/icm2022/168},\n  booktitle = {International Congress of Mathematicians 2022},\n  pages = {652--676},\n  publisher = {EMS Press},\n  isbn = {9783985475605},\n  url = {https://arxiv.org/pdf/2306.03797v1}\n}"
+    "bibtex": "@incollection{arxiv:2306.03797,\n  title = {A Survey of Gravitational Waves},\n  author = {Frans Pretorius},\n  year = {2023},\n  eprint = {2306.03797},\n  archivePrefix = {arXiv},\n  doi = {10.4171/icm2022/168},\n  booktitle = {International Congress of Mathematicians 2022},\n  volume = {2},\n  pages = {652--676},\n  publisher = {EMS Press},\n  isbn = {9783985475605},\n  url = {https://arxiv.org/pdf/2306.03797v1}\n}"
   },
   {
     "entry_id": "doi:10.1088/1475-7516/2023/11/086",
@@ -320307,14 +320362,14 @@
       "J. Macke"
     ],
     "year": 2023,
-    "date": "",
+    "date": "2023-07-03",
     "abstract": "Bayesian inference usually requires running potentially costly inference procedures separately for every new observation. In contrast, the idea of amortized Bayesian inference is to initially invest computational cost in training an inference network on simulated data, which can subsequently be used to rapidly perform inference (i.e., to return estimates of posterior distributions) for new observations. This approach has been applied to many real-world models in the sciences and engineering, but it is unclear how robust the approach is to adversarial perturbations in the observed data. Here, we study the adversarial robustness of amortized Bayesian inference, focusing on simulation-based estimation of multi-dimensional posterior distributions. We show that almost unrecognizable, targeted perturbations of the observations can lead to drastic changes in the predicted posterior and highly unrealistic posterior predictive samples, across several benchmark tasks and a real-world example from neuroscience. We propose a computationally efficient regularization scheme based on penalizing the Fisher information of the conditional density estimator, and show how it improves the adversarial robustness of amortized Bayesian inference.",
     "arxiv_id": "2305.14984",
     "doi": null,
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2305.14984v1",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "inproceedings",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -320381,7 +320436,29 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Proceedings of the 40th International Conference on Machine Learning",
+      "checked_at": "2026-12-29T11:05:22.378686+00:00",
+      "dates": {
+        "published": "2023-07-03"
+      },
+      "pages": "11493--11524",
+      "proceedings_volume": "202",
+      "publication_type": "conference_paper",
+      "publication_year": 2023,
+      "publisher": "PMLR",
+      "publisher_sha256": "7a08af3740ee9a8f729b87ceb991c9de9356225455a982bc45bd7ec4c926fac6",
+      "review_path": "data/curation/publication-conference-20261229/gloeckler/reading.json",
+      "review_sha256": "e17c0741480492ea7aa3f33bbdf97600c6b54cd373d92d7c106e1dce870555b5",
+      "review_status": "source_confirmed_nonjournal",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "series": "Proceedings of Machine Learning Research",
+      "source_url": "https://proceedings.mlr.press/v202/gloeckler23a.html"
+    },
+    "booktitle": "Proceedings of the 40th International Conference on Machine Learning",
+    "publisher": "PMLR",
+    "pages": "11493--11524",
+    "bibliographic_year": 2023,
     "arxiv_first_published": "2023-05-24",
     "arxiv_date_source": "https://arxiv.org/abs/2305.14984",
     "publication_status": "unverified",
@@ -320403,7 +320480,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2023,
     "first_publication": {
       "date": "2023-05-24",
       "precision": "day",
@@ -320464,7 +320540,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
-    "bibtex": "@article{arxiv:2305.14984,\n  title = {Adversarial robustness of amortized Bayesian inference},\n  author = {Manuel Glöckler and Michael Deistler and J. Macke},\n  year = {2023},\n  eprint = {2305.14984},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2305.14984v1}\n}"
+    "bibtex": "@inproceedings{arxiv:2305.14984,\n  title = {Adversarial robustness of amortized Bayesian inference},\n  author = {Manuel Glöckler and Michael Deistler and J. Macke},\n  year = {2023},\n  eprint = {2305.14984},\n  archivePrefix = {arXiv},\n  booktitle = {Proceedings of the 40th International Conference on Machine Learning},\n  volume = {202},\n  pages = {11493--11524},\n  publisher = {PMLR},\n  url = {https://arxiv.org/pdf/2305.14984v1}\n}"
   },
   {
     "entry_id": "2023WhittleMachineLearningQuantumEnhanced",
@@ -352403,14 +352479,14 @@
       "Frank D. Wood"
     ],
     "year": 2022,
-    "date": "",
+    "date": "2023-07-03",
     "abstract": "We consider the problem of performing Bayesian inference in probabilistic models where observations are accompanied by uncertainty, referred to as\"uncertain evidence.\"We explore how to interpret uncertain evidence, and by extension the importance of proper interpretation as it pertains to inference about latent variables. We consider a recently-proposed method\"distributional evidence\"as well as revisit two older methods: Jeffrey's rule and virtual evidence. We devise guidelines on how to account for uncertain evidence and we provide new insights, particularly regarding consistency. To showcase the impact of different interpretations of the same uncertain evidence, we carry out experiments in which one interpretation is defined as\"correct.\"We then compare inference results from each different interpretation illustrating the importance of careful consideration of uncertain evidence.",
     "arxiv_id": "2210.12236",
     "doi": null,
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2210.12236v2",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "inproceedings",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -352477,7 +352553,29 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Proceedings of the 40th International Conference on Machine Learning",
+      "checked_at": "2026-12-29T11:05:53.745880+00:00",
+      "dates": {
+        "published": "2023-07-03"
+      },
+      "pages": "25486--25500",
+      "proceedings_volume": "202",
+      "publication_type": "conference_paper",
+      "publication_year": 2023,
+      "publisher": "PMLR",
+      "publisher_sha256": "69efd3abd7763e069a9da53087e4c8405fef79a4f77a68fd646c36e82cfd67ef",
+      "review_path": "data/curation/publication-conference-20261229/munk/reading.json",
+      "review_sha256": "7a21845060800f7e6b0d172b7d69b1bca6a592b1de2db9faa2e299b18c79536e",
+      "review_status": "source_confirmed_nonjournal",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "series": "Proceedings of Machine Learning Research",
+      "source_url": "https://proceedings.mlr.press/v202/munk23a.html"
+    },
+    "booktitle": "Proceedings of the 40th International Conference on Machine Learning",
+    "publisher": "PMLR",
+    "pages": "25486--25500",
+    "bibliographic_year": 2023,
     "arxiv_first_published": "2022-10-21",
     "arxiv_date_source": "https://arxiv.org/abs/2210.12236",
     "publication_status": "unverified",
@@ -352499,7 +352597,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2022,
     "first_publication": {
       "date": "2022-10-21",
       "precision": "day",
@@ -352560,7 +352657,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
-    "bibtex": "@article{arxiv:2210.12236,\n  title = {Uncertain Evidence in Probabilistic Models and Stochastic Simulators},\n  author = {Andreas Munk and A. Mead and Frank D. Wood},\n  year = {2022},\n  eprint = {2210.12236},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2210.12236v2}\n}"
+    "bibtex": "@inproceedings{arxiv:2210.12236,\n  title = {Uncertain Evidence in Probabilistic Models and Stochastic Simulators},\n  author = {Andreas Munk and A. Mead and Frank D. Wood},\n  year = {2023},\n  eprint = {2210.12236},\n  archivePrefix = {arXiv},\n  booktitle = {Proceedings of the 40th International Conference on Machine Learning},\n  volume = {202},\n  pages = {25486--25500},\n  publisher = {PMLR},\n  url = {https://arxiv.org/pdf/2210.12236v2}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevresearch.5.023013",
@@ -362789,7 +362886,7 @@
     "institution": null,
     "publication": {
       "article_number": "124061",
-      "checked_at": "2026-12-29T11:03:21+00:00",
+      "checked_at": "2026-12-29T11:35:26+00:00",
       "date": "2023-12-22",
       "date_precision": "day",
       "dates": {
@@ -376254,7 +376351,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "bibtex": "@incollection{arxiv:2204.00607,\n  title = {From Statistical to Causal Learning},\n  author = {B. Schölkopf and Julius von Kügelgen},\n  year = {2023},\n  eprint = {2204.00607},\n  archivePrefix = {arXiv},\n  doi = {10.4171/icm2022/173},\n  booktitle = {International Congress of Mathematicians 2022},\n  pages = {5540--5593},\n  publisher = {EMS Press},\n  isbn = {9783985475650},\n  url = {https://arxiv.org/pdf/2204.00607v1}\n}"
+    "bibtex": "@incollection{arxiv:2204.00607,\n  title = {From Statistical to Causal Learning},\n  author = {B. Schölkopf and Julius von Kügelgen},\n  year = {2023},\n  eprint = {2204.00607},\n  archivePrefix = {arXiv},\n  doi = {10.4171/icm2022/173},\n  booktitle = {International Congress of Mathematicians 2022},\n  volume = {7},\n  pages = {5540--5593},\n  publisher = {EMS Press},\n  isbn = {9783985475650},\n  url = {https://arxiv.org/pdf/2204.00607v1}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevd.106.042010",
@@ -417004,14 +417101,14 @@
       "John N. Wright"
     ],
     "year": 2021,
-    "date": "",
+    "date": "2021-12-06",
     "abstract": "Data with low-dimensional nonlinear structure are ubiquitous in engineering and scientific problems. We study a model problem with such structure -- a binary classification task that uses a deep fully-connected neural network to classify data drawn from two disjoint smooth curves on the unit sphere. Aside from mild regularity conditions, we place no restrictions on the configuration of the curves. We prove that when (i) the network depth is large relative to certain geometric properties that set the difficulty of the problem and (ii) the network width and number of samples is polynomial in the depth, randomly-initialized gradient descent quickly learns to correctly classify all points on the two curves with high probability. To our knowledge, this is the first generalization guarantee for deep networks with nonlinear data that depends only on intrinsic data properties. Our analysis proceeds by a reduction to dynamics in the neural tangent kernel (NTK) regime, where the network depth plays the role of a fitting resource in solving the classification problem. In particular, via fine-grained control of the decay properties of the NTK, we demonstrate that when the network is sufficiently deep, the NTK can be locally approximated by a translationally invariant operator on the manifolds and stably inverted over smooth functions, which guarantees convergence and generalization.",
     "arxiv_id": "2107.14324",
     "doi": null,
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2107.14324v2",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "inproceedings",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -417078,7 +417175,28 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "Advances in Neural Information Processing Systems",
+      "checked_at": "2026-12-29T11:06:35.254891+00:00",
+      "dates": {
+        "published": "2021-12-06"
+      },
+      "pages": "28940--28953",
+      "proceedings_volume": "34",
+      "publication_type": "conference_paper",
+      "publication_year": 2021,
+      "publisher": "Curran Associates, Inc.",
+      "publisher_sha256": "c008a4810bb37f4f6693f8ca3e9e75ccced1c9be44e59f04e557bd6d499a3721",
+      "review_path": "data/curation/publication-conference-20261229/wang/reading.json",
+      "review_sha256": "9d2c3247def42a92ae98bb8e9150aadcaf77d7d31fd61b7dfe2c002bc309c7c9",
+      "review_status": "source_confirmed_nonjournal",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "source_url": "https://proceedings.neurips.cc/paper/2021/hash/f26df67e8110ee2b44923db775e3e47f-Abstract.html"
+    },
+    "booktitle": "Advances in Neural Information Processing Systems",
+    "publisher": "Curran Associates, Inc.",
+    "pages": "28940--28953",
+    "bibliographic_year": 2021,
     "arxiv_first_published": "2021-07-29",
     "arxiv_date_source": "https://arxiv.org/abs/2107.14324",
     "publication_status": "unverified",
@@ -417100,7 +417218,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2021,
     "first_publication": {
       "date": "2021-07-29",
       "precision": "day",
@@ -417206,7 +417323,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
-    "bibtex": "@article{arxiv:2107.14324,\n  title = {Deep Networks Provably Classify Data on Curves},\n  author = {Tingran Wang and Sam Buchanan and D. Gilboa and John N. Wright},\n  year = {2021},\n  eprint = {2107.14324},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2107.14324v2}\n}"
+    "bibtex": "@inproceedings{arxiv:2107.14324,\n  title = {Deep Networks Provably Classify Data on Curves},\n  author = {Tingran Wang and Sam Buchanan and D. Gilboa and John N. Wright},\n  year = {2021},\n  eprint = {2107.14324},\n  archivePrefix = {arXiv},\n  booktitle = {Advances in Neural Information Processing Systems},\n  volume = {34},\n  pages = {28940--28953},\n  publisher = {Curran Associates, Inc.},\n  url = {https://arxiv.org/pdf/2107.14324v2}\n}"
   },
   {
     "entry_id": "2021MelatosHiddenMarkovModel",
@@ -502828,7 +502945,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
-    "bibtex": "@inproceedings{arxiv:1912.04212,\n  title = {Solving Bayesian Inverse Problems via Variational Autoencoders},\n  author = {Hwan Goh and Sheroze Sheriffdeen and Jonathan Wittmer and T. Bui-Thanh},\n  year = {2022},\n  eprint = {1912.04212},\n  archivePrefix = {arXiv},\n  booktitle = {Proceedings of the 2nd Mathematical and Scientific Machine Learning Conference},\n  pages = {386--425},\n  publisher = {PMLR},\n  url = {https://arxiv.org/pdf/1912.04212v9}\n}"
+    "bibtex": "@inproceedings{arxiv:1912.04212,\n  title = {Solving Bayesian Inverse Problems via Variational Autoencoders},\n  author = {Hwan Goh and Sheroze Sheriffdeen and Jonathan Wittmer and T. Bui-Thanh},\n  year = {2022},\n  eprint = {1912.04212},\n  archivePrefix = {arXiv},\n  booktitle = {Proceedings of the 2nd Mathematical and Scientific Machine Learning Conference},\n  volume = {145},\n  pages = {386--425},\n  publisher = {PMLR},\n  url = {https://arxiv.org/pdf/1912.04212v9}\n}"
   },
   {
     "entry_id": "doi:10.1088/1475-7516/2020/01/031",
