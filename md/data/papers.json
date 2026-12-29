@@ -195728,13 +195728,46 @@
     "date": "",
     "abstract": "In contemporary astronomy and astrophysics (A&A), the integration of high-performance computing (HPC), big data analytics, and artificial intelligence/machine learning (AI/ML) has become essential for advancing research across a wide range of scientific domains. These tools are playing an increasingly pivotal role in accelerating discoveries, simulating complex astrophysical phenomena, and analyzing vast amounts of observational data. For India to maintain and enhance its competitive edge in the global landscape of computational astrophysics and data science, it is crucial for the Indian A&A community to fully embrace these transformative technologies. Despite limited resources, the expanding Indian community has already made significant scientific contributions. However, to remain globally competitive in the coming years, it is vital to establish a robust national framework that provides researchers with reliable access to state-of-the-art computational resources. This system should involve the regular solicitation of computational proposals, which can be assessed by domain experts and HPC specialists, ensuring that high-impact research receives the necessary support. By building such a system, India can cultivate the talent, infrastructure, and collaborative environment necessary to foster world-class research in computational astrophysics and data science.",
     "arxiv_id": "2501.03876",
-    "doi": "10.48550/arXiv.2501.03876",
-    "bibliographic_aliases": [],
+    "doi": "10.1007/s12036-025-10049-9",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2501.03876v1",
+        "asset_id": "sha256:1dd97421b1b6593e99abdb5f480f6802d3827f3cbca5c4ca3e627c4d4c2f72bd",
+        "doi": "10.1007/s12036-025-10049-9",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_receipt": "data/curation/publication-repaired-identities-20261229/sharma-reading.json",
+        "identity_receipt_sha256": "be3a046605874f6726faafac8897a57c684e1062d1ef0ef11b440f00fbca6164",
+        "identity_source_url": "https://openalex.org/W4410465301",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2501.03876v1",
+        "source_version_id": "arxiv:2501.03876v1",
+        "title": "Computational astrophysics, data science and AI/ML in astronomy: A perspective from Indian community"
+      }
+    ],
     "url": "https://doi.org/10.48550/arXiv.2501.03876",
-    "journal": "ArXiv",
+    "journal": "Journal of Astrophysics and Astronomy",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "28",
+      "checked_at": "2026-12-29T08:28:48+00:00",
+      "date": "2025-05-17",
+      "dates": {
+        "published": "2025-05-17",
+        "published-online": "2025-05-17"
+      },
+      "doi": "10.1007/s12036-025-10049-9",
+      "identity_basis": "doi_title_author",
+      "issue": "1",
+      "journal": "Journal of Astrophysics and Astronomy",
+      "pages": null,
+      "publisher": "Springer Science and Business Media LLC",
+      "source_url": "https://api.crossref.org/works/10.1007/s12036-025-10049-9",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "46",
+      "year": 2025
+    },
     "is_relevant": true,
     "relevance_confidence": 0.85,
     "document_role": "perspective",
@@ -195806,7 +195839,8 @@
     "bibliographic_metadata": null,
     "arxiv_first_published": "2025-01-07",
     "arxiv_date_source": "https://arxiv.org/abs/2501.03876v1",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Journal of Astrophysics and Astronomy, 46, 1, 28",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -195844,13 +195878,7 @@
     "model_provenance": [],
     "model_usage": [],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-27T09:47:58+00:00"
-    },
-    "bibtex": "@article{sharma2025Computational,\n  title = {Computational Astrophysics, Data Science & AI/ML in Astronomy: A Perspective from Indian Community},\n  author = {Prateek Sharma and Bhargav Vaidya and Yogesh Wadadekar and Jasjeet Bagla and Piyali Chatterjee and Shravan Hanasoge and Prayush Kumar and Dipanjan Mukherjee and Ninan Sajeeth Philip and Nishant Singh},\n  year = {2025},\n  eprint = {2501.03876},\n  archivePrefix = {arXiv},\n  doi = {10.48550/arXiv.2501.03876},\n  journal = {ArXiv},\n  url = {https://doi.org/10.48550/arXiv.2501.03876}\n}"
+    "bibtex": "@article{sharma2025Computational,\n  title = {Computational Astrophysics, Data Science & AI/ML in Astronomy: A Perspective from Indian Community},\n  author = {Prateek Sharma and Bhargav Vaidya and Yogesh Wadadekar and Jasjeet Bagla and Piyali Chatterjee and Shravan Hanasoge and Prayush Kumar and Dipanjan Mukherjee and Ninan Sajeeth Philip and Nishant Singh},\n  year = {2025},\n  eprint = {2501.03876},\n  archivePrefix = {arXiv},\n  doi = {10.1007/s12036-025-10049-9},\n  journal = {Journal of Astrophysics and Astronomy},\n  volume = {46},\n  number = {1},\n  eid = {28},\n  publisher = {Springer Science and Business Media LLC},\n  url = {https://doi.org/10.48550/arXiv.2501.03876}\n}"
   },
   {
     "entry_id": "arxiv:2501.03285",
@@ -269970,30 +269998,44 @@
     "abstract": "Machine learning, particularly neural networks, has rapidly permeated most activities and work where data has a story to tell. Recently, deep learning has started to be used for solving differential equations with input from physics, also known as Physics Informed Neural Networks (PINNs). We present a study showing the efficacy of PINNs for solving the Zerilli and the Regge-Wheeler equations in the time domain to calculate the quasi-normal oscillation modes of a Schwarzschild black hole. We compare the extracted modes with those obtained with finite difference methods. Although the PINN results are competitive, with a few percent differences in the quasi-normal modes estimates relative to those computed with finite difference methods, the real power of PINNs will emerge when applied to large dimensionality problems.",
     "arxiv_id": "2401.01440",
     "doi": "10.1007/s10714-024-03322-9",
-    "bibliographic_aliases": [],
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2401.01440v1",
+        "asset_id": "sha256:f374107a5b187a327540738a3c545d5fa41ac4765871cd0bbf9871677054f106",
+        "doi": "10.1007/s10714-024-03322-9",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_receipt": "data/curation/publication-repaired-identities-20261229/patel-reading.json",
+        "identity_receipt_sha256": "555d885654a254688b01b27341befda7f0ff4871435621d7d59a2da572bd0a7a",
+        "identity_source_url": "https://openalex.org/W4404211397",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2401.01440v1",
+        "source_version_id": "arxiv:2401.01440v1",
+        "title": "Novel approach to solving Schwarzschild black hole perturbation equations via physics informed neural networks"
+      }
+    ],
     "url": "https://doi.org/10.1007/s10714-024-03322-9",
     "journal": "General Relativity and Gravitation",
     "entry_type": null,
     "institution": null,
     "publication": {
-      "article_number": null,
-      "checked_at": "2026-12-28T13:20:00+00:00",
+      "article_number": "137",
+      "checked_at": "2026-12-29T08:28:48+00:00",
       "date": "2024-11-10",
       "date_precision": "day",
       "dates": {
-        "published": "2024-11-10",
+        "published": "2024-11",
         "published-online": "2024-11-10",
         "published-print": "2024-11"
       },
       "doi": "10.1007/s10714-024-03322-9",
-      "identity_basis": "openalex_same_work_crossref_title_change",
+      "identity_basis": "doi_title_author",
       "issue": "11",
       "journal": "General Relativity and Gravitation",
       "pages": null,
-      "publisher": "Springer Nature",
+      "publisher": "Springer Science and Business Media LLC",
       "source_audit_sha256": "121770e4135bcd0b07eda4306ff4a80e9dbaf98986fee96fc4253655ac8d835f",
       "source_kind": "registrar_crossref_openalex_same_work",
-      "source_readback_sha256": "f9f8f5d0ca3daa2fb5a0d7a88385598087ef3e2947b2d59e5932e8734325e047f",
+      "source_readback_sha256": "f9f8f5d0ca3daa2fb5a0d7a88385598087ef3e2947b2d59e5932e8734325e047",
       "source_review_entry_id": "2024PatelCalculatingQuasiNormalModes",
       "source_url": "https://api.crossref.org/works/10.1007/s10714-024-03322-9",
       "stage": "issue_assigned",
@@ -270080,7 +270122,7 @@
     "arxiv_first_published": "2024-01-02",
     "arxiv_date_source": "https://arxiv.org/abs/2401.01440v1",
     "publication_status": "published",
-    "publication_venue": "General Relativity and Gravitation, 56, 11",
+    "publication_venue": "General Relativity and Gravitation, 56, 11, 137",
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
@@ -270233,7 +270275,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-28T15:26:14+00:00"
     },
-    "bibtex": "@article{2024PatelCalculatingQuasiNormalModes,\n  title = {Calculating Quasi-Normal Modes of Schwarzschild Black Holes with Physics Informed Neural Networks},\n  author = {Nirmal Patel and Aycin Aykutalp and Pablo Laguna},\n  year = {2024},\n  eprint = {2401.01440},\n  archivePrefix = {arXiv},\n  doi = {10.1007/s10714-024-03322-9},\n  journal = {General Relativity and Gravitation},\n  volume = {56},\n  number = {11},\n  publisher = {Springer Nature},\n  url = {https://doi.org/10.1007/s10714-024-03322-9}\n}"
+    "bibtex": "@article{2024PatelCalculatingQuasiNormalModes,\n  title = {Calculating Quasi-Normal Modes of Schwarzschild Black Holes with Physics Informed Neural Networks},\n  author = {Nirmal Patel and Aycin Aykutalp and Pablo Laguna},\n  year = {2024},\n  eprint = {2401.01440},\n  archivePrefix = {arXiv},\n  doi = {10.1007/s10714-024-03322-9},\n  journal = {General Relativity and Gravitation},\n  volume = {56},\n  number = {11},\n  eid = {137},\n  publisher = {Springer Science and Business Media LLC},\n  url = {https://doi.org/10.1007/s10714-024-03322-9}\n}"
   },
   {
     "entry_id": "2024HoubaDetectionMitigationGlitches",
@@ -362697,23 +362739,37 @@
     "date": "",
     "abstract": "Hierarchical mergers in a dense environment are one of the primary formation channels of intermediate-mass black hole (IMBH) binary system. We expect that the resulting massive binary system will exhibit mass asymmetry. The emitted gravitational-wave (GW) carry significant contribution from higher-order modes and hence complex waveform morphology due to superposition of different modes. Further, IMBH binaries exhibit lower merger frequency and shorter signal duration in the LIGO detector which increases the risk of them being misclassified as short-duration noisy glitches. Deep learning algorithms can be trained to discriminate noisy glitches from short GW transients. We present the $mathttTHAMES$ -- a deep-learning-based end-to-end signal detection algorithm for GW signals from quasi-circular nearly edge-on, mass asymmetric IMBH binaries in advanced GW detectors. Our study shows that it outperforms matched-filter based $mathttPyCBC$ searches for higher mass asymmetric, nearly edge-on IMBH binaries. The maximum gain in the sensitive volume-time product for mass ratio $q in (5, 10)$ is by a factor of 5.24 (2.92) against $mathttPyCBC-IMBH$ ($mathttPyCBC-HM$) search at a false alarm rate of 1 in 100 years. Compared to the broad $mathttPyCBC$ search this factor is $sim100$ for the $q in (10,18)$. One of the reasons for this leap in volumetric sensitivity is its ability to discriminate between signals with complex waveform morphology and noisy transients, clearly demonstrating the potential of deep learning algorithms in probing into complex signal morphology in the field of gravitational wave astronomy. With the current training set, $mathttTHAMES$ slightly underperforms with respect to $mathttPyCBC$-based searches targeting intermediate-mass black hole binaries with mass ratio $q in (5, 10)$ and detector frame total mass $M_T(1+z) in (100,200)M_odot$.",
     "arxiv_id": "2208.02545",
-    "doi": "10.1103/PhysRevD.108.124061",
-    "bibliographic_aliases": [],
+    "doi": "10.1103/physrevd.108.124061",
+    "bibliographic_aliases": [
+      {
+        "arxiv_id": "2208.02545v1",
+        "asset_id": "sha256:525d21fb09b1b2b018ff578f49aa22609d55bd15744ac17a09fbffd579532630",
+        "doi": "10.1103/physrevd.108.124061",
+        "identity_basis": "pinned_pdf_work_identity_readback",
+        "identity_receipt": "data/curation/publication-repaired-identities-20261229/thames-reading.json",
+        "identity_receipt_sha256": "a0e52919d31d2d05393f66d6c9b94ddc7c9dc640f716ee1aea8a086a3c307690",
+        "identity_source_url": "https://openalex.org/W4390114941",
+        "identity_verified": true,
+        "source": "https://arxiv.org/pdf/2208.02545v1",
+        "source_version_id": "arxiv:2208.02545v1",
+        "title": "Searching for massive black hole binaries with a transfer learning algorithm"
+      }
+    ],
     "url": "https://doi.org/10.1103/PhysRevD.108.124061",
     "journal": "Physical Review D",
     "entry_type": null,
     "institution": null,
     "publication": {
       "article_number": "124061",
-      "checked_at": "2026-12-28T13:08:00+00:00",
+      "checked_at": "2026-12-29T08:28:48+00:00",
       "date": "2023-12-22",
       "date_precision": "day",
       "dates": {
         "published": "2023-12-22",
         "published-online": "2023-12-22"
       },
-      "doi": "10.1103/PhysRevD.108.124061",
-      "identity_basis": "openalex_same_work_crossref_title_change",
+      "doi": "10.1103/physrevd.108.124061",
+      "identity_basis": "doi_title_author",
       "issue": "12",
       "journal": "Physical Review D",
       "pages": null,
@@ -362722,7 +362778,7 @@
       "source_kind": "registrar_crossref_openalex_same_work",
       "source_readback_sha256": "3af9013727b8e9062574e649c611d5d0804ec9f7633d0f5b6cd6384f9119e861",
       "source_review_entry_id": "2022SharmaFishingmassiveblack",
-      "source_url": "https://api.crossref.org/works/10.1103/PhysRevD.108.124061",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.108.124061",
       "stage": "issue_assigned",
       "status": "published",
       "volume": "108",
@@ -363015,7 +363071,7 @@
       "match_basis": "exact_doi",
       "checked_at": "2026-12-28T15:26:14+00:00"
     },
-    "bibtex": "@article{2022SharmaFishingmassiveblack,\n  title = {Fishing Massive Black Hole Binaries with THAMES},\n  author = {Kritti Sharma and Koustav Chandra and Archana Pai},\n  year = {2023},\n  eprint = {2208.02545},\n  archivePrefix = {arXiv},\n  doi = {10.1103/PhysRevD.108.124061},\n  journal = {Physical Review D},\n  volume = {108},\n  number = {12},\n  eid = {124061},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.108.124061}\n}"
+    "bibtex": "@article{2022SharmaFishingmassiveblack,\n  title = {Fishing Massive Black Hole Binaries with THAMES},\n  author = {Kritti Sharma and Koustav Chandra and Archana Pai},\n  year = {2023},\n  eprint = {2208.02545},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.108.124061},\n  journal = {Physical Review D},\n  volume = {108},\n  number = {12},\n  eid = {124061},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.108.124061}\n}"
   },
   {
     "entry_id": "2022ChatterjeeRapidlocalizationgravitational",
@@ -375985,14 +376041,14 @@
       "Julius von Kügelgen"
     ],
     "year": 2022,
-    "date": "",
+    "date": "2023-12-15",
     "abstract": "We describe basic ideas underlying research to build and understand artificially intelligent systems: from symbolic approaches via statistical learning to interventional models relying on concepts of causality. Some of the hard open problems of machine learning and AI are intrinsically related to causality, and progress may require advances in our understanding of how to model and infer causality from data.",
     "arxiv_id": "2204.00607",
-    "doi": null,
+    "doi": "10.4171/icm2022/173",
     "bibliographic_aliases": [],
     "url": "https://arxiv.org/pdf/2204.00607v1",
     "journal": null,
-    "entry_type": null,
+    "entry_type": "incollection",
     "institution": null,
     "publication": null,
     "is_relevant": true,
@@ -376063,7 +376119,34 @@
     "detector": [],
     "signal_type": [],
     "signal_type_provenance": [],
-    "bibliographic_metadata": null,
+    "bibliographic_metadata": {
+      "book_title": "International Congress of Mathematicians 2022",
+      "book_volume": "7",
+      "dates": {
+        "issued": "2023-12-15",
+        "published": "2023-12-15",
+        "published-print": "2023-12-15"
+      },
+      "doi": "10.4171/icm2022/173",
+      "isbn": "9783985475650",
+      "pages": "5540--5593",
+      "publication_type": "book_chapter_in_conference_proceedings",
+      "publication_year": 2023,
+      "publisher": "EMS Press",
+      "registry_fingerprint": "223bed5a2ffe851eb82a062e4d54e62f83b6ca9f34c37c330ee08a94b784edf5",
+      "review_receipt": "data/curation/publication-repaired-identities-20261229/ems-reading.json",
+      "review_sha256": "0e11b0247997a219c2e2f557a9fa3f38921b33661c970eb0d1903fafa2a9bb57",
+      "review_status": "source_confirmed_nonjournal",
+      "reviewed_at": "2026-12-29T08:12:42+00:00",
+      "scope_and_scientific_claims_re_reviewed": false,
+      "source_url": "https://ems.press/content/book-chapter-files/33349",
+      "title": "From statistical to causal learning"
+    },
+    "booktitle": "International Congress of Mathematicians 2022",
+    "publisher": "EMS Press",
+    "pages": "5540--5593",
+    "isbn": "9783985475650",
+    "bibliographic_year": 2023,
     "arxiv_first_published": "2022-04-01",
     "arxiv_date_source": "https://arxiv.org/abs/2204.00607",
     "publication_status": "unverified",
@@ -376085,7 +376168,6 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2022,
     "first_publication": {
       "date": "2022-04-01",
       "precision": "day",
@@ -376144,16 +376226,7 @@
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 67,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4389775671",
-      "source_title": "From statistical to causal learning",
-      "match_basis": "exact_title_and_author",
-      "checked_at": "2026-12-23T07:15:38+00:00"
-    },
-    "bibtex": "@article{arxiv:2204.00607,\n  title = {From Statistical to Causal Learning},\n  author = {B. Schölkopf and Julius von Kügelgen},\n  year = {2022},\n  eprint = {2204.00607},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2204.00607v1}\n}"
+    "bibtex": "@incollection{arxiv:2204.00607,\n  title = {From Statistical to Causal Learning},\n  author = {B. Schölkopf and Julius von Kügelgen},\n  year = {2023},\n  eprint = {2204.00607},\n  archivePrefix = {arXiv},\n  doi = {10.4171/icm2022/173},\n  booktitle = {International Congress of Mathematicians 2022},\n  pages = {5540--5593},\n  publisher = {EMS Press},\n  isbn = {9783985475650},\n  url = {https://arxiv.org/pdf/2204.00607v1}\n}"
   },
   {
     "entry_id": "doi:10.1103/physrevd.106.042010",
