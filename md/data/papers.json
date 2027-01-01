@@ -98258,7 +98258,7 @@
     "institution": null,
     "publication": {
       "article_number": "083013",
-      "checked_at": "2027-01-01T01:49:40+00:00",
+      "checked_at": "2027-01-01T02:14:46+00:00",
       "date": "2026-10-06",
       "dates": {
         "published": "2026-10-06",
@@ -195778,7 +195778,7 @@
     "institution": null,
     "publication": {
       "article_number": "28",
-      "checked_at": "2027-01-01T01:49:39+00:00",
+      "checked_at": "2027-01-01T02:14:45+00:00",
       "date": "2025-05-17",
       "dates": {
         "published": "2025-05-17",
@@ -250721,6 +250721,207 @@
     "bibtex": "@article{doi:10.3847/1538-4357/ad7fe4,\n  title = {The Binary Black Hole Merger Rate Deviates from the Cosmic Star Formation Rate: A Tug of War between Metallicity and Delay Times},\n  author = {Adam P. Boesky and F. Broekgaarden and E. Berger},\n  year = {2024},\n  eprint = {2405.01623},\n  archivePrefix = {arXiv},\n  doi = {10.3847/1538-4357/ad7fe4},\n  journal = {The Astrophysical Journal},\n  volume = {976},\n  number = {1},\n  pages = {23},\n  publisher = {American Astronomical Society},\n  url = {https://arxiv.org/pdf/2405.01623v1}\n}"
   },
   {
+    "entry_id": "arxiv:2405.06366",
+    "title": "Accounting for selection biases in population analyses: equivalence of the in-likelihood and post-processing approaches",
+    "authors": [
+      "Stefano Rinaldi"
+    ],
+    "author_names": [
+      "Stefano Rinaldi"
+    ],
+    "year": 2024,
+    "date": "",
+    "abstract": "In this paper, I show the equivalence, under appropriate assumptions, of two alternative methods\nto account for the presence of selection biases (also called selection effects) in population studies:\none is to include the selection effects in the likelihood directly; the other follows the procedure of\nfirst inferring the observed distribution and then removing selection effects a posteriori. Moreover, I\ninvestigate a potential bias allegedly induced by the latter approach: I show that this procedure, if\napplied under the appropriate assumptions, does not produce the aforementioned bias.",
+    "arxiv_id": "2405.06366",
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/pdf/2405.06366v1",
+    "journal": null,
+    "entry_type": null,
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "The study compares in-likelihood and post-processing treatments of selection bias for gravitational-wave population inference. It uses hierarchical Dirichlet process Gaussian mixture density reconstruction in simulated toy examples and derives a selection-aware variant of the model.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A hierarchical Dirichlet process Gaussian mixture learns an observed distribution from simulated data, supporting comparison of population selection-correction procedures.",
+      "gw_connection": "The paper explicitly frames its analysis as gravitational-wave astronomy and tests parameterized deviations from general relativity with simulated population observations.",
+      "limitations": [
+        "The current paper uses simulated toy population examples; its discussion of real LVK event analysis refers to an earlier study.",
+        "Selection-function knowledge and assumptions about detection and measurement are required for the stated comparisons.",
+        "Figure 6 legend colors appear opposite to the caption; the plotting code was not checked.",
+        "No independent code execution or performance replication; exact software version is not established.",
+        "A later FIGARO software paper supports method identity but is not asserted to be cited by this earlier arXiv version or to identify its installed code revision."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2027-01-01T01:54:58+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:a131dd3f6d9d85b3ee94321c2f15622522143ab613488533e1cdcbcd71beb925",
+        "source_version_id": "arxiv:2405.06366v1",
+        "source_url": "https://arxiv.org/pdf/2405.06366v1",
+        "pdf_pages": 12
+      },
+      "evidence": [
+        {
+          "purpose": "Scope in gravitational-wave astronomy",
+          "pdf_page": 1,
+          "quote": "In what follows, I will restrict myself to the con-\ntext of GW astronomy."
+        },
+        {
+          "purpose": "Simulated parameterized deviation from general relativity",
+          "pdf_page": 5,
+          "quote": "This example presents a model for parametrised\ndeviations from General Relativity with a single\ndeviation parameter, δϕ."
+        },
+        {
+          "purpose": "Simulated observations and density comparisons",
+          "pdf_page": 6,
+          "quote": "I simulated 1000 observations\nand explored the posterior distribution for Θ =\n{µobs, σobs} given in Eq. (21)."
+        },
+        {
+          "purpose": "Nonparametric mixture reconstruction for selection correction",
+          "pdf_page": 6,
+          "quote": "Reconstructing pobs(δϕ|Λ) via (H)DPGMM6\nand dividing the approximant by the selection\nfunction."
+        },
+        {
+          "purpose": "Named software for the mixture reconstruction",
+          "pdf_page": 6,
+          "quote": "The reconstruction is made with figaro [21], publicly\navailable at https://github.com/sterinaldi/FIGARO."
+        },
+        {
+          "purpose": "Simulated comparison of in-likelihood and post-processing",
+          "pdf_page": 9,
+          "quote": "In Figure 6 I show the non-parametric reconstruc-\ntion of the narrow population model with σ0 = 0.3\nwith the in-likelihood approach (runtime) and in\npost-processing (PP)."
+        },
+        {
+          "purpose": "Earlier real LVK analysis is a separate reference",
+          "pdf_page": 2,
+          "quote": "We applied this model\nto the problem of reconstructing the intrinsic dis-\ntribution of the primary mass, mass ratio, and\nredshift of the binary black hole (BBH) population\nusing the GW events detected during the three\nLVK observing run concluded to date [17]."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "gw_signals"
+      ],
+      "task_types": [
+        "population_inference"
+      ],
+      "model_types": [
+        "gaussian_mixture"
+      ],
+      "inference_methods": [
+        "bayesian_nonparametrics",
+        "hierarchical_inference"
+      ]
+    },
+    "registered_models": {},
+    "summary": "Hierarchical Dirichlet process Gaussian mixtures reconstruct simulated gravitational-wave population distributions while selection corrections are compared in likelihood and post-processing.",
+    "detector": [],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": null,
+    "publication_status": "unverified",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2405.06366",
+      "reviewed_at": "2027-01-01T01:54:58+00:00",
+      "source": {
+        "asset_id": "sha256:a131dd3f6d9d85b3ee94321c2f15622522143ab613488533e1cdcbcd71beb925",
+        "source_version_id": "arxiv:2405.06366v1",
+        "source_url": "https://arxiv.org/pdf/2405.06366v1",
+        "pdf_pages": 12
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2024,
+    "first_publication": {
+      "date": "2024-05",
+      "precision": "month",
+      "source": "arxiv_identifier_month",
+      "sort_key": "2024-05-00"
+    },
+    "detector_provenance": [],
+    "inference_methods": [
+      "bayesian_nonparametrics",
+      "hierarchical_inference"
+    ],
+    "model_provenance": [
+      {
+        "model_type": "gaussian_mixture",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "gaussian_mixture",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2405.06366",
+            "source": {
+              "asset_id": "sha256:a131dd3f6d9d85b3ee94321c2f15622522143ab613488533e1cdcbcd71beb925",
+              "source_version_id": "arxiv:2405.06366v1",
+              "source_url": "https://arxiv.org/pdf/2405.06366v1",
+              "pdf_pages": 12
+            },
+            "pdf_page": 6,
+            "quote": "Reconstructing pobs(δϕ|Λ) via (H)DPGMM6\nand dividing the approximant by the selection\nfunction.",
+            "reviewed_at": "2027-01-01T01:51:51.176387+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2405.06366",
+            "source": {
+              "asset_id": "sha256:a131dd3f6d9d85b3ee94321c2f15622522143ab613488533e1cdcbcd71beb925",
+              "source_version_id": "arxiv:2405.06366v1",
+              "source_url": "https://arxiv.org/pdf/2405.06366v1",
+              "pdf_pages": 12
+            },
+            "pdf_page": 6,
+            "quote": "The reconstruction is made with figaro [21], publicly\navailable at https://github.com/sterinaldi/FIGARO.",
+            "reviewed_at": "2027-01-01T01:51:51.176387+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "arxiv:2405.06366",
+            "source": {
+              "asset_id": "sha256:a131dd3f6d9d85b3ee94321c2f15622522143ab613488533e1cdcbcd71beb925",
+              "source_version_id": "arxiv:2405.06366v1",
+              "source_url": "https://arxiv.org/pdf/2405.06366v1",
+              "pdf_pages": 12
+            },
+            "pdf_page": 9,
+            "quote": "In Figure 6 I show the non-parametric reconstruc-\ntion of the narrow population model with σ0 = 0.3\nwith the in-likelihood approach (runtime) and in\npost-processing (PP).",
+            "reviewed_at": "2027-01-01T01:51:51.176387+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@article{arxiv:2405.06366,\n  title = {Accounting for selection biases in population analyses: equivalence of the in-likelihood and post-processing approaches},\n  author = {Stefano Rinaldi},\n  year = {2024},\n  eprint = {2405.06366},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2405.06366v1}\n}"
+  },
+  {
     "entry_id": "doi:10.1088/1475-7516/2025/05/046",
     "title": "Enhancing dark siren cosmology through multi-band gravitational wave synergetic observations",
     "authors": [
@@ -270102,7 +270303,7 @@
     "institution": null,
     "publication": {
       "article_number": "137",
-      "checked_at": "2027-01-01T01:49:38+00:00",
+      "checked_at": "2027-01-01T02:14:45+00:00",
       "date": "2024-11-10",
       "date_precision": "day",
       "dates": {
@@ -350533,7 +350734,7 @@
     "institution": null,
     "publication": {
       "article_number": "84",
-      "checked_at": "2027-01-01T01:49:41+00:00",
+      "checked_at": "2027-01-01T02:14:47+00:00",
       "date": "2023-09-27",
       "dates": {
         "published": "2023-09-27",
@@ -363071,7 +363272,7 @@
     "institution": null,
     "publication": {
       "article_number": "124061",
-      "checked_at": "2027-01-01T01:49:38+00:00",
+      "checked_at": "2027-01-01T02:14:44+00:00",
       "date": "2023-12-22",
       "date_precision": "day",
       "dates": {
