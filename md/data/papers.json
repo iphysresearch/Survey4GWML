@@ -98258,7 +98258,7 @@
     "institution": null,
     "publication": {
       "article_number": "083013",
-      "checked_at": "2026-12-29T11:35:29+00:00",
+      "checked_at": "2027-01-01T01:49:40+00:00",
       "date": "2026-10-06",
       "dates": {
         "published": "2026-10-06",
@@ -195778,7 +195778,7 @@
     "institution": null,
     "publication": {
       "article_number": "28",
-      "checked_at": "2026-12-29T11:35:28+00:00",
+      "checked_at": "2027-01-01T01:49:39+00:00",
       "date": "2025-05-17",
       "dates": {
         "published": "2025-05-17",
@@ -270102,7 +270102,7 @@
     "institution": null,
     "publication": {
       "article_number": "137",
-      "checked_at": "2026-12-29T11:35:27+00:00",
+      "checked_at": "2027-01-01T01:49:38+00:00",
       "date": "2024-11-10",
       "date_precision": "day",
       "dates": {
@@ -350511,6 +350511,191 @@
     "bibtex": "@article{2022NousiDeepResidualNetworks,\n  title = {Deep Residual Networks for Gravitational Wave Detection},\n  author = {Paraskevi Nousi and Alexandra E. Koloniari and Nikolaos Passalis and Panagiotis Iosif and Nikolaos Stergioulas and Anastasios Tefas},\n  year = {2023},\n  eprint = {2211.01520},\n  archivePrefix = {arXiv},\n  doi = {10.1103/physrevd.108.024022},\n  journal = {Physical Review D},\n  volume = {108},\n  number = {2},\n  eid = {024022},\n  publisher = {American Physical Society (APS)},\n  url = {https://doi.org/10.1103/PhysRevD.108.024022}\n}"
   },
   {
+    "entry_id": "doi:10.1007/s12036-023-09974-4",
+    "title": "Reconstruction of full sky CMB E and B modes spectra removing E-to-B leakage from partial sky using deep learning",
+    "authors": [
+      "Srikanta Pal",
+      "Rajib Saha"
+    ],
+    "author_names": [
+      "Srikanta Pal",
+      "Rajib Saha"
+    ],
+    "year": 2022,
+    "date": "",
+    "abstract": "Incomplete sky analysis of cosmic microwave background (CMB) polarization spectra poses a major problem of leakage between $E$- and $B$-modes. We present a machine learning approach to remove this $E$-to-$B$ leakage using a convolutional neural network (CNN) in presence of detector noise. The CNN predicts the full sky $E$- and $B$-modes spectra for multipoles $2 \\leq \\ell \\leq 384$ from the partial sky spectra for $N_{\\rm{side}} = 256$. We use tensor-to-scalar ratio $r=0.001$ to simulate the CMB polarization maps. We train our CNN using $10^5$ full sky target spectra and an equal number of noise contaminated partial sky spectra obtained from the simulated maps. The CNN works well for two masks covering the sky area of $\\sim 80\\%$ and $\\sim 10\\%$ respectively after training separately for each mask. For the assumed theoretical $E$- and $B$-modes spectra, predicted full sky $E$- and $B$-modes spectra agree well with the corresponding target spectra and their means agree with theoretical spectra. The CNN preserves the cosmic variances at each multipole, effectively removes correlations of the partial sky $E$- and $B$-modes spectra, and retains the entire statistical properties of the targets avoiding the problem of so-called $E$-to-$B$ leakage for the chosen theoretical model.",
+    "arxiv_id": "2211.09112",
+    "doi": "10.1007/s12036-023-09974-4",
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/pdf/2211.09112v3",
+    "journal": "Journal of Astrophysics and Astronomy",
+    "entry_type": null,
+    "institution": null,
+    "publication": {
+      "article_number": "84",
+      "checked_at": "2027-01-01T01:49:41+00:00",
+      "date": "2023-09-27",
+      "dates": {
+        "published": "2023-09-27",
+        "published-online": "2023-09-27"
+      },
+      "doi": "10.1007/s12036-023-09974-4",
+      "identity_basis": "doi_title_author",
+      "issue": "2",
+      "journal": "Journal of Astrophysics and Astronomy",
+      "pages": null,
+      "publisher": "Springer Science and Business Media LLC",
+      "source_url": "https://api.crossref.org/works/10.1007/s12036-023-09974-4",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "44",
+      "year": 2023
+    },
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "primary_research",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "Pal and Saha train a convolutional neural network to predict full sky CMB polarization spectra from simulated partial sky spectra, addressing E-to-B leakage in a setting motivated by primordial gravitational waves.",
+      "eligibility_route": "research_application",
+      "document_role": "primary_research",
+      "ai_ml_role": "A supervised convolutional neural network uses simulated noisy partial sky E and B spectra to predict full sky spectra and log variances.",
+      "gw_connection": "The authors connect primordial tensor gravitational waves to primary CMB B modes and use simulated polarization spectra with nonzero tensor power; the work tests reconstruction rather than measuring gravitational waves.",
+      "limitations": [
+        "Results use simulations with a fixed fiducial theoretical spectrum and two masks; the authors leave unknown underlying spectra for future work.",
+        "Predicted and target spectra for an individual realization have very low correlation; the authors attribute this in part to random draws for aleatoric uncertainty.",
+        "Detector noise is PICO-compatible simulated white noise, not an observation; no strain analysis or actual primordial gravitational-wave detection is reported.",
+        "Train, validation and test samples are described as randomly split; independent seed-level audit and author-code reproduction have not been verified."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2027-01-01T01:18:29+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:d79fed439589e926e2630a172a3b49c044c840dcd29567507926d8c577cab739",
+        "source_version_id": "arxiv:2211.09112v3",
+        "source_url": "https://arxiv.org/pdf/2211.09112v3",
+        "pdf_pages": 24
+      },
+      "evidence": [
+        {
+          "purpose": "Primordial tensor GW to primary B modes",
+          "pdf_page": 1,
+          "quote": "The primary B-mode can be generated by the pri-\nmordial gravitational waves (tensor modes) during\nthe cosmic inflation"
+        },
+        {
+          "purpose": "CNN scope and input/output",
+          "pdf_page": 3,
+          "quote": "In this article, we propose a ML approach to\novercome the problem of the so-called E-to-B leak-\nage in the partial sky analysis of the CMB polar-\nization in presence of detector noise. We develop a\nsimple CNN system to predict the full sky E- and\nB-modes power spectra (both at the same time)\nusing the corrupted partial sky E- and B-modes\nspectra as input in the network."
+        },
+        {
+          "purpose": "Ensemble random initializations",
+          "pdf_page": 12,
+          "quote": "We\nutilize\nthe\nmodel-averaging-ensemble\nmethod (Lai et al., 2021), which is a computa-\ntionally low cost process, to reduce the epistemic\nuncertainties of our CNN system. For this method,\nwe concentrate on the random initializations of the\nconvolutional kernels in Conv2D layers. We train\nour CNN system with the same hyperparameter\nvalues for a total of 100 times for 100 randomly\nselected seed values using TensorFlow library."
+        },
+        {
+          "purpose": "Caveat predicted vs target cross-correlation",
+          "pdf_page": 18,
+          "quote": "We note\nthat the predicted full sky spectra are largely un-\ncorrelated (i.e., correlations dominantly lie within\n±0.04) with the target spectra for each of these\npolarization modes for each of these two mask\ncases.\nThe uncorrelation takes place since we\nadd a random realization component (using pre-\ndicted aleatoric uncertainty corresponding to the\npredicted output) during prediction process to pre-\nserve the cosmic variance"
+        },
+        {
+          "purpose": "Per-realization limitation and future work",
+          "pdf_page": 19,
+          "quote": "However, the target and the predicted spec-\ntra for a given realization are not exactly the same\nand possess correlation of magnitude less than 5%.\nIn a future article, we will generalize our method\nto predict spectra with maximum possible correla-\ntions with the targets."
+        },
+        {
+          "purpose": "Fixed theoretical spectrum limits generalization",
+          "pdf_page": 20,
+          "quote": "We note that the CNN\nmodel trained in this work uses a given theoretical\nmodel for the CMB E- and B-modes spectra. In\nreality, the underlying theoretical spectra are not\nknown a priori. In a future article, we will gen-\neralize our work to include predictions when the\nunderlying theoretical spectra are unknown."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "primordial_gravitational_waves"
+      ],
+      "task_types": [
+        "signal_reconstruction"
+      ],
+      "model_types": [
+        "cnn"
+      ],
+      "inference_methods": []
+    },
+    "registered_models": {},
+    "summary": "A convolutional neural network predicts full sky polarization spectra from simulated partial sky data to study leakage relevant to primordial gravitational waves.",
+    "detector": [],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": null,
+    "publication_status": "published",
+    "publication_venue": "Journal of Astrophysics and Astronomy, 44, 2, 84",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "doi:10.1007/s12036-023-09974-4",
+      "reviewed_at": "2027-01-01T01:18:29+00:00",
+      "source": {
+        "asset_id": "sha256:d79fed439589e926e2630a172a3b49c044c840dcd29567507926d8c577cab739",
+        "source_version_id": "arxiv:2211.09112v3",
+        "source_url": "https://arxiv.org/pdf/2211.09112v3",
+        "pdf_pages": 24
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2023,
+    "first_publication": {
+      "date": "2022-11",
+      "precision": "month",
+      "source": "arxiv_identifier_month",
+      "sort_key": "2022-11-00"
+    },
+    "detector_provenance": [],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "cnn",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "cnn",
+        "usage_roles": [
+          "actual_use"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "doi:10.1007/s12036-023-09974-4",
+            "source": {
+              "asset_id": "sha256:d79fed439589e926e2630a172a3b49c044c840dcd29567507926d8c577cab739",
+              "source_version_id": "arxiv:2211.09112v3",
+              "source_url": "https://arxiv.org/pdf/2211.09112v3",
+              "pdf_pages": 24
+            },
+            "pdf_page": 3,
+            "quote": "In this article, we propose a ML approach to\novercome the problem of the so-called E-to-B leak-\nage in the partial sky analysis of the CMB polar-\nization in presence of detector noise. We develop a\nsimple CNN system to predict the full sky E- and\nB-modes power spectra (both at the same time)\nusing the corrupted partial sky E- and B-modes\nspectra as input in the network.",
+            "reviewed_at": "2027-01-01T01:10:02.446888+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@article{doi:10.1007/s12036-023-09974-4,\n  title = {Reconstruction of full sky CMB E and B modes spectra removing E-to-B leakage from partial sky using deep learning},\n  author = {Srikanta Pal and Rajib Saha},\n  year = {2023},\n  eprint = {2211.09112},\n  archivePrefix = {arXiv},\n  doi = {10.1007/s12036-023-09974-4},\n  journal = {Journal of Astrophysics and Astronomy},\n  volume = {44},\n  number = {2},\n  eid = {84},\n  publisher = {Springer Science and Business Media LLC},\n  url = {https://arxiv.org/pdf/2211.09112v3}\n}"
+  },
+  {
     "entry_id": "2022KimSearchMicrolensingSignature",
     "title": "Search for Microlensing Signature in Gravitational Waves from Binary Black Hole Events",
     "authors": [
@@ -362886,7 +363071,7 @@
     "institution": null,
     "publication": {
       "article_number": "124061",
-      "checked_at": "2026-12-29T11:35:26+00:00",
+      "checked_at": "2027-01-01T01:49:38+00:00",
       "date": "2023-12-22",
       "date_precision": "day",
       "dates": {
