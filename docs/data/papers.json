@@ -98258,7 +98258,7 @@
     "institution": null,
     "publication": {
       "article_number": "083013",
-      "checked_at": "2027-01-01T02:14:46+00:00",
+      "checked_at": "2027-01-01T02:55:41+00:00",
       "date": "2026-10-06",
       "dates": {
         "published": "2026-10-06",
@@ -195778,7 +195778,7 @@
     "institution": null,
     "publication": {
       "article_number": "28",
-      "checked_at": "2027-01-01T02:14:45+00:00",
+      "checked_at": "2027-01-01T02:55:40+00:00",
       "date": "2025-05-17",
       "dates": {
         "published": "2025-05-17",
@@ -270303,7 +270303,7 @@
     "institution": null,
     "publication": {
       "article_number": "137",
-      "checked_at": "2027-01-01T02:14:45+00:00",
+      "checked_at": "2027-01-01T02:55:39+00:00",
       "date": "2024-11-10",
       "date_precision": "day",
       "dates": {
@@ -350734,7 +350734,7 @@
     "institution": null,
     "publication": {
       "article_number": "84",
-      "checked_at": "2027-01-01T02:14:47+00:00",
+      "checked_at": "2027-01-01T02:55:43+00:00",
       "date": "2023-09-27",
       "dates": {
         "published": "2023-09-27",
@@ -363272,7 +363272,7 @@
     "institution": null,
     "publication": {
       "article_number": "124061",
-      "checked_at": "2027-01-01T02:14:44+00:00",
+      "checked_at": "2027-01-01T02:55:38+00:00",
       "date": "2023-12-22",
       "date_precision": "day",
       "dates": {
@@ -381417,6 +381417,228 @@
       "checked_at": "2026-12-23T07:15:38+00:00"
     },
     "bibtex": "@article{doi:10.3390/sym14030510,\n  title = {An Eccentric Binary Blackhole in Post-Newtonian Theory},\n  author = {S. Roy Chowdhury and M. Khlopov},\n  year = {2022},\n  eprint = {2203.00507},\n  archivePrefix = {arXiv},\n  doi = {10.3390/sym14030510},\n  journal = {Symmetry},\n  volume = {14},\n  number = {3},\n  pages = {510},\n  publisher = {MDPI AG},\n  url = {https://arxiv.org/pdf/2203.00507v1}\n}"
+  },
+  {
+    "entry_id": "arxiv:2203.07620",
+    "title": "Innovations in trigger and data acquisition systems for next-generation physics facilities",
+    "authors": [
+      "R. Bartoldus",
+      "C. Bernius",
+      "David W. Miller"
+    ],
+    "author_names": [
+      "R. Bartoldus",
+      "C. Bernius",
+      "David W. Miller"
+    ],
+    "year": 2022,
+    "date": "",
+    "abstract": "Data-intensive physics facilities are increasingly reliant on heterogeneous and large-scale data processing and computational systems in order to collect, distribute, process, filter, and analyze the ever increasing huge volumes of data being collected. Moreover, these tasks are often performed in hard real-time or quasi real-time processing pipelines that place extreme constraints on various parameters and design choices for those systems. Consequently, a large number and variety of challenges are faced to design, construct, and operate such facilities. This is especially true at the energy and intensity frontiers of particle physics where bandwidths of raw data can exceed 100 TB/s of heterogeneous, high-dimensional data sourced from 300M+ individual sensors. Data filtering and compression algorithms deployed at these facilities often operate at the level of 1 part in $10^5$, and once executed, these algorithms drive the data curation process, further highlighting the critical roles that these systems have in the physics impact of those endeavors. This White Paper aims to highlight the challenges that these facilities face in the design of the trigger and data acquisition instrumentation and systems, as well as in their installation, commissioning, integration and operation, and in building the domain knowledge and technical expertise required to do so.",
+    "arxiv_id": "2203.07620",
+    "doi": null,
+    "bibliographic_aliases": [],
+    "url": "https://arxiv.org/pdf/2203.07620v2",
+    "journal": null,
+    "entry_type": null,
+    "institution": null,
+    "publication": null,
+    "is_relevant": true,
+    "relevance_confidence": null,
+    "document_role": "white_paper",
+    "evidence_status": "scope_source_reviewed",
+    "inclusion_rationale": {
+      "schema_version": 2,
+      "status": "scope_source_reviewed",
+      "explanation": "In a dedicated subsection on multimessenger gravitational-wave signal extraction, the white paper connects low-latency estimates of signal significance for electromagnetic follow-up to a proposed trigger and alert system. It describes how real-time machine learning could combine information from multiple sources and discusses anomaly detection and semi- or self-supervised learning for event triggers.",
+      "eligibility_route": "discussion",
+      "document_role": "white_paper",
+      "ai_ml_role": "The authors discuss a possible trigger system that would combine multimodal features across data sources. They propose anomaly detection and semi- or self-supervised learning as approaches to identifying events in real time.",
+      "gw_connection": "Section 3.2.3 describes multimessenger alerts and the need to estimate gravitational-wave signal significance rapidly enough for electromagnetic follow-up. It identifies computational limitations in LIGO analyses.",
+      "limitations": [
+        "The proposal is prospective. No completed GW machine-learning experiment, trained detector, operating latency or measured performance is reported.",
+        "The discussion does not assign machine learning to every listed LIGO analysis task or specify a GW network architecture, training set or validation protocol.",
+        "The Higgs, FPGA and stream-based active-learning examples are general or concern other facilities. They provide no evidence of a GW deployment.",
+        "This assessment covers the registered v2 and the references as printed. No independent verification of cited studies, data independence or performance was performed."
+      ],
+      "authority": "source_review",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "reviewed_at": "2027-01-01T02:34:38+00:00",
+      "direct_gw_experiment": false,
+      "evidence_basis": "full_text",
+      "review_method": "source_reading_and_registered_pdf_readback",
+      "source": {
+        "asset_id": "sha256:e36985e64bed4803f538562fab3ce7dfe1f91df9642d0b099c449ab620e5496b",
+        "source_version_id": "arxiv:2203.07620v2",
+        "source_url": "https://arxiv.org/pdf/2203.07620v2",
+        "pdf_pages": 19
+      },
+      "evidence": [
+        {
+          "purpose": "Document genre",
+          "pdf_page": 1,
+          "quote": "A Snowmass 2022 White Paper"
+        },
+        {
+          "purpose": "Dedicated subsection heading",
+          "pdf_page": 6,
+          "quote": "3.2.3\nMulti-messenger astrophysics and gravitational wave signal extraction"
+        },
+        {
+          "purpose": "Purpose of the trigger chain",
+          "pdf_page": 6,
+          "quote": "These triggers are then used to alert other telescopes and observatories"
+        },
+        {
+          "purpose": "GW context for the proposed trigger",
+          "pdf_page": 6,
+          "quote": "Current computational approaches limit gravitational-wave astronomy and LIGO [17] data anal-\nysis in particular."
+        },
+        {
+          "purpose": "Specific scientific use and latency problem",
+          "pdf_page": 6,
+          "quote": "low latency estimates of gravitational wave\nsignal signiﬁcance to enable electromagnetic follow-up of gravitational-wave sources."
+        },
+        {
+          "purpose": "Prospective ML contribution to trigger and alert design",
+          "pdf_page": 6,
+          "quote": "potentially\nincluding also execution of real-time ML methods, to design, deploy, and commission new trigger\nor alert systems"
+        },
+        {
+          "purpose": "Proposed feature integration",
+          "pdf_page": 6,
+          "quote": "extract\nfeatures that jointly leverage heterogeneous, multi-modal data from multiple sources"
+        },
+        {
+          "purpose": "Desired uncertainty information, with no demonstrated calibration",
+          "pdf_page": 6,
+          "quote": "meaningful conﬁdence intervals"
+        },
+        {
+          "purpose": "Proposed learning paradigms for new event detectors",
+          "pdf_page": 6,
+          "quote": "novel triggers or event detectors based on anomaly detection and semi- or self-supervised learning\nparadigms."
+        }
+      ]
+    },
+    "classification": {
+      "research_objects": [
+        "gw_signals",
+        "multimessenger"
+      ],
+      "task_types": [
+        "detection"
+      ],
+      "model_types": [
+        "machine_learning"
+      ],
+      "inference_methods": []
+    },
+    "registered_models": {},
+    "summary": "This white paper proposes using real-time machine learning, including anomaly detection and semi- or self-supervised learning, to develop low-latency gravitational-wave triggers and alerts for multimessenger follow-up.",
+    "detector": [],
+    "signal_type": [],
+    "signal_type_provenance": [],
+    "bibliographic_metadata": null,
+    "publication_status": "unverified",
+    "document_role_evidence_status": "full_text",
+    "document_role_provenance": {
+      "basis": "inclusion_rationale",
+      "entry_id": "arxiv:2203.07620",
+      "reviewed_at": "2027-01-01T02:34:38+00:00",
+      "source": {
+        "asset_id": "sha256:e36985e64bed4803f538562fab3ce7dfe1f91df9642d0b099c449ab620e5496b",
+        "source_version_id": "arxiv:2203.07620v2",
+        "source_url": "https://arxiv.org/pdf/2203.07620v2",
+        "pdf_pages": 19
+      },
+      "evidence_status": "full_text",
+      "authority": "source_review",
+      "rationale_status": "scope_source_reviewed",
+      "policy_version": "2026-12-08-gw-ml-focused-collection",
+      "legacy_values": [],
+      "legacy_evidence_statuses": []
+    },
+    "bibliographic_year": 2022,
+    "first_publication": {
+      "date": "2022-03",
+      "precision": "month",
+      "source": "arxiv_identifier_month",
+      "sort_key": "2022-03-00"
+    },
+    "detector_provenance": [],
+    "inference_methods": [],
+    "model_provenance": [
+      {
+        "model_type": "machine_learning",
+        "basis": "legacy_ai_label",
+        "review_status": "not_individually_reverified"
+      }
+    ],
+    "model_usage": [
+      {
+        "model_type": "machine_learning",
+        "usage_roles": [
+          "discussion"
+        ],
+        "evidence_status": "source_reviewed",
+        "evidence": [
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "arxiv:2203.07620",
+            "source": {
+              "asset_id": "sha256:e36985e64bed4803f538562fab3ce7dfe1f91df9642d0b099c449ab620e5496b",
+              "source_url": "https://arxiv.org/pdf/2203.07620v2",
+              "source_version_id": "arxiv:2203.07620v2",
+              "pdf_pages": 19
+            },
+            "pdf_page": 6,
+            "quote": "low latency estimates of gravitational wave\nsignal signiﬁcance to enable electromagnetic follow-up of gravitational-wave sources.",
+            "reviewed_at": "2027-01-01T02:16:56.803644+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "arxiv:2203.07620",
+            "source": {
+              "asset_id": "sha256:e36985e64bed4803f538562fab3ce7dfe1f91df9642d0b099c449ab620e5496b",
+              "source_url": "https://arxiv.org/pdf/2203.07620v2",
+              "source_version_id": "arxiv:2203.07620v2",
+              "pdf_pages": 19
+            },
+            "pdf_page": 6,
+            "quote": "potentially\nincluding also execution of real-time ML methods, to design, deploy, and commission new trigger\nor alert systems",
+            "reviewed_at": "2027-01-01T02:16:56.803644+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "arxiv:2203.07620",
+            "source": {
+              "asset_id": "sha256:e36985e64bed4803f538562fab3ce7dfe1f91df9642d0b099c449ab620e5496b",
+              "source_url": "https://arxiv.org/pdf/2203.07620v2",
+              "source_version_id": "arxiv:2203.07620v2",
+              "pdf_pages": 19
+            },
+            "pdf_page": 6,
+            "quote": "extract\nfeatures that jointly leverage heterogeneous, multi-modal data from multiple sources",
+            "reviewed_at": "2027-01-01T02:16:56.803644+00:00"
+          },
+          {
+            "usage_role": "discussion",
+            "source_entry_id": "arxiv:2203.07620",
+            "source": {
+              "asset_id": "sha256:e36985e64bed4803f538562fab3ce7dfe1f91df9642d0b099c449ab620e5496b",
+              "source_url": "https://arxiv.org/pdf/2203.07620v2",
+              "source_version_id": "arxiv:2203.07620v2",
+              "pdf_pages": 19
+            },
+            "pdf_page": 6,
+            "quote": "novel triggers or event detectors based on anomaly detection and semi- or self-supervised learning\nparadigms.",
+            "reviewed_at": "2027-01-01T02:16:56.803644+00:00"
+          }
+        ]
+      }
+    ],
+    "model_usage_corrections": [],
+    "bibtex": "@article{arxiv:2203.07620,\n  title = {Innovations in trigger and data acquisition systems for next-generation physics facilities},\n  author = {R. Bartoldus and C. Bernius and David W. Miller},\n  year = {2022},\n  eprint = {2203.07620},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/pdf/2203.07620v2}\n}"
   },
   {
     "entry_id": "2022ColganArchitecturalOptimizationFeature",
