@@ -98258,7 +98258,7 @@
     "institution": null,
     "publication": {
       "article_number": "083013",
-      "checked_at": "2027-01-01T06:05:23+00:00",
+      "checked_at": "2027-01-02T12:59:47+00:00",
       "date": "2026-10-06",
       "dates": {
         "published": "2026-10-06",
@@ -195778,7 +195778,7 @@
     "institution": null,
     "publication": {
       "article_number": "28",
-      "checked_at": "2027-01-01T06:05:23+00:00",
+      "checked_at": "2027-01-02T12:59:47+00:00",
       "date": "2025-05-17",
       "dates": {
         "published": "2025-05-17",
@@ -270303,7 +270303,7 @@
     "institution": null,
     "publication": {
       "article_number": "137",
-      "checked_at": "2027-01-01T06:05:22+00:00",
+      "checked_at": "2027-01-02T12:59:46+00:00",
       "date": "2024-11-10",
       "date_precision": "day",
       "dates": {
@@ -350734,7 +350734,7 @@
     "institution": null,
     "publication": {
       "article_number": "84",
-      "checked_at": "2027-01-01T06:05:25+00:00",
+      "checked_at": "2027-01-02T12:59:49+00:00",
       "date": "2023-09-27",
       "dates": {
         "published": "2023-09-27",
@@ -363272,7 +363272,7 @@
     "institution": null,
     "publication": {
       "article_number": "124061",
-      "checked_at": "2027-01-01T06:05:21+00:00",
+      "checked_at": "2027-01-02T12:59:46+00:00",
       "date": "2023-12-22",
       "date_precision": "day",
       "dates": {
@@ -394210,362 +394210,6 @@
       "checked_at": "2026-12-26T10:02:09+00:00"
     },
     "bibtex": "@article{2022YanGravitationalWaveDetection,\n  title = {Gravitational Wave Detection Based on Squeeze-and-excitation Shrinkage Networks and Multiple Detector Coherent SNR},\n  author = {Rui-Qing Yan and Wei Liu and Zong-Yao Yin and Rong Ma and Si-Ying Chen and Dan Hu and Dan Wu and Xian-Chuan Yu},\n  year = {2022},\n  doi = {10.1088/1674-4527/ac846c},\n  journal = {Research in Astronomy and Astrophysics},\n  volume = {22},\n  number = {11},\n  pages = {115008},\n  publisher = {IOP Publishing},\n  url = {https://doi.org/10.1088/1674-4527/ac846c}\n}"
-  },
-  {
-    "entry_id": "2022SantosGravitationalwavesignal",
-    "title": "Gravitational Wave Signal Recognition and Ring-down Time Estimation via Artificial Neural Networks",
-    "authors": [
-      "Santos, Gerson R.",
-      "Santos, Antonio de P\\'adua",
-      "Protopapas, Pavlos",
-      "Ferreira, Tiago A.E."
-    ],
-    "author_names": [
-      "Gerson R. Santos",
-      "Antonio de P\\'adua Santos",
-      "Pavlos Protopapas",
-      "Tiago A.E. Ferreira"
-    ],
-    "year": 2022,
-    "date": "",
-    "abstract": "Laser Interferometer Gravitational-Wave Observatory (LIGO) was the first laboratory to measure the gravitational waves successfully. An exceptional experimental design was needed to measure distance changes less than an atomic nucleus. In the same way, the data analyses to confirm and extract information is a tremendously challenging task. This article shows a computational procedure based on Artificial Neural Networks (ANN) to recognize a black hole-black hole gravitation wave event signal from the LIGO data. With the ANN introduced methodology, it is possible to define a numerical score, like a thermometer. High score values are associated with gravitational wave observation and small values with noise. Building a time series from these scores values, physical information about the astronomical system's damping time, the ring-down time, can be estimated at a first approximation, based on a damped harmonic oscillator modeling. Here, the ring-down time is estimated, at a first approximation, with a direct data measure on the ANN score time series, without using numerical relativity techniques and high computational power.",
-    "arxiv_id": null,
-    "doi": "10.1016/j.eswa.2022.117931",
-    "bibliographic_aliases": [],
-    "url": "https://doi.org/10.1016/j.eswa.2022.117931",
-    "journal": "Expert Systems with Applications",
-    "entry_type": null,
-    "institution": null,
-    "publication": {
-      "article_number": "117931",
-      "checked_at": "2026-12-28T10:13:31+00:00",
-      "date": "2022-11",
-      "dates": {
-        "published": "2022-11",
-        "published-print": "2022-11"
-      },
-      "doi": "10.1016/j.eswa.2022.117931",
-      "identity_basis": "doi_title_author",
-      "issue": null,
-      "journal": "Expert Systems with Applications",
-      "pages": "117931",
-      "publisher": "Elsevier BV",
-      "source_url": "https://api.crossref.org/works/10.1016/j.eswa.2022.117931",
-      "stage": "issue_assigned",
-      "status": "published",
-      "volume": "207",
-      "year": 2022
-    },
-    "is_relevant": true,
-    "relevance_confidence": 0.95,
-    "document_role": "application",
-    "evidence_status": "scope_source_reviewed",
-    "inclusion_rationale": {
-      "schema_version": 2,
-      "status": "scope_source_reviewed",
-      "explanation": "Eligible as a direct application of an established neural classifier to GW observations. An ensemble of multilayer perceptrons classifies LIGO windows as BBH signal or noise, and its score time series is fitted to obtain approximate ringdown decay times. The actual LIGO classification and score-based inference qualify independently of architectural novelty or endorsement of the damping interpretation.",
-      "eligibility_route": "research_application",
-      "document_role": "application",
-      "ai_ml_role": "A 500-member shallow MLP ensemble produces signal/noise scores; exponential fits to those scores provide a first-approximation damping estimate.",
-      "gw_connection": "Nine observed BBH events in Hanford and Livingston data, with event-wise train/test experiments and approximate ringdown-time estimates.",
-      "limitations": [
-        "Positive training examples are windows of PyCBC-adjusted signal curves, while negative examples are real noise; this is not a broad raw-strain search validation.",
-        "Classifier-score decay is an approximate proxy and does not by itself establish a calibrated physical quasinormal-mode damping measurement.",
-        "Perfect separation in selected examples does not establish a general false-alarm rate, event/noise independence or applicability beyond BBHs."
-      ],
-      "authority": "source_review",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T12:00:23+00:00",
-      "direct_gw_experiment": true,
-      "evidence_basis": "full_text",
-      "review_method": "source_reading_and_registered_pdf_readback",
-      "source": {
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
-        "pdf_pages": 8
-      },
-      "evidence": [
-        {
-          "purpose": "Actual ensemble used",
-          "pdf_page": 4,
-          "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs"
-        },
-        {
-          "purpose": "Actual GW experiment and event partition",
-          "pdf_page": 4,
-          "quote": "The experiments were planned to verify if the proposed classifier\nbased on ANN can recognize a given gravitational wave BBH event. For\neach experiment, one different gravitational wave event was separated\nfor the ANN ensemble test, and eight events were used to train the ANN\nensemble."
-        },
-        {
-          "purpose": "Explicitly approximate physical interpretation",
-          "pdf_page": 7,
-          "quote": "However, in the same way that this work is a very simple computational procedure, it is also necessary to highlight that it is based\non very simple mathematical modeling for the gravitational waveform."
-        }
-      ]
-    },
-    "classification": {
-      "research_objects": [
-        "detector_data",
-        "gw_signals"
-      ],
-      "task_types": [
-        "detection",
-        "parameter_estimation"
-      ],
-      "model_types": [
-        "ensemble",
-        "mlp"
-      ],
-      "confidence": 0.85
-    },
-    "registered_models": {
-      "baselines": [],
-      "primary": "deep_learning.ann",
-      "secondary": []
-    },
-    "summary": "An ANN ensemble produces scores for nine known BBH events in Hanford and Livingston data. Coincident score traces and exponential fits to their decays are used to estimate event-specific ringdown times.",
-    "detector": [
-      "ligo"
-    ],
-    "signal_type": [
-      "cbc"
-    ],
-    "signal_type_provenance": [
-      {
-        "signal": "cbc",
-        "source": "registered_research_object",
-        "value": "compact_binary.cbc"
-      }
-    ],
-    "bibliographic_metadata": null,
-    "publication_status": "published",
-    "publication_venue": "Expert Systems with Applications, 207, 117931",
-    "p3_evidence": [
-      {
-        "kind": "method",
-        "note": "The ANN output defines a score time series for distinguishing signal-like and noise-like segments.",
-        "page": 2,
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
-      },
-      {
-        "kind": "known_event_fit",
-        "note": "The demonstration fits the decay of the GW150914 score trace and tabulates ringdown estimates for nine known BBHs. Event-independent model selection and a blind-search background exposure are unverified.",
-        "page": 6,
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
-      },
-      {
-        "kind": "evaluation_cohort",
-        "note": "The evaluated cohort comprises nine named catalog events recorded at both LIGO sites.",
-        "page": 3,
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
-      },
-      {
-        "kind": "limitations",
-        "note": "The reported behavior is limited to BBH systems in the analyzed data; training and tuning separation by event is unverified.",
-        "page": 6,
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
-      }
-    ],
-    "p3_source_access": {
-      "link_type": "source_page",
-      "registered_version_label": "Expert Systems with Applications 207 (2022) 117931, version of record, 8 PDF pages",
-      "notice": "A public PDF matching the registered Elsevier edition has not been verified. Page numbers below refer to that registered edition."
-    },
-    "document_role_evidence_status": "full_text",
-    "document_role_provenance": {
-      "basis": "inclusion_rationale",
-      "entry_id": "2022SantosGravitationalwavesignal",
-      "reviewed_at": "2026-12-04T12:00:23+00:00",
-      "source": {
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
-        "pdf_pages": 8
-      },
-      "evidence_status": "full_text",
-      "authority": "source_review",
-      "rationale_status": "scope_source_reviewed",
-      "policy_version": "2026-12-03-inclusive-gw-ml",
-      "legacy_values": [],
-      "legacy_evidence_statuses": []
-    },
-    "bibliographic_year": 2022,
-    "first_publication": {
-      "date": "2022",
-      "precision": "year",
-      "source": "recorded_publication_year",
-      "sort_key": "2022-00-00"
-    },
-    "detector_provenance": [
-      {
-        "label": "ligo",
-        "basis": "registered_detector",
-        "entry_id": "2022SantosGravitationalwavesignal",
-        "registered_value": "ligo"
-      }
-    ],
-    "original_labels": {
-      "research_objects": [
-        "gw_signals",
-        "detector_data"
-      ],
-      "task_types": [
-        "detection",
-        "classification",
-        "parameter_estimation"
-      ],
-      "model_types": [
-        "classical_ml"
-      ]
-    },
-    "model_review": {
-      "normalizing_flow": false,
-      "reason": "The source explicitly implements a committee of concrete410-10-2tanh perceptrons rather than an unspecified neural family. Each actually trained committee member has410inputs,one10-unit tanh hidden layer and two linear outputs. The implemented classifier averages scores from500independently initialized trained networks for each input vector.",
-      "basis": "registered_pdf",
-      "scope": "model_labels_only"
-    },
-    "inference_methods": [],
-    "model_provenance": [
-      {
-        "model_type": "mlp",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
-        "pdf_page": 4,
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
-      },
-      {
-        "model_type": "mlp",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
-        "pdf_page": 5,
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
-      },
-      {
-        "model_type": "ensemble",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
-        "pdf_page": 4,
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
-      },
-      {
-        "model_type": "ensemble",
-        "basis": "method_text_review",
-        "role": "actual_use",
-        "source_field": "registered_pdf",
-        "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
-        "review_status": "text_supported",
-        "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
-        "pdf_page": 5,
-        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
-      }
-    ],
-    "model_usage": [
-      {
-        "model_type": "ensemble",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2022SantosGravitationalwavesignal",
-            "source": {
-              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
-            },
-            "pdf_page": 4,
-            "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
-            "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2022SantosGravitationalwavesignal",
-            "source": {
-              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
-            },
-            "pdf_page": 5,
-            "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
-            "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
-          }
-        ]
-      },
-      {
-        "model_type": "mlp",
-        "usage_roles": [
-          "actual_use"
-        ],
-        "evidence_status": "source_reviewed",
-        "evidence": [
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2022SantosGravitationalwavesignal",
-            "source": {
-              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
-            },
-            "pdf_page": 4,
-            "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
-            "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
-          },
-          {
-            "usage_role": "actual_use",
-            "source_entry_id": "2022SantosGravitationalwavesignal",
-            "source": {
-              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
-              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
-              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
-            },
-            "pdf_page": 5,
-            "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
-            "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
-          }
-        ]
-      }
-    ],
-    "model_usage_corrections": [],
-    "citation": {
-      "status": "matched",
-      "citation_count": 9,
-      "source": "OpenAlex",
-      "source_url": "https://openalex.org/W4283359419",
-      "source_title": "Gravitational wave signal recognition and ring-down time estimation via Artificial Neural Networks",
-      "match_basis": "exact_doi",
-      "checked_at": "2026-12-26T10:02:09+00:00"
-    },
-    "bibtex": "@article{2022SantosGravitationalwavesignal,\n  title = {Gravitational Wave Signal Recognition and Ring-down Time Estimation via Artificial Neural Networks},\n  author = {Gerson R. Santos and Antonio de P\\'adua Santos and Pavlos Protopapas and Tiago A.E. Ferreira},\n  year = {2022},\n  doi = {10.1016/j.eswa.2022.117931},\n  journal = {Expert Systems with Applications},\n  volume = {207},\n  pages = {117931},\n  eid = {117931},\n  publisher = {Elsevier BV},\n  url = {https://doi.org/10.1016/j.eswa.2022.117931}\n}"
   },
   {
     "entry_id": "2022ZhangGravitationalWaveSignalRecognition",
@@ -488365,78 +488009,99 @@
     "bibtex": "@article{doi:10.1093/mnras/staa1845,\n  title = {Searching for electromagnetic counterparts to gravitational-wave merger events with the prototype Gravitational-Wave Optical Transient Observer (GOTO-4)},\n  author = {B. Gompertz and Ry Cutter and D. Steeghs and D. Galloway and J. Lyman and K. Ulaczyk and M. Dyer and K. Ackley and V. Dhillon and P. O'Brien and G. Ramsay and S. Poshyachinda and R. Kotak and L. Nuttall and R. Breton and E. Pallé and D. Pollacco and E. Thrane and S. Aukkaravittayapun and S. Awiphan and M. Brown and U. Burhanudin and P. Chote and A. Chrimes and E. Daw and C. Duffy and R. Eyles-Ferris and T. Heikkilä and P. Irawati and M. Kennedy and T. Killestein and A. Levan and S. Littlefair and L. Makrygianni and T. Marsh and David Sánchez and S. Mattila and J. Maund and J. McCormac and D. Mkrtichian and Y. Mong and J. Mullaney and B. Muller and A. Obradovic and E. Rol and U. Sawangwit and E. Stanway and R. Starling and P. Strøm and S. Tooke and R. West and K. Wiersema},\n  year = {2020},\n  eprint = {2004.00025},\n  archivePrefix = {arXiv},\n  doi = {10.1093/mnras/staa1845},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  volume = {497},\n  number = {1},\n  pages = {726-738},\n  publisher = {Oxford University Press (OUP)},\n  url = {https://arxiv.org/pdf/2004.00025v2}\n}"
   },
   {
-    "entry_id": "santos2020gravitational",
-    "title": "Gravitational Wave Detection and Information Extraction via Neural Networks",
+    "entry_id": "2022SantosGravitationalwavesignal",
+    "title": "Gravitational Wave Signal Recognition and Ring-down Time Estimation via Artificial Neural Networks",
     "authors": [
       "Santos, Gerson R.",
-      "Figueiredo, Marcela P.",
-      "de P\\'adua Santos, Antonio",
+      "Santos, Antonio de P\\'adua",
       "Protopapas, Pavlos",
-      "Ferreira, Tiago A. E."
+      "Ferreira, Tiago A.E."
     ],
     "author_names": [
       "Gerson R. Santos",
-      "Marcela P. Figueiredo",
       "Antonio de P\\'adua Santos",
       "Pavlos Protopapas",
-      "Tiago A. E. Ferreira"
+      "Tiago A.E. Ferreira"
     ],
     "year": 2020,
     "date": "",
-    "abstract": "",
-    "arxiv_id": "2003.09995",
-    "doi": "",
+    "abstract": "Laser Interferometer Gravitational-Wave Observatory (LIGO) was the first laboratory to measure the gravitational waves successfully. An exceptional experimental design was needed to measure distance changes less than an atomic nucleus. In the same way, the data analyses to confirm and extract information is a tremendously challenging task. This article shows a computational procedure based on Artificial Neural Networks (ANN) to recognize a black hole-black hole gravitation wave event signal from the LIGO data. With the ANN introduced methodology, it is possible to define a numerical score, like a thermometer. High score values are associated with gravitational wave observation and small values with noise. Building a time series from these scores values, physical information about the astronomical system's damping time, the ring-down time, can be estimated at a first approximation, based on a damped harmonic oscillator modeling. Here, the ring-down time is estimated, at a first approximation, with a direct data measure on the ANN score time series, without using numerical relativity techniques and high computational power.",
+    "arxiv_id": null,
+    "doi": "10.1016/j.eswa.2022.117931",
     "bibliographic_aliases": [],
-    "url": "",
-    "journal": "arXiv preprint arXiv:2003.09995",
+    "url": "https://doi.org/10.1016/j.eswa.2022.117931",
+    "journal": "Expert Systems with Applications",
     "entry_type": null,
     "institution": null,
-    "publication": null,
+    "publication": {
+      "article_number": "117931",
+      "checked_at": "2026-12-28T10:13:31+00:00",
+      "date": "2022-11",
+      "dates": {
+        "published": "2022-11",
+        "published-print": "2022-11"
+      },
+      "doi": "10.1016/j.eswa.2022.117931",
+      "identity_basis": "doi_title_author",
+      "issue": null,
+      "journal": "Expert Systems with Applications",
+      "pages": "117931",
+      "publisher": "Elsevier BV",
+      "source_url": "https://api.crossref.org/works/10.1016/j.eswa.2022.117931",
+      "stage": "issue_assigned",
+      "status": "published",
+      "volume": "207",
+      "year": 2022
+    },
     "is_relevant": true,
     "relevance_confidence": 0.95,
-    "document_role": "primary_research",
+    "document_role": "application",
     "evidence_status": "scope_source_reviewed",
     "inclusion_rationale": {
       "schema_version": 2,
       "status": "scope_source_reviewed",
-      "explanation": "This work trains a committee of 500 MLP neural networks on LIGO observational data to detect gravitational wave events and classify event phases using score-based discrimination. The trained classifier analyzes sliding windows of strain data from nine black hole binary mergers to identify ringdown phases and extract ringdown time parameters characterizing post-merger black hole equilibration.",
+      "explanation": "Eligible as a direct application of an established neural classifier to GW observations. An ensemble of multilayer perceptrons classifies LIGO windows as BBH signal or noise, and its score time series is fitted to obtain approximate ringdown decay times. The actual LIGO classification and score-based inference qualify independently of architectural novelty or endorsement of the damping interpretation.",
       "eligibility_route": "research_application",
-      "document_role": "primary_research",
-      "ai_ml_role": "A committee of 500 MLP neural networks is trained on LIGO observational data to classify gravitational wave events versus noise, using a score-based probabilistic framework with Kolmogorov-Smirnov discrimination metrics. The trained classifier analyzes sliding windows of strain data to identify event phases and extract physical parameters.",
-      "gw_connection": "The neural network classifier operates on processed LIGO strain data from nine black hole binary merger events (GW150914 through GW170823), detecting wave presence and measuring ringdown times that characterize the post-merger black hole equilibration phase.",
+      "document_role": "application",
+      "ai_ml_role": "A 500-member shallow MLP ensemble produces signal/noise scores; exponential fits to those scores provide a first-approximation damping estimate.",
+      "gw_connection": "Nine observed BBH events in Hanford and Livingston data, with event-wise train/test experiments and approximate ringdown-time estimates.",
       "limitations": [
-        "Training limited to eight Hanford events; generalization to other detector configurations or source types not demonstrated",
-        "Phenomenological models used for signal characterization rather than full numerical relativity",
-        "Ringdown time extraction relies on exponential fitting of neural network score outputs rather than direct waveform analysis"
+        "Positive training examples are windows of PyCBC-adjusted signal curves, while negative examples are real noise; this is not a broad raw-strain search validation.",
+        "Classifier-score decay is an approximate proxy and does not by itself establish a calibrated physical quasinormal-mode damping measurement.",
+        "Perfect separation in selected examples does not establish a general false-alarm rate, event/noise independence or applicability beyond BBHs."
       ],
       "authority": "source_review",
       "policy_version": "2026-12-03-inclusive-gw-ml",
-      "reviewed_at": "2026-12-04T17:37:12+00:00",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
       "direct_gw_experiment": true,
       "evidence_basis": "full_text",
-      "review_method": "model_assisted_source_review",
+      "review_method": "source_reading_and_registered_pdf_readback",
       "source": {
-        "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
-        "source_version_id": "sv:arxiv-2003.09995v1",
-        "source_url": "https://arxiv.org/pdf/2003.09995v1",
-        "pdf_pages": 12
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+        "pdf_pages": 8
       },
       "evidence": [
         {
-          "purpose": "AI/ML method specification",
-          "pdf_page": 6,
-          "quote": "with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class"
+          "purpose": "Actual ensemble used",
+          "pdf_page": 4,
+          "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs"
         },
         {
-          "purpose": "GW data application and results",
-          "pdf_page": 8,
-          "quote": "way, it\nis possible to measure the ring-down time for every GW event observed from\nthe score values. The Table 1 presents the ring-down times measured for the\nnine GW observation by LIGO. The description of the parameters of binary\nsystems formed by compact stellar objects that produced gravitational waves\ncan be found in [24] and the most signiﬁcant gravitational wave events from\nblack holes"
+          "purpose": "Actual GW experiment and event partition",
+          "pdf_page": 4,
+          "quote": "The experiments were planned to verify if the proposed classifier\nbased on ANN can recognize a given gravitational wave BBH event. For\neach experiment, one different gravitational wave event was separated\nfor the ANN ensemble test, and eight events were used to train the ANN\nensemble."
+        },
+        {
+          "purpose": "Explicitly approximate physical interpretation",
+          "pdf_page": 7,
+          "quote": "However, in the same way that this work is a very simple computational procedure, it is also necessary to highlight that it is based\non very simple mathematical modeling for the gravitational waveform."
         }
       ]
     },
     "classification": {
       "research_objects": [
-        "astrophysical_sources",
         "detector_data",
         "gw_signals"
       ],
@@ -488455,9 +488120,9 @@
       "primary": "deep_learning.ann",
       "secondary": []
     },
-    "summary": "This paper applies artificial neural networks to detect gravitational wave events in LIGO data and extract physical parameters like ring-down time, offering a computationally efficient alternative to numerical relativity techniques.",
+    "summary": "An ANN ensemble produces scores for nine known BBH events in Hanford and Livingston data. Coincident score traces and exponential fits to their decays are used to estimate event-specific ringdown times.",
     "detector": [
-      "generic"
+      "ligo"
     ],
     "signal_type": [
       "cbc"
@@ -488470,19 +488135,57 @@
       }
     ],
     "bibliographic_metadata": null,
-    "arxiv_first_published": "2020-03-22",
-    "arxiv_date_source": "https://arxiv.org/abs/2003.09995v1",
-    "publication_status": "unverified",
+    "publication_status": "published",
+    "publication_venue": "Expert Systems with Applications, 207, 117931",
+    "p3_evidence": [
+      {
+        "kind": "method",
+        "note": "The ANN output defines a score time series for distinguishing signal-like and noise-like segments.",
+        "page": 2,
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
+      },
+      {
+        "kind": "known_event_fit",
+        "note": "The demonstration fits the decay of the GW150914 score trace and tabulates ringdown estimates for nine known BBHs. Event-independent model selection and a blind-search background exposure are unverified.",
+        "page": 6,
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
+      },
+      {
+        "kind": "evaluation_cohort",
+        "note": "The evaluated cohort comprises nine named catalog events recorded at both LIGO sites.",
+        "page": 3,
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
+      },
+      {
+        "kind": "limitations",
+        "note": "The reported behavior is limited to BBH systems in the analyzed data; training and tuning separation by event is unverified.",
+        "page": 6,
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
+      }
+    ],
+    "p3_source_access": {
+      "link_type": "source_page",
+      "registered_version_label": "Expert Systems with Applications 207 (2022) 117931, version of record, 8 PDF pages",
+      "notice": "A public PDF matching the registered Elsevier edition has not been verified. Page numbers below refer to that registered edition."
+    },
     "document_role_evidence_status": "full_text",
     "document_role_provenance": {
       "basis": "inclusion_rationale",
-      "entry_id": "santos2020gravitational",
-      "reviewed_at": "2026-12-04T17:37:12+00:00",
+      "entry_id": "2022SantosGravitationalwavesignal",
+      "reviewed_at": "2026-12-04T12:00:23+00:00",
       "source": {
-        "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
-        "source_version_id": "sv:arxiv-2003.09995v1",
-        "source_url": "https://arxiv.org/pdf/2003.09995v1",
-        "pdf_pages": 12
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+        "pdf_pages": 8
       },
       "evidence_status": "full_text",
       "authority": "source_review",
@@ -488491,7 +488194,7 @@
       "legacy_values": [],
       "legacy_evidence_statuses": []
     },
-    "bibliographic_year": 2020,
+    "bibliographic_year": 2022,
     "first_publication": {
       "date": "2020-03-22",
       "precision": "day",
@@ -488500,17 +488203,21 @@
     },
     "detector_provenance": [
       {
-        "label": "generic",
+        "label": "ligo",
         "basis": "registered_detector",
-        "entry_id": "santos2020gravitational",
-        "registered_value": "generic"
+        "entry_id": "2022SantosGravitationalwavesignal",
+        "registered_value": "ligo"
       }
     ],
     "original_labels": {
       "research_objects": [
         "gw_signals",
-        "detector_data",
-        "astrophysical_sources"
+        "detector_data"
+      ],
+      "task_types": [
+        "detection",
+        "classification",
+        "parameter_estimation"
       ],
       "model_types": [
         "classical_ml"
@@ -488518,7 +488225,7 @@
     },
     "model_review": {
       "normalizing_flow": false,
-      "reason": "The actual recognition committee is explicitly composed of concrete410-10-2multilayer perceptrons. Each actually trained member uses410inputs,ten tanh hidden neurons and two linear outputs. The classifier combines500trained MLPmembers using their mean score for each input window.",
+      "reason": "The source explicitly implements a committee of concrete410-10-2tanh perceptrons rather than an unspecified neural family. Each actually trained committee member has410inputs,one10-unit tanh hidden layer and two linear outputs. The implemented classifier averages scores from500independently initialized trained networks for each input vector.",
       "basis": "registered_pdf",
       "scope": "model_labels_only"
     },
@@ -488529,39 +488236,52 @@
         "basis": "method_text_review",
         "role": "actual_use",
         "source_field": "registered_pdf",
-        "quote": "Here, we will be examining the nine ﬁrst Black-Hole Black-Hole (BBH) events\nobserved by LIGO. These nine BBH merger gravitational waves were measured\nby two laboratories, one in Livingston (Louisiana) and another in Hanford\n(Washington), both labs in the USA. We collected all data of BBH merger grav-\nitational waves from the LIGO-Virgo Gravitational Wave Open Science Center\n(GWOSC)1 at 4096 Hz. All data were processed with the computational tool\nPyCBC [23] in the same way that explained by the LIGO-VIRGO GWOSC\ntutorial 2. However, only eight events of the Hanford data at a time were used\nto train the proposed model based on ANN. The one Hanford event not used to\ntrain the ANN, and all Livingston events were used to testing the ANN classiﬁer.",
+        "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
         "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T00:33:20.099371+00:00",
-        "pdf_page": 6,
-        "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
-        "source_version_id": "sv:arxiv-2003.09995v1",
-        "source_url": "https://arxiv.org/pdf/2003.09995v1"
+        "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
       },
       {
         "model_type": "mlp",
         "basis": "method_text_review",
         "role": "actual_use",
         "source_field": "registered_pdf",
-        "quote": "With a data set of 10,000 patterns (5,000 patterns of each class, positive and\nnegative event), a committee of 500 MLP artiﬁcial neural networks was trained.\nEach ANN of this committee has the same architecture with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class “wave” and another for the class\n“no-wave”), where it was measured a value of distance KS = 1. This KS value\nindicates a perfect separability between the two class analyzed. Figure 3 shows\na typical score distribution generated by the ANN committee.\nAfter the training process, the ANN committee is tested with the GW signal\nnot used in training (both labs of Handford and Livingston). With a sliding\nwindow of 410 points (or ≈0.1 s), a time-ordered sequence of input patterns is\ncreated and applied to the ANN committee. For all tests, the committee was\nable to determine when the GW event started and ﬁnished. A typical output of\nthe committee with the mean score value is presented in Figure 4 for the LIGO",
+        "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
         "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T00:33:20.099371+00:00",
-        "pdf_page": 6,
-        "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
-        "source_version_id": "sv:arxiv-2003.09995v1",
-        "source_url": "https://arxiv.org/pdf/2003.09995v1"
+        "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
       },
       {
         "model_type": "ensemble",
         "basis": "method_text_review",
         "role": "actual_use",
         "source_field": "registered_pdf",
-        "quote": "With a data set of 10,000 patterns (5,000 patterns of each class, positive and\nnegative event), a committee of 500 MLP artiﬁcial neural networks was trained.\nEach ANN of this committee has the same architecture with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class “wave” and another for the class\n“no-wave”), where it was measured a value of distance KS = 1. This KS value\nindicates a perfect separability between the two class analyzed. Figure 3 shows\na typical score distribution generated by the ANN committee.\nAfter the training process, the ANN committee is tested with the GW signal\nnot used in training (both labs of Handford and Livingston). With a sliding\nwindow of 410 points (or ≈0.1 s), a time-ordered sequence of input patterns is\ncreated and applied to the ANN committee. For all tests, the committee was\nable to determine when the GW event started and ﬁnished. A typical output of\nthe committee with the mean score value is presented in Figure 4 for the LIGO",
+        "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
         "review_status": "text_supported",
-        "reviewed_at": "2026-12-12T00:33:20.099371+00:00",
-        "pdf_page": 6,
-        "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
-        "source_version_id": "sv:arxiv-2003.09995v1",
-        "source_url": "https://arxiv.org/pdf/2003.09995v1"
+        "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
+        "pdf_page": 4,
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+      },
+      {
+        "model_type": "ensemble",
+        "basis": "method_text_review",
+        "role": "actual_use",
+        "source_field": "registered_pdf",
+        "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
+        "review_status": "text_supported",
+        "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
+        "pdf_page": 5,
+        "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+        "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+        "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
       }
     ],
     "model_usage": [
@@ -488574,15 +488294,27 @@
         "evidence": [
           {
             "usage_role": "actual_use",
-            "source_entry_id": "santos2020gravitational",
+            "source_entry_id": "2022SantosGravitationalwavesignal",
             "source": {
-              "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
-              "source_version_id": "sv:arxiv-2003.09995v1",
-              "source_url": "https://arxiv.org/pdf/2003.09995v1"
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
             },
-            "pdf_page": 6,
-            "quote": "With a data set of 10,000 patterns (5,000 patterns of each class, positive and\nnegative event), a committee of 500 MLP artiﬁcial neural networks was trained.\nEach ANN of this committee has the same architecture with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class “wave” and another for the class\n“no-wave”), where it was measured a value of distance KS = 1. This KS value\nindicates a perfect separability between the two class analyzed. Figure 3 shows\na typical score distribution generated by the ANN committee.\nAfter the training process, the ANN committee is tested with the GW signal\nnot used in training (both labs of Handford and Livingston). With a sliding\nwindow of 410 points (or ≈0.1 s), a time-ordered sequence of input patterns is\ncreated and applied to the ANN committee. For all tests, the committee was\nable to determine when the GW event started and ﬁnished. A typical output of\nthe committee with the mean score value is presented in Figure 4 for the LIGO",
-            "reviewed_at": "2026-12-12T00:33:20.099371+00:00"
+            "pdf_page": 4,
+            "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
+            "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
+          },
+          {
+            "usage_role": "actual_use",
+            "source_entry_id": "2022SantosGravitationalwavesignal",
+            "source": {
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+            },
+            "pdf_page": 5,
+            "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
+            "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
           }
         ]
       },
@@ -488595,39 +488327,708 @@
         "evidence": [
           {
             "usage_role": "actual_use",
-            "source_entry_id": "santos2020gravitational",
+            "source_entry_id": "2022SantosGravitationalwavesignal",
             "source": {
-              "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
-              "source_version_id": "sv:arxiv-2003.09995v1",
-              "source_url": "https://arxiv.org/pdf/2003.09995v1"
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
             },
-            "pdf_page": 6,
-            "quote": "Here, we will be examining the nine ﬁrst Black-Hole Black-Hole (BBH) events\nobserved by LIGO. These nine BBH merger gravitational waves were measured\nby two laboratories, one in Livingston (Louisiana) and another in Hanford\n(Washington), both labs in the USA. We collected all data of BBH merger grav-\nitational waves from the LIGO-Virgo Gravitational Wave Open Science Center\n(GWOSC)1 at 4096 Hz. All data were processed with the computational tool\nPyCBC [23] in the same way that explained by the LIGO-VIRGO GWOSC\ntutorial 2. However, only eight events of the Hanford data at a time were used\nto train the proposed model based on ANN. The one Hanford event not used to\ntrain the ANN, and all Livingston events were used to testing the ANN classiﬁer.",
-            "reviewed_at": "2026-12-12T00:33:20.099371+00:00"
+            "pdf_page": 4,
+            "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
+            "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
           },
           {
             "usage_role": "actual_use",
-            "source_entry_id": "santos2020gravitational",
+            "source_entry_id": "2022SantosGravitationalwavesignal",
             "source": {
-              "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
-              "source_version_id": "sv:arxiv-2003.09995v1",
-              "source_url": "https://arxiv.org/pdf/2003.09995v1"
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
             },
-            "pdf_page": 6,
-            "quote": "With a data set of 10,000 patterns (5,000 patterns of each class, positive and\nnegative event), a committee of 500 MLP artiﬁcial neural networks was trained.\nEach ANN of this committee has the same architecture with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class “wave” and another for the class\n“no-wave”), where it was measured a value of distance KS = 1. This KS value\nindicates a perfect separability between the two class analyzed. Figure 3 shows\na typical score distribution generated by the ANN committee.\nAfter the training process, the ANN committee is tested with the GW signal\nnot used in training (both labs of Handford and Livingston). With a sliding\nwindow of 410 points (or ≈0.1 s), a time-ordered sequence of input patterns is\ncreated and applied to the ANN committee. For all tests, the committee was\nable to determine when the GW event started and ﬁnished. A typical output of\nthe committee with the mean score value is presented in Figure 4 for the LIGO",
-            "reviewed_at": "2026-12-12T00:33:20.099371+00:00"
+            "pdf_page": 5,
+            "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
+            "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
           }
         ]
       }
     ],
     "model_usage_corrections": [],
-    "citation": {
-      "status": "not_matched",
-      "citation_count": null,
-      "source": "OpenAlex",
-      "checked_at": "2026-12-27T09:47:58+00:00"
+    "aliases": [
+      "santos2020gravitational"
+    ],
+    "same_research": {
+      "authority": "user",
+      "decision_sha256": "be7ecffe0a9e053b9a6d0d6205d8a7e39e4d58c5d4573fdaf19e8d8df4346c25",
+      "reason_for_author_change": "unknown",
+      "editions": [
+        {
+          "entry_id": "2022SantosGravitationalwavesignal",
+          "title": "Gravitational Wave Signal Recognition and Ring-down Time Estimation via Artificial Neural Networks",
+          "authors": [
+            "Santos, Gerson R.",
+            "Santos, Antonio de P\\'adua",
+            "Protopapas, Pavlos",
+            "Ferreira, Tiago A.E."
+          ],
+          "author_names": [
+            "Gerson R. Santos",
+            "Antonio de P\\'adua Santos",
+            "Pavlos Protopapas",
+            "Tiago A.E. Ferreira"
+          ],
+          "year": 2022,
+          "date": "",
+          "abstract": "Laser Interferometer Gravitational-Wave Observatory (LIGO) was the first laboratory to measure the gravitational waves successfully. An exceptional experimental design was needed to measure distance changes less than an atomic nucleus. In the same way, the data analyses to confirm and extract information is a tremendously challenging task. This article shows a computational procedure based on Artificial Neural Networks (ANN) to recognize a black hole-black hole gravitation wave event signal from the LIGO data. With the ANN introduced methodology, it is possible to define a numerical score, like a thermometer. High score values are associated with gravitational wave observation and small values with noise. Building a time series from these scores values, physical information about the astronomical system's damping time, the ring-down time, can be estimated at a first approximation, based on a damped harmonic oscillator modeling. Here, the ring-down time is estimated, at a first approximation, with a direct data measure on the ANN score time series, without using numerical relativity techniques and high computational power.",
+          "arxiv_id": null,
+          "doi": "10.1016/j.eswa.2022.117931",
+          "bibliographic_aliases": [],
+          "url": "https://doi.org/10.1016/j.eswa.2022.117931",
+          "journal": "Expert Systems with Applications",
+          "entry_type": null,
+          "institution": null,
+          "publication": {
+            "article_number": "117931",
+            "checked_at": "2026-12-28T10:13:31+00:00",
+            "date": "2022-11",
+            "dates": {
+              "published": "2022-11",
+              "published-print": "2022-11"
+            },
+            "doi": "10.1016/j.eswa.2022.117931",
+            "identity_basis": "doi_title_author",
+            "issue": null,
+            "journal": "Expert Systems with Applications",
+            "pages": "117931",
+            "publisher": "Elsevier BV",
+            "source_url": "https://api.crossref.org/works/10.1016/j.eswa.2022.117931",
+            "stage": "issue_assigned",
+            "status": "published",
+            "volume": "207",
+            "year": 2022
+          },
+          "is_relevant": true,
+          "relevance_confidence": 0.95,
+          "document_role": "application",
+          "evidence_status": "scope_source_reviewed",
+          "inclusion_rationale": {
+            "schema_version": 2,
+            "status": "scope_source_reviewed",
+            "explanation": "Eligible as a direct application of an established neural classifier to GW observations. An ensemble of multilayer perceptrons classifies LIGO windows as BBH signal or noise, and its score time series is fitted to obtain approximate ringdown decay times. The actual LIGO classification and score-based inference qualify independently of architectural novelty or endorsement of the damping interpretation.",
+            "eligibility_route": "research_application",
+            "document_role": "application",
+            "ai_ml_role": "A 500-member shallow MLP ensemble produces signal/noise scores; exponential fits to those scores provide a first-approximation damping estimate.",
+            "gw_connection": "Nine observed BBH events in Hanford and Livingston data, with event-wise train/test experiments and approximate ringdown-time estimates.",
+            "limitations": [
+              "Positive training examples are windows of PyCBC-adjusted signal curves, while negative examples are real noise; this is not a broad raw-strain search validation.",
+              "Classifier-score decay is an approximate proxy and does not by itself establish a calibrated physical quasinormal-mode damping measurement.",
+              "Perfect separation in selected examples does not establish a general false-alarm rate, event/noise independence or applicability beyond BBHs."
+            ],
+            "authority": "source_review",
+            "policy_version": "2026-12-03-inclusive-gw-ml",
+            "reviewed_at": "2026-12-04T12:00:23+00:00",
+            "direct_gw_experiment": true,
+            "evidence_basis": "full_text",
+            "review_method": "source_reading_and_registered_pdf_readback",
+            "source": {
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+              "pdf_pages": 8
+            },
+            "evidence": [
+              {
+                "purpose": "Actual ensemble used",
+                "pdf_page": 4,
+                "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs"
+              },
+              {
+                "purpose": "Actual GW experiment and event partition",
+                "pdf_page": 4,
+                "quote": "The experiments were planned to verify if the proposed classifier\nbased on ANN can recognize a given gravitational wave BBH event. For\neach experiment, one different gravitational wave event was separated\nfor the ANN ensemble test, and eight events were used to train the ANN\nensemble."
+              },
+              {
+                "purpose": "Explicitly approximate physical interpretation",
+                "pdf_page": 7,
+                "quote": "However, in the same way that this work is a very simple computational procedure, it is also necessary to highlight that it is based\non very simple mathematical modeling for the gravitational waveform."
+              }
+            ]
+          },
+          "classification": {
+            "research_objects": [
+              "detector_data",
+              "gw_signals"
+            ],
+            "task_types": [
+              "detection",
+              "parameter_estimation"
+            ],
+            "model_types": [
+              "ensemble",
+              "mlp"
+            ],
+            "confidence": 0.85
+          },
+          "registered_models": {
+            "baselines": [],
+            "primary": "deep_learning.ann",
+            "secondary": []
+          },
+          "summary": "An ANN ensemble produces scores for nine known BBH events in Hanford and Livingston data. Coincident score traces and exponential fits to their decays are used to estimate event-specific ringdown times.",
+          "detector": [
+            "ligo"
+          ],
+          "signal_type": [
+            "cbc"
+          ],
+          "signal_type_provenance": [
+            {
+              "signal": "cbc",
+              "source": "registered_research_object",
+              "value": "compact_binary.cbc"
+            }
+          ],
+          "bibliographic_metadata": null,
+          "publication_status": "published",
+          "publication_venue": "Expert Systems with Applications, 207, 117931",
+          "p3_evidence": [
+            {
+              "kind": "method",
+              "note": "The ANN output defines a score time series for distinguishing signal-like and noise-like segments.",
+              "page": 2,
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
+            },
+            {
+              "kind": "known_event_fit",
+              "note": "The demonstration fits the decay of the GW150914 score trace and tabulates ringdown estimates for nine known BBHs. Event-independent model selection and a blind-search background exposure are unverified.",
+              "page": 6,
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
+            },
+            {
+              "kind": "evaluation_cohort",
+              "note": "The evaluated cohort comprises nine named catalog events recorded at both LIGO sites.",
+              "page": 3,
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
+            },
+            {
+              "kind": "limitations",
+              "note": "The reported behavior is limited to BBH systems in the analyzed data; training and tuning separation by event is unverified.",
+              "page": 6,
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a"
+            }
+          ],
+          "p3_source_access": {
+            "link_type": "source_page",
+            "registered_version_label": "Expert Systems with Applications 207 (2022) 117931, version of record, 8 PDF pages",
+            "notice": "A public PDF matching the registered Elsevier edition has not been verified. Page numbers below refer to that registered edition."
+          },
+          "document_role_evidence_status": "full_text",
+          "document_role_provenance": {
+            "basis": "inclusion_rationale",
+            "entry_id": "2022SantosGravitationalwavesignal",
+            "reviewed_at": "2026-12-04T12:00:23+00:00",
+            "source": {
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931",
+              "pdf_pages": 8
+            },
+            "evidence_status": "full_text",
+            "authority": "source_review",
+            "rationale_status": "scope_source_reviewed",
+            "policy_version": "2026-12-03-inclusive-gw-ml",
+            "legacy_values": [],
+            "legacy_evidence_statuses": []
+          },
+          "bibliographic_year": 2022,
+          "first_publication": {
+            "date": "2022",
+            "precision": "year",
+            "source": "recorded_publication_year",
+            "sort_key": "2022-00-00"
+          },
+          "detector_provenance": [
+            {
+              "label": "ligo",
+              "basis": "registered_detector",
+              "entry_id": "2022SantosGravitationalwavesignal",
+              "registered_value": "ligo"
+            }
+          ],
+          "original_labels": {
+            "research_objects": [
+              "gw_signals",
+              "detector_data"
+            ],
+            "task_types": [
+              "detection",
+              "classification",
+              "parameter_estimation"
+            ],
+            "model_types": [
+              "classical_ml"
+            ]
+          },
+          "model_review": {
+            "normalizing_flow": false,
+            "reason": "The source explicitly implements a committee of concrete410-10-2tanh perceptrons rather than an unspecified neural family. Each actually trained committee member has410inputs,one10-unit tanh hidden layer and two linear outputs. The implemented classifier averages scores from500independently initialized trained networks for each input vector.",
+            "basis": "registered_pdf",
+            "scope": "model_labels_only"
+          },
+          "inference_methods": [],
+          "model_provenance": [
+            {
+              "model_type": "mlp",
+              "basis": "method_text_review",
+              "role": "actual_use",
+              "source_field": "registered_pdf",
+              "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
+              "review_status": "text_supported",
+              "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
+              "pdf_page": 4,
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+            },
+            {
+              "model_type": "mlp",
+              "basis": "method_text_review",
+              "role": "actual_use",
+              "source_field": "registered_pdf",
+              "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
+              "review_status": "text_supported",
+              "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
+              "pdf_page": 5,
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+            },
+            {
+              "model_type": "ensemble",
+              "basis": "method_text_review",
+              "role": "actual_use",
+              "source_field": "registered_pdf",
+              "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
+              "review_status": "text_supported",
+              "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
+              "pdf_page": 4,
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+            },
+            {
+              "model_type": "ensemble",
+              "basis": "method_text_review",
+              "role": "actual_use",
+              "source_field": "registered_pdf",
+              "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
+              "review_status": "text_supported",
+              "reviewed_at": "2026-12-11T23:58:53.823543+00:00",
+              "pdf_page": 5,
+              "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+              "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+            }
+          ],
+          "model_usage": [
+            {
+              "model_type": "ensemble",
+              "usage_roles": [
+                "actual_use"
+              ],
+              "evidence_status": "source_reviewed",
+              "evidence": [
+                {
+                  "usage_role": "actual_use",
+                  "source_entry_id": "2022SantosGravitationalwavesignal",
+                  "source": {
+                    "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+                    "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+                    "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+                  },
+                  "pdf_page": 4,
+                  "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
+                  "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
+                },
+                {
+                  "usage_role": "actual_use",
+                  "source_entry_id": "2022SantosGravitationalwavesignal",
+                  "source": {
+                    "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+                    "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+                    "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+                  },
+                  "pdf_page": 5,
+                  "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
+                  "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
+                }
+              ]
+            },
+            {
+              "model_type": "mlp",
+              "usage_roles": [
+                "actual_use"
+              ],
+              "evidence_status": "source_reviewed",
+              "evidence": [
+                {
+                  "usage_role": "actual_use",
+                  "source_entry_id": "2022SantosGravitationalwavesignal",
+                  "source": {
+                    "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+                    "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+                    "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+                  },
+                  "pdf_page": 4,
+                  "quote": "the ANN ensemble was formed by 500 Artificial Neural Networks. The\nsize of 500 ANNs was defined after preliminary experiments, where it\nwas tested ensemble sizes of 50 to 800 ANNs, as shown in Table 1. It\nwas observed that the quality of the signal-to-noise ratio improved until\nthe quantity of 500 ANN classifiers, staying approximately constant\nafter this number. The resultant output of the ANN ensemble is the\nmean score calculated from all single ANN scores. Each ANN randomly\ninitialized had an architecture 410−10−2, 410 inputs, one hidden layer\nwith 10 neuron, and 2 outputs neurons. Some preliminary experiments\nwere also done to determine this simplest ANN architecture and its\nparameter, as shown in Table 1. In these preliminary experiments,\nANN architectures were investigated with one and two hidden layers,\nwhere each hidden layer had its quantity of neurons varying from 5 to\n50. The simplest ANN architecture with a good relative classification\nperformance among the tested was the architecture 410-10-2. The\nactivation function for all hidden layer neurons was the hyperbolic\ntangent, and for the output layer, it was the linear function.",
+                  "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
+                },
+                {
+                  "usage_role": "actual_use",
+                  "source_entry_id": "2022SantosGravitationalwavesignal",
+                  "source": {
+                    "asset_id": "sha256:61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+                    "source_version_id": "doi:10.1016/j.eswa.2022.117931",
+                    "source_url": "https://doi.org/10.1016/j.eswa.2022.117931"
+                  },
+                  "pdf_page": 5,
+                  "quote": "The input vector is\npresented to all ANNs of the ensemble. Each ANN (detailed in Fig. 2,\nwith an architecture 410 −10 −2) processes a score value, and a\nmean score is calculated and used as the output to classify the pattern\nas a gravitational wave or noise observation. Fig. 6 shows the score\ndistribution for both classes generated by the ANN ensemble for the\nGW150914 test set data.",
+                  "reviewed_at": "2026-12-11T23:58:53.823543+00:00"
+                }
+              ]
+            }
+          ],
+          "model_usage_corrections": [],
+          "source": {
+            "source_id": "doi:10.1016/j.eswa.2022.117931",
+            "sha256": "61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+            "url": "https://doi.org/10.1016/j.eswa.2022.117931"
+          },
+          "display_authors": [
+            "Gerson R. Santos",
+            "Antonio de Pádua Santos",
+            "Pavlos Protopapas",
+            "Tiago A.E. Ferreira"
+          ],
+          "display_author_evidence": {
+            "source_sha256": "61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+            "pdf_page": 1,
+            "review_sha256": "8dfd034b2d4d2b7f1494922fa9c80eb2cf3f9b6648fbae5febdd61527707cadb"
+          },
+          "display_dates": [
+            {
+              "label": "Online",
+              "date": "2022-06-24",
+              "source_sha256": "61e641463c8b476653d3e2a81b77cc6d83e08baaff62483fb3db3bb2cd78611a",
+              "pdf_page": 1
+            },
+            {
+              "label": "Issue",
+              "date": "2022-11"
+            }
+          ]
+        },
+        {
+          "entry_id": "santos2020gravitational",
+          "title": "Gravitational Wave Detection and Information Extraction via Neural Networks",
+          "authors": [
+            "Santos, Gerson R.",
+            "Figueiredo, Marcela P.",
+            "de P\\'adua Santos, Antonio",
+            "Protopapas, Pavlos",
+            "Ferreira, Tiago A. E."
+          ],
+          "author_names": [
+            "Gerson R. Santos",
+            "Marcela P. Figueiredo",
+            "Antonio de P\\'adua Santos",
+            "Pavlos Protopapas",
+            "Tiago A. E. Ferreira"
+          ],
+          "year": 2020,
+          "date": "",
+          "abstract": "",
+          "arxiv_id": "2003.09995",
+          "doi": "",
+          "bibliographic_aliases": [],
+          "url": "",
+          "journal": "arXiv preprint arXiv:2003.09995",
+          "entry_type": null,
+          "institution": null,
+          "publication": null,
+          "is_relevant": true,
+          "relevance_confidence": 0.95,
+          "document_role": "primary_research",
+          "evidence_status": "scope_source_reviewed",
+          "inclusion_rationale": {
+            "schema_version": 2,
+            "status": "scope_source_reviewed",
+            "explanation": "This work trains a committee of 500 MLP neural networks on LIGO observational data to detect gravitational wave events and classify event phases using score-based discrimination. The trained classifier analyzes sliding windows of strain data from nine black hole binary mergers to identify ringdown phases and extract ringdown time parameters characterizing post-merger black hole equilibration.",
+            "eligibility_route": "research_application",
+            "document_role": "primary_research",
+            "ai_ml_role": "A committee of 500 MLP neural networks is trained on LIGO observational data to classify gravitational wave events versus noise, using a score-based probabilistic framework with Kolmogorov-Smirnov discrimination metrics. The trained classifier analyzes sliding windows of strain data to identify event phases and extract physical parameters.",
+            "gw_connection": "The neural network classifier operates on processed LIGO strain data from nine black hole binary merger events (GW150914 through GW170823), detecting wave presence and measuring ringdown times that characterize the post-merger black hole equilibration phase.",
+            "limitations": [
+              "Training limited to eight Hanford events; generalization to other detector configurations or source types not demonstrated",
+              "Phenomenological models used for signal characterization rather than full numerical relativity",
+              "Ringdown time extraction relies on exponential fitting of neural network score outputs rather than direct waveform analysis"
+            ],
+            "authority": "source_review",
+            "policy_version": "2026-12-03-inclusive-gw-ml",
+            "reviewed_at": "2026-12-04T17:37:12+00:00",
+            "direct_gw_experiment": true,
+            "evidence_basis": "full_text",
+            "review_method": "model_assisted_source_review",
+            "source": {
+              "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+              "source_version_id": "sv:arxiv-2003.09995v1",
+              "source_url": "https://arxiv.org/pdf/2003.09995v1",
+              "pdf_pages": 12
+            },
+            "evidence": [
+              {
+                "purpose": "AI/ML method specification",
+                "pdf_page": 6,
+                "quote": "with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class"
+              },
+              {
+                "purpose": "GW data application and results",
+                "pdf_page": 8,
+                "quote": "way, it\nis possible to measure the ring-down time for every GW event observed from\nthe score values. The Table 1 presents the ring-down times measured for the\nnine GW observation by LIGO. The description of the parameters of binary\nsystems formed by compact stellar objects that produced gravitational waves\ncan be found in [24] and the most signiﬁcant gravitational wave events from\nblack holes"
+              }
+            ]
+          },
+          "classification": {
+            "research_objects": [
+              "astrophysical_sources",
+              "detector_data",
+              "gw_signals"
+            ],
+            "task_types": [
+              "detection",
+              "parameter_estimation"
+            ],
+            "model_types": [
+              "ensemble",
+              "mlp"
+            ],
+            "confidence": 0.85
+          },
+          "registered_models": {
+            "baselines": [],
+            "primary": "deep_learning.ann",
+            "secondary": []
+          },
+          "summary": "This paper applies artificial neural networks to detect gravitational wave events in LIGO data and extract physical parameters like ring-down time, offering a computationally efficient alternative to numerical relativity techniques.",
+          "detector": [
+            "generic"
+          ],
+          "signal_type": [
+            "cbc"
+          ],
+          "signal_type_provenance": [
+            {
+              "signal": "cbc",
+              "source": "registered_research_object",
+              "value": "compact_binary.cbc"
+            }
+          ],
+          "bibliographic_metadata": null,
+          "arxiv_first_published": "2020-03-22",
+          "arxiv_date_source": "https://arxiv.org/abs/2003.09995v1",
+          "publication_status": "unverified",
+          "document_role_evidence_status": "full_text",
+          "document_role_provenance": {
+            "basis": "inclusion_rationale",
+            "entry_id": "santos2020gravitational",
+            "reviewed_at": "2026-12-04T17:37:12+00:00",
+            "source": {
+              "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+              "source_version_id": "sv:arxiv-2003.09995v1",
+              "source_url": "https://arxiv.org/pdf/2003.09995v1",
+              "pdf_pages": 12
+            },
+            "evidence_status": "full_text",
+            "authority": "source_review",
+            "rationale_status": "scope_source_reviewed",
+            "policy_version": "2026-12-03-inclusive-gw-ml",
+            "legacy_values": [],
+            "legacy_evidence_statuses": []
+          },
+          "bibliographic_year": 2020,
+          "first_publication": {
+            "date": "2020-03-22",
+            "precision": "day",
+            "source": "cached_arxiv_original_submission",
+            "sort_key": "2020-03-22"
+          },
+          "detector_provenance": [
+            {
+              "label": "generic",
+              "basis": "registered_detector",
+              "entry_id": "santos2020gravitational",
+              "registered_value": "generic"
+            }
+          ],
+          "original_labels": {
+            "research_objects": [
+              "gw_signals",
+              "detector_data",
+              "astrophysical_sources"
+            ],
+            "model_types": [
+              "classical_ml"
+            ]
+          },
+          "model_review": {
+            "normalizing_flow": false,
+            "reason": "The actual recognition committee is explicitly composed of concrete410-10-2multilayer perceptrons. Each actually trained member uses410inputs,ten tanh hidden neurons and two linear outputs. The classifier combines500trained MLPmembers using their mean score for each input window.",
+            "basis": "registered_pdf",
+            "scope": "model_labels_only"
+          },
+          "inference_methods": [],
+          "model_provenance": [
+            {
+              "model_type": "mlp",
+              "basis": "method_text_review",
+              "role": "actual_use",
+              "source_field": "registered_pdf",
+              "quote": "Here, we will be examining the nine ﬁrst Black-Hole Black-Hole (BBH) events\nobserved by LIGO. These nine BBH merger gravitational waves were measured\nby two laboratories, one in Livingston (Louisiana) and another in Hanford\n(Washington), both labs in the USA. We collected all data of BBH merger grav-\nitational waves from the LIGO-Virgo Gravitational Wave Open Science Center\n(GWOSC)1 at 4096 Hz. All data were processed with the computational tool\nPyCBC [23] in the same way that explained by the LIGO-VIRGO GWOSC\ntutorial 2. However, only eight events of the Hanford data at a time were used\nto train the proposed model based on ANN. The one Hanford event not used to\ntrain the ANN, and all Livingston events were used to testing the ANN classiﬁer.",
+              "review_status": "text_supported",
+              "reviewed_at": "2026-12-12T00:33:20.099371+00:00",
+              "pdf_page": 6,
+              "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+              "source_version_id": "sv:arxiv-2003.09995v1",
+              "source_url": "https://arxiv.org/pdf/2003.09995v1"
+            },
+            {
+              "model_type": "mlp",
+              "basis": "method_text_review",
+              "role": "actual_use",
+              "source_field": "registered_pdf",
+              "quote": "With a data set of 10,000 patterns (5,000 patterns of each class, positive and\nnegative event), a committee of 500 MLP artiﬁcial neural networks was trained.\nEach ANN of this committee has the same architecture with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class “wave” and another for the class\n“no-wave”), where it was measured a value of distance KS = 1. This KS value\nindicates a perfect separability between the two class analyzed. Figure 3 shows\na typical score distribution generated by the ANN committee.\nAfter the training process, the ANN committee is tested with the GW signal\nnot used in training (both labs of Handford and Livingston). With a sliding\nwindow of 410 points (or ≈0.1 s), a time-ordered sequence of input patterns is\ncreated and applied to the ANN committee. For all tests, the committee was\nable to determine when the GW event started and ﬁnished. A typical output of\nthe committee with the mean score value is presented in Figure 4 for the LIGO",
+              "review_status": "text_supported",
+              "reviewed_at": "2026-12-12T00:33:20.099371+00:00",
+              "pdf_page": 6,
+              "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+              "source_version_id": "sv:arxiv-2003.09995v1",
+              "source_url": "https://arxiv.org/pdf/2003.09995v1"
+            },
+            {
+              "model_type": "ensemble",
+              "basis": "method_text_review",
+              "role": "actual_use",
+              "source_field": "registered_pdf",
+              "quote": "With a data set of 10,000 patterns (5,000 patterns of each class, positive and\nnegative event), a committee of 500 MLP artiﬁcial neural networks was trained.\nEach ANN of this committee has the same architecture with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class “wave” and another for the class\n“no-wave”), where it was measured a value of distance KS = 1. This KS value\nindicates a perfect separability between the two class analyzed. Figure 3 shows\na typical score distribution generated by the ANN committee.\nAfter the training process, the ANN committee is tested with the GW signal\nnot used in training (both labs of Handford and Livingston). With a sliding\nwindow of 410 points (or ≈0.1 s), a time-ordered sequence of input patterns is\ncreated and applied to the ANN committee. For all tests, the committee was\nable to determine when the GW event started and ﬁnished. A typical output of\nthe committee with the mean score value is presented in Figure 4 for the LIGO",
+              "review_status": "text_supported",
+              "reviewed_at": "2026-12-12T00:33:20.099371+00:00",
+              "pdf_page": 6,
+              "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+              "source_version_id": "sv:arxiv-2003.09995v1",
+              "source_url": "https://arxiv.org/pdf/2003.09995v1"
+            }
+          ],
+          "model_usage": [
+            {
+              "model_type": "ensemble",
+              "usage_roles": [
+                "actual_use"
+              ],
+              "evidence_status": "source_reviewed",
+              "evidence": [
+                {
+                  "usage_role": "actual_use",
+                  "source_entry_id": "santos2020gravitational",
+                  "source": {
+                    "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+                    "source_version_id": "sv:arxiv-2003.09995v1",
+                    "source_url": "https://arxiv.org/pdf/2003.09995v1"
+                  },
+                  "pdf_page": 6,
+                  "quote": "With a data set of 10,000 patterns (5,000 patterns of each class, positive and\nnegative event), a committee of 500 MLP artiﬁcial neural networks was trained.\nEach ANN of this committee has the same architecture with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class “wave” and another for the class\n“no-wave”), where it was measured a value of distance KS = 1. This KS value\nindicates a perfect separability between the two class analyzed. Figure 3 shows\na typical score distribution generated by the ANN committee.\nAfter the training process, the ANN committee is tested with the GW signal\nnot used in training (both labs of Handford and Livingston). With a sliding\nwindow of 410 points (or ≈0.1 s), a time-ordered sequence of input patterns is\ncreated and applied to the ANN committee. For all tests, the committee was\nable to determine when the GW event started and ﬁnished. A typical output of\nthe committee with the mean score value is presented in Figure 4 for the LIGO",
+                  "reviewed_at": "2026-12-12T00:33:20.099371+00:00"
+                }
+              ]
+            },
+            {
+              "model_type": "mlp",
+              "usage_roles": [
+                "actual_use"
+              ],
+              "evidence_status": "source_reviewed",
+              "evidence": [
+                {
+                  "usage_role": "actual_use",
+                  "source_entry_id": "santos2020gravitational",
+                  "source": {
+                    "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+                    "source_version_id": "sv:arxiv-2003.09995v1",
+                    "source_url": "https://arxiv.org/pdf/2003.09995v1"
+                  },
+                  "pdf_page": 6,
+                  "quote": "Here, we will be examining the nine ﬁrst Black-Hole Black-Hole (BBH) events\nobserved by LIGO. These nine BBH merger gravitational waves were measured\nby two laboratories, one in Livingston (Louisiana) and another in Hanford\n(Washington), both labs in the USA. We collected all data of BBH merger grav-\nitational waves from the LIGO-Virgo Gravitational Wave Open Science Center\n(GWOSC)1 at 4096 Hz. All data were processed with the computational tool\nPyCBC [23] in the same way that explained by the LIGO-VIRGO GWOSC\ntutorial 2. However, only eight events of the Hanford data at a time were used\nto train the proposed model based on ANN. The one Hanford event not used to\ntrain the ANN, and all Livingston events were used to testing the ANN classiﬁer.",
+                  "reviewed_at": "2026-12-12T00:33:20.099371+00:00"
+                },
+                {
+                  "usage_role": "actual_use",
+                  "source_entry_id": "santos2020gravitational",
+                  "source": {
+                    "asset_id": "sha256:268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+                    "source_version_id": "sv:arxiv-2003.09995v1",
+                    "source_url": "https://arxiv.org/pdf/2003.09995v1"
+                  },
+                  "pdf_page": 6,
+                  "quote": "With a data set of 10,000 patterns (5,000 patterns of each class, positive and\nnegative event), a committee of 500 MLP artiﬁcial neural networks was trained.\nEach ANN of this committee has the same architecture with 410 inputs, one\nhidden layer with ten neurons with a hyperbolic tangent activation function, and\ntwo linear outputs. For each ANN, a score value (Equation (8)) is calculated,\nand a mean score can be computed. For the negative class, the score →0 , and\nfor the positive class, the score →1. For all experiments, the ANN committee\ngenerated two distribution (one for the class “wave” and another for the class\n“no-wave”), where it was measured a value of distance KS = 1. This KS value\nindicates a perfect separability between the two class analyzed. Figure 3 shows\na typical score distribution generated by the ANN committee.\nAfter the training process, the ANN committee is tested with the GW signal\nnot used in training (both labs of Handford and Livingston). With a sliding\nwindow of 410 points (or ≈0.1 s), a time-ordered sequence of input patterns is\ncreated and applied to the ANN committee. For all tests, the committee was\nable to determine when the GW event started and ﬁnished. A typical output of\nthe committee with the mean score value is presented in Figure 4 for the LIGO",
+                  "reviewed_at": "2026-12-12T00:33:20.099371+00:00"
+                }
+              ]
+            }
+          ],
+          "model_usage_corrections": [],
+          "source": {
+            "source_id": "sv:arxiv-2003.09995v1",
+            "sha256": "268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+            "url": "https://arxiv.org/pdf/2003.09995v1"
+          },
+          "display_authors": [
+            "Gerson R. Santos",
+            "Marcela P. Figueiredo",
+            "Antonio de Pádua Santos",
+            "Pavlos Protopapas",
+            "Tiago A. E. Ferreira"
+          ],
+          "display_author_evidence": {
+            "source_sha256": "268fee91ad80b25f872de1332a0565852c0ff74f76439e87ad77fb3436341c91",
+            "pdf_page": 1,
+            "review_sha256": "8dfd034b2d4d2b7f1494922fa9c80eb2cf3f9b6648fbae5febdd61527707cadb"
+          },
+          "display_dates": [
+            {
+              "label": "arXiv v1",
+              "date": "2020-03-22"
+            }
+          ]
+        }
+      ],
+      "evidence_combined": false
     },
-    "bibtex": "@article{santos2020gravitational,\n  title = {Gravitational Wave Detection and Information Extraction via Neural Networks},\n  author = {Gerson R. Santos and Marcela P. Figueiredo and Antonio de P\\'adua Santos and Pavlos Protopapas and Tiago A. E. Ferreira},\n  year = {2020},\n  eprint = {2003.09995},\n  archivePrefix = {arXiv},\n  journal = {arXiv preprint arXiv:2003.09995}\n}"
+    "citation": {
+      "status": "matched",
+      "citation_count": 9,
+      "source": "OpenAlex",
+      "source_url": "https://openalex.org/W4283359419",
+      "source_title": "Gravitational wave signal recognition and ring-down time estimation via Artificial Neural Networks",
+      "match_basis": "exact_doi",
+      "checked_at": "2026-12-26T10:02:09+00:00"
+    },
+    "bibtex": "@article{2022SantosGravitationalwavesignal,\n  title = {Gravitational Wave Signal Recognition and Ring-down Time Estimation via Artificial Neural Networks},\n  author = {Gerson R. Santos and Antonio de P\\'adua Santos and Pavlos Protopapas and Tiago A.E. Ferreira},\n  year = {2022},\n  doi = {10.1016/j.eswa.2022.117931},\n  journal = {Expert Systems with Applications},\n  volume = {207},\n  pages = {117931},\n  eid = {117931},\n  publisher = {Elsevier BV},\n  url = {https://doi.org/10.1016/j.eswa.2022.117931}\n}"
   },
   {
     "entry_id": "doi:10.3847/1538-4365/aba8ff",

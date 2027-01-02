@@ -7,7 +7,7 @@
     <title>Survey4GWML — Gravitational Wave Machine Learning Literature Database</title>
     <meta name="description" content="A curated database of research on gravitational-wave detection and analysis using machine learning, with methods, validation evidence and registered PDF sources.">
 
-    <meta name="reader-index" content="51edb01a7674faf728f4bdd503279d071339141378369a480400667382b92fe1">
+    <meta name="reader-index" content="10c41212a68d41890b2d1109cc1be0921c6d6814a2da039d6bc2fc7401fd9639">
     <!-- Empty service settings enable email drafts. Topic alerts always stay in this browser. -->
     <meta name="feedback-api" content="https://survey4gwml-feedback.iphysresearch.workers.dev">
     <meta name="feedback-turnstile-key" content="0x4AAAAAAG0aRRxEpeQDHUm-">
@@ -403,7 +403,7 @@
         <div class="wrap">
             <img class="hero-banner" src="assets/banners/survey4gwml-banner-v2.webp" width="2172" height="724" fetchpriority="high" decoding="async" alt="Concept illustration of a gravitational-wave chirp passing through a sparse layered neural network into learned features.">
             <h1>Gravitational Wave Machine Learning Literature Database</h1>
-            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>1688</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
+            <p class="lede">A curated collection of research on gravitational-wave detection and analysis using machine learning. <span data-paper-count>1687</span> indexed papers, with filters for research objects, tasks, models, inference methods, detectors and signal types.</p>
         </div>
     </section>
 
@@ -411,7 +411,7 @@
     <section id="statistics" class="section">
         <div class="wrap">
             <h2>Statistics & Trends</h2>
-            <p class="section__intro">Counts cover all <span data-paper-count>1688</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
+            <p class="section__intro">Counts cover all <span data-paper-count>1687</span> indexed papers, independent of the browsing filters below. Each paper counts once per label; labels overlap, so category totals can exceed the number of papers.</p>
 
             <div class="chart-grid">
                 <div class="chart-box chart-box--wide">
@@ -493,7 +493,7 @@
     <section id="papers" class="section">
         <div class="wrap">
             <h2>Browse Papers</h2>
-            <p class="section__intro">Search and filter through <span data-paper-count>1688</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
+            <p class="section__intro">Search and filter through <span data-paper-count>1687</span> papers covering GW signal detection, parameter estimation, data quality, and more. Filter models and inference methods separately, alongside research objects, tasks, detectors and signals.</p>
 
             <div class="search-box">
                 <input type="search" id="searchInput" aria-label="Search papers" placeholder="Search by title, author, arXiv ID or DOI...">
@@ -540,7 +540,7 @@
             <h2>About This Database</h2>
             <p class="section__intro">Survey4GWML is a systematically curated literature database for gravitational-wave machine learning research.</p>
             <div style="max-width: var(--site-reading); color: var(--site-muted); font-size: 0.95rem;">
-                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>1688</span> unique papers from <span data-year-range>2006–2026</span>, with structured research objectives, task types and machine learning methods.</p>
+                <p style="margin-bottom: 12px;">This index contains <span data-paper-count>1687</span> unique papers from <span data-year-range>2006–2026</span>, with structured research objectives, task types and machine learning methods.</p>
                 <p id="updateCoverage" style="margin-bottom: 12px;"></p>
                 <p id="inclusionCoverage" style="margin-bottom: 12px;"></p>
                 <p style="margin-bottom: 12px;">Daily monitoring covers gr-qc and all astro-ph categories. The collection includes original methods, applications of established AI/ML models, and documents discussing AI/ML in gravitational-wave science. Source versions and page references support curation; publication metadata is checked against arXiv and Crossref.</p>
@@ -752,7 +752,7 @@
         const PAPERS_PER_PAGE = 50;
         let displayLimit = PAPERS_PER_PAGE;
         const chartInstances = {};
-        const DATA_VERSION = 'baef20fd1dc9f12b';
+        const DATA_VERSION = 'c2b14c52fc3595d4';
 
         async function loadData() {
             console.log("=== Loading data ===");
@@ -832,6 +832,11 @@
             return names.replace(/,\s*/g, ', ').replace(/\s+/g, ' ').trim() || 'Unknown authors';
         }
 
+        function workDisplayAuthors(paper) {
+            const edition = paper.same_research?.editions?.find(item => item.entry_id === paper.entry_id);
+            return edition?.display_authors || paper.authors;
+        }
+
         // Lists and details are replaced independently, including during rapid searches.
         let mathQueue = Promise.resolve(globalThis.MathJax?.startup?.promise).catch(console.warn);
         function replaceMathContent(node, html) {
@@ -866,7 +871,7 @@
                             ${p.year ? `<span class="badge badge--year">${p.year}</span>` : ''}
                         </div>
                     </div>
-                    <div class="paper__meta" onclick="this.classList.toggle('expanded')">${escapeHTML(formatAuthors(p.authors))}</div>
+                    <div class="paper__meta" onclick="this.classList.toggle('expanded')">${escapeHTML(formatAuthors(workDisplayAuthors(p)))}</div>
                     <div class="paper__date">First public date: ${p.first_publication?.date || 'Unrecorded'}${p.first_publication?.precision === 'month' ? ' (month known)' : p.first_publication?.precision === 'year' ? ' (year known)' : ''}</div>
                     ${p.publication_venue ? `<div class="paper__venue"><strong>${escapeHTML(p.publication_venue)}</strong></div>` : ''}
                     ${p.summary ? `<div class="paper__summary" onclick="this.classList.toggle('expanded')">${escapeHTML(p.summary)}</div>` : ''}
@@ -1228,10 +1233,15 @@
         function paperMatchesSearch(paper, query) {
             const search = String(query || '').trim().toLowerCase();
             if (!search) return true;
+            const editions = paper.same_research?.editions || [];
             const fields = [paper.title, JSON.stringify(paper.authors || ''), JSON.stringify(paper.author_names || []), paper.summary, JSON.stringify(paper.bibliographic_aliases || []),
                 paper.arxiv_id, paper.doi, paper.entry_id, ...(paper.aliases || []),
-                paper.reviewed_editions?.archive_title, ...(paper.reviewed_editions?.entries || []).map(item => item.title)];
+                paper.reviewed_editions?.archive_title, ...(paper.reviewed_editions?.entries || []).map(item => item.title),
+                ...editions.flatMap(item => [item.title, JSON.stringify(item.authors || []), JSON.stringify(item.author_names || []), JSON.stringify(item.display_authors || []), item.entry_id, item.source?.source_id, item.source?.url])];
             if (fields.some(value => String(value || '').toLowerCase().includes(search))) return true;
+            const plain = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            const plainSearch = plain(search);
+            if (plainSearch && editions.some(item => (item.display_authors || []).some(name => plain(name).includes(plainSearch)))) return true;
             const arxiv = value => {
                 const key = String(value || '').trim().toLowerCase()
                     .replace(/^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\//, '')
@@ -1239,9 +1249,11 @@
                 return /^(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[a-z-]+)?\/\d{7})$/.test(key) ? key : null;
             };
             const key = arxiv(search);
-            if (key && [paper.arxiv_id, paper.entry_id, ...(paper.aliases || []), ...(paper.bibliographic_aliases || []).map(item => item.arxiv_id)].some(value => arxiv(value) === key)) return true;
+            if (key && [paper.arxiv_id, paper.entry_id, ...(paper.aliases || []), ...(paper.bibliographic_aliases || []).map(item => item.arxiv_id),
+                ...editions.flatMap(item => [item.arxiv_id, (item.source?.source_id || '').replace(/^sv:arxiv-/, ''), item.source?.url])].some(value => arxiv(value) === key)) return true;
             const doi = search.replace(/^https?:\/\/(?:dx\.)?doi\.org\//, '').replace(/^doi:\s*/, '');
-            return [paper.doi, ...(paper.bibliographic_aliases || []).map(item => item.doi)].some(value => String(value || '').toLowerCase() === doi);
+            return [paper.doi, ...(paper.bibliographic_aliases || []).map(item => item.doi),
+                ...editions.flatMap(item => [item.doi, (item.source?.source_id || '').replace(/^doi:/, '')])].some(value => String(value || '').toLowerCase() === doi);
         }
 
         function filterPapers() {
@@ -1376,6 +1388,34 @@
             </div>`;
         }
 
+        function renderSameResearch(paper) {
+            const relation = paper.same_research;
+            if (!relation) return '';
+            const editions = relation.editions.map(item => {
+                const source = item.source || {};
+                let safeLink = '';
+                try {
+                    const url = new URL(source.url);
+                    if (url.protocol === 'https:' && ['arxiv.org', 'doi.org'].includes(url.hostname)) safeLink = url.href;
+                } catch (_) { /* retain source label without a link */ }
+                const label = source.source_id || item.entry_id;
+                const date = item.publication?.date || item.first_publication?.date || '';
+                const dates = item.display_dates?.length
+                    ? item.display_dates.map(value => `<div>${escapeHTML(value.label)}: ${escapeHTML(value.date)}</div>`).join('')
+                    : (date ? `<div>${escapeHTML(date)}</div>` : '');
+                return `<div class="edition-review__source">
+                    <div>${escapeHTML(item.title)}</div>
+                    <div>${escapeHTML(formatAuthors(item.display_authors || item.authors))}</div>
+                    ${dates}
+                    ${safeLink ? `<a href="${escapeHTML(safeLink)}" target="_blank" rel="noopener">${escapeHTML(label)}</a>` : `<span>${escapeHTML(label)}</span>`}
+                </div>`;
+            }).join('');
+            return `<div class="edition-context">
+                <p>These records are associated as one study by editorial decision. Evidence remains specific to each version. The reason for the author-list change is unknown.</p>
+                <details class="edition-review"><summary>Research versions and bylines</summary>${editions}</details>
+            </div>`;
+        }
+
         function showDetail(entryId, focusInclusion = false) {
             const paper = allPapers.find(p => p.entry_id === entryId || p.aliases?.includes(entryId));
             if (!paper) return;
@@ -1384,7 +1424,7 @@
             const html = `
                 <h2>${escapeHTML(paper.title)}</h2>
                 <div style="color: var(--site-muted); font-size: 0.9rem; margin-bottom: 20px;">
-                    ${escapeHTML(formatAuthors(paper.authors))} · ${paper.year || 'N/A'}
+                    ${escapeHTML(formatAuthors(workDisplayAuthors(paper)))} · ${paper.year || 'N/A'}
                     ${paper.publication_status === 'published' ? '<span class="badge badge--published" style="margin-left: 10px;">Published</span>' : paper.publication_status === 'preprint' ? '<span class="badge badge--preprint" style="margin-left: 10px;">Preprint</span>' : ''}
                 </div>
                 <div class="paper__links">
@@ -1395,6 +1435,7 @@
 
                 ${renderInclusionRationale(paper)}
                 ${renderReviewedEditions(paper)}
+                ${renderSameResearch(paper)}
 
                 ${paper.abstract ? `
                     <div class="modal__section">
